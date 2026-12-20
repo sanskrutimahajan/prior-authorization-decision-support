@@ -1,0 +1,8 @@
+PROBLEM LIST
+Patient: Danial Cartwright
+- Anemia (onset 2025)
+- Carcinoma in situ of prostate (onset 2020)
+- Chronic kidney disease stage 1 (onset 2023)
+- Disorder of kidney due to diabetes mellitus (onset 2019)
+- Loss of teeth (onset 2020)
+- Obstructive sleep apnea (G47.33), added 2026-08-13

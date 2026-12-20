@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Summit Sleep Laboratory
+Patient: Ardath Jacobi
+DOB: 1996-09-29
+Study date: 2026-03-31
+Referring physician: Dr. Marcus Oyelaran
+Study type: Unattended home sleep apnea test, Type II device (7 channels)
+Setting: patient home
+Interpreting and supervising physician: Dr. Victor Nakamura, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 7.4 hours
+Total apneas + hypopneas: 149
+AHI: 20.1 events/hour
+Oxygen saturation nadir: 87%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: Obstructive sleep apnea, moderate (G47.33).
+Electronically signed: Dr. Victor Nakamura, MD

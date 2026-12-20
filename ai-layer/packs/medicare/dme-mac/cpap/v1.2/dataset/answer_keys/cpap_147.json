@@ -1,0 +1,624 @@
+{
+  "case_id": "cpap_147",
+  "checklist_version": "cpap-v1.2",
+  "generator_version": "gen-2.0",
+  "seed": 20261119147,
+  "profile": "complete_condition",
+  "expected_result": "documentation_complete",
+  "criteria": [
+    {
+      "criterion_id": "CPAP-00",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_147",
+          "start": 124,
+          "end": 134,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_147",
+          "start": 727,
+          "end": 756,
+          "page": 1
+        },
+        {
+          "doc_id": "problem_list_147",
+          "start": 237,
+          "end": 269,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-01",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_147",
+          "start": 187,
+          "end": 197,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_147",
+          "start": 101,
+          "end": 111,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_147",
+          "start": 210,
+          "end": 274,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-02",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "order_147",
+          "start": 242,
+          "end": 261,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_147",
+          "start": 401,
+          "end": 457,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-03",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_147",
+          "start": 250,
+          "end": 347,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-04",
+      "expected": "missing",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_147",
+          "start": 529,
+          "end": 539,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-05",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_147",
+          "start": 529,
+          "end": 539,
+          "page": 1
+        },
+        {
+          "doc_id": "problem_list_147",
+          "start": 208,
+          "end": 234,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-06",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_147",
+          "start": 468,
+          "end": 499,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-07",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_147",
+          "start": 569,
+          "end": 713,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "sleep_report_147",
+      "doc_type": "sleep_report",
+      "rendering": "scanned",
+      "pages": [
+        "FAX FROM: Summit Sleep Laboratory   TEL (555) 0146   09/18/2026 09:35   P.1/1\nSummit Sleep Laboratory\nKuvalis, Elliot  (DOB 04/14/1981)  Acct# 2670147\nSleep Study Results\nRecording date: 08/15/2026\nReferring physician: Dr. Owen Castellano\nProcedure: Unattended home sleep apnea test, Type IV device recording 3 channels\n(airflow, SpO2, heart rate)\nSetting: patient home\nInterpreted and supervised by: Dr. Ruth Abernathy, MD (board certified, sleep\nmedicine)\n\nFindings\nTotal recording time: 5.9 hours\nTotal apneas + hypopneas: 41\nAHI: 7.0/h\nOxygen saturation nadir: 87%\nScoring: hypopneas were scored for a >=30% reduction in airflow or thoracoabdominal\nmovement lasting >=10 seconds with >=4% oxygen desaturation.\n\nImpression: Mild obstructive sleep apnea.\nElectronically signed: Dr. Ruth Abernathy, MD\n1/1"
+      ]
+    },
+    {
+      "doc_id": "office_note_147",
+      "doc_type": "office_note",
+      "rendering": "text_layer",
+      "pages": [
+        "Riverside Family Medicine\nKuvalis, Elliot  (DOB 04/14/1981)  Acct# 2670147\nProgress Note\nVisit date: 07/22/2026\nProvider: Dr. Owen Castellano, MD\nVisit type: in-person office visit\n\nHistory of present illness:\nFace-to-face visit to evaluate possible obstructive sleep apnea. Bed partner reports\nloud snoring and witnessed pauses in breathing. \nMedications: omeprazole 20 mg daily; levothyroxine 75 mcg daily; atorvastatin 20 mg\ndaily; sertraline 50 mg daily.\nPast medical history: Hyperlipidemia.\nFamily history: noncontributory.\nSocial history: occasional alcohol, no tobacco; works as a truck driver.\nReview of systems: negative for chest pain, palpitations, fever, weight loss,\ndysphagia and leg swelling, except as noted in the history of present illness.\n\nExam:\nBP 125/76, HR 72, SpO2 95% on room air. BMI 31.0, neck circumference 17 in,\nMallampati III.\nLungs clear bilaterally. Heart regular rate and rhythm. No peripheral edema.\n\nAssessment and plan:\nSuspected obstructive sleep apnea. Sleep study ordered.\nElectronically signed by Dr. Owen Castellano, MD\nPage 1 of 1"
+      ]
+    },
+    {
+      "doc_id": "problem_list_147",
+      "doc_type": "problem_list",
+      "rendering": "scanned",
+      "pages": [
+        "FAX FROM: Riverside Family Medicine   TEL (555) 0186   09/12/2026 08:47   P.1/1\nRiverside Family Medicine\nName: KUVALIS, Elliot | DOB 14-Apr-1981 | MRN 2670147\nActive Problems\n- Hyperlipidemia (onset 2020)\n- History of stroke (Z86.73)\n- Obstructive sleep apnea (G47.33), added 15-Aug-2026\n1/1"
+      ]
+    },
+    {
+      "doc_id": "order_147",
+      "doc_type": "order",
+      "rendering": "scanned",
+      "pages": [
+        "FAX FROM: Riverside Family Medicine   TEL (555) 0188   09/03/2026 17:55   P.1/1\nRiverside Family Medicine\nPatient: Elliot Kuvalis   DOB: 14-Apr-1981   MRN: 2670147\nDiagnostic Sleep Study Requisition\nOrder date: 24-Jul-2026\nOrdering provider: Dr. Owen Castellano, MD (treating physician)\nIndication: suspected obstructive sleep apnea (G47.30)\nTest requested: home sleep apnea test or in-lab polysomnography per sleep medicine\nPriority: routine; schedule within 30 days\nSignature: /s/ Dr. Owen Castellano, MD\n-- Page 1 --"
+      ]
+    }
+  ],
+  "field_mentions": [
+    {
+      "field_id": "birth_date",
+      "doc_id": "sleep_report_147",
+      "value": "1981-04-14",
+      "assertion": null,
+      "raw": "04/14/1981",
+      "locations": [
+        {
+          "page": 1,
+          "start": 124,
+          "end": 134,
+          "quote": "04/14/1981"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "doc_id": "sleep_report_147",
+      "value": "2026-08-15",
+      "assertion": null,
+      "raw": "08/15/2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 187,
+          "end": 197,
+          "quote": "08/15/2026"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "doc_id": "sleep_report_147",
+      "value": "hst_type_iv",
+      "assertion": null,
+      "raw": "Unattended home sleep apnea test, Type IV device recording 3 channels\n(airflow, SpO2, heart rate)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 250,
+          "end": 347,
+          "quote": "Unattended home sleep apnea test, Type IV device recording 3 channels\n(airflow, SpO2, heart rate)"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_channels",
+      "doc_id": "sleep_report_147",
+      "value": 3,
+      "assertion": null,
+      "raw": "3 channels",
+      "locations": [
+        {
+          "page": 1,
+          "start": 309,
+          "end": 319,
+          "quote": "3 channels"
+        }
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "doc_id": "sleep_report_147",
+      "value": "Ruth Abernathy",
+      "assertion": null,
+      "raw": "Dr. Ruth Abernathy",
+      "locations": [
+        {
+          "page": 1,
+          "start": 401,
+          "end": 419,
+          "quote": "Dr. Ruth Abernathy"
+        },
+        {
+          "page": 1,
+          "start": 780,
+          "end": 798,
+          "quote": "Dr. Ruth Abernathy"
+        }
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "doc_id": "sleep_report_147",
+      "value": 5.9,
+      "assertion": null,
+      "raw": "Total recording time: 5.9 hours",
+      "locations": [
+        {
+          "page": 1,
+          "start": 468,
+          "end": 499,
+          "quote": "Total recording time: 5.9 hours"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "doc_id": "sleep_report_147",
+      "value": 41,
+      "assertion": null,
+      "raw": "Total apneas + hypopneas: 41",
+      "locations": [
+        {
+          "page": 1,
+          "start": 500,
+          "end": 528,
+          "quote": "Total apneas + hypopneas: 41"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "doc_id": "sleep_report_147",
+      "value": 7.0,
+      "assertion": null,
+      "raw": "7.0/h",
+      "locations": [
+        {
+          "page": 1,
+          "start": 534,
+          "end": 539,
+          "quote": "7.0/h"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "doc_id": "sleep_report_147",
+      "value": "AHI",
+      "assertion": null,
+      "raw": "AHI",
+      "locations": [
+        {
+          "page": 1,
+          "start": 529,
+          "end": 532,
+          "quote": "AHI"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "doc_id": "sleep_report_147",
+      "value": 30.0,
+      "assertion": null,
+      "raw": ">=30% reduction",
+      "locations": [
+        {
+          "page": 1,
+          "start": 606,
+          "end": 621,
+          "quote": ">=30% reduction"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "doc_id": "sleep_report_147",
+      "value": 10.0,
+      "assertion": null,
+      "raw": ">=10 seconds",
+      "locations": [
+        {
+          "page": 1,
+          "start": 670,
+          "end": 682,
+          "quote": ">=10 seconds"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "doc_id": "sleep_report_147",
+      "value": 4.0,
+      "assertion": null,
+      "raw": ">=4% oxygen desaturation",
+      "locations": [
+        {
+          "page": 1,
+          "start": 688,
+          "end": 712,
+          "quote": ">=4% oxygen desaturation"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "sleep_report_147",
+      "value": "present",
+      "assertion": null,
+      "raw": "obstructive sleep apnea",
+      "locations": [
+        {
+          "page": 1,
+          "start": 732,
+          "end": 755,
+          "quote": "obstructive sleep apnea"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "office_note_147",
+      "value": "1981-04-14",
+      "assertion": null,
+      "raw": "04/14/1981",
+      "locations": [
+        {
+          "page": 1,
+          "start": 48,
+          "end": 58,
+          "quote": "04/14/1981"
+        }
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "doc_id": "office_note_147",
+      "value": "2026-07-22",
+      "assertion": null,
+      "raw": "07/22/2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 101,
+          "end": 111,
+          "quote": "07/22/2026"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "problem_list_147",
+      "value": "1981-04-14",
+      "assertion": null,
+      "raw": "14-Apr-1981",
+      "locations": [
+        {
+          "page": 1,
+          "start": 134,
+          "end": 145,
+          "quote": "14-Apr-1981"
+        }
+      ]
+    },
+    {
+      "field_id": "comorbid_conditions",
+      "doc_id": "problem_list_147",
+      "value": "history of stroke",
+      "assertion": "present",
+      "raw": "History of stroke (Z86.73)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 208,
+          "end": 234,
+          "quote": "History of stroke (Z86.73)"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "problem_list_147",
+      "value": "present",
+      "assertion": null,
+      "raw": "Obstructive sleep apnea (G47.33)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 237,
+          "end": 269,
+          "quote": "Obstructive sleep apnea (G47.33)"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "order_147",
+      "value": "1981-04-14",
+      "assertion": null,
+      "raw": "14-Apr-1981",
+      "locations": [
+        {
+          "page": 1,
+          "start": 137,
+          "end": 148,
+          "quote": "14-Apr-1981"
+        }
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "doc_id": "order_147",
+      "value": "Owen Castellano",
+      "assertion": null,
+      "raw": "Dr. Owen Castellano",
+      "locations": [
+        {
+          "page": 1,
+          "start": 242,
+          "end": 261,
+          "quote": "Dr. Owen Castellano"
+        },
+        {
+          "page": 1,
+          "start": 483,
+          "end": 502,
+          "quote": "Dr. Owen Castellano"
+        }
+      ]
+    }
+  ],
+  "field_answers": [
+    {
+      "field_id": "birth_date",
+      "status": "found",
+      "values": [
+        "1981-04-14"
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "status": "found",
+      "values": [
+        "present"
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "status": "found",
+      "values": [
+        "2026-07-22"
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "status": "found",
+      "values": [
+        "2026-08-15"
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "status": "found",
+      "values": [
+        "Owen Castellano"
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "status": "found",
+      "values": [
+        "Ruth Abernathy"
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "status": "found",
+      "values": [
+        "hst_type_iv"
+      ]
+    },
+    {
+      "field_id": "sleep_test_channels",
+      "status": "found",
+      "values": [
+        3
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "status": "found",
+      "values": [
+        7.0
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "status": "found",
+      "values": [
+        "AHI"
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "status": "found",
+      "values": [
+        5.9
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "status": "found",
+      "values": [
+        41
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "status": "found",
+      "values": [
+        30.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "status": "found",
+      "values": [
+        10.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "status": "found",
+      "values": [
+        4.0
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "status": "not_found"
+    },
+    {
+      "field_id": "comorbid_conditions",
+      "status": "found",
+      "values": [
+        "history of stroke|present"
+      ]
+    }
+  ]
+}

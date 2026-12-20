@@ -1,0 +1,8 @@
+PROBLEM LIST
+Patient: Lourie Bosco
+- Anemia (onset 2016)
+- Asthma (onset 2023)
+- Atopic dermatitis (onset 2018)
+- Chronic intractable migraine without aura (onset 2019)
+- Dependent drug abuse (onset 2012)
+- Obstructive sleep apnea (G47.33), added 2026-01-15

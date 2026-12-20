@@ -1,0 +1,14 @@
+OFFICE VISIT NOTE
+Clinic : Harbor View Internal Medicine
+PATIENT:  ANDREW LEBSACK
+Date of service: 07/28/2026
+Provider: Dr. Tomas Herrera, MD
+VISIT TYPE : IN-PERSON OFFICE VISIT
+
+History of present illness:
+pt seen in clinic today for eval of suspected OSA. Bed partner reports loud snoring and witnessed pauses in breathing. mood disorder (MDD dx last yr) 
+
+PAST MEDICAL HISTORY:  ANEMIA, ASTHMA, DIABETES MELLITUS TYPE 2, HYPERGLYCEMIA.
+Family history: noncontributory.
+Exam: BMI 32.1, neck circumference 16 in, Mallampati III.
+Assessment and plan: Suspected obstructive sleep apnea. Sleep study ordered.

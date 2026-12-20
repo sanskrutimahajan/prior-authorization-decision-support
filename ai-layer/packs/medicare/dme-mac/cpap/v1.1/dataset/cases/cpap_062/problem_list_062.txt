@@ -1,0 +1,6 @@
+PROBLEM LIST
+Patient: Don Dare
+- Anemia (onset 2013)
+- Chronic sinusitis (onset 2015)
+- Diabetes mellitus type 2 (onset 2021)
+- Obstructive sleep apnea (G47.33), added 2026-08-17

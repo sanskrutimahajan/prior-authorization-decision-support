@@ -1,0 +1,6 @@
+PROBLEM LIST
+Patient: Virgil Gerhold
+- Adolescent idiopathic scoliosis (onset 2023)
+- Anemia (onset 2019)
+- Chronic sinusitis (onset 2024)
+- Obstructive sleep apnea (G47.33), added 2026-07-22

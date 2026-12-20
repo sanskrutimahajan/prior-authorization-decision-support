@@ -1,0 +1,14 @@
+OFFICE VISIT NOTE
+Clinic: Northgate Primary Care
+Patient: Alfredo McDermott
+Date of service: 2026-07-01
+Provider: Dr. Dana Whitfield, MD
+Visit type: in-person office visit
+
+History of present illness:
+Patient seen in person today for evaluation of suspected obstructive sleep apnea. Bed partner reports loud snoring and witnessed pauses in breathing. 
+
+Past medical history: Fibromyalgia.
+Family history: noncontributory.
+Exam: BMI 28.7, neck circumference 19 in, Mallampati III.
+Assessment and plan: Suspected obstructive sleep apnea. Sleep study ordered.

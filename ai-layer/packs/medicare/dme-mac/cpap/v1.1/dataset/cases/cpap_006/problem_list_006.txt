@@ -1,0 +1,6 @@
+PROBLEM LIST
+Patient: Tristan Davis
+- Chronic kidney disease stage 1 (onset 2025)
+- Chronic sinusitis (onset 2012)
+- Disorder of kidney due to diabetes mellitus (onset 2012)
+- Obstructive sleep apnea (G47.33), added 2026-04-30

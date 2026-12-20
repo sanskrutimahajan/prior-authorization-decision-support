@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Summit Sleep Laboratory
+Patient: Phoebe Tremblay
+DOB: 1979-08-15
+Study date: 2026-08-31
+Referring physician: Dr. Rahul Mehra
+Study type: Unattended home sleep apnea test, Type IV device recording 3 channels (airflow, SpO2, heart rate)
+Setting: patient home
+Interpreting and supervising physician: Dr. Samuel Brightwater, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 1.9 hours
+Total apneas + hypopneas: 38
+AHI: 20.0 events/hour
+Oxygen saturation nadir: 82%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: Obstructive sleep apnea, moderate (G47.33).
+Electronically signed: Dr. Samuel Brightwater, MD

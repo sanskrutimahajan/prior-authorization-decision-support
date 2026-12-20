@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Lakeshore Sleep Disorders Center
+Patient: Ferdinand Fadel
+DOB: 1979-02-25
+Study date: 2026-09-24
+Referring physician: Dr. Priya Raman
+Study type: Unattended home sleep apnea test, Type II device (7 channels)
+Setting: patient home
+Interpreting and supervising physician: Dr. Ruth Abernathy, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 1.5 hours
+Total apneas + hypopneas: 24
+AHI: 16.0 events/hour
+Oxygen saturation nadir: 89%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: Obstructive sleep apnea, moderate (G47.33).
+Electronically signed: Dr. Ruth Abernathy, MD

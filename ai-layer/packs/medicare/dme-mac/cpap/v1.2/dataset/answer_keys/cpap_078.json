@@ -1,0 +1,707 @@
+{
+  "case_id": "cpap_078",
+  "checklist_version": "cpap-v1.2",
+  "generator_version": "gen-2.0",
+  "seed": 20261119078,
+  "profile": "p01_undated",
+  "expected_result": "documentation_incomplete",
+  "criteria": [
+    {
+      "criterion_id": "CPAP-00",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_078",
+          "start": 41,
+          "end": 55,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_078",
+          "start": 1212,
+          "end": 1251,
+          "page": 1
+        },
+        {
+          "doc_id": "problem_list_078",
+          "start": 242,
+          "end": 274,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_078",
+          "start": 225,
+          "end": 248,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-01",
+      "expected": "unclear",
+      "planting": "ambiguous",
+      "spans": [
+        {
+          "doc_id": "sleep_report_078",
+          "start": 106,
+          "end": 118,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_078",
+          "start": 90,
+          "end": 100,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_078",
+          "start": 182,
+          "end": 263,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_078",
+          "start": 179,
+          "end": 189,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-02",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "order_078",
+          "start": 216,
+          "end": 235,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_078",
+          "start": 341,
+          "end": 389,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-03",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_078",
+          "start": 172,
+          "end": 287,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-04",
+      "expected": "missing",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_078",
+          "start": 959,
+          "end": 994,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_078",
+          "start": 191,
+          "end": 211,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-05",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_078",
+          "start": 959,
+          "end": 994,
+          "page": 1
+        },
+        {
+          "doc_id": "problem_list_078",
+          "start": 197,
+          "end": 225,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_078",
+          "start": 191,
+          "end": 211,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-06",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_078",
+          "start": 923,
+          "end": 934,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-07",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_078",
+          "start": 1054,
+          "end": 1198,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "sleep_report_078",
+      "doc_type": "sleep_report",
+      "rendering": "text_layer",
+      "pages": [
+        "Summit Sleep Laboratory\nConn, Trey  (DOB March 29, 1980)  Acct# 8598572\nSLEEP STUDY REPORT\nDate of study: May 21, 2026\nReferring physician: Dr. Owen Castellano\nStudy type: Unattended home sleep apnea test, Type III device (4 channels: nasal\nairflow, respiratory effort, heart rate, SpO2)\nSetting: patient home\nInterpreted and supervised by: Victor Nakamura, MD, Diplomate in Sleep Medicine\n\nRecording montage\n- nasal pressure\n- oronasal thermistor\n- thoracic effort belt\n- abdominal effort belt\n- pulse oximetry (SpO2)\n- heart rate\n\nPositional analysis\nPosition   Time (min)   Events/h\nSupine   189   21.1\nNon-supine   235   5.0\n\nTechnician notes\nBrief nasal cannula displacement corrected by the patient; remainder of the recording\ntechnically adequate.\nHeart rate ranged from 59 to 85 beats per minute; no sustained arrhythmia. Periodic\nlimb movement index 3.5 per hour.\n\nRESULTS\nParameter   Value\nTotal recording time   420 minutes\nApneas + hypopneas   93\napnea-hypopnea index (AHI)   13.3/h\nSpO2 nadir   81%\nOxygen desaturation index (ODI)   11.3 /h\nScoring: hypopneas were scored for a >=30% reduction in airflow or thoracoabdominal\nmovement lasting >=10 seconds with >=4% oxygen desaturation.\n\nImpression: Obstructive sleep apnea, mild (G47.33).\nElectronically signed: Dr. Victor Nakamura, MD\n-- Page 1 --"
+      ]
+    },
+    {
+      "doc_id": "office_note_078",
+      "doc_type": "office_note",
+      "rendering": "text_layer",
+      "pages": [
+        "Northgate Primary Care\nName: CONN, Trey | DOB 03/29/1980 | MRN 8598572\nProgress Note\nDOS: __________\nProvider: Dr. Owen Castellano, MD\nVisit type: in-person office visit\n\nSUBJECTIVE\nPatient seen in person today for evaluation of suspected obstructive sleep apnea. Bed partner reports loud\nsnoring and witnessed pauses in breathing. \nMedications: vitamin D3 2000 IU daily; albuterol inhaler as needed; fluticasone nasal spray daily;\nmetformin 500 mg twice daily.\nPast medical history: Atopic dermatitis, Transformed migraine.\nFamily history: noncontributory.\nSocial history: occasional alcohol, no tobacco; works as a teacher.\nReview of systems: negative for chest pain, palpitations, fever, weight loss, dysphagia and leg swelling,\nexcept as noted in the history of present illness.\n\nOBJECTIVE\nBP 127/76, HR 76, SpO2 98% on room air. BMI 39.1, neck circumference 17 in, Mallampati III.\nLungs clear bilaterally. Heart regular rate and rhythm. No peripheral edema.\n\nASSESSMENT AND PLAN\nSuspected obstructive sleep apnea. Sleep study ordered.\nElectronically signed by Dr. Owen Castellano, MD\nPage 1 of 1"
+      ]
+    },
+    {
+      "doc_id": "problem_list_078",
+      "doc_type": "problem_list",
+      "rendering": "text_layer",
+      "pages": [
+        "Northgate Primary Care\nPatient: Trey Conn   DOB: 1980-03-29   MRN: 8598572\nProblem List (EHR export)\nProblem   Onset   Status\nAtopic dermatitis   2014   Active\nTransformed migraine   2019   Active\nEssential hypertension (I10)   2023   Active\nObstructive sleep apnea (G47.33)   2026-05-21   Active\n1/1"
+      ]
+    },
+    {
+      "doc_id": "order_078",
+      "doc_type": "order",
+      "rendering": "scanned",
+      "pages": [
+        "FAX FROM: Northgate Primary Care   TEL (555) 0147   06/19/2026 09:17   P.1/1\nNorthgate Primary Care\nConn, Trey  (DOB 29-Mar-1980)  Acct# 8598572\nDiagnostic Sleep Study Requisition\nOrder date: 07-May-2026\nOrdered by: Dr. Owen Castellano, MD (treating physician)\nIndication: suspected obstructive sleep apnea (G47.30)\nTest requested: home sleep apnea test or in-lab polysomnography per sleep medicine\nPriority: routine\n1/1"
+      ]
+    },
+    {
+      "doc_id": "followup_note_078",
+      "doc_type": "followup_note",
+      "rendering": "text_layer",
+      "pages": [
+        "Northgate Primary Care\nPatient: Trey Conn   DOB: 03/29/1980   MRN: 8598572\nResults Review Visit\nDate: 06/20/2026\nClinician: Dr. Victor Nakamura\n\nReviewed the home sleep test from 05/21/2026: AHI 13.3 events/hour.\nAssessment: obstructive sleep apnea.\nPlan: discussed positive airway pressure therapy; patient agrees to proceed. Equipment\nreferral to follow.\n1/1"
+      ]
+    }
+  ],
+  "field_mentions": [
+    {
+      "field_id": "birth_date",
+      "doc_id": "sleep_report_078",
+      "value": "1980-03-29",
+      "assertion": null,
+      "raw": "March 29, 1980",
+      "locations": [
+        {
+          "page": 1,
+          "start": 41,
+          "end": 55,
+          "quote": "March 29, 1980"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "doc_id": "sleep_report_078",
+      "value": "2026-05-21",
+      "assertion": null,
+      "raw": "May 21, 2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 106,
+          "end": 118,
+          "quote": "May 21, 2026"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "doc_id": "sleep_report_078",
+      "value": "hst_type_iii",
+      "assertion": null,
+      "raw": "Unattended home sleep apnea test, Type III device (4 channels: nasal\nairflow, respiratory effort, heart rate, SpO2)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 172,
+          "end": 287,
+          "quote": "Unattended home sleep apnea test, Type III device (4 channels: nasal\nairflow, respiratory effort, heart rate, SpO2)"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_channels",
+      "doc_id": "sleep_report_078",
+      "value": 4,
+      "assertion": null,
+      "raw": "4 channels",
+      "locations": [
+        {
+          "page": 1,
+          "start": 223,
+          "end": 233,
+          "quote": "4 channels"
+        }
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "doc_id": "sleep_report_078",
+      "value": "Victor Nakamura",
+      "assertion": null,
+      "raw": "Victor Nakamura",
+      "locations": [
+        {
+          "page": 1,
+          "start": 341,
+          "end": 356,
+          "quote": "Victor Nakamura"
+        },
+        {
+          "page": 1,
+          "start": 1275,
+          "end": 1294,
+          "quote": "Dr. Victor Nakamura"
+        }
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "doc_id": "sleep_report_078",
+      "value": 7.0,
+      "assertion": null,
+      "raw": "420 minutes",
+      "locations": [
+        {
+          "page": 1,
+          "start": 923,
+          "end": 934,
+          "quote": "420 minutes"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "doc_id": "sleep_report_078",
+      "value": 93,
+      "assertion": null,
+      "raw": "93",
+      "locations": [
+        {
+          "page": 1,
+          "start": 956,
+          "end": 958,
+          "quote": "93"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "doc_id": "sleep_report_078",
+      "value": 13.3,
+      "assertion": null,
+      "raw": "13.3/h",
+      "locations": [
+        {
+          "page": 1,
+          "start": 988,
+          "end": 994,
+          "quote": "13.3/h"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "doc_id": "sleep_report_078",
+      "value": "AHI",
+      "assertion": null,
+      "raw": "apnea-hypopnea index (AHI)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 959,
+          "end": 985,
+          "quote": "apnea-hypopnea index (AHI)"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "doc_id": "sleep_report_078",
+      "value": 30.0,
+      "assertion": null,
+      "raw": ">=30% reduction",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1091,
+          "end": 1106,
+          "quote": ">=30% reduction"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "doc_id": "sleep_report_078",
+      "value": 10.0,
+      "assertion": null,
+      "raw": ">=10 seconds",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1155,
+          "end": 1167,
+          "quote": ">=10 seconds"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "doc_id": "sleep_report_078",
+      "value": 4.0,
+      "assertion": null,
+      "raw": ">=4% oxygen desaturation",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1173,
+          "end": 1197,
+          "quote": ">=4% oxygen desaturation"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "sleep_report_078",
+      "value": "present",
+      "assertion": null,
+      "raw": "Obstructive sleep apnea",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1212,
+          "end": 1235,
+          "quote": "Obstructive sleep apnea"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "office_note_078",
+      "value": "1980-03-29",
+      "assertion": null,
+      "raw": "03/29/1980",
+      "locations": [
+        {
+          "page": 1,
+          "start": 46,
+          "end": 56,
+          "quote": "03/29/1980"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "problem_list_078",
+      "value": "1980-03-29",
+      "assertion": null,
+      "raw": "1980-03-29",
+      "locations": [
+        {
+          "page": 1,
+          "start": 49,
+          "end": 59,
+          "quote": "1980-03-29"
+        }
+      ]
+    },
+    {
+      "field_id": "comorbid_conditions",
+      "doc_id": "problem_list_078",
+      "value": "hypertension",
+      "assertion": "present",
+      "raw": "Essential hypertension (I10)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 197,
+          "end": 225,
+          "quote": "Essential hypertension (I10)"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "problem_list_078",
+      "value": "present",
+      "assertion": null,
+      "raw": "Obstructive sleep apnea (G47.33)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 242,
+          "end": 274,
+          "quote": "Obstructive sleep apnea (G47.33)"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "order_078",
+      "value": "1980-03-29",
+      "assertion": null,
+      "raw": "29-Mar-1980",
+      "locations": [
+        {
+          "page": 1,
+          "start": 117,
+          "end": 128,
+          "quote": "29-Mar-1980"
+        }
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "doc_id": "order_078",
+      "value": "Owen Castellano",
+      "assertion": null,
+      "raw": "Dr. Owen Castellano",
+      "locations": [
+        {
+          "page": 1,
+          "start": 216,
+          "end": 235,
+          "quote": "Dr. Owen Castellano"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "followup_note_078",
+      "value": "1980-03-29",
+      "assertion": null,
+      "raw": "03/29/1980",
+      "locations": [
+        {
+          "page": 1,
+          "start": 49,
+          "end": 59,
+          "quote": "03/29/1980"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "doc_id": "followup_note_078",
+      "value": "2026-05-21",
+      "assertion": null,
+      "raw": "05/21/2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 179,
+          "end": 189,
+          "quote": "05/21/2026"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "doc_id": "followup_note_078",
+      "value": 13.3,
+      "assertion": null,
+      "raw": "13.3 events/hour",
+      "locations": [
+        {
+          "page": 1,
+          "start": 195,
+          "end": 211,
+          "quote": "13.3 events/hour"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "doc_id": "followup_note_078",
+      "value": "AHI",
+      "assertion": null,
+      "raw": "AHI",
+      "locations": [
+        {
+          "page": 1,
+          "start": 191,
+          "end": 194,
+          "quote": "AHI"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "followup_note_078",
+      "value": "present",
+      "assertion": null,
+      "raw": "obstructive sleep apnea",
+      "locations": [
+        {
+          "page": 1,
+          "start": 225,
+          "end": 248,
+          "quote": "obstructive sleep apnea"
+        }
+      ]
+    }
+  ],
+  "field_answers": [
+    {
+      "field_id": "birth_date",
+      "status": "found",
+      "values": [
+        "1980-03-29"
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "status": "found",
+      "values": [
+        "present"
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "status": "not_found"
+    },
+    {
+      "field_id": "sleep_test_date",
+      "status": "found",
+      "values": [
+        "2026-05-21"
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "status": "found",
+      "values": [
+        "Owen Castellano"
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "status": "found",
+      "values": [
+        "Victor Nakamura"
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "status": "found",
+      "values": [
+        "hst_type_iii"
+      ]
+    },
+    {
+      "field_id": "sleep_test_channels",
+      "status": "found",
+      "values": [
+        4
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "status": "found",
+      "values": [
+        13.3
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "status": "found",
+      "values": [
+        "AHI"
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "status": "found",
+      "values": [
+        7.0
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "status": "found",
+      "values": [
+        93
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "status": "found",
+      "values": [
+        30.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "status": "found",
+      "values": [
+        10.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "status": "found",
+      "values": [
+        4.0
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "status": "not_found"
+    },
+    {
+      "field_id": "comorbid_conditions",
+      "status": "found",
+      "values": [
+        "hypertension|present"
+      ]
+    }
+  ]
+}

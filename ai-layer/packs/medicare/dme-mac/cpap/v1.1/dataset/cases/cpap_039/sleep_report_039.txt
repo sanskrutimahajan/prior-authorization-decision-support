@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility : Lakeshore Sleep Disorders Center
+Patient:  Perry Lowe
+DOB: 06/16/1954
+Study date: 04/30/2026
+Referring physician:  Dr. Dana Whitfield
+STUDY: attended PSG, sleep lab
+Setting:  Lakeshore Sleep Disorders Center
+Interpreting and supervising physician: Dr. Samuel Brightwater, MD (board certified, sleep medicine)
+
+RESULTS
+Total sleep time: 5.4 hours
+Total apneas + hypopneas: 36
+RDI= 6.7 ev/hr
+Oxygen saturation nadir:83%
+hypopneas scored w/ >=30% airflow drop >=10s + >=4% desat
+
+Impression: Obstructive sleep apnea, mild (G47.33).
+Electronically signed: Dr. Samuel Brightwater, MD

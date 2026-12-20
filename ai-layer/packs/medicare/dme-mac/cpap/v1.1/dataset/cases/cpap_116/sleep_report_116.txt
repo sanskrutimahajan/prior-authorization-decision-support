@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Lakeshore Sleep Disorders Center
+Patient: Conrad Schneider
+DOB: 1981-03-10
+Study date: 2026-08-21
+Referring physician: Dr. Priya Raman
+Study type: Attended in-laboratory polysomnography (PSG)
+Setting: Lakeshore Sleep Disorders Center
+Interpreting and supervising physician: Dr. Ruth Abernathy, MD (board certified, sleep medicine)
+
+RESULTS
+Total sleep time: 7.0 hours
+Total apneas + hypopneas: 246
+AHI: 35.1 events/hour
+Oxygen saturation nadir: 88%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: Obstructive sleep apnea, severe (G47.33).
+Electronically signed: Dr. Ruth Abernathy, MD

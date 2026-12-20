@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Lakeshore Sleep Disorders Center
+Patient: Miguel Lynch
+DOB: 1975-01-22
+Study date: 2026-05-24
+Referring physician: Dr. Rahul Mehra
+Study type: Unattended home sleep apnea test, Type III device (4 channels: nasal airflow, respiratory effort, heart rate, SpO2)
+Setting: patient home
+Interpreting and supervising physician: Dr. Victor Nakamura, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 7.3 hours
+Total apneas + hypopneas: 47
+AHI: 6.4 events/hour
+Oxygen saturation nadir: 79%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: Obstructive sleep apnea, mild (G47.33).
+Electronically signed: Dr. Victor Nakamura, MD

@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility:  Lakeshore Sleep Disorders Center
+PATIENT:SHERWOOD JENKINS
+DOB: 12/27/1984
+Study date: 06/01/2026
+REFERRING PHYSICIAN:DR. OWEN CASTELLANO
+HSAT type III (4 ch: airflow/effort/HR/SpO2)
+Setting:patient home
+Interpreting and supervising physician: Dr. Samuel Brightwater, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 5.5 hours
+Total apneas + hypopneas: 153
+AHI= 27.9 ev/hr
+Oxygen saturation nadir:  85%
+hypopneas scored w/ >=30% airflow drop >=10s + >=4% desat
+
+Impression: Obstructive sleep apnea, moderate (G47.33).
+Electronically signed: Dr. Samuel Brightwater, MD

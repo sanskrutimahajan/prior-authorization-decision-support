@@ -1,0 +1,22 @@
+{
+  "snapshots": [
+    {
+      "doc": "NCD 240.4",
+      "file": "ncd-240.4-rev96.txt",
+      "title": "Continuous Positive Airway Pressure (CPAP) Therapy for Obstructive Sleep Apnea (OSA)",
+      "revision": "Rev. 96, issued 2008-10-15, effective 2008-03-13",
+      "source_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/downloads/ncd103c1_Part4.pdf",
+      "source_sha256": "42e710275d552d121e1e5531b197c5a5da9a8d557b6acaa0e3635c9d3f0a4075",
+      "extraction": "pdftotext -layout; section 240.4 only (heading through 'This NCD last reviewed March 2008.'); trailing whitespace stripped",
+      "retrieved": "2026-11-19",
+      "sha256": "d1d7c848513bbc3e52de9069e8219ef8edb270790af9044a1533ae3f8269298e"
+    }
+  ],
+  "pending": [
+    {
+      "doc": "LCD L33718",
+      "title": "Positive Airway Pressure (PAP) Devices for the Treatment of Obstructive Sleep Apnea",
+      "reason": "CMS Medicare Coverage Database blocked automated fetch; save the text manually"
+    }
+  ]
+}

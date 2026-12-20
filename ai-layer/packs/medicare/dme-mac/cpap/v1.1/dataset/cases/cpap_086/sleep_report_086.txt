@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Lakeshore Sleep Disorders Center
+Patient: Rudolph Mueller
+DOB: 1983-05-27
+Study date: 2026-08-27
+Referring physician: Dr. Marcus Oyelaran
+Study type: Unattended home sleep apnea test, Type IV device recording 3 channels (airflow, SpO2, heart rate)
+Setting: patient home
+Interpreting and supervising physician: Dr. Samuel Brightwater, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: see technician log (not in this summary)
+Total apneas + hypopneas: 150
+AHI: 29.5 events/hour
+Oxygen saturation nadir: 90%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: Obstructive sleep apnea, moderate (G47.33).
+Electronically signed: Dr. Samuel Brightwater, MD

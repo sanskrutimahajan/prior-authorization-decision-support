@@ -1,0 +1,41 @@
+# All tunables live here (ADR config-over-code). Code reads them through priorauth.config.
+llm:
+  provider: ollama
+  model: "qwen2.5:7b-instruct"
+  base_url: "http://localhost:11434"
+  temperature: 0.0
+  seed: 42
+  timeout_s: 600          # per model call; generation slows sharply on battery or under load
+  max_retries: 2          # transport retries
+  repair_attempts: 1      # structured-output repair attempts before abstaining as "unclear"
+  num_ctx: 8192           # context window; prompt + one document + schema fit well inside
+  max_prompt_chars: 20000 # refuse longer prompts: Ollama truncates input past num_ctx without an
+                          # error. Assumes >= ~3 characters per token (conservative for English).
+prompts:
+  dir: "prompts"
+  extract_version: "extract-v1"
+retrieval:
+  top_k: 5
+ingest:
+  min_text_chars: 20      # a page with fewer non-space characters in its text layer is OCR'd
+  ocr_dpi: 300            # render resolution for OCR
+  tesseract_cmd: "tesseract"
+  tesseract_psm: 4        # page segmentation mode, chosen on dev scans (ocr-settings-sweep-dev.json)
+  tesseract_lang: "eng"
+  ocr_timeout_s: 120
+extraction:
+  two_digit_year_pivot: 30  # "5/8/26" -> 2026, "11/14/52" -> 1952; a 1930 or earlier birth year
+                            # written with 2 digits would be read wrong. Slash dates are read as
+                            # US month/day/year (design choice for US providers).
+packs:
+  root: "packs"
+  # Used by the offline harness until pack selection (ADR 018) is built.
+  default: "medicare/dme-mac/cpap/v1.1"
+paths:
+  cache_dir: ".cache/llm"
+  ingest_cache_dir: ".cache/ingest"
+  runs_dir: "runs"
+  data_dir: "data"
+tracing:
+  enabled: false          # Phoenix (OpenTelemetry) wired in Phase 2
+  endpoint: "http://localhost:6006"

@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Lakeshore Sleep Disorders Center
+Patient: Russ Purdy
+DOB: 1963-10-06
+Study date: 2026-03-29
+Referring physician: Dr. Priya Raman
+Study type: Unattended home sleep apnea test, Type IV device recording 3 channels (airflow, SpO2, heart rate)
+Setting: patient home
+Interpreting and supervising physician: Dr. Victor Nakamura, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 6.4 hours
+Total apneas + hypopneas: 120
+AHI: 18.8 events/hour
+Oxygen saturation nadir: 82%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: Obstructive sleep apnea, moderate (G47.33).
+Electronically signed: Dr. Victor Nakamura, MD

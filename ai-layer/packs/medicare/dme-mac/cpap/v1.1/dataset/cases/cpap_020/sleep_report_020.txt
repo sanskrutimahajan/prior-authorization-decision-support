@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Summit Sleep Laboratory
+Patient: Dolly Tromp
+DOB: 1979-09-06
+Study date: 2026-06-25
+Referring physician: Dr. Rahul Mehra
+Study type: Unattended home sleep apnea test, Type IV device recording 3 channels (airflow, SpO2, heart rate)
+Setting: patient home
+Interpreting and supervising physician: Dr. Ruth Abernathy, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 7.2 hours
+Total apneas + hypopneas: 100
+AHI: 13.9 events/hour
+Oxygen saturation nadir: 82%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: Obstructive sleep apnea, mild (G47.33).
+Electronically signed: Dr. Ruth Abernathy, MD

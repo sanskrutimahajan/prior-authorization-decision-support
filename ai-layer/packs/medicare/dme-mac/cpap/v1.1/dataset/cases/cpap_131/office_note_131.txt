@@ -1,0 +1,14 @@
+OFFICE VISIT NOTE
+Clinic: Harbor View Internal Medicine
+Patient: Reginald Kilback
+Date of service: 2026-03-22
+Provider: Dr. Tomas Herrera, MD
+Visit type: in-person office visit
+
+History of present illness:
+Patient seen in person today for evaluation of suspected obstructive sleep apnea. Bed partner reports loud snoring and witnessed pauses in breathing. 
+
+Past medical history: Anemia.
+Family history: noncontributory.
+Exam: BMI 27.1, neck circumference 19 in, Mallampati III.
+Assessment and plan: Suspected obstructive sleep apnea. Sleep study ordered.

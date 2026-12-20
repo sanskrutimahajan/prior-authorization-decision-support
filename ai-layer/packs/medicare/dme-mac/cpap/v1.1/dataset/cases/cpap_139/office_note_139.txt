@@ -1,0 +1,14 @@
+OFFICE VISIT NOTE
+Clinic: Riverside Family Medicine
+Patient: Kiara Shields
+Date of service: 2026-06-19
+Provider: Dr. Priya Raman, MD
+Visit type: in-person office visit
+
+History of present illness:
+Patient seen in person today for evaluation of suspected obstructive sleep apnea. Bed partner reports loud snoring and witnessed pauses in breathing. 
+
+Past medical history: Anemia, Hyperlipidemia.
+Family history: noncontributory.
+Exam: BMI 34.3, neck circumference 18 in, Mallampati III.
+Assessment and plan: Suspected obstructive sleep apnea. Sleep study ordered.

@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Lakeshore Sleep Disorders Center
+Patient: Berta López
+DOB: 1952-11-26
+Study date: 2026-09-20
+Referring physician: Dr. Dana Whitfield
+Study type: Unattended home sleep apnea test, Type IV device recording 2 channels (SpO2, heart rate)
+Setting: patient home
+Interpreting and supervising physician: Dr. Victor Nakamura, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 4.7 hours
+Total apneas + hypopneas: 175
+AHI: 37.2 events/hour
+Oxygen saturation nadir: 83%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: Obstructive sleep apnea, severe (G47.33).
+Electronically signed: Dr. Victor Nakamura, MD

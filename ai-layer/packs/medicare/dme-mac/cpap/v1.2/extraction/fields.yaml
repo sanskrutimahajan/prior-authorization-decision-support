@@ -1,0 +1,186 @@
+# Extraction fields for the Medicare CPAP pack (initial coverage), derived from checklist cpap-v1.2.
+# Each field is read by at least one criterion (checklist `fields`); the contract test enforces both
+# directions. Canonical category and finding names reuse the checklist parameters where one exists
+# (CPAP-03 qualifying_types, CPAP-05 symptoms and conditions). Synonyms and unit spellings are design
+# choices for normalization, not policy text.
+fieldset_version: cpap-fields-v1
+
+fields:
+  - id: birth_date
+    type: date
+    description: The patient's date of birth.
+    doc_types: [sleep_report, office_note, problem_list, order, followup_note]
+
+  - id: osa_diagnosis
+    type: category
+    description: >-
+      A stated diagnosis of obstructive sleep apnea ("present"), or a statement that the patient does
+      not have it ("absent"). "Suspected", "possible" or "rule out" is not a diagnosis: return not found.
+    doc_types: [sleep_report, problem_list, office_note, followup_note]
+    categories:
+      present: [obstructive sleep apnea, OSA, G47.33]
+      absent: [no obstructive sleep apnea, negative for obstructive sleep apnea, OSA ruled out]
+
+  - id: evaluation_visit_date
+    type: date
+    description: >-
+      Date of an in-person (face-to-face) clinical visit at which the patient was evaluated for
+      suspected sleep apnea. Not the date of a visit for another problem or of a results review.
+    doc_types: [office_note]
+
+  - id: sleep_test_date
+    type: date
+    description: Date the diagnostic sleep test was performed.
+    doc_types: [sleep_report, followup_note]
+
+  - id: test_ordering_physician
+    type: text
+    description: >-
+      Name of the physician who ordered the sleep test, as written on the test order. A referring
+      physician is not the ordering physician. A blank or missing signature is not found.
+    doc_types: [order]
+    normalize_as: person_name
+
+  - id: test_supervising_physician
+    type: text
+    description: Name of the physician who interpreted or supervised the sleep test.
+    doc_types: [sleep_report]
+    normalize_as: person_name
+
+  - id: sleep_test_type
+    type: category
+    description: The type of sleep test performed, as stated in the test report.
+    doc_types: [sleep_report]
+    categories:
+      attended_psg_lab: [attended in-laboratory polysomnography, PSG, in-lab polysomnogram]
+      hst_type_ii: [Type II home sleep test, type II device]
+      hst_type_iii: [Type III home sleep test, type III device]
+      hst_type_iv: [Type IV home sleep test, type IV device]
+      home_pulse_oximetry: [overnight pulse oximetry, home oximetry]
+      home_test_unspecified_type: [home sleep test with no device type stated]
+
+  - id: sleep_test_channels
+    type: integer
+    description: Number of recording channels of the sleep test device, if stated.
+    doc_types: [sleep_report]
+    plausible_range: [1, 32]
+
+  - id: respiratory_event_index
+    type: number
+    description: >-
+      The apnea-hypopnea index (AHI) or respiratory disturbance index (RDI) from the sleep test. Not the
+      oxygen desaturation index or the central apnea index.
+    doc_types: [sleep_report, office_note, followup_note]
+    unit: events/hour
+    unit_aliases:
+      events/hour: 1
+      events per hour: 1
+      events/hr: 1
+      events/h: 1
+      ev/hr: 1
+      ev/h: 1
+      per hour: 1
+      /hour: 1
+      /hr: 1
+      /h: 1
+    plausible_range: [0, 150]
+
+  - id: respiratory_event_index_type
+    type: category
+    description: Whether the index value is an AHI or an RDI.
+    doc_types: [sleep_report, office_note, followup_note]
+    categories:
+      AHI: [apnea-hypopnea index, apnea hypopnea index]
+      RDI: [respiratory disturbance index]
+
+  - id: recording_hours
+    type: number
+    description: Total sleep time (attended study) or total recording time (home test).
+    doc_types: [sleep_report]
+    unit: hours
+    unit_aliases:
+      hours: 1
+      hour: 1
+      hrs: 1
+      hr: 1
+      h: 1
+      minutes: 0.016666666666666666
+      min: 0.016666666666666666
+    plausible_range: [0, 14]
+
+  - id: respiratory_event_count
+    type: integer
+    description: Total number of apneas plus hypopneas recorded.
+    doc_types: [sleep_report]
+    plausible_range: [0, 2000]
+
+  - id: hypopnea_airflow_reduction_pct
+    type: number
+    description: Minimum reduction in airflow or breathing effort used to score a hypopnea.
+    doc_types: [sleep_report]
+    unit: percent
+    unit_aliases: {"%": 1, percent: 1}
+    plausible_range: [0, 100]
+
+  - id: hypopnea_min_duration_seconds
+    type: number
+    description: Minimum event duration used to score a hypopnea.
+    doc_types: [sleep_report]
+    unit: seconds
+    unit_aliases: {seconds: 1, second: 1, sec: 1, s: 1}
+    plausible_range: [0, 120]
+
+  - id: hypopnea_desaturation_pct
+    type: number
+    description: Minimum oxygen desaturation used to score a hypopnea.
+    doc_types: [sleep_report]
+    unit: percent
+    unit_aliases: {"%": 1, percent: 1}
+    plausible_range: [0, 100]
+
+  - id: sleep_symptoms
+    type: findings
+    description: >-
+      Symptoms named in the coverage criteria, each marked present for the patient or negated
+      ("denies ...").
+    # For findings, the canonical name and synonyms are also the evidence terms: an item is kept only
+    # if its quote contains one of them (case-insensitive). Extended 2026-11-22 after the dev smoke run
+    # with general clinical wording.
+    doc_types: [office_note, followup_note]
+    categories:
+      excessive daytime sleepiness: [EDS, daytime sleepiness, sleepiness, somnolence, drowsiness, hypersomnolence]
+      impaired cognition: [cognitive, cognition, memory, concentration, concentrating, forgetful]
+      mood disorders: [mood, depression, depressed, depressive, MDD]
+      insomnia: [trouble sleeping, difficulty sleeping, nighttime awakenings, wakes]
+    assertions: [present, negated]
+
+  - id: comorbid_conditions
+    type: findings
+    description: >-
+      Conditions named in the coverage criteria, each marked present for the patient or family (a
+      relative's condition, not the patient's).
+    doc_types: [office_note, problem_list]
+    categories:
+      hypertension: [HTN, high blood pressure, I10]
+      ischemic heart disease: [ischemic heart, CAD, coronary, I25.10]
+      history of stroke: [stroke, CVA, cerebrovascular accident, Z86.73]
+    assertions: [present, family]
+
+# Cross-field checks after extraction. A data check flags values that cannot both be right; a
+# criterion requirement flags an order a criterion requires. CPAP-01's "before the sleep test" comes
+# from LCD L33718 and is pending confirmation (NCD B.3 does not state it; see the checklist notes).
+# Results are reviewer flags; verdicts come from the checklist's checks (Phase 5).
+validations:
+  - id: birth_before_test
+    type: date_order
+    earlier: birth_date
+    later: sleep_test_date
+    kind: data_check
+    description: The date of birth must be before the sleep test date.
+  - id: evaluation_before_test
+    type: date_order
+    earlier: evaluation_visit_date
+    later: sleep_test_date
+    kind: criterion_requirement
+    criterion: CPAP-01
+    description: The face-to-face evaluation must be dated before the sleep test.

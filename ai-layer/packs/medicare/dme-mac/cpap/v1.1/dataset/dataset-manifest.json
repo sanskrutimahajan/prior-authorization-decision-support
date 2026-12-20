@@ -1,0 +1,17 @@
+{
+  "dataset_version": "cpap-ds-v2",
+  "generator_version": "gen-1.1",
+  "checklist_version": "cpap-v1.1",
+  "seed": 20261119,
+  "cases": 192,
+  "roster": {
+    "path": "dataset/roster-v1.json",
+    "sha256": "4506674e64566224994f53ddb190aa78f9e1cd30b996612f0e2e6f0cc7e3d396"
+  },
+  "synthea": {
+    "jar_sha256": "20098ec70c24c715ea874b19140983634711cc4986196105b5b0a9ca72a4b644",
+    "build": "master-branch-latest, Build-Version bd8a52b (2026-10-21)",
+    "command": "java -jar synthea-with-dependencies.jar -s 20261119 -cs 20261119 -p 260 -a 30-75 --exporter.years_of_history 5 --generate.only_alive_patients true Massachusetts (FHIR R4 only)"
+  },
+  "answer_keys_sha256": "503808e7c0a54d4cecc0a3b930df5b60d26161f6b5078fe3b2b36ad3ce106fba"
+}

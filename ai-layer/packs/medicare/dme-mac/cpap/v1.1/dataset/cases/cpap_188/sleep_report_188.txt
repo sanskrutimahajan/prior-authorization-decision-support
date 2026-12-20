@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Lakeshore Sleep Disorders Center
+Patient: Keven Wisozk
+DOB: 1992-01-04
+Study date: 2026-06-20
+Referring physician: Dr. Marcus Oyelaran
+Study type: Attended in-laboratory polysomnography (PSG)
+Setting: Lakeshore Sleep Disorders Center
+Interpreting and supervising physician: Dr. Samuel Brightwater, MD (board certified, sleep medicine)
+
+RESULTS
+Total sleep time: 6.7 hours
+Total apneas + hypopneas: 365
+AHI: 54.5 events/hour
+Oxygen saturation nadir: 82%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: Obstructive sleep apnea, severe (G47.33).
+Electronically signed: Dr. Samuel Brightwater, MD

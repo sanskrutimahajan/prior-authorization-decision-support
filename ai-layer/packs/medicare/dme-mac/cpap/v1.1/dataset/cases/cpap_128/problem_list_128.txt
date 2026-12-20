@@ -1,0 +1,5 @@
+PROBLEM LIST
+Patient: Robert Hyatt
+- Chronic sinusitis (onset 2010)
+- Osteoarthritis of knee (onset 2023)
+- Obstructive sleep apnea (G47.33), added 2026-08-01

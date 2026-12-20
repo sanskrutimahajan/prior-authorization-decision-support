@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Summit Sleep Laboratory
+Patient: Rosa Sepúlveda
+DOB: 1982-07-06
+Study date: 2026-09-01
+Referring physician: Dr. Tomas Herrera
+Study type: Unattended home sleep apnea test, Type II device (7 channels)
+Setting: patient home
+Interpreting and supervising physician: Dr. Ruth Abernathy, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 5.6 hours
+Total apneas + hypopneas: 297
+AHI: 53.1 events/hour
+Oxygen saturation nadir: 88%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: Obstructive sleep apnea, severe (G47.33).
+Electronically signed: Dr. Ruth Abernathy, MD

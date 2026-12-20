@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Lakeshore Sleep Disorders Center
+Patient: Delana Turner
+DOB: 1991-05-20
+Study date: 2026-01-10
+Referring physician: Dr. Dana Whitfield
+Study type: Unattended home sleep apnea test, Type IV device recording 3 channels (airflow, SpO2, heart rate)
+Setting: patient home
+Interpreting and supervising physician: Dr. Helen Okafor, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 7.3 hours
+Total apneas + hypopneas: 74
+AHI: 10.2 events/hour
+Oxygen saturation nadir: 78%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: Obstructive sleep apnea, mild (G47.33).
+Electronically signed: Dr. Helen Okafor, MD

@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Lakeshore Sleep Disorders Center
+Patient: Rema Casper
+DOB: 1995-04-28
+Study date: 2026-07-24
+Referring physician: Dr. Priya Raman
+Study type: Attended in-laboratory polysomnography (PSG)
+Setting: Lakeshore Sleep Disorders Center
+Interpreting and supervising physician: Dr. Ruth Abernathy, MD (board certified, sleep medicine)
+
+RESULTS
+Total sleep time: 5.9 hours
+Total apneas + hypopneas: 262
+AHI: 44.4 events/hour
+Oxygen saturation nadir: 78%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow lasting ≥10 seconds with ≥3% oxygen desaturation or an arousal (AASM recommended rule).
+
+Impression: Obstructive sleep apnea, severe (G47.33).
+Electronically signed: Dr. Ruth Abernathy, MD

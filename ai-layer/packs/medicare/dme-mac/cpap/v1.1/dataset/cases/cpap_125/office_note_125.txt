@@ -1,0 +1,14 @@
+OFFICE VISIT NOTE
+Clinic:Northgate Primary Care
+Patient:Willa Stoltenberg
+Date of service: 06/26/2026
+Provider: Dr. Grace Lindqvist, MD
+Visit type:  in-person office visit
+
+History of present illness:
+pt seen in clinic today for eval of suspected OSA. Bed partner reports loud snoring and witnessed pauses in breathing. 
+
+Past medical history:Anemia.
+Family history: noncontributory.
+Exam: BMI 30.3, neck circumference 18 in, Mallampati III.
+Assessment and plan: Suspected obstructive sleep apnea. Sleep study ordered.

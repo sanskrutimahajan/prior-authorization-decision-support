@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Summit Sleep Laboratory
+Patient: Melvin Shields
+DOB: 1984-02-04
+Study date: 2026-04-18
+Referring physician: Dr. Tomas Herrera
+Study type: Unattended home sleep apnea test, Type IV device recording 3 channels (airflow, SpO2, heart rate)
+Setting: patient home
+Interpreting and supervising physician: Dr. Victor Nakamura, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 6.3 hours
+Total apneas + hypopneas: 108
+AHI: 17.1 events/hour
+Oxygen saturation nadir: 80%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: Obstructive sleep apnea, moderate (G47.33).
+Electronically signed: Dr. Victor Nakamura, MD

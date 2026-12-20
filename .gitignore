@@ -9,3 +9,16 @@ private-exports/
 *.msapp
 *.pbix
 *.pqt
+
+# ai-layer (Python)
+ai-layer/.venv/
+ai-layer/tools/
+ai-layer/data/generated/
+ai-layer/.cache/
+ai-layer/runs/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml

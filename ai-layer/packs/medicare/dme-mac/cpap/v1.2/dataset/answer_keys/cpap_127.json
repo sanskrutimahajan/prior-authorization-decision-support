@@ -1,0 +1,707 @@
+{
+  "case_id": "cpap_127",
+  "checklist_version": "cpap-v1.2",
+  "generator_version": "gen-2.0",
+  "seed": 20261119127,
+  "profile": "complete_ahi15",
+  "expected_result": "documentation_complete",
+  "criteria": [
+    {
+      "criterion_id": "CPAP-00",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_127",
+          "start": 53,
+          "end": 64,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_127",
+          "start": 1190,
+          "end": 1233,
+          "page": 1
+        },
+        {
+          "doc_id": "problem_list_127",
+          "start": 286,
+          "end": 318,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_127",
+          "start": 244,
+          "end": 267,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-01",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_127",
+          "start": 110,
+          "end": 121,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_127",
+          "start": 193,
+          "end": 203,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_127",
+          "start": 298,
+          "end": 379,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_127",
+          "start": 198,
+          "end": 208,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-02",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "order_127",
+          "start": 164,
+          "end": 182,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_127",
+          "start": 289,
+          "end": 349,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-03",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_127",
+          "start": 174,
+          "end": 235,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-04",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_127",
+          "start": 957,
+          "end": 993,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_127",
+          "start": 210,
+          "end": 230,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-05",
+      "expected": "missing",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_127",
+          "start": 957,
+          "end": 993,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_127",
+          "start": 210,
+          "end": 230,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-06",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_127",
+          "start": 863,
+          "end": 893,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-07",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_127",
+          "start": 1032,
+          "end": 1176,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "sleep_report_127",
+      "doc_type": "sleep_report",
+      "rendering": "text_layer",
+      "pages": [
+        "Summit Sleep Laboratory\nName: LITTEL, Danielle | DOB 24-Jul-1963 | MRN 3904975\nSLEEP STUDY REPORT\nStudy date: 23-Jan-2026\nReferring physician: Dr. Dana Whitfield\nStudy type: Unattended home sleep apnea test, Type II device (7 channels)\nSetting: patient home\nInterpreted and supervised by: Dr. Samuel Brightwater, MD (board certified, sleep medicine)\n\nRecording montage\n- nasal pressure\n- oronasal thermistor\n- thoracic effort belt\n- abdominal effort belt\n- pulse oximetry (SpO2)\n- heart rate\n- body position\n- snore microphone\n\nPositional analysis\nPosition   Time (min)   Events/h\nSupine   161   23.8\nNon-supine   128   11.5\n\nTechnician notes\nPatient slept mostly supine. Loud snoring noted throughout. No arrhythmias seen.\nHeart rate ranged from 60 to 101 beats per minute; no sustained arrhythmia. Periodic limb movement index\n9.5 per hour.\n\nSummary of results\nTotal recording time was 4.8 h, during which 85 apneas and hypopneas were recorded, giving an\napnea-hypopnea index (AHI) of 17.7/h. The oxygen saturation nadir was 89%.\nScoring: hypopneas were scored for a >=30% reduction in airflow or thoracoabdominal movement lasting\n>=10 seconds with >=4% oxygen desaturation.\n\nImpression: Obstructive sleep apnea, moderate (G47.33).\nElectronically signed: Dr. Samuel Brightwater, MD\nPage 1 of 1"
+      ]
+    },
+    {
+      "doc_id": "office_note_127",
+      "doc_type": "office_note",
+      "rendering": "scanned",
+      "pages": [
+        "FAX FROM: Harbor View Internal Medicine   TEL (555) 0162   02/26/2026 16:53   P.1/1\nHarbor View Internal Medicine\nLittel, Danielle  (DOB 1963-07-24)  Acct# 3904975\nOutpatient Clinic Visit\nDOS: 2025-12-12\nProvider: Dr. Dana Whitfield, MD\nEncounter: face-to-face, clinic\n\nHistory of present illness:\nPatient seen in person today for evaluation of suspected obstructive sleep apnea. Bed partner reports loud\nsnoring and witnessed pauses in breathing. \nMedications: vitamin D3 2000 IU daily; levothyroxine 75 mcg daily; fluticasone nasal spray daily.\nPast medical history: Cerebral palsy, Chronic sinusitis, Excessive salivation, Hyperlipidemia.\nFamily history: noncontributory.\nSocial history: never smoker; works as an accountant.\n\nReview of systems\nConstitutional: no fever, chills or unintended weight change.\nEyes: no vision changes.\nENT: nasal congestion at night; no sore throat.\nCardiovascular: no chest pain, palpitations or leg swelling.\nRespiratory: no cough or wheezing; snoring as above.\nGastrointestinal: occasional heartburn; no abdominal pain.\nGenitourinary: nocturia once or twice nightly.\nMusculoskeletal: mild low back stiffness.\nSkin: no rashes.\nNeurological: morning headaches some days; no weakness.\nEndocrine: no heat or cold intolerance.\n\nMedication reconciliation\nMedication   Dose   Status\nLevothyroxine   75 mcg daily   continue\nFluticasone   nasal spray daily   continue\nSertraline   50 mg daily   reviewed\nAlbuterol   inhaler as needed   continue\nCetirizine   10 mg daily   continue\nCounseled on weight management, positional therapy and avoiding alcohol and sedatives near bedtime.\nDrowsy-driving precautions reviewed. Questions answered.\n\nExam:\nBP 123/70, HR 85, SpO2 99% on room air. BMI 37.4, neck circumference 18 in, Mallampati III.\nLungs clear bilaterally. Heart regular rate and rhythm. No peripheral edema.\n\nAssessment and plan:\nSuspected obstructive sleep apnea. Sleep study ordered.\nElectronically signed by Dr. Dana Whitfield, MD\nPage 1 of 1"
+      ]
+    },
+    {
+      "doc_id": "problem_list_127",
+      "doc_type": "problem_list",
+      "rendering": "text_layer",
+      "pages": [
+        "Harbor View Internal Medicine\nLittel, Danielle  (DOB July 24, 1963)  Acct# 3904975\nActive Problems\nProblem   Onset   Status\nCerebral palsy   2018   Active\nChronic sinusitis   2010   Active\nExcessive salivation   2014   Active\nHyperlipidemia   2018   Active\nOsteoporosis   2013   Active\nObstructive sleep apnea (G47.33)   January 23, 2026   Active\nPage 1 of 1"
+      ]
+    },
+    {
+      "doc_id": "order_127",
+      "doc_type": "order",
+      "rendering": "text_layer",
+      "pages": [
+        "Harbor View Internal Medicine\nName: LITTEL, Danielle | DOB July 24, 1963 | MRN 3904975\nDiagnostic Sleep Study Requisition\nOrder date: December 15, 2025\nOrdered by: Dr. Dana Whitfield, MD (treating physician)\nIndication: suspected obstructive sleep apnea (G47.30)\nTest requested: home sleep apnea test or in-lab polysomnography per sleep medicine\nPriority: routine\nSignature: /s/ Dr. Dana Whitfield, MD\n-- Page 1 --"
+      ]
+    },
+    {
+      "doc_id": "followup_note_127",
+      "doc_type": "followup_note",
+      "rendering": "text_layer",
+      "pages": [
+        "Harbor View Internal Medicine\nLittel, Danielle  (DOB 07/24/1963)  Acct# 3904975\nTelephone Encounter\nDate: 02/12/2026\nClinician: Dr. Dana Whitfield\n\nCalled patient to review the home sleep test from 01/23/2026: AHI 17.7 events/hour.\nAssessment: obstructive sleep apnea.\nPlan: discussed positive airway pressure therapy; patient agrees to proceed. Equipment referral to follow.\n1/1"
+      ]
+    }
+  ],
+  "field_mentions": [
+    {
+      "field_id": "birth_date",
+      "doc_id": "sleep_report_127",
+      "value": "1963-07-24",
+      "assertion": null,
+      "raw": "24-Jul-1963",
+      "locations": [
+        {
+          "page": 1,
+          "start": 53,
+          "end": 64,
+          "quote": "24-Jul-1963"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "doc_id": "sleep_report_127",
+      "value": "2026-01-23",
+      "assertion": null,
+      "raw": "23-Jan-2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 110,
+          "end": 121,
+          "quote": "23-Jan-2026"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "doc_id": "sleep_report_127",
+      "value": "hst_type_ii",
+      "assertion": null,
+      "raw": "Unattended home sleep apnea test, Type II device (7 channels)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 174,
+          "end": 235,
+          "quote": "Unattended home sleep apnea test, Type II device (7 channels)"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_channels",
+      "doc_id": "sleep_report_127",
+      "value": 7,
+      "assertion": null,
+      "raw": "7 channels",
+      "locations": [
+        {
+          "page": 1,
+          "start": 224,
+          "end": 234,
+          "quote": "7 channels"
+        }
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "doc_id": "sleep_report_127",
+      "value": "Samuel Brightwater",
+      "assertion": null,
+      "raw": "Dr. Samuel Brightwater",
+      "locations": [
+        {
+          "page": 1,
+          "start": 289,
+          "end": 311,
+          "quote": "Dr. Samuel Brightwater"
+        },
+        {
+          "page": 1,
+          "start": 1257,
+          "end": 1279,
+          "quote": "Dr. Samuel Brightwater"
+        }
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "doc_id": "sleep_report_127",
+      "value": 4.8,
+      "assertion": null,
+      "raw": "Total recording time was 4.8 h",
+      "locations": [
+        {
+          "page": 1,
+          "start": 863,
+          "end": 893,
+          "quote": "Total recording time was 4.8 h"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "doc_id": "sleep_report_127",
+      "value": 85,
+      "assertion": null,
+      "raw": "85 apneas and hypopneas",
+      "locations": [
+        {
+          "page": 1,
+          "start": 908,
+          "end": 931,
+          "quote": "85 apneas and hypopneas"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "doc_id": "sleep_report_127",
+      "value": 17.7,
+      "assertion": null,
+      "raw": "17.7/h",
+      "locations": [
+        {
+          "page": 1,
+          "start": 987,
+          "end": 993,
+          "quote": "17.7/h"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "doc_id": "sleep_report_127",
+      "value": "AHI",
+      "assertion": null,
+      "raw": "apnea-hypopnea index (AHI)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 957,
+          "end": 983,
+          "quote": "apnea-hypopnea index (AHI)"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "doc_id": "sleep_report_127",
+      "value": 30.0,
+      "assertion": null,
+      "raw": ">=30% reduction",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1069,
+          "end": 1084,
+          "quote": ">=30% reduction"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "doc_id": "sleep_report_127",
+      "value": 10.0,
+      "assertion": null,
+      "raw": ">=10 seconds",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1133,
+          "end": 1145,
+          "quote": ">=10 seconds"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "doc_id": "sleep_report_127",
+      "value": 4.0,
+      "assertion": null,
+      "raw": ">=4% oxygen desaturation",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1151,
+          "end": 1175,
+          "quote": ">=4% oxygen desaturation"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "sleep_report_127",
+      "value": "present",
+      "assertion": null,
+      "raw": "Obstructive sleep apnea",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1190,
+          "end": 1213,
+          "quote": "Obstructive sleep apnea"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "office_note_127",
+      "value": "1963-07-24",
+      "assertion": null,
+      "raw": "1963-07-24",
+      "locations": [
+        {
+          "page": 1,
+          "start": 137,
+          "end": 147,
+          "quote": "1963-07-24"
+        }
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "doc_id": "office_note_127",
+      "value": "2025-12-12",
+      "assertion": null,
+      "raw": "2025-12-12",
+      "locations": [
+        {
+          "page": 1,
+          "start": 193,
+          "end": 203,
+          "quote": "2025-12-12"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "problem_list_127",
+      "value": "1963-07-24",
+      "assertion": null,
+      "raw": "July 24, 1963",
+      "locations": [
+        {
+          "page": 1,
+          "start": 53,
+          "end": 66,
+          "quote": "July 24, 1963"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "problem_list_127",
+      "value": "present",
+      "assertion": null,
+      "raw": "Obstructive sleep apnea (G47.33)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 286,
+          "end": 318,
+          "quote": "Obstructive sleep apnea (G47.33)"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "order_127",
+      "value": "1963-07-24",
+      "assertion": null,
+      "raw": "July 24, 1963",
+      "locations": [
+        {
+          "page": 1,
+          "start": 59,
+          "end": 72,
+          "quote": "July 24, 1963"
+        }
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "doc_id": "order_127",
+      "value": "Dana Whitfield",
+      "assertion": null,
+      "raw": "Dr. Dana Whitfield",
+      "locations": [
+        {
+          "page": 1,
+          "start": 164,
+          "end": 182,
+          "quote": "Dr. Dana Whitfield"
+        },
+        {
+          "page": 1,
+          "start": 379,
+          "end": 397,
+          "quote": "Dr. Dana Whitfield"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "followup_note_127",
+      "value": "1963-07-24",
+      "assertion": null,
+      "raw": "07/24/1963",
+      "locations": [
+        {
+          "page": 1,
+          "start": 53,
+          "end": 63,
+          "quote": "07/24/1963"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "doc_id": "followup_note_127",
+      "value": "2026-01-23",
+      "assertion": null,
+      "raw": "01/23/2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 198,
+          "end": 208,
+          "quote": "01/23/2026"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "doc_id": "followup_note_127",
+      "value": 17.7,
+      "assertion": null,
+      "raw": "17.7 events/hour",
+      "locations": [
+        {
+          "page": 1,
+          "start": 214,
+          "end": 230,
+          "quote": "17.7 events/hour"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "doc_id": "followup_note_127",
+      "value": "AHI",
+      "assertion": null,
+      "raw": "AHI",
+      "locations": [
+        {
+          "page": 1,
+          "start": 210,
+          "end": 213,
+          "quote": "AHI"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "followup_note_127",
+      "value": "present",
+      "assertion": null,
+      "raw": "obstructive sleep apnea",
+      "locations": [
+        {
+          "page": 1,
+          "start": 244,
+          "end": 267,
+          "quote": "obstructive sleep apnea"
+        }
+      ]
+    }
+  ],
+  "field_answers": [
+    {
+      "field_id": "birth_date",
+      "status": "found",
+      "values": [
+        "1963-07-24"
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "status": "found",
+      "values": [
+        "present"
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "status": "found",
+      "values": [
+        "2025-12-12"
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "status": "found",
+      "values": [
+        "2026-01-23"
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "status": "found",
+      "values": [
+        "Dana Whitfield"
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "status": "found",
+      "values": [
+        "Samuel Brightwater"
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "status": "found",
+      "values": [
+        "hst_type_ii"
+      ]
+    },
+    {
+      "field_id": "sleep_test_channels",
+      "status": "found",
+      "values": [
+        7
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "status": "found",
+      "values": [
+        17.7
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "status": "found",
+      "values": [
+        "AHI"
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "status": "found",
+      "values": [
+        4.8
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "status": "found",
+      "values": [
+        85
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "status": "found",
+      "values": [
+        30.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "status": "found",
+      "values": [
+        10.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "status": "found",
+      "values": [
+        4.0
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "status": "not_found"
+    },
+    {
+      "field_id": "comorbid_conditions",
+      "status": "not_found"
+    }
+  ]
+}

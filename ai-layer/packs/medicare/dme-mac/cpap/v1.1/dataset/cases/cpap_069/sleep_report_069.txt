@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Summit Sleep Laboratory
+Patient: Hans Pfeffer
+DOB: 1980-02-10
+Study date: 2026-03-30
+Referring physician: Dr. Grace Lindqvist
+Study type: Unattended home sleep apnea test, Type II device (7 channels)
+Setting: patient home
+Interpreting and supervising physician: Dr. Samuel Brightwater, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 1.7 hours
+Total apneas + hypopneas: 45
+AHI: 26.5 events/hour
+Oxygen saturation nadir: 80%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: Obstructive sleep apnea, moderate (G47.33).
+Electronically signed: Dr. Samuel Brightwater, MD

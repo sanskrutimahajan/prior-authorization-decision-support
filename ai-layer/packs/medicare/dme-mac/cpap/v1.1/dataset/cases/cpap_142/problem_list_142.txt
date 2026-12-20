@@ -1,0 +1,4 @@
+PROBLEM LIST
+Patient: Melvin Shields
+- Anemia (onset 2021)
+- Obstructive sleep apnea (G47.33), added 2026-04-18

@@ -1,0 +1,8 @@
+PROBLEM LIST
+Patient: Victor Nicolas
+- Anemia (onset 2024)
+- Chronic sinusitis (onset 2025)
+- Diabetes mellitus type 2 (onset 2022)
+- Hypertriglyceridemia (onset 2012)
+- Metabolic syndrome X (onset 2020)
+- Obstructive sleep apnea (G47.33), added 2026-01-05

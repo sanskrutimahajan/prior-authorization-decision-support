@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Summit Sleep Laboratory
+Patient: Lamar Wisozk
+DOB: 1960-10-02
+Study date: 2026-08-12
+Referring physician: Dr. Owen Castellano
+Study type: Unattended home sleep apnea test, Type II device (7 channels)
+Setting: patient home
+Interpreting and supervising physician: Dr. Ruth Abernathy, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 7.4 hours
+Total apneas + hypopneas: 120
+AHI: 16.2 events/hour
+Oxygen saturation nadir: 84%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: Obstructive sleep apnea, moderate (G47.33).
+Electronically signed: Dr. Ruth Abernathy, MD

@@ -1,0 +1,682 @@
+{
+  "case_id": "cpap_007",
+  "checklist_version": "cpap-v1.2",
+  "generator_version": "gen-2.0",
+  "seed": 20261119007,
+  "profile": "p00_low_ahi",
+  "expected_result": "documentation_incomplete",
+  "criteria": [
+    {
+      "criterion_id": "CPAP-00",
+      "expected": "missing",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_007",
+          "start": 62,
+          "end": 72,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_007",
+          "start": 751,
+          "end": 792,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_007",
+          "start": 303,
+          "end": 352,
+          "page": 1
+        }
+      ],
+      "hard_cases": [
+        "negation"
+      ]
+    },
+    {
+      "criterion_id": "CPAP-01",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_007",
+          "start": 123,
+          "end": 133,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_007",
+          "start": 183,
+          "end": 193,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_007",
+          "start": 289,
+          "end": 370,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_007",
+          "start": 258,
+          "end": 268,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-02",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "order_007",
+          "start": 231,
+          "end": 250,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_007",
+          "start": 346,
+          "end": 400,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-03",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_007",
+          "start": 186,
+          "end": 283,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-04",
+      "expected": "missing",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_007",
+          "start": 519,
+          "end": 554,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_007",
+          "start": 270,
+          "end": 289,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-05",
+      "expected": "missing",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_007",
+          "start": 519,
+          "end": 554,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_007",
+          "start": 270,
+          "end": 289,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-06",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_007",
+          "start": 421,
+          "end": 455,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-07",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_007",
+          "start": 593,
+          "end": 737,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "sleep_report_007",
+      "doc_type": "sleep_report",
+      "rendering": "text_layer",
+      "pages": [
+        "Lakeshore Sleep Disorders Center\nName: D'AMORE, Rodrick | DOB 05/21/1987 | MRN 3560044\nSleep Diagnostic Report\nStudy date: 02/09/2026\nReferring physician: Dr. Grace Lindqvist\nProcedure: Unattended home sleep apnea test, Type IV device recording 3 channels (airflow, SpO2, heart\nrate)\nSetting: patient home\nInterpreting and supervising physician: Dr. Helen Okafor, MD (board certified, sleep medicine)\n\nSummary of results\nTotal recording time was 4.8 hours, during which 11 apneas and hypopneas were recorded, giving an\napnea-hypopnea index (AHI) of 2.2/h. The oxygen saturation nadir was 83%.\nScoring: hypopneas were scored for a >=30% reduction in airflow or thoracoabdominal movement lasting\n>=10 seconds with >=4% oxygen desaturation.\n\nImpression: No obstructive sleep apnea (AHI below 5).\nElectronically signed: Dr. Helen Okafor, MD\n1/1"
+      ]
+    },
+    {
+      "doc_id": "office_note_007",
+      "doc_type": "office_note",
+      "rendering": "scanned",
+      "pages": [
+        "FAX FROM: Northgate Primary Care   TEL (555) 0192   03/05/2026 18:38   P.1/1\nNorthgate Primary Care\nName: D'AMORE, Rodrick | DOB 05/21/1987 | MRN 3560044\nOutpatient Clinic Visit\nDOS: 01/03/2026\nProvider: Dr. Grace Lindqvist, MD\nEncounter: face-to-face, clinic\n\nHistory of present illness:\nPatient seen in person today for evaluation of suspected obstructive sleep apnea. Bed partner reports loud\nsnoring and witnessed pauses in breathing. \nMedications: albuterol inhaler as needed; fluticasone nasal spray daily; sertraline 50 mg daily; atorvastatin\n20 mg daily; metformin 500 mg twice daily.\nPast medical history: Chronic sinusitis.\nFamily history: noncontributory.\nSocial history: occasional alcohol, no tobacco; works as an accountant.\nReview of systems: negative for chest pain, palpitations, fever, weight loss, dysphagia and leg swelling,\nexcept as noted in the history of present illness.\n\nExam:\nBP 121/81, HR 85, SpO2 96% on room air. BMI 36.1, neck circumference 18 in, Mallampati III.\nLungs clear bilaterally. Heart regular rate and rhythm. No peripheral edema.\n\nAssessment and plan:\nSuspected obstructive sleep apnea. Sleep study ordered.\nElectronically signed by Dr. Grace Lindqvist, MD\n1/1"
+      ]
+    },
+    {
+      "doc_id": "problem_list_007",
+      "doc_type": "problem_list",
+      "rendering": "text_layer",
+      "pages": [
+        "Northgate Primary Care\nPatient: Rodrick D'Amore   DOB: 05/21/1987   MRN: 3560044\nActive Problems\nProblem   Onset   Status\nChronic sinusitis   2023   Active\n1/1"
+      ]
+    },
+    {
+      "doc_id": "order_007",
+      "doc_type": "order",
+      "rendering": "scanned",
+      "pages": [
+        "FAX FROM: Northgate Primary Care   TEL (555) 0134   02/19/2026 17:33   P.1/1\nNorthgate Primary Care\nName: D'AMORE, Rodrick | DOB 05/21/1987 | MRN 3560044\nDiagnostic Sleep Study Requisition\nOrder date: 01/05/2026\nOrdering provider: Dr. Grace Lindqvist, MD (treating physician)\nIndication: suspected obstructive sleep apnea (G47.30)\nTest requested: home sleep apnea test or in-lab polysomnography per sleep medicine\nPriority: routine\n-- Page 1 --"
+      ]
+    },
+    {
+      "doc_id": "followup_note_007",
+      "doc_type": "followup_note",
+      "rendering": "scanned",
+      "pages": [
+        "FAX FROM: Northgate Primary Care   TEL (555) 0190   02/19/2026 15:03   P.1/1\nNorthgate Primary Care\nName: D'AMORE, Rodrick | DOB 1987-05-21 | MRN 3560044\nResults Review Visit\nDate: 2026-03-01\nClinician: Dr. Grace Lindqvist\n\nReviewed the home sleep test from 2026-02-09: AHI 2.2 events/hour.\nAssessment: Sleep study did not show obstructive sleep apnea.\nPlan: no positive airway pressure therapy indicated; sleep hygiene reviewed.\nPage 1 of 1"
+      ]
+    }
+  ],
+  "field_mentions": [
+    {
+      "field_id": "birth_date",
+      "doc_id": "sleep_report_007",
+      "value": "1987-05-21",
+      "assertion": null,
+      "raw": "05/21/1987",
+      "locations": [
+        {
+          "page": 1,
+          "start": 62,
+          "end": 72,
+          "quote": "05/21/1987"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "doc_id": "sleep_report_007",
+      "value": "2026-02-09",
+      "assertion": null,
+      "raw": "02/09/2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 123,
+          "end": 133,
+          "quote": "02/09/2026"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "doc_id": "sleep_report_007",
+      "value": "hst_type_iv",
+      "assertion": null,
+      "raw": "Unattended home sleep apnea test, Type IV device recording 3 channels (airflow, SpO2, heart\nrate)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 186,
+          "end": 283,
+          "quote": "Unattended home sleep apnea test, Type IV device recording 3 channels (airflow, SpO2, heart\nrate)"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_channels",
+      "doc_id": "sleep_report_007",
+      "value": 3,
+      "assertion": null,
+      "raw": "3 channels",
+      "locations": [
+        {
+          "page": 1,
+          "start": 245,
+          "end": 255,
+          "quote": "3 channels"
+        }
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "doc_id": "sleep_report_007",
+      "value": "Helen Okafor",
+      "assertion": null,
+      "raw": "Dr. Helen Okafor",
+      "locations": [
+        {
+          "page": 1,
+          "start": 346,
+          "end": 362,
+          "quote": "Dr. Helen Okafor"
+        },
+        {
+          "page": 1,
+          "start": 816,
+          "end": 832,
+          "quote": "Dr. Helen Okafor"
+        }
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "doc_id": "sleep_report_007",
+      "value": 4.8,
+      "assertion": null,
+      "raw": "Total recording time was 4.8 hours",
+      "locations": [
+        {
+          "page": 1,
+          "start": 421,
+          "end": 455,
+          "quote": "Total recording time was 4.8 hours"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "doc_id": "sleep_report_007",
+      "value": 11,
+      "assertion": null,
+      "raw": "11 apneas and hypopneas",
+      "locations": [
+        {
+          "page": 1,
+          "start": 470,
+          "end": 493,
+          "quote": "11 apneas and hypopneas"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "doc_id": "sleep_report_007",
+      "value": 2.2,
+      "assertion": null,
+      "raw": "2.2/h",
+      "locations": [
+        {
+          "page": 1,
+          "start": 549,
+          "end": 554,
+          "quote": "2.2/h"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "doc_id": "sleep_report_007",
+      "value": "AHI",
+      "assertion": null,
+      "raw": "apnea-hypopnea index (AHI)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 519,
+          "end": 545,
+          "quote": "apnea-hypopnea index (AHI)"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "doc_id": "sleep_report_007",
+      "value": 30.0,
+      "assertion": null,
+      "raw": ">=30% reduction",
+      "locations": [
+        {
+          "page": 1,
+          "start": 630,
+          "end": 645,
+          "quote": ">=30% reduction"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "doc_id": "sleep_report_007",
+      "value": 10.0,
+      "assertion": null,
+      "raw": ">=10 seconds",
+      "locations": [
+        {
+          "page": 1,
+          "start": 694,
+          "end": 706,
+          "quote": ">=10 seconds"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "doc_id": "sleep_report_007",
+      "value": 4.0,
+      "assertion": null,
+      "raw": ">=4% oxygen desaturation",
+      "locations": [
+        {
+          "page": 1,
+          "start": 712,
+          "end": 736,
+          "quote": ">=4% oxygen desaturation"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "sleep_report_007",
+      "value": "absent",
+      "assertion": null,
+      "raw": "No obstructive sleep apnea",
+      "locations": [
+        {
+          "page": 1,
+          "start": 751,
+          "end": 777,
+          "quote": "No obstructive sleep apnea"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "office_note_007",
+      "value": "1987-05-21",
+      "assertion": null,
+      "raw": "05/21/1987",
+      "locations": [
+        {
+          "page": 1,
+          "start": 129,
+          "end": 139,
+          "quote": "05/21/1987"
+        }
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "doc_id": "office_note_007",
+      "value": "2026-01-03",
+      "assertion": null,
+      "raw": "01/03/2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 183,
+          "end": 193,
+          "quote": "01/03/2026"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "problem_list_007",
+      "value": "1987-05-21",
+      "assertion": null,
+      "raw": "05/21/1987",
+      "locations": [
+        {
+          "page": 1,
+          "start": 55,
+          "end": 65,
+          "quote": "05/21/1987"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "order_007",
+      "value": "1987-05-21",
+      "assertion": null,
+      "raw": "05/21/1987",
+      "locations": [
+        {
+          "page": 1,
+          "start": 129,
+          "end": 139,
+          "quote": "05/21/1987"
+        }
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "doc_id": "order_007",
+      "value": "Grace Lindqvist",
+      "assertion": null,
+      "raw": "Dr. Grace Lindqvist",
+      "locations": [
+        {
+          "page": 1,
+          "start": 231,
+          "end": 250,
+          "quote": "Dr. Grace Lindqvist"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "followup_note_007",
+      "value": "1987-05-21",
+      "assertion": null,
+      "raw": "1987-05-21",
+      "locations": [
+        {
+          "page": 1,
+          "start": 129,
+          "end": 139,
+          "quote": "1987-05-21"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "doc_id": "followup_note_007",
+      "value": "2026-02-09",
+      "assertion": null,
+      "raw": "2026-02-09",
+      "locations": [
+        {
+          "page": 1,
+          "start": 258,
+          "end": 268,
+          "quote": "2026-02-09"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "doc_id": "followup_note_007",
+      "value": 2.2,
+      "assertion": null,
+      "raw": "2.2 events/hour",
+      "locations": [
+        {
+          "page": 1,
+          "start": 274,
+          "end": 289,
+          "quote": "2.2 events/hour"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "doc_id": "followup_note_007",
+      "value": "AHI",
+      "assertion": null,
+      "raw": "AHI",
+      "locations": [
+        {
+          "page": 1,
+          "start": 270,
+          "end": 273,
+          "quote": "AHI"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "followup_note_007",
+      "value": "absent",
+      "assertion": null,
+      "raw": "did not show obstructive sleep apnea",
+      "locations": [
+        {
+          "page": 1,
+          "start": 315,
+          "end": 351,
+          "quote": "did not show obstructive sleep apnea"
+        }
+      ]
+    }
+  ],
+  "field_answers": [
+    {
+      "field_id": "birth_date",
+      "status": "found",
+      "values": [
+        "1987-05-21"
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "status": "found",
+      "values": [
+        "absent"
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "status": "found",
+      "values": [
+        "2026-01-03"
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "status": "found",
+      "values": [
+        "2026-02-09"
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "status": "found",
+      "values": [
+        "Grace Lindqvist"
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "status": "found",
+      "values": [
+        "Helen Okafor"
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "status": "found",
+      "values": [
+        "hst_type_iv"
+      ]
+    },
+    {
+      "field_id": "sleep_test_channels",
+      "status": "found",
+      "values": [
+        3
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "status": "found",
+      "values": [
+        2.2
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "status": "found",
+      "values": [
+        "AHI"
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "status": "found",
+      "values": [
+        4.8
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "status": "found",
+      "values": [
+        11
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "status": "found",
+      "values": [
+        30.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "status": "found",
+      "values": [
+        10.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "status": "found",
+      "values": [
+        4.0
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "status": "not_found"
+    },
+    {
+      "field_id": "comorbid_conditions",
+      "status": "not_found"
+    }
+  ]
+}

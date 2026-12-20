@@ -1,0 +1,14 @@
+OFFICE VISIT NOTE
+Clinic: Northgate Primary Care
+Patient: Benito Medrano
+Date of service: 2026-05-14
+Provider: Dr. Owen Castellano, MD
+Visit type: in-person office visit
+
+History of present illness:
+Patient seen in person today for evaluation of suspected obstructive sleep apnea. Bed partner reports loud snoring and witnessed pauses in breathing. 
+
+Past medical history: Anemia.
+Family history: father with hypertension; mother had a stroke at 70.
+Exam: BMI 40.2, neck circumference 17 in, Mallampati III.
+Assessment and plan: Suspected obstructive sleep apnea. Sleep study ordered.

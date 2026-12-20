@@ -1,0 +1,4 @@
+PROBLEM LIST
+Patient: Hans Pfeffer
+- Anemia (onset 2018)
+- Obstructive sleep apnea (G47.33), added 2026-03-30

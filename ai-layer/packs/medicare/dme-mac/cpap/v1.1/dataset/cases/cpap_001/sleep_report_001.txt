@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Summit Sleep Laboratory
+Patient: Danelle Schmidt
+DOB: 1964-09-19
+Study date: 2026-05-08
+Referring physician: Dr. Tomas Herrera
+Study type: Unattended home sleep apnea test, Type II device (7 channels)
+Setting: patient home
+Interpreting and supervising physician: Dr. Helen Okafor, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 7.1 hours
+Total apneas + hypopneas: 43
+AHI: 6.1 events/hour
+Oxygen saturation nadir: 85%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: Obstructive sleep apnea, mild (G47.33).
+Electronically signed: Dr. Helen Okafor, MD

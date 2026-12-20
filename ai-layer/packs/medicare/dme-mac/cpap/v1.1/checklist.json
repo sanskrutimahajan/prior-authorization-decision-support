@@ -1,0 +1,237 @@
+{
+  "checklist_version": "cpap-v1.1",
+  "service": "CPAP for obstructive sleep apnea",
+  "scope": "Initial coverage (first 12-week period) only",
+  "created": "2026-11-19",
+  "policy_documents": [
+    {
+      "doc": "NCD 240.4",
+      "title": "Continuous Positive Airway Pressure (CPAP) Therapy for Obstructive Sleep Apnea (OSA)",
+      "revision": "Rev. 96",
+      "effective_date": "2008-03-13",
+      "snapshot": "policies/ncd-240.4-rev96.txt"
+    },
+    {
+      "doc": "LCD L33718",
+      "title": "Positive Airway Pressure (PAP) Devices for the Treatment of Obstructive Sleep Apnea",
+      "revision": null,
+      "effective_date": null,
+      "snapshot": null
+    }
+  ],
+  "criteria": [
+    {
+      "id": "CPAP-00",
+      "title": "Adult with OSA diagnosis",
+      "requirement": "Patient is an adult with an obstructive sleep apnea diagnosis.",
+      "satisfying_evidence": "Age on record; OSA diagnosis.",
+      "sources": [
+        {
+          "doc": "NCD 240.4",
+          "section": "B.1",
+          "sentence": "The use of CPAP is covered under Medicare when used in adult patients with OSA.",
+          "status": "confirmed"
+        }
+      ],
+      "params": {
+        "min_age_years": 18
+      }
+    },
+    {
+      "id": "CPAP-01",
+      "title": "Clinical evaluation before the sleep test",
+      "requirement": "In-person clinical evaluation for OSA, dated before the sleep test.",
+      "satisfying_evidence": "Dated office note assessing for OSA; note date earlier than the sleep test date.",
+      "sources": [
+        {
+          "doc": "NCD 240.4",
+          "section": "B.3",
+          "sentence": "A positive diagnosis of OSA for the coverage of CPAP must include a clinical evaluation and a positive: a. attended PSG performed in a sleep laboratory; or b. unattended HST with a Type II home sleep monitoring device; or c. unattended HST with a Type III home sleep monitoring device; or d. unattended HST with a Type IV home sleep monitoring device that measures at least 3 channels.",
+          "status": "confirmed"
+        },
+        {
+          "doc": "LCD L33718",
+          "section": "Coverage Indications",
+          "sentence": null,
+          "status": "pending_confirmation"
+        }
+      ],
+      "notes": "NCD B.3 requires a clinical evaluation but states neither 'in-person' nor 'before the sleep test'; both come from LCD L33718 and are pending confirmation."
+    },
+    {
+      "id": "CPAP-02",
+      "title": "Test ordered and supervised",
+      "requirement": "Sleep test ordered by the treating practitioner and furnished under appropriate supervision.",
+      "satisfying_evidence": "Order in the record; supervising practitioner named.",
+      "sources": [
+        {
+          "doc": "NCD 240.4",
+          "section": "B.4",
+          "sentence": "The sleep test must have been previously ordered by the beneficiary’s treating physician and furnished under appropriate physician supervision.",
+          "status": "confirmed"
+        }
+      ],
+      "notes": "NCD text says 'physician'; the checklist says 'practitioner' per the handoff."
+    },
+    {
+      "id": "CPAP-03",
+      "title": "Qualifying test type",
+      "requirement": "Attended PSG in a sleep laboratory, or unattended home sleep test with a Type II, Type III, or Type IV device measuring at least 3 channels.",
+      "satisfying_evidence": "Test report naming the setting or device type (and channel count for Type IV).",
+      "sources": [
+        {
+          "doc": "NCD 240.4",
+          "section": "A",
+          "sentence": "The AHI and/or RDI may be measured by polysomnography (PSG) in a facility-based sleep study laboratory, or by a Type II home sleep test (HST) monitor, a Type III HST monitor, or a Type IV HST monitor measuring at least 3 channels.",
+          "status": "confirmed"
+        },
+        {
+          "doc": "NCD 240.4",
+          "section": "B.3",
+          "sentence": "A positive diagnosis of OSA for the coverage of CPAP must include a clinical evaluation and a positive: a. attended PSG performed in a sleep laboratory; or b. unattended HST with a Type II home sleep monitoring device; or c. unattended HST with a Type III home sleep monitoring device; or d. unattended HST with a Type IV home sleep monitoring device that measures at least 3 channels.",
+          "status": "confirmed"
+        },
+        {
+          "doc": "NCD 240.4",
+          "section": "C",
+          "sentence": "Effective for claims with dates of services on and after March 13, 2008, other diagnostic tests for the diagnosis of OSA, other than those noted above for prescribing CPAP, are not sufficient for the coverage of CPAP.",
+          "status": "confirmed"
+        }
+      ],
+      "params": {
+        "qualifying_types": [
+          "attended_psg_lab",
+          "hst_type_ii",
+          "hst_type_iii",
+          "hst_type_iv"
+        ],
+        "type_iv_min_channels": 3
+      }
+    },
+    {
+      "id": "CPAP-04",
+      "title": "AHI/RDI at least 15",
+      "requirement": "AHI or RDI of 15 or more events per hour.",
+      "satisfying_evidence": "AHI or RDI value in the sleep test report.",
+      "sources": [
+        {
+          "doc": "NCD 240.4",
+          "section": "B.5.a",
+          "sentence": "An initial 12-week period of CPAP is covered in adult patients with OSA if either of the following criterion using the AHI or RDI are met: a. AHI or RDI greater than or equal to 15 events per hour, or",
+          "status": "confirmed"
+        }
+      ],
+      "params": {
+        "min_index": 15
+      }
+    },
+    {
+      "id": "CPAP-05",
+      "title": "AHI/RDI 5 to 14 with symptom or condition",
+      "requirement": "AHI or RDI of 5 to 14 events per hour, AND either a listed symptom (excessive daytime sleepiness, impaired cognition, mood disorders, insomnia) OR a listed condition (hypertension, ischemic heart disease, history of stroke).",
+      "satisfying_evidence": "AHI or RDI value in the report plus the symptom or condition documented for this patient (not family history, not negated).",
+      "sources": [
+        {
+          "doc": "NCD 240.4",
+          "section": "B.5.b",
+          "sentence": "b. AHI or RDI greater than or equal to 5 events and less than or equal to 14 events per hour with documented symptoms of excessive daytime sleepiness, impaired cognition, mood disorders or insomnia, or documented hypertension, ischemic heart disease, or history of stroke.",
+          "status": "confirmed"
+        }
+      ],
+      "params": {
+        "min_index": 5,
+        "max_index": 14,
+        "symptoms": [
+          "excessive daytime sleepiness",
+          "impaired cognition",
+          "mood disorders",
+          "insomnia"
+        ],
+        "conditions": [
+          "hypertension",
+          "ischemic heart disease",
+          "history of stroke"
+        ]
+      },
+      "notes": "The CMS summary page lists symptoms and conditions as separate bullets; the NCD text says OR, so the NCD wins. Range edge: values strictly between 14 and 15 are not covered by B.5 as written; the rules engine must decide and document this."
+    },
+    {
+      "id": "CPAP-06",
+      "title": "Two-hour minimum event count",
+      "requirement": "If under 2 hours of sleep was recorded, the total event count meets the count required in a 2-hour period.",
+      "satisfying_evidence": "Recording time and total events in the report.",
+      "sources": [
+        {
+          "doc": "NCD 240.4",
+          "section": "B.6",
+          "sentence": "The AHI or RDI is calculated on the average number of events of per hour. If the AHI or RDI is calculated based on less than 2 hours of continuous recorded sleep, the total number of recorded events to calculate the AHI or RDI during sleep testing must be at a minimum the number of events that would have been required in a 2-hour period.",
+          "status": "confirmed"
+        }
+      ],
+      "params": {
+        "min_recorded_hours": 2
+      }
+    },
+    {
+      "id": "CPAP-07",
+      "title": "Hypopnea scoring rule",
+      "requirement": "Hypopneas scored as events of at least 10 seconds with at least 30% reduction in thoracoabdominal movement or airflow and at least 4% oxygen desaturation.",
+      "satisfying_evidence": "Scoring rule stated in the report.",
+      "sources": [
+        {
+          "doc": "NCD 240.4",
+          "section": "B.7",
+          "sentence": "Apnea is defined as a cessation of airflow for at least 10 seconds. Hypopnea is defined as an abnormal respiratory event lasting at least 10 seconds with at least a 30% reduction in thoracoabdominal movement or airflow as compared to baseline, and with at least a 4% oxygen desaturation.",
+          "status": "confirmed"
+        }
+      ],
+      "params": {
+        "min_event_seconds": 10,
+        "min_reduction_pct": 30,
+        "min_desaturation_pct": 4
+      },
+      "notes": "NCD says 'thoracoabdominal movement or airflow'; the handoff row said airflow only."
+    }
+  ],
+  "case_logic": {
+    "op": "and",
+    "args": [
+      "CPAP-00",
+      "CPAP-01",
+      "CPAP-02",
+      "CPAP-03",
+      "CPAP-06",
+      "CPAP-07",
+      {
+        "op": "or",
+        "args": [
+          "CPAP-04",
+          "CPAP-05"
+        ]
+      }
+    ]
+  },
+  "exclusions": [
+    {
+      "policy_ref": {
+        "doc": "NCD 240.4",
+        "section": "B.2"
+      },
+      "reason": "Patient education on device use happens at delivery, after the prior-auth request."
+    },
+    {
+      "policy_ref": {
+        "doc": "NCD 240.4",
+        "section": "B.1"
+      },
+      "reason": "Continued coverage after the 12-week trial: later scenario, depends on LCD adherence rules (only the adult-with-OSA sentence of B.1 is used, in CPAP-00)."
+    },
+    {
+      "policy_ref": {
+        "doc": "NCD 240.4",
+        "section": "B.8"
+      },
+      "reason": "Coverage with Evidence Development for research studies: not relevant to v1."
+    }
+  ]
+}

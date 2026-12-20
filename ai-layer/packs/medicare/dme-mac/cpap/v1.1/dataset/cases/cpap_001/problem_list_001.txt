@@ -1,0 +1,7 @@
+PROBLEM LIST
+Patient: Danelle Schmidt
+- Anemia (onset 2012)
+- Chronic sinusitis (onset 2020)
+- Hyperlipidemia (onset 2010)
+- Osteoarthritis of hip (onset 2016)
+- Obstructive sleep apnea (G47.33), added 2026-05-08

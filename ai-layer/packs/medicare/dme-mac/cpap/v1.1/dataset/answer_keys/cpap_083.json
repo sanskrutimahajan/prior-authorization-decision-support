@@ -1,0 +1,123 @@
+{
+  "case_id": "cpap_083",
+  "checklist_version": "cpap-v1.1",
+  "generator_version": "gen-1.1",
+  "seed": 20261119083,
+  "profile": "p01_absent",
+  "expected_result": "documentation_incomplete",
+  "criteria": [
+    {
+      "criterion_id": "CPAP-00",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_083",
+          "start": 619,
+          "end": 672
+        },
+        {
+          "doc_id": "sleep_report_083",
+          "start": 82,
+          "end": 97
+        },
+        {
+          "doc_id": "problem_list_083",
+          "start": 33,
+          "end": 85
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-01",
+      "expected": "missing",
+      "planting": "absent",
+      "spans": [],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-02",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "order_083",
+          "start": 61,
+          "end": 117
+        },
+        {
+          "doc_id": "sleep_report_083",
+          "start": 261,
+          "end": 357
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-03",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_083",
+          "start": 162,
+          "end": 218
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-04",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_083",
+          "start": 425,
+          "end": 446
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-05",
+      "expected": "missing",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_083",
+          "start": 425,
+          "end": 446
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-06",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_083",
+          "start": 367,
+          "end": 394
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-07",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_083",
+          "start": 476,
+          "end": 617
+        }
+      ],
+      "hard_cases": []
+    }
+  ]
+}

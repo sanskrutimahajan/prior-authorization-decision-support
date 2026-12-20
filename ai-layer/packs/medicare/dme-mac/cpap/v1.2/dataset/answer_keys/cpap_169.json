@@ -1,0 +1,624 @@
+{
+  "case_id": "cpap_169",
+  "checklist_version": "cpap-v1.2",
+  "generator_version": "gen-2.0",
+  "seed": 20261119169,
+  "profile": "complete_condition",
+  "expected_result": "documentation_complete",
+  "criteria": [
+    {
+      "criterion_id": "CPAP-00",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_169",
+          "start": 128,
+          "end": 142,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_169",
+          "start": 1254,
+          "end": 1283,
+          "page": 1
+        },
+        {
+          "doc_id": "problem_list_169",
+          "start": 299,
+          "end": 331,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-01",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_169",
+          "start": 193,
+          "end": 206,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_169",
+          "start": 194,
+          "end": 208,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_169",
+          "start": 286,
+          "end": 350,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-02",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "order_169",
+          "start": 223,
+          "end": 238,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_169",
+          "start": 406,
+          "end": 453,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-03",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_169",
+          "start": 255,
+          "end": 352,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-04",
+      "expected": "missing",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_169",
+          "start": 534,
+          "end": 569,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-05",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_169",
+          "start": 534,
+          "end": 569,
+          "page": 1
+        },
+        {
+          "doc_id": "problem_list_169",
+          "start": 251,
+          "end": 282,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-06",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_169",
+          "start": 504,
+          "end": 509,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-07",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_169",
+          "start": 628,
+          "end": 749,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "sleep_report_169",
+      "doc_type": "sleep_report",
+      "rendering": "scanned",
+      "pages": [
+        "FAX FROM: Summit Sleep Laboratory   TEL (555) 0117   05/01/2026 18:19   P.1/1\nSummit Sleep Laboratory\nName: HAND, Russell | DOB April 21, 1990 | MRN 7035896\nSleep Diagnostic Report\nStudy date: April 5, 2026\nReferring physician: Dr. Priya Raman\nProcedure: Unattended home sleep apnea test, Type IV device recording 3 channels (airflow, SpO2, heart\nrate)\nSetting: patient home\nInterpreted and supervised by: Ruth Abernathy, MD, Diplomate in Sleep Medicine\n\nRESULTS\nParameter   Value\nTotal recording time   5.0 h\nApneas + hypopneas   45\napnea-hypopnea index (AHI)   9.0 /h\nSpO2 nadir   89%\nOxygen desaturation index (ODI)   7.9 /h\nHypopnea rule: at least 30% drop in airflow or effort for at least 10 seconds, with an oxygen desaturation of\n4% or more.\n\nRecording montage\n- nasal pressure\n- oronasal thermistor\n- thoracic effort belt\n- abdominal effort belt\n- pulse oximetry (SpO2)\n- heart rate\n- body position\n- snore microphone\n\nPositional analysis\nPosition   Time (min)   Events/h\nSupine   185   11.2\nNon-supine   100   5.8\n\nTechnician notes\nPatient slept mostly supine. Loud snoring noted throughout. No arrhythmias seen.\nHeart rate ranged from 59 to 91 beats per minute; no sustained arrhythmia. Periodic limb movement index\n4.9 per hour.\n\nImpression: Mild obstructive sleep apnea.\nElectronically signed: Dr. Ruth Abernathy, MD\n1/1"
+      ]
+    },
+    {
+      "doc_id": "office_note_169",
+      "doc_type": "office_note",
+      "rendering": "scanned",
+      "pages": [
+        "FAX FROM: Northgate Primary Care   TEL (555) 0187   04/18/2026 14:43   P.1/1\nNorthgate Primary Care\nPatient: Russell Hand   DOB: April 21, 1990   MRN: 7035896\nOFFICE VISIT NOTE\nDate of service: March 17, 2026\nProvider: Dr. Priya Raman, MD\nVisit type: in-person office visit\n\nSUBJECTIVE\nFace-to-face visit to evaluate possible obstructive sleep apnea. Bed partner reports\nloud snoring and witnessed pauses in breathing. \nMedications: omeprazole 20 mg daily; atorvastatin 20 mg daily; cetirizine 10 mg\ndaily; fluticasone nasal spray daily.\nPast medical history: Asthma, Loss of teeth.\nFamily history: noncontributory.\nSocial history: occasional alcohol, no tobacco; works as a nurse.\n\nReview of systems\nConstitutional: no fever, chills or unintended weight change.\nEyes: no vision changes.\nENT: nasal congestion at night; no sore throat.\nCardiovascular: no chest pain, palpitations or leg swelling.\nRespiratory: no cough or wheezing; snoring as above.\nGastrointestinal: occasional heartburn; no abdominal pain.\nGenitourinary: nocturia once or twice nightly.\nMusculoskeletal: mild low back stiffness.\nSkin: no rashes.\nNeurological: morning headaches some days; no weakness.\nEndocrine: no heat or cold intolerance.\n\nMedication reconciliation\nMedication   Dose   Status\nAtorvastatin   20 mg daily   continue\nOmeprazole   20 mg daily   continue\nFluticasone   nasal spray daily   continue\nCounseled on weight management, positional therapy and avoiding alcohol and sedatives\nnear bedtime. Drowsy-driving precautions reviewed. Questions answered.\n\nOBJECTIVE\nBP 116/77, HR 69, SpO2 99% on room air. BMI 27.4, neck circumference 16 in,\nMallampati III.\nLungs clear bilaterally. Heart regular rate and rhythm. No peripheral edema.\n\nASSESSMENT AND PLAN\nSuspected obstructive sleep apnea. Sleep study ordered.\nElectronically signed by Dr. Priya Raman, MD\n-- Page 1 --"
+      ]
+    },
+    {
+      "doc_id": "problem_list_169",
+      "doc_type": "problem_list",
+      "rendering": "scanned",
+      "pages": [
+        "FAX FROM: Northgate Primary Care   TEL (555) 0132   05/02/2026 09:56   P.1/1\nNorthgate Primary Care\nHand, Russell  (DOB 04/21/1990)  Acct# 7035896\nProblem List (EHR export)\nProblem   Onset   Status\nAsthma   2015   Active\nLoss of teeth   2021   Active\nIschemic heart disease (I25.10)   2024   Active\nObstructive sleep apnea (G47.33)   04/05/2026   Active\nPage 1 of 1"
+      ]
+    },
+    {
+      "doc_id": "order_169",
+      "doc_type": "order",
+      "rendering": "scanned",
+      "pages": [
+        "FAX FROM: Northgate Primary Care   TEL (555) 0151   05/13/2026 16:18   P.1/1\nNorthgate Primary Care\nName: HAND, Russell | DOB 21-Apr-1990 | MRN 7035896\nDiagnostic Sleep Study Requisition\nOrder date: 19-Mar-2026\nOrdered by: Dr. Priya Raman, MD (treating physician)\nIndication: suspected obstructive sleep apnea (G47.30)\nTest requested: home sleep apnea test or in-lab polysomnography per sleep medicine\nPriority: routine; schedule within 30 days\nSignature: /s/ Dr. Priya Raman, MD\n1/1"
+      ]
+    }
+  ],
+  "field_mentions": [
+    {
+      "field_id": "birth_date",
+      "doc_id": "sleep_report_169",
+      "value": "1990-04-21",
+      "assertion": null,
+      "raw": "April 21, 1990",
+      "locations": [
+        {
+          "page": 1,
+          "start": 128,
+          "end": 142,
+          "quote": "April 21, 1990"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "doc_id": "sleep_report_169",
+      "value": "2026-04-05",
+      "assertion": null,
+      "raw": "April 5, 2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 193,
+          "end": 206,
+          "quote": "April 5, 2026"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "doc_id": "sleep_report_169",
+      "value": "hst_type_iv",
+      "assertion": null,
+      "raw": "Unattended home sleep apnea test, Type IV device recording 3 channels (airflow, SpO2, heart\nrate)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 255,
+          "end": 352,
+          "quote": "Unattended home sleep apnea test, Type IV device recording 3 channels (airflow, SpO2, heart\nrate)"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_channels",
+      "doc_id": "sleep_report_169",
+      "value": 3,
+      "assertion": null,
+      "raw": "3 channels",
+      "locations": [
+        {
+          "page": 1,
+          "start": 314,
+          "end": 324,
+          "quote": "3 channels"
+        }
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "doc_id": "sleep_report_169",
+      "value": "Ruth Abernathy",
+      "assertion": null,
+      "raw": "Ruth Abernathy",
+      "locations": [
+        {
+          "page": 1,
+          "start": 406,
+          "end": 420,
+          "quote": "Ruth Abernathy"
+        },
+        {
+          "page": 1,
+          "start": 1307,
+          "end": 1325,
+          "quote": "Dr. Ruth Abernathy"
+        }
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "doc_id": "sleep_report_169",
+      "value": 5.0,
+      "assertion": null,
+      "raw": "5.0 h",
+      "locations": [
+        {
+          "page": 1,
+          "start": 504,
+          "end": 509,
+          "quote": "5.0 h"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "doc_id": "sleep_report_169",
+      "value": 45,
+      "assertion": null,
+      "raw": "45",
+      "locations": [
+        {
+          "page": 1,
+          "start": 531,
+          "end": 533,
+          "quote": "45"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "doc_id": "sleep_report_169",
+      "value": 9.0,
+      "assertion": null,
+      "raw": "9.0 /h",
+      "locations": [
+        {
+          "page": 1,
+          "start": 563,
+          "end": 569,
+          "quote": "9.0 /h"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "doc_id": "sleep_report_169",
+      "value": "AHI",
+      "assertion": null,
+      "raw": "apnea-hypopnea index (AHI)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 534,
+          "end": 560,
+          "quote": "apnea-hypopnea index (AHI)"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "doc_id": "sleep_report_169",
+      "value": 30.0,
+      "assertion": null,
+      "raw": "at least 30% drop",
+      "locations": [
+        {
+          "page": 1,
+          "start": 643,
+          "end": 660,
+          "quote": "at least 30% drop"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "doc_id": "sleep_report_169",
+      "value": 10.0,
+      "assertion": null,
+      "raw": "at least 10 seconds",
+      "locations": [
+        {
+          "page": 1,
+          "start": 686,
+          "end": 705,
+          "quote": "at least 10 seconds"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "doc_id": "sleep_report_169",
+      "value": 4.0,
+      "assertion": null,
+      "raw": "desaturation of\n4% or more",
+      "locations": [
+        {
+          "page": 1,
+          "start": 722,
+          "end": 748,
+          "quote": "desaturation of\n4% or more"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "sleep_report_169",
+      "value": "present",
+      "assertion": null,
+      "raw": "obstructive sleep apnea",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1259,
+          "end": 1282,
+          "quote": "obstructive sleep apnea"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "office_note_169",
+      "value": "1990-04-21",
+      "assertion": null,
+      "raw": "April 21, 1990",
+      "locations": [
+        {
+          "page": 1,
+          "start": 129,
+          "end": 143,
+          "quote": "April 21, 1990"
+        }
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "doc_id": "office_note_169",
+      "value": "2026-03-17",
+      "assertion": null,
+      "raw": "March 17, 2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 194,
+          "end": 208,
+          "quote": "March 17, 2026"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "problem_list_169",
+      "value": "1990-04-21",
+      "assertion": null,
+      "raw": "04/21/1990",
+      "locations": [
+        {
+          "page": 1,
+          "start": 120,
+          "end": 130,
+          "quote": "04/21/1990"
+        }
+      ]
+    },
+    {
+      "field_id": "comorbid_conditions",
+      "doc_id": "problem_list_169",
+      "value": "ischemic heart disease",
+      "assertion": "present",
+      "raw": "Ischemic heart disease (I25.10)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 251,
+          "end": 282,
+          "quote": "Ischemic heart disease (I25.10)"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "problem_list_169",
+      "value": "present",
+      "assertion": null,
+      "raw": "Obstructive sleep apnea (G47.33)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 299,
+          "end": 331,
+          "quote": "Obstructive sleep apnea (G47.33)"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "order_169",
+      "value": "1990-04-21",
+      "assertion": null,
+      "raw": "21-Apr-1990",
+      "locations": [
+        {
+          "page": 1,
+          "start": 126,
+          "end": 137,
+          "quote": "21-Apr-1990"
+        }
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "doc_id": "order_169",
+      "value": "Priya Raman",
+      "assertion": null,
+      "raw": "Dr. Priya Raman",
+      "locations": [
+        {
+          "page": 1,
+          "start": 223,
+          "end": 238,
+          "quote": "Dr. Priya Raman"
+        },
+        {
+          "page": 1,
+          "start": 460,
+          "end": 475,
+          "quote": "Dr. Priya Raman"
+        }
+      ]
+    }
+  ],
+  "field_answers": [
+    {
+      "field_id": "birth_date",
+      "status": "found",
+      "values": [
+        "1990-04-21"
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "status": "found",
+      "values": [
+        "present"
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "status": "found",
+      "values": [
+        "2026-03-17"
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "status": "found",
+      "values": [
+        "2026-04-05"
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "status": "found",
+      "values": [
+        "Priya Raman"
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "status": "found",
+      "values": [
+        "Ruth Abernathy"
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "status": "found",
+      "values": [
+        "hst_type_iv"
+      ]
+    },
+    {
+      "field_id": "sleep_test_channels",
+      "status": "found",
+      "values": [
+        3
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "status": "found",
+      "values": [
+        9.0
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "status": "found",
+      "values": [
+        "AHI"
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "status": "found",
+      "values": [
+        5.0
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "status": "found",
+      "values": [
+        45
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "status": "found",
+      "values": [
+        30.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "status": "found",
+      "values": [
+        10.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "status": "found",
+      "values": [
+        4.0
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "status": "not_found"
+    },
+    {
+      "field_id": "comorbid_conditions",
+      "status": "found",
+      "values": [
+        "ischemic heart disease|present"
+      ]
+    }
+  ]
+}

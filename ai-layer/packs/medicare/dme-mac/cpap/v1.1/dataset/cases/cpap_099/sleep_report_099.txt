@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Lakeshore Sleep Disorders Center
+Patient: Errol D'Amore
+DOB: 1984-09-24
+Study date: 2026-10-05
+Referring physician: Dr. Grace Lindqvist
+Study type: Unattended home sleep apnea test, Type III device (4 channels: nasal airflow, respiratory effort, heart rate, SpO2)
+Setting: patient home
+Interpreting and supervising physician: Dr. Victor Nakamura, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 6.5 hours
+Total apneas + hypopneas: 297
+AHI: 45.7 events/hour
+Oxygen saturation nadir: 86%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow lasting ≥10 seconds with ≥3% oxygen desaturation or an arousal (AASM recommended rule).
+
+Impression: Obstructive sleep apnea, severe (G47.33).
+Electronically signed: Dr. Victor Nakamura, MD

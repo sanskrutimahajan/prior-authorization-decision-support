@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility:  Summit Sleep Laboratory
+Patient:  Sabrina O'Connell
+DOB: 06/28/1984
+Study date: 10/04/2026
+Referring physician:  Dr. Grace Lindqvist
+HSAT type IV - 3 channels (airflow, SpO2, HR)
+Setting : patient home
+Interpreting and supervising physician: Dr. Victor Nakamura, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 6.5 hours
+Total apneas + hypopneas: 20
+AHI= 3.0 ev/hr
+Oxygen saturation nadir:  84%
+hypopneas scored w/ >=30% airflow drop >=10s + >=4% desat
+
+Impression: No obstructive sleep apnea (AHI below 5).
+Electronically signed: Dr. Victor Nakamura, MD

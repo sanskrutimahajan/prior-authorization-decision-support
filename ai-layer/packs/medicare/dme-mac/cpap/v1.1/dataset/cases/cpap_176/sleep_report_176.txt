@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Lakeshore Sleep Disorders Center
+Patient: Marica Zboncak
+DOB: 1964-08-03
+Study date: 2026-05-09
+Referring physician: Dr. Marcus Oyelaran
+Study type: Unattended home sleep apnea test, Type III device (4 channels: nasal airflow, respiratory effort, heart rate, SpO2)
+Setting: patient home
+Interpreting and supervising physician: Dr. Helen Okafor, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 5.2 hours
+Total apneas + hypopneas: 136
+AHI: 26.1 events/hour
+Oxygen saturation nadir: 79%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: Obstructive sleep apnea, moderate (G47.33).
+Electronically signed: Dr. Helen Okafor, MD

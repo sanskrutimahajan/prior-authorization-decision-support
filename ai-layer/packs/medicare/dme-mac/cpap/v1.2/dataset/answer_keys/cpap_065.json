@@ -1,0 +1,594 @@
+{
+  "case_id": "cpap_065",
+  "checklist_version": "cpap-v1.2",
+  "generator_version": "gen-2.0",
+  "seed": 20261119065,
+  "profile": "complete_ahi15",
+  "expected_result": "documentation_complete",
+  "criteria": [
+    {
+      "criterion_id": "CPAP-00",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_065",
+          "start": 139,
+          "end": 149,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_065",
+          "start": 1265,
+          "end": 1306,
+          "page": 1
+        },
+        {
+          "doc_id": "problem_list_065",
+          "start": 303,
+          "end": 335,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-01",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_065",
+          "start": 201,
+          "end": 211,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_065",
+          "start": 104,
+          "end": 114,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_065",
+          "start": 192,
+          "end": 256,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-02",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "order_065",
+          "start": 235,
+          "end": 250,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_065",
+          "start": 429,
+          "end": 451,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-03",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_065",
+          "start": 260,
+          "end": 375,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-04",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_065",
+          "start": 1018,
+          "end": 1068,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-05",
+      "expected": "missing",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_065",
+          "start": 1018,
+          "end": 1068,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-06",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_065",
+          "start": 917,
+          "end": 953,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-07",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_065",
+          "start": 1107,
+          "end": 1251,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "sleep_report_065",
+      "doc_type": "sleep_report",
+      "rendering": "scanned",
+      "pages": [
+        "FAX FROM: Lakeshore Sleep Disorders Center   TEL (555) 0128   10/14/2026 13:11   P.1/1\nLakeshore Sleep Disorders Center\nKiehn, Hosea  (DOB 11/11/1965)  Acct# 3938999\nSleep Study Results\nDate of study: 09/25/2026\nReferring physician: Dr. Rahul Mehra\nProcedure: Unattended home sleep apnea test, Type III device (4 channels: nasal airflow, respiratory\neffort, heart rate, SpO2)\nSetting: patient home\nInterpreted and supervised by: Dr. Ruth Abernathy, MD\n\nRecording montage\n- nasal pressure\n- oronasal thermistor\n- thoracic effort belt\n- abdominal effort belt\n- pulse oximetry (SpO2)\n- heart rate\n\nPositional analysis\nPosition   Time (min)   Events/h\nSupine   83   78.7\nNon-supine   146   28.5\n\nTechnician notes\nPatient slept mostly supine. Loud snoring noted throughout. No arrhythmias seen.\nHeart rate ranged from 60 to 99 beats per minute; no sustained arrhythmia. Periodic limb movement index\n4.6 per hour.\n\nRESULTS\nTotal recording time was 342 minutes, during which 298 apneas and hypopneas were recorded, giving an\napnea-hypopnea index (AHI) of 52.2 events per hour. The oxygen saturation nadir was 80%.\nScoring: hypopneas were scored for a >=30% reduction in airflow or thoracoabdominal movement lasting\n>=10 seconds with >=4% oxygen desaturation.\n\nImpression: Obstructive sleep apnea, severe (G47.33).\nElectronically signed: Dr. Ruth Abernathy, MD\nPage 1 of 1"
+      ]
+    },
+    {
+      "doc_id": "office_note_065",
+      "doc_type": "office_note",
+      "rendering": "text_layer",
+      "pages": [
+        "Northgate Primary Care\nKiehn, Hosea  (DOB 1965-11-11)  Acct# 3938999\nOFFICE VISIT NOTE\nDate of service: 2026-09-12\nProvider: Dr. Rahul Mehra, MD\nVisit type: in-person office visit\n\nSUBJECTIVE\nFace-to-face visit to evaluate possible obstructive sleep apnea. Bed partner reports loud\nsnoring and witnessed pauses in breathing. \nMedications: omeprazole 20 mg daily; metformin 500 mg twice daily; sertraline 50 mg\ndaily; vitamin D3 2000 IU daily; levothyroxine 75 mcg daily.\nPast medical history: Anemia, Chronic kidney disease stage 1, Chronic kidney disease\nstage 2, Disorder of kidney due to diabetes mellitus.\nFamily history: noncontributory.\nSocial history: never smoker; works as a nurse.\nReview of systems: negative for chest pain, palpitations, fever, weight loss, dysphagia and\nleg swelling, except as noted in the history of present illness.\n\nOBJECTIVE\nBP 117/77, HR 84, SpO2 99% on room air. BMI 35.1, neck circumference 19 in,\nMallampati III.\nLungs clear bilaterally. Heart regular rate and rhythm. No peripheral edema.\n\nASSESSMENT AND PLAN\nSuspected obstructive sleep apnea. Sleep study ordered.\nElectronically signed by Dr. Rahul Mehra, MD\n1/1"
+      ]
+    },
+    {
+      "doc_id": "problem_list_065",
+      "doc_type": "problem_list",
+      "rendering": "text_layer",
+      "pages": [
+        "Northgate Primary Care\nName: KIEHN, Hosea | DOB 11/11/1965 | MRN 3938999\nProblem List (EHR export)\n- Anemia (onset 2011)\n- Chronic kidney disease stage 1 (onset 2012)\n- Chronic kidney disease stage 2 (onset 2015)\n- Disorder of kidney due to diabetes mellitus (onset 2015)\n- Loss of teeth (onset 2022)\n- Obstructive sleep apnea (G47.33), added 09/25/2026\n-- Page 1 --"
+      ]
+    },
+    {
+      "doc_id": "order_065",
+      "doc_type": "order",
+      "rendering": "scanned",
+      "pages": [
+        "FAX FROM: Northgate Primary Care   TEL (555) 0137   10/07/2026 18:47   P.1/1\nNorthgate Primary Care\nName: KIEHN, Hosea | DOB November 11, 1965 | MRN 3938999\nDiagnostic Sleep Study Requisition\nOrder date: September 13, 2026\nOrdered by: Dr. Rahul Mehra, MD (treating physician)\nIndication: suspected obstructive sleep apnea (G47.30)\nTest requested: home sleep apnea test or in-lab polysomnography per sleep medicine\nPriority: routine\n-- Page 1 --"
+      ]
+    }
+  ],
+  "field_mentions": [
+    {
+      "field_id": "birth_date",
+      "doc_id": "sleep_report_065",
+      "value": "1965-11-11",
+      "assertion": null,
+      "raw": "11/11/1965",
+      "locations": [
+        {
+          "page": 1,
+          "start": 139,
+          "end": 149,
+          "quote": "11/11/1965"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "doc_id": "sleep_report_065",
+      "value": "2026-09-25",
+      "assertion": null,
+      "raw": "09/25/2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 201,
+          "end": 211,
+          "quote": "09/25/2026"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "doc_id": "sleep_report_065",
+      "value": "hst_type_iii",
+      "assertion": null,
+      "raw": "Unattended home sleep apnea test, Type III device (4 channels: nasal airflow, respiratory\neffort, heart rate, SpO2)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 260,
+          "end": 375,
+          "quote": "Unattended home sleep apnea test, Type III device (4 channels: nasal airflow, respiratory\neffort, heart rate, SpO2)"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_channels",
+      "doc_id": "sleep_report_065",
+      "value": 4,
+      "assertion": null,
+      "raw": "4 channels",
+      "locations": [
+        {
+          "page": 1,
+          "start": 311,
+          "end": 321,
+          "quote": "4 channels"
+        }
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "doc_id": "sleep_report_065",
+      "value": "Ruth Abernathy",
+      "assertion": null,
+      "raw": "Dr. Ruth Abernathy",
+      "locations": [
+        {
+          "page": 1,
+          "start": 429,
+          "end": 447,
+          "quote": "Dr. Ruth Abernathy"
+        },
+        {
+          "page": 1,
+          "start": 1330,
+          "end": 1348,
+          "quote": "Dr. Ruth Abernathy"
+        }
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "doc_id": "sleep_report_065",
+      "value": 5.7,
+      "assertion": null,
+      "raw": "Total recording time was 342 minutes",
+      "locations": [
+        {
+          "page": 1,
+          "start": 917,
+          "end": 953,
+          "quote": "Total recording time was 342 minutes"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "doc_id": "sleep_report_065",
+      "value": 298,
+      "assertion": null,
+      "raw": "298 apneas and hypopneas",
+      "locations": [
+        {
+          "page": 1,
+          "start": 968,
+          "end": 992,
+          "quote": "298 apneas and hypopneas"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "doc_id": "sleep_report_065",
+      "value": 52.2,
+      "assertion": null,
+      "raw": "52.2 events per hour",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1048,
+          "end": 1068,
+          "quote": "52.2 events per hour"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "doc_id": "sleep_report_065",
+      "value": "AHI",
+      "assertion": null,
+      "raw": "apnea-hypopnea index (AHI)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1018,
+          "end": 1044,
+          "quote": "apnea-hypopnea index (AHI)"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "doc_id": "sleep_report_065",
+      "value": 30.0,
+      "assertion": null,
+      "raw": ">=30% reduction",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1144,
+          "end": 1159,
+          "quote": ">=30% reduction"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "doc_id": "sleep_report_065",
+      "value": 10.0,
+      "assertion": null,
+      "raw": ">=10 seconds",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1208,
+          "end": 1220,
+          "quote": ">=10 seconds"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "doc_id": "sleep_report_065",
+      "value": 4.0,
+      "assertion": null,
+      "raw": ">=4% oxygen desaturation",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1226,
+          "end": 1250,
+          "quote": ">=4% oxygen desaturation"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "sleep_report_065",
+      "value": "present",
+      "assertion": null,
+      "raw": "Obstructive sleep apnea",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1265,
+          "end": 1288,
+          "quote": "Obstructive sleep apnea"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "office_note_065",
+      "value": "1965-11-11",
+      "assertion": null,
+      "raw": "1965-11-11",
+      "locations": [
+        {
+          "page": 1,
+          "start": 42,
+          "end": 52,
+          "quote": "1965-11-11"
+        }
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "doc_id": "office_note_065",
+      "value": "2026-09-12",
+      "assertion": null,
+      "raw": "2026-09-12",
+      "locations": [
+        {
+          "page": 1,
+          "start": 104,
+          "end": 114,
+          "quote": "2026-09-12"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "problem_list_065",
+      "value": "1965-11-11",
+      "assertion": null,
+      "raw": "11/11/1965",
+      "locations": [
+        {
+          "page": 1,
+          "start": 48,
+          "end": 58,
+          "quote": "11/11/1965"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "problem_list_065",
+      "value": "present",
+      "assertion": null,
+      "raw": "Obstructive sleep apnea (G47.33)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 303,
+          "end": 335,
+          "quote": "Obstructive sleep apnea (G47.33)"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "order_065",
+      "value": "1965-11-11",
+      "assertion": null,
+      "raw": "November 11, 1965",
+      "locations": [
+        {
+          "page": 1,
+          "start": 125,
+          "end": 142,
+          "quote": "November 11, 1965"
+        }
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "doc_id": "order_065",
+      "value": "Rahul Mehra",
+      "assertion": null,
+      "raw": "Dr. Rahul Mehra",
+      "locations": [
+        {
+          "page": 1,
+          "start": 235,
+          "end": 250,
+          "quote": "Dr. Rahul Mehra"
+        }
+      ]
+    }
+  ],
+  "field_answers": [
+    {
+      "field_id": "birth_date",
+      "status": "found",
+      "values": [
+        "1965-11-11"
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "status": "found",
+      "values": [
+        "present"
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "status": "found",
+      "values": [
+        "2026-09-12"
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "status": "found",
+      "values": [
+        "2026-09-25"
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "status": "found",
+      "values": [
+        "Rahul Mehra"
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "status": "found",
+      "values": [
+        "Ruth Abernathy"
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "status": "found",
+      "values": [
+        "hst_type_iii"
+      ]
+    },
+    {
+      "field_id": "sleep_test_channels",
+      "status": "found",
+      "values": [
+        4
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "status": "found",
+      "values": [
+        52.2
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "status": "found",
+      "values": [
+        "AHI"
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "status": "found",
+      "values": [
+        5.7
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "status": "found",
+      "values": [
+        298
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "status": "found",
+      "values": [
+        30.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "status": "found",
+      "values": [
+        10.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "status": "found",
+      "values": [
+        4.0
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "status": "not_found"
+    },
+    {
+      "field_id": "comorbid_conditions",
+      "status": "not_found"
+    }
+  ]
+}

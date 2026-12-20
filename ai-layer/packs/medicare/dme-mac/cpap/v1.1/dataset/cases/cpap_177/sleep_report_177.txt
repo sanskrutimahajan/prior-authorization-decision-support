@@ -1,0 +1,18 @@
+SLEEP STUDY REPORT
+Facility:Summit Sleep Laboratory
+Patient:Andrew Bergnaum
+DOB: 10/16/1994
+Study date: 01/26/2026
+Referring physician:Dr. Dana Whitfield
+HSAT type III (4 ch: airflow/effort/HR/SpO2)
+Setting : patient home
+Interpreting and supervising physician: Dr. Ruth Abernathy, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 7.4 hours
+Total apneas + hypopneas: 38
+AHI= 5.1 ev/hr
+Oxygen saturation nadir : 85%
+
+Impression: Obstructive sleep apnea, mild (G47.33).
+Electronically signed: Dr. Ruth Abernathy, MD

@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Lakeshore Sleep Disorders Center
+Patient: Rubén Vaca
+DOB: 1993-09-30
+Study date: 2026-09-05
+Referring physician: Dr. Owen Castellano
+Study type: Unattended home sleep apnea test, Type II device (7 channels)
+Setting: patient home
+Interpreting and supervising physician: Dr. Ruth Abernathy, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 7.2 hours
+Total apneas + hypopneas: 91
+AHI: 12.6 events/hour
+Oxygen saturation nadir: 78%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: Obstructive sleep apnea, mild (G47.33).
+Electronically signed: Dr. Ruth Abernathy, MD

@@ -1,0 +1,4 @@
+PROBLEM LIST
+Patient: Ramon Daugherty
+- Anemia (onset 2025)
+- Obstructive sleep apnea (G47.33), added 2026-05-17

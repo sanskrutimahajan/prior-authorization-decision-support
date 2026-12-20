@@ -1,0 +1,5 @@
+PROBLEM LIST
+Patient: Jamie Larkin
+- Anemia (onset 2022)
+- Chronic sinusitis (onset 2015)
+- Obstructive sleep apnea (G47.33), added 2026-09-08

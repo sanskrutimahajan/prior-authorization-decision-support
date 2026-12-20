@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility:  Lakeshore Sleep Disorders Center
+Patient:  Lazaro O'Reilly
+DOB: 05/16/1982
+Study date: 07/17/2026
+Referring physician:  Dr. Priya Raman
+HSAT type IV - 3 channels (airflow, SpO2, HR)
+Setting:patient home
+Interpreting and supervising physician: Dr. Samuel Brightwater, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 5.9 hours
+Total apneas + hypopneas: 76
+AHI= 12.9 ev/hr
+Oxygen saturation nadir:86%
+hypopneas scored w/ >=30% airflow drop >=10s + >=4% desat
+
+Impression: Results forwarded to the ordering physician for interpretation.
+Electronically signed: Dr. Samuel Brightwater, MD

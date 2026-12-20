@@ -1,0 +1,124 @@
+{
+  "kind": "smoke check, not a scored evaluation",
+  "run_id": "smoke-5c",
+  "split": "dev",
+  "cases": [
+    "cpap_001",
+    "cpap_002",
+    "cpap_006",
+    "cpap_012",
+    "cpap_013"
+  ],
+  "model": "qwen2.5:7b-instruct",
+  "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "prompt_version": "extract-v1",
+  "document_field_pairs": 149,
+  "outcomes": {
+    "correct_value": 97,
+    "miss": 18,
+    "correct_not_found": 33,
+    "wrong_value": 1
+  },
+  "by_rendering": {
+    "scanned": {
+      "correct_value": 41,
+      "miss": 7,
+      "correct_not_found": 14,
+      "wrong_value": 1
+    },
+    "text_layer": {
+      "correct_value": 56,
+      "correct_not_found": 19,
+      "miss": 11
+    }
+  },
+  "by_field": {
+    "birth_date": {
+      "correct_value": 23,
+      "miss": 1
+    },
+    "comorbid_conditions": {
+      "correct_not_found": 10
+    },
+    "evaluation_visit_date": {
+      "correct_value": 5
+    },
+    "hypopnea_airflow_reduction_pct": {
+      "correct_value": 4,
+      "miss": 1
+    },
+    "hypopnea_desaturation_pct": {
+      "miss": 2,
+      "correct_value": 3
+    },
+    "hypopnea_min_duration_seconds": {
+      "correct_value": 4,
+      "miss": 1
+    },
+    "osa_diagnosis": {
+      "correct_value": 11,
+      "correct_not_found": 6,
+      "miss": 2
+    },
+    "recording_hours": {
+      "correct_value": 5
+    },
+    "respiratory_event_count": {
+      "correct_value": 2,
+      "miss": 3
+    },
+    "respiratory_event_index": {
+      "correct_value": 9,
+      "correct_not_found": 5
+    },
+    "respiratory_event_index_type": {
+      "correct_value": 7,
+      "correct_not_found": 5,
+      "miss": 2
+    },
+    "sleep_symptoms": {
+      "correct_value": 2,
+      "correct_not_found": 7
+    },
+    "sleep_test_channels": {
+      "correct_value": 1,
+      "miss": 4
+    },
+    "sleep_test_date": {
+      "correct_value": 7,
+      "miss": 2
+    },
+    "sleep_test_type": {
+      "correct_value": 4,
+      "wrong_value": 1
+    },
+    "test_ordering_physician": {
+      "correct_value": 5
+    },
+    "test_supervising_physician": {
+      "correct_value": 5
+    }
+  },
+  "rejection_flags": {
+    "page_corrected": 2,
+    "no_quote": 4,
+    "unparseable": 1,
+    "found_without_value_or_quote": 6,
+    "item_not_in_quote": 1
+  },
+  "wrong_values": [
+    {
+      "case": "cpap_002",
+      "doc": "sleep_report_002",
+      "field": "sleep_test_type",
+      "gold": [
+        "('hst_type_iii', None)"
+      ],
+      "run": [
+        "('hst_type_ii', None)"
+      ]
+    }
+  ],
+  "seconds_per_uncached_model_call": 28.3,
+  "timing_note": "model responses replayed from the cache of run smoke-5 (same prompts); timing is from smoke-5"
+}

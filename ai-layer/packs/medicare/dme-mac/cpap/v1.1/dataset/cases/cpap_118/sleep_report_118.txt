@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Lakeshore Sleep Disorders Center
+Patient: Dillon Romaguera
+DOB: 1958-01-04
+Study date: 2026-09-02
+Referring physician: Dr. Dana Whitfield
+Study type: Overnight home pulse oximetry
+Setting: patient home
+Interpreting and supervising physician: Dr. Samuel Brightwater, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 6.6 hours
+Total apneas + hypopneas: 296
+AHI: 44.8 events/hour
+Oxygen saturation nadir: 87%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: Obstructive sleep apnea, severe (G47.33).
+Electronically signed: Dr. Samuel Brightwater, MD

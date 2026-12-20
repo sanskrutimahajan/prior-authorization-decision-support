@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility:  Lakeshore Sleep Disorders Center
+PATIENT : LEIGHANN WINTHEISER
+DOB: 05/14/1993
+Study date: 06/26/2026
+Referring physician : Dr. Dana Whitfield
+HSAT type III (4 ch: airflow/effort/HR/SpO2)
+SETTING:  PATIENT HOME
+Interpreting and supervising physician: Dr. Victor Nakamura, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 1.7 hours
+Total apneas + hypopneas: 27
+AHI= 15.9 ev/hr
+Oxygen saturation nadir : 80%
+hypopneas scored w/ >=30% airflow drop >=10s + >=4% desat
+
+Impression: Obstructive sleep apnea, moderate (G47.33).
+Electronically signed: Dr. Victor Nakamura, MD

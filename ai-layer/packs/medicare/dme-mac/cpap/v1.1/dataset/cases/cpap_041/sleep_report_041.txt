@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+FACILITY:LAKESHORE SLEEP DISORDERS CENTER
+Patient:  Aaron Mann
+DOB: 03/11/1979
+Study date: 03/06/2026
+Referring physician:Dr. Dana Whitfield
+HSAT - type II device, 7 ch
+SETTING:PATIENT HOME
+Interpreting and supervising physician: Dr. Ruth Abernathy, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 5.2 hours
+Total apneas + hypopneas: 126
+AHI= 24.3 ev/hr
+Oxygen saturation nadir:78%
+hypopneas scored w/ >=30% airflow drop >=10s + >=3% desat or arousal
+
+Impression: Obstructive sleep apnea, moderate (G47.33).
+Electronically signed: Dr. Ruth Abernathy, MD

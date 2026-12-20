@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Summit Sleep Laboratory
+Patient: Tai Williamson
+DOB: 1981-02-13
+Study date: 2026-04-03
+Referring physician: Dr. Dana Whitfield
+Study type: Unattended home sleep apnea test, Type II device (7 channels)
+Setting: patient home
+Interpreting and supervising physician: Dr. Samuel Brightwater, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 6.6 hours
+Total apneas + hypopneas: 53
+AHI: 8.0 events/hour
+Oxygen saturation nadir: 86%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: Obstructive sleep apnea, mild (G47.33).
+Electronically signed: Dr. Samuel Brightwater, MD

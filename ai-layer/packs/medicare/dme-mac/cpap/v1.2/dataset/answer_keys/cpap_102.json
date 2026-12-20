@@ -1,0 +1,711 @@
+{
+  "case_id": "cpap_102",
+  "checklist_version": "cpap-v1.2",
+  "generator_version": "gen-2.0",
+  "seed": 20261119102,
+  "profile": "p01_undated",
+  "expected_result": "documentation_incomplete",
+  "criteria": [
+    {
+      "criterion_id": "CPAP-00",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_102",
+          "start": 55,
+          "end": 71,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_102",
+          "start": 611,
+          "end": 640,
+          "page": 1
+        },
+        {
+          "doc_id": "problem_list_102",
+          "start": 277,
+          "end": 309,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_102",
+          "start": 267,
+          "end": 290,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-01",
+      "expected": "unclear",
+      "planting": "ambiguous",
+      "spans": [
+        {
+          "doc_id": "sleep_report_102",
+          "start": 123,
+          "end": 136,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_102",
+          "start": 185,
+          "end": 195,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_102",
+          "start": 291,
+          "end": 355,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_102",
+          "start": 181,
+          "end": 192,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-02",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "order_102",
+          "start": 139,
+          "end": 158,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_102",
+          "start": 321,
+          "end": 343,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-03",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_102",
+          "start": 194,
+          "end": 238,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-04",
+      "expected": "missing",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_102",
+          "start": 413,
+          "end": 423,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_102",
+          "start": 194,
+          "end": 203,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-05",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_102",
+          "start": 413,
+          "end": 423,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_102",
+          "start": 424,
+          "end": 514,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_102",
+          "start": 194,
+          "end": 203,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-06",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_102",
+          "start": 354,
+          "end": 383,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-07",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_102",
+          "start": 453,
+          "end": 597,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "sleep_report_102",
+      "doc_type": "sleep_report",
+      "rendering": "text_layer",
+      "pages": [
+        "Lakeshore Sleep Disorders Center\nKeebler, Halina  (DOB January 21, 1953)  Acct# 1739260\nSleep Study Results\nDate of study: July 27, 2026\nReferring physician: Dr. Grace Lindqvist\nTest performed: Attended in-laboratory polysomnography (PSG)\nSetting: Lakeshore Sleep Disorders Center\nInterpreting and supervising physician: Dr. Ruth Abernathy, MD\n\nFindings\nTotal sleep time: 378 minutes\nTotal apneas + hypopneas: 39\nRDI: 6.2/h\nOxygen saturation nadir: 81%\nScoring: hypopneas were scored for a >=30% reduction in airflow or thoracoabdominal\nmovement lasting >=10 seconds with >=4% oxygen desaturation.\n\nImpression: Mild obstructive sleep apnea.\nElectronically signed: Dr. Ruth Abernathy, MD\n-- Page 1 --"
+      ]
+    },
+    {
+      "doc_id": "office_note_102",
+      "doc_type": "office_note",
+      "rendering": "scanned",
+      "pages": [
+        "FAX FROM: Northgate Primary Care   TEL (555) 0190   08/10/2026 14:29   P.1/2\nNorthgate Primary Care\nName: KEEBLER, Halina | DOB January 21, 1953 | MRN 1739260\nProgress Note\nVisit date: __________\nProvider: Dr. Grace Lindqvist, MD\nEncounter: face-to-face, clinic\n\nHistory of present illness:\nFace-to-face visit to evaluate possible obstructive sleep apnea. Bed partner reports loud\nsnoring and witnessed pauses in breathing. Notes falling asleep while reading and\nwatching TV (excessive daytime sleepiness), ESS 12. \n\nReview of systems\nConstitutional: no fever, chills or unintended weight change.\nEyes: no vision changes.\nENT: nasal congestion at night; no sore throat.\nCardiovascular: no chest pain, palpitations or leg swelling.\nRespiratory: no cough or wheezing; snoring as above.\nGastrointestinal: occasional heartburn; no abdominal pain.\nGenitourinary: nocturia once or twice nightly.\nMusculoskeletal: mild low back stiffness.\nSkin: no rashes.\nNeurological: morning headaches some days; no weakness.\nEndocrine: no heat or cold intolerance.\n\nMedication reconciliation\nMedication   Dose   Status\nAtorvastatin   20 mg daily   reviewed\nSertraline   50 mg daily   continue\nCetirizine   10 mg daily   reviewed\nCounseled on weight management, positional therapy and avoiding alcohol and sedatives\nnear bedtime. Drowsy-driving precautions reviewed. Questions answered.\nMedications: fluticasone nasal spray daily; levothyroxine 75 mcg daily; atorvastatin 20 mg\ndaily; metformin 500 mg twice daily; sertraline 50 mg daily.\nPast medical history: Anemia, Chronic sinusitis, Diabetes mellitus type 2,\nHypertriglyceridemia.\n1/2",
+        "FAX FROM: Northgate Primary Care   TEL (555) 0190   08/10/2026 14:29   P.2/2\nNorthgate Primary Care\nName: KEEBLER, Halina | DOB January 21, 1953 | MRN 1739260\nFamily history: noncontributory.\nSocial history: former smoker, quit 2015; works as a contractor.\n\nExam:\nBP 123/76, HR 86, SpO2 96% on room air. BMI 30.9, neck circumference 17 in,\nMallampati III.\nLungs clear bilaterally. Heart regular rate and rhythm. No peripheral edema.\n\nAssessment and plan:\nSuspected obstructive sleep apnea. Sleep study ordered.\nElectronically signed by Dr. Grace Lindqvist, MD\n2/2"
+      ]
+    },
+    {
+      "doc_id": "problem_list_102",
+      "doc_type": "problem_list",
+      "rendering": "text_layer",
+      "pages": [
+        "Northgate Primary Care\nName: KEEBLER, Halina | DOB January 21, 1953 | MRN 1739260\nProblem List (EHR export)\n- Anemia (onset 2024)\n- Chronic sinusitis (onset 2025)\n- Diabetes mellitus type 2 (onset 2023)\n- Hypertriglyceridemia (onset 2020)\n- Metabolic syndrome X (onset 2015)\n- Obstructive sleep apnea (G47.33), added July 27, 2026\n-- Page 1 --"
+      ]
+    },
+    {
+      "doc_id": "order_102",
+      "doc_type": "order",
+      "rendering": "text_layer",
+      "pages": [
+        "Northgate Primary Care\nName: KEEBLER, Halina | DOB 1953-01-21 | MRN 1739260\nOrder: Sleep Testing\nOrder date: 2026-06-29\nOrdering provider: Dr. Grace Lindqvist, MD (treating physician)\nIndication: suspected obstructive sleep apnea (G47.30)\nTest requested: diagnostic sleep study\nPriority: routine; schedule within 30 days\n-- Page 1 --"
+      ]
+    },
+    {
+      "doc_id": "followup_note_102",
+      "doc_type": "followup_note",
+      "rendering": "text_layer",
+      "pages": [
+        "Northgate Primary Care\nName: KEEBLER, Halina | DOB 21-Jan-1953 | MRN 1739260\nSleep Medicine Follow-up\nDate: 16-Aug-2026\nClinician: Dr. Ruth Abernathy\n\nReviewed the sleep study from 27-Jul-2026: RDI 6.2/h.\nContinues to report excessive daytime sleepiness.\nAssessment: obstructive sleep apnea.\nPlan: discussed positive airway pressure therapy; patient agrees to proceed. Equipment\nreferral to follow.\n-- Page 1 --"
+      ]
+    }
+  ],
+  "field_mentions": [
+    {
+      "field_id": "birth_date",
+      "doc_id": "sleep_report_102",
+      "value": "1953-01-21",
+      "assertion": null,
+      "raw": "January 21, 1953",
+      "locations": [
+        {
+          "page": 1,
+          "start": 55,
+          "end": 71,
+          "quote": "January 21, 1953"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "doc_id": "sleep_report_102",
+      "value": "2026-07-27",
+      "assertion": null,
+      "raw": "July 27, 2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 123,
+          "end": 136,
+          "quote": "July 27, 2026"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "doc_id": "sleep_report_102",
+      "value": "attended_psg_lab",
+      "assertion": null,
+      "raw": "Attended in-laboratory polysomnography (PSG)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 194,
+          "end": 238,
+          "quote": "Attended in-laboratory polysomnography (PSG)"
+        }
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "doc_id": "sleep_report_102",
+      "value": "Ruth Abernathy",
+      "assertion": null,
+      "raw": "Dr. Ruth Abernathy",
+      "locations": [
+        {
+          "page": 1,
+          "start": 321,
+          "end": 339,
+          "quote": "Dr. Ruth Abernathy"
+        },
+        {
+          "page": 1,
+          "start": 664,
+          "end": 682,
+          "quote": "Dr. Ruth Abernathy"
+        }
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "doc_id": "sleep_report_102",
+      "value": 6.3,
+      "assertion": null,
+      "raw": "Total sleep time: 378 minutes",
+      "locations": [
+        {
+          "page": 1,
+          "start": 354,
+          "end": 383,
+          "quote": "Total sleep time: 378 minutes"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "doc_id": "sleep_report_102",
+      "value": 39,
+      "assertion": null,
+      "raw": "Total apneas + hypopneas: 39",
+      "locations": [
+        {
+          "page": 1,
+          "start": 384,
+          "end": 412,
+          "quote": "Total apneas + hypopneas: 39"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "doc_id": "sleep_report_102",
+      "value": 6.2,
+      "assertion": null,
+      "raw": "6.2/h",
+      "locations": [
+        {
+          "page": 1,
+          "start": 418,
+          "end": 423,
+          "quote": "6.2/h"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "doc_id": "sleep_report_102",
+      "value": "RDI",
+      "assertion": null,
+      "raw": "RDI",
+      "locations": [
+        {
+          "page": 1,
+          "start": 413,
+          "end": 416,
+          "quote": "RDI"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "doc_id": "sleep_report_102",
+      "value": 30.0,
+      "assertion": null,
+      "raw": ">=30% reduction",
+      "locations": [
+        {
+          "page": 1,
+          "start": 490,
+          "end": 505,
+          "quote": ">=30% reduction"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "doc_id": "sleep_report_102",
+      "value": 10.0,
+      "assertion": null,
+      "raw": ">=10 seconds",
+      "locations": [
+        {
+          "page": 1,
+          "start": 554,
+          "end": 566,
+          "quote": ">=10 seconds"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "doc_id": "sleep_report_102",
+      "value": 4.0,
+      "assertion": null,
+      "raw": ">=4% oxygen desaturation",
+      "locations": [
+        {
+          "page": 1,
+          "start": 572,
+          "end": 596,
+          "quote": ">=4% oxygen desaturation"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "sleep_report_102",
+      "value": "present",
+      "assertion": null,
+      "raw": "obstructive sleep apnea",
+      "locations": [
+        {
+          "page": 1,
+          "start": 616,
+          "end": 639,
+          "quote": "obstructive sleep apnea"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "office_note_102",
+      "value": "1953-01-21",
+      "assertion": null,
+      "raw": "January 21, 1953",
+      "locations": [
+        {
+          "page": 1,
+          "start": 128,
+          "end": 144,
+          "quote": "January 21, 1953"
+        },
+        {
+          "page": 2,
+          "start": 128,
+          "end": 144,
+          "quote": "January 21, 1953"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "doc_id": "office_note_102",
+      "value": "excessive daytime sleepiness",
+      "assertion": "present",
+      "raw": "Notes falling asleep while reading and\nwatching TV (excessive daytime sleepiness), ESS 12.",
+      "locations": [
+        {
+          "page": 1,
+          "start": 424,
+          "end": 514,
+          "quote": "Notes falling asleep while reading and\nwatching TV (excessive daytime sleepiness), ESS 12."
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "problem_list_102",
+      "value": "1953-01-21",
+      "assertion": null,
+      "raw": "January 21, 1953",
+      "locations": [
+        {
+          "page": 1,
+          "start": 51,
+          "end": 67,
+          "quote": "January 21, 1953"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "problem_list_102",
+      "value": "present",
+      "assertion": null,
+      "raw": "Obstructive sleep apnea (G47.33)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 277,
+          "end": 309,
+          "quote": "Obstructive sleep apnea (G47.33)"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "order_102",
+      "value": "1953-01-21",
+      "assertion": null,
+      "raw": "1953-01-21",
+      "locations": [
+        {
+          "page": 1,
+          "start": 51,
+          "end": 61,
+          "quote": "1953-01-21"
+        }
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "doc_id": "order_102",
+      "value": "Grace Lindqvist",
+      "assertion": null,
+      "raw": "Dr. Grace Lindqvist",
+      "locations": [
+        {
+          "page": 1,
+          "start": 139,
+          "end": 158,
+          "quote": "Dr. Grace Lindqvist"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "followup_note_102",
+      "value": "1953-01-21",
+      "assertion": null,
+      "raw": "21-Jan-1953",
+      "locations": [
+        {
+          "page": 1,
+          "start": 51,
+          "end": 62,
+          "quote": "21-Jan-1953"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "doc_id": "followup_note_102",
+      "value": "2026-07-27",
+      "assertion": null,
+      "raw": "27-Jul-2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 181,
+          "end": 192,
+          "quote": "27-Jul-2026"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "doc_id": "followup_note_102",
+      "value": 6.2,
+      "assertion": null,
+      "raw": "6.2/h",
+      "locations": [
+        {
+          "page": 1,
+          "start": 198,
+          "end": 203,
+          "quote": "6.2/h"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "doc_id": "followup_note_102",
+      "value": "RDI",
+      "assertion": null,
+      "raw": "RDI",
+      "locations": [
+        {
+          "page": 1,
+          "start": 194,
+          "end": 197,
+          "quote": "RDI"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "doc_id": "followup_note_102",
+      "value": "excessive daytime sleepiness",
+      "assertion": "present",
+      "raw": "excessive daytime sleepiness",
+      "locations": [
+        {
+          "page": 1,
+          "start": 225,
+          "end": 253,
+          "quote": "excessive daytime sleepiness"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "followup_note_102",
+      "value": "present",
+      "assertion": null,
+      "raw": "obstructive sleep apnea",
+      "locations": [
+        {
+          "page": 1,
+          "start": 267,
+          "end": 290,
+          "quote": "obstructive sleep apnea"
+        }
+      ]
+    }
+  ],
+  "field_answers": [
+    {
+      "field_id": "birth_date",
+      "status": "found",
+      "values": [
+        "1953-01-21"
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "status": "found",
+      "values": [
+        "present"
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "status": "not_found"
+    },
+    {
+      "field_id": "sleep_test_date",
+      "status": "found",
+      "values": [
+        "2026-07-27"
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "status": "found",
+      "values": [
+        "Grace Lindqvist"
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "status": "found",
+      "values": [
+        "Ruth Abernathy"
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "status": "found",
+      "values": [
+        "attended_psg_lab"
+      ]
+    },
+    {
+      "field_id": "sleep_test_channels",
+      "status": "not_found"
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "status": "found",
+      "values": [
+        6.2
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "status": "found",
+      "values": [
+        "RDI"
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "status": "found",
+      "values": [
+        6.3
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "status": "found",
+      "values": [
+        39
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "status": "found",
+      "values": [
+        30.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "status": "found",
+      "values": [
+        10.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "status": "found",
+      "values": [
+        4.0
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "status": "found",
+      "values": [
+        "excessive daytime sleepiness|present"
+      ]
+    },
+    {
+      "field_id": "comorbid_conditions",
+      "status": "not_found"
+    }
+  ]
+}

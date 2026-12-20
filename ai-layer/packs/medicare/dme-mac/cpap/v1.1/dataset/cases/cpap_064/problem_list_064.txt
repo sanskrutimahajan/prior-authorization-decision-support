@@ -1,0 +1,5 @@
+PROBLEM LIST
+Patient: Camellia Dickinson
+- Anemia (onset 2025)
+- Ischemic heart disease (I25.10)
+- Obstructive sleep apnea (G47.33), added 2026-10-05

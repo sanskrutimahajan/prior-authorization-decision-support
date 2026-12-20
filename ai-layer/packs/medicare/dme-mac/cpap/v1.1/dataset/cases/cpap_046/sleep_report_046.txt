@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Summit Sleep Laboratory
+Patient: Man Gottlieb
+DOB: 1991-03-08
+Study date: 2026-03-27
+Referring physician: Dr. Dana Whitfield
+Study type: Unattended home sleep apnea test, Type IV device recording 2 channels (SpO2, heart rate)
+Setting: patient home
+Interpreting and supervising physician: Dr. Samuel Brightwater, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 6.7 hours
+Total apneas + hypopneas: 84
+AHI: 12.5 events/hour
+Oxygen saturation nadir: 84%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: Obstructive sleep apnea, mild (G47.33).
+Electronically signed: Dr. Samuel Brightwater, MD

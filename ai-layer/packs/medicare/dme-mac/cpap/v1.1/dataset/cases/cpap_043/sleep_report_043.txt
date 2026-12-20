@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Lakeshore Sleep Disorders Center
+Patient: Steve Baumbach
+DOB: 1981-03-02
+Study date: 2026-05-19
+Referring physician: Dr. Tomas Herrera
+Study type: Unattended home sleep apnea test, Type III device (4 channels: nasal airflow, respiratory effort, heart rate, SpO2)
+Setting: patient home
+Interpreting and supervising physician: Dr. Ruth Abernathy, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 6.3 hours
+Total apneas + hypopneas: 339
+AHI: 53.8 events/hour
+Oxygen saturation nadir: 83%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: Obstructive sleep apnea, severe (G47.33).
+Electronically signed: Dr. Ruth Abernathy, MD

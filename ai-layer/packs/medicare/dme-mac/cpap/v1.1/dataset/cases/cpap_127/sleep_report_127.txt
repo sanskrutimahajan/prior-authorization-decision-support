@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Summit Sleep Laboratory
+Patient: Danielle Littel
+DOB: 1963-07-24
+Study date: 2026-01-23
+Referring physician: Dr. Dana Whitfield
+Study type: Unattended home sleep apnea test, Type II device (7 channels)
+Setting: patient home
+Interpreting and supervising physician: Dr. Samuel Brightwater, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 4.8 hours
+Total apneas + hypopneas: 85
+AHI: 17.7 events/hour
+Oxygen saturation nadir: 89%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: Obstructive sleep apnea, moderate (G47.33).
+Electronically signed: Dr. Samuel Brightwater, MD

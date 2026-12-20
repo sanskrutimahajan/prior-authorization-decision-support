@@ -1,0 +1,6 @@
+PROBLEM LIST
+Patient: Lilian Stehr
+- Anemia (onset 2024)
+- Chronic sinusitis (onset 2018)
+- Hyperlipidemia (onset 2015)
+- Obstructive sleep apnea (G47.33), added 2026-09-04

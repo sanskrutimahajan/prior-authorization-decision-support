@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Lakeshore Sleep Disorders Center
+Patient: Jenae Keeling
+DOB: 1964-06-30
+Study date: 2026-02-05
+Referring physician: Dr. Elena Petrova
+Study type: Overnight home pulse oximetry
+Setting: patient home
+Interpreting and supervising physician: Dr. Victor Nakamura, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 5.7 hours
+Total apneas + hypopneas: 45
+AHI: 7.9 events/hour
+Oxygen saturation nadir: 78%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: Obstructive sleep apnea, mild (G47.33).
+Electronically signed: Dr. Victor Nakamura, MD

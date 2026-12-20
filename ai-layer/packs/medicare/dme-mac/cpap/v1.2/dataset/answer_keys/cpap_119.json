@@ -1,0 +1,683 @@
+{
+  "case_id": "cpap_119",
+  "checklist_version": "cpap-v1.2",
+  "generator_version": "gen-2.0",
+  "seed": 20261119119,
+  "profile": "p02_ambiguous",
+  "expected_result": "documentation_incomplete",
+  "criteria": [
+    {
+      "criterion_id": "CPAP-00",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_119",
+          "start": 59,
+          "end": 72,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_119",
+          "start": 684,
+          "end": 717,
+          "page": 1
+        },
+        {
+          "doc_id": "problem_list_119",
+          "start": 175,
+          "end": 207,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_119",
+          "start": 239,
+          "end": 262,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-01",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_119",
+          "start": 126,
+          "end": 138,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_119",
+          "start": 116,
+          "end": 127,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_119",
+          "start": 226,
+          "end": 290,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_119",
+          "start": 187,
+          "end": 199,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-02",
+      "expected": "unclear",
+      "planting": "ambiguous",
+      "spans": [
+        {
+          "doc_id": "order_119",
+          "start": 140,
+          "end": 196,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_119",
+          "start": 352,
+          "end": 409,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-03",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_119",
+          "start": 192,
+          "end": 289,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-04",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_119",
+          "start": 483,
+          "end": 496,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_119",
+          "start": 201,
+          "end": 225,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-05",
+      "expected": "missing",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_119",
+          "start": 483,
+          "end": 496,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_119",
+          "start": 201,
+          "end": 225,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-06",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_119",
+          "start": 419,
+          "end": 452,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-07",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_119",
+          "start": 526,
+          "end": 670,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "sleep_report_119",
+      "doc_type": "sleep_report",
+      "rendering": "text_layer",
+      "pages": [
+        "Lakeshore Sleep Disorders Center\nName: BEIER, Amanda | DOB July 20, 1969 | MRN 3407485\nSleep Diagnostic Report\nDate of study: July 3, 2026\nReferring physician: Dr. Marcus Oyelaran\nStudy type: Unattended home sleep apnea test, Type IV device recording 3 channels (airflow, SpO2, heart\nrate)\nSetting: patient home\nInterpreting and supervising physician: Dr. Victor Nakamura, MD (board certified, sleep medicine)\n\nRESULTS\nTotal recording time: 276 minutes\nTotal apneas + hypopneas: 111\nAHI: 24.2 /hr\nOxygen saturation nadir: 90%\nScoring: hypopneas were scored for a >=30% reduction in airflow or thoracoabdominal movement lasting\n>=10 seconds with >=4% oxygen desaturation.\n\nImpression: Moderate obstructive sleep apnea.\nElectronically signed: Dr. Victor Nakamura, MD\nPage 1 of 1"
+      ]
+    },
+    {
+      "doc_id": "office_note_119",
+      "doc_type": "office_note",
+      "rendering": "text_layer",
+      "pages": [
+        "Harbor View Internal Medicine\nPatient: Amanda Beier   DOB: 20-Jul-1969   MRN: 3407485\nOFFICE VISIT NOTE\nVisit date: 21-May-2026\nProvider: Dr. Marcus Oyelaran, MD\nVisit type: in-person office visit\n\nHistory of present illness:\nFace-to-face visit to evaluate possible obstructive sleep apnea. Bed partner reports loud snoring and\nwitnessed pauses in breathing. \nMedications: albuterol inhaler as needed; omeprazole 20 mg daily; atorvastatin 20 mg daily.\nPast medical history: Idiopathic atrophic hypothyroidism, Loss of teeth.\nFamily history: noncontributory.\nSocial history: former smoker, quit 2015; works as a truck driver.\nReview of systems: negative for chest pain, palpitations, fever, weight loss, dysphagia and leg swelling,\nexcept as noted in the history of present illness.\n\nExam:\nBP 119/70, HR 66, SpO2 98% on room air. BMI 28.5, neck circumference 17 in, Mallampati III.\nLungs clear bilaterally. Heart regular rate and rhythm. No peripheral edema.\n\nAssessment and plan:\nSuspected obstructive sleep apnea. Sleep study ordered.\nElectronically signed by Dr. Marcus Oyelaran, MD\n-- Page 1 --"
+      ]
+    },
+    {
+      "doc_id": "problem_list_119",
+      "doc_type": "problem_list",
+      "rendering": "text_layer",
+      "pages": [
+        "Harbor View Internal Medicine\nName: BEIER, Amanda | DOB 07/20/1969 | MRN 3407485\nPROBLEM LIST\n- Idiopathic atrophic hypothyroidism (onset 2010)\n- Loss of teeth (onset 2023)\n- Obstructive sleep apnea (G47.33), added 07/03/2026\n-- Page 1 --"
+      ]
+    },
+    {
+      "doc_id": "order_119",
+      "doc_type": "order",
+      "rendering": "text_layer",
+      "pages": [
+        "Harbor View Internal Medicine\nPatient: Amanda Beier   DOB: 20-Jul-1969   MRN: 3407485\nSLEEP STUDY ORDER\nOrder date: 21-May-2026\nOrdered by: ________ (signature missing; requested via sleep clinic)\nIndication: suspected obstructive sleep apnea (G47.30)\nTest requested: home sleep apnea test or in-lab polysomnography per sleep medicine\nPriority: routine; schedule within 30 days\nPage 1 of 1"
+      ]
+    },
+    {
+      "doc_id": "followup_note_119",
+      "doc_type": "followup_note",
+      "rendering": "text_layer",
+      "pages": [
+        "Harbor View Internal Medicine\nBeier, Amanda  (DOB July 20, 1969)  Acct# 3407485\nResults Review Visit\nDate: July 25, 2026\nClinician: Dr. Victor Nakamura\n\nReviewed the home sleep test from July 3, 2026: AHI 24.2 events per hour.\nAssessment: obstructive sleep apnea.\nPlan: discussed positive airway pressure therapy; patient agrees to proceed. Equipment referral to follow.\n1/1"
+      ]
+    }
+  ],
+  "field_mentions": [
+    {
+      "field_id": "birth_date",
+      "doc_id": "sleep_report_119",
+      "value": "1969-07-20",
+      "assertion": null,
+      "raw": "July 20, 1969",
+      "locations": [
+        {
+          "page": 1,
+          "start": 59,
+          "end": 72,
+          "quote": "July 20, 1969"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "doc_id": "sleep_report_119",
+      "value": "2026-07-03",
+      "assertion": null,
+      "raw": "July 3, 2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 126,
+          "end": 138,
+          "quote": "July 3, 2026"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "doc_id": "sleep_report_119",
+      "value": "hst_type_iv",
+      "assertion": null,
+      "raw": "Unattended home sleep apnea test, Type IV device recording 3 channels (airflow, SpO2, heart\nrate)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 192,
+          "end": 289,
+          "quote": "Unattended home sleep apnea test, Type IV device recording 3 channels (airflow, SpO2, heart\nrate)"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_channels",
+      "doc_id": "sleep_report_119",
+      "value": 3,
+      "assertion": null,
+      "raw": "3 channels",
+      "locations": [
+        {
+          "page": 1,
+          "start": 251,
+          "end": 261,
+          "quote": "3 channels"
+        }
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "doc_id": "sleep_report_119",
+      "value": "Victor Nakamura",
+      "assertion": null,
+      "raw": "Dr. Victor Nakamura",
+      "locations": [
+        {
+          "page": 1,
+          "start": 352,
+          "end": 371,
+          "quote": "Dr. Victor Nakamura"
+        },
+        {
+          "page": 1,
+          "start": 741,
+          "end": 760,
+          "quote": "Dr. Victor Nakamura"
+        }
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "doc_id": "sleep_report_119",
+      "value": 4.6,
+      "assertion": null,
+      "raw": "Total recording time: 276 minutes",
+      "locations": [
+        {
+          "page": 1,
+          "start": 419,
+          "end": 452,
+          "quote": "Total recording time: 276 minutes"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "doc_id": "sleep_report_119",
+      "value": 111,
+      "assertion": null,
+      "raw": "Total apneas + hypopneas: 111",
+      "locations": [
+        {
+          "page": 1,
+          "start": 453,
+          "end": 482,
+          "quote": "Total apneas + hypopneas: 111"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "doc_id": "sleep_report_119",
+      "value": 24.2,
+      "assertion": null,
+      "raw": "24.2 /hr",
+      "locations": [
+        {
+          "page": 1,
+          "start": 488,
+          "end": 496,
+          "quote": "24.2 /hr"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "doc_id": "sleep_report_119",
+      "value": "AHI",
+      "assertion": null,
+      "raw": "AHI",
+      "locations": [
+        {
+          "page": 1,
+          "start": 483,
+          "end": 486,
+          "quote": "AHI"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "doc_id": "sleep_report_119",
+      "value": 30.0,
+      "assertion": null,
+      "raw": ">=30% reduction",
+      "locations": [
+        {
+          "page": 1,
+          "start": 563,
+          "end": 578,
+          "quote": ">=30% reduction"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "doc_id": "sleep_report_119",
+      "value": 10.0,
+      "assertion": null,
+      "raw": ">=10 seconds",
+      "locations": [
+        {
+          "page": 1,
+          "start": 627,
+          "end": 639,
+          "quote": ">=10 seconds"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "doc_id": "sleep_report_119",
+      "value": 4.0,
+      "assertion": null,
+      "raw": ">=4% oxygen desaturation",
+      "locations": [
+        {
+          "page": 1,
+          "start": 645,
+          "end": 669,
+          "quote": ">=4% oxygen desaturation"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "sleep_report_119",
+      "value": "present",
+      "assertion": null,
+      "raw": "obstructive sleep apnea",
+      "locations": [
+        {
+          "page": 1,
+          "start": 693,
+          "end": 716,
+          "quote": "obstructive sleep apnea"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "office_note_119",
+      "value": "1969-07-20",
+      "assertion": null,
+      "raw": "20-Jul-1969",
+      "locations": [
+        {
+          "page": 1,
+          "start": 59,
+          "end": 70,
+          "quote": "20-Jul-1969"
+        }
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "doc_id": "office_note_119",
+      "value": "2026-05-21",
+      "assertion": null,
+      "raw": "21-May-2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 116,
+          "end": 127,
+          "quote": "21-May-2026"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "problem_list_119",
+      "value": "1969-07-20",
+      "assertion": null,
+      "raw": "07/20/1969",
+      "locations": [
+        {
+          "page": 1,
+          "start": 56,
+          "end": 66,
+          "quote": "07/20/1969"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "problem_list_119",
+      "value": "present",
+      "assertion": null,
+      "raw": "Obstructive sleep apnea (G47.33)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 175,
+          "end": 207,
+          "quote": "Obstructive sleep apnea (G47.33)"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "order_119",
+      "value": "1969-07-20",
+      "assertion": null,
+      "raw": "20-Jul-1969",
+      "locations": [
+        {
+          "page": 1,
+          "start": 59,
+          "end": 70,
+          "quote": "20-Jul-1969"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "followup_note_119",
+      "value": "1969-07-20",
+      "assertion": null,
+      "raw": "July 20, 1969",
+      "locations": [
+        {
+          "page": 1,
+          "start": 50,
+          "end": 63,
+          "quote": "July 20, 1969"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "doc_id": "followup_note_119",
+      "value": "2026-07-03",
+      "assertion": null,
+      "raw": "July 3, 2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 187,
+          "end": 199,
+          "quote": "July 3, 2026"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "doc_id": "followup_note_119",
+      "value": 24.2,
+      "assertion": null,
+      "raw": "24.2 events per hour",
+      "locations": [
+        {
+          "page": 1,
+          "start": 205,
+          "end": 225,
+          "quote": "24.2 events per hour"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "doc_id": "followup_note_119",
+      "value": "AHI",
+      "assertion": null,
+      "raw": "AHI",
+      "locations": [
+        {
+          "page": 1,
+          "start": 201,
+          "end": 204,
+          "quote": "AHI"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "followup_note_119",
+      "value": "present",
+      "assertion": null,
+      "raw": "obstructive sleep apnea",
+      "locations": [
+        {
+          "page": 1,
+          "start": 239,
+          "end": 262,
+          "quote": "obstructive sleep apnea"
+        }
+      ]
+    }
+  ],
+  "field_answers": [
+    {
+      "field_id": "birth_date",
+      "status": "found",
+      "values": [
+        "1969-07-20"
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "status": "found",
+      "values": [
+        "present"
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "status": "found",
+      "values": [
+        "2026-05-21"
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "status": "found",
+      "values": [
+        "2026-07-03"
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "status": "not_found"
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "status": "found",
+      "values": [
+        "Victor Nakamura"
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "status": "found",
+      "values": [
+        "hst_type_iv"
+      ]
+    },
+    {
+      "field_id": "sleep_test_channels",
+      "status": "found",
+      "values": [
+        3
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "status": "found",
+      "values": [
+        24.2
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "status": "found",
+      "values": [
+        "AHI"
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "status": "found",
+      "values": [
+        4.6
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "status": "found",
+      "values": [
+        111
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "status": "found",
+      "values": [
+        30.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "status": "found",
+      "values": [
+        10.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "status": "found",
+      "values": [
+        4.0
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "status": "not_found"
+    },
+    {
+      "field_id": "comorbid_conditions",
+      "status": "not_found"
+    }
+  ]
+}

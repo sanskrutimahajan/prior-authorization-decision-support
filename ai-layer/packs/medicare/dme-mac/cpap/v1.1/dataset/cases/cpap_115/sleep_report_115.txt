@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Lakeshore Sleep Disorders Center
+Patient: Juan Fernández
+DOB: 1971-09-12
+Study date: 2026-08-04
+Referring physician: Dr. Tomas Herrera
+Study type: Unattended home sleep apnea test, Type II device (7 channels)
+Setting: patient home
+Interpreting and supervising physician: Dr. Helen Okafor, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 7.3 hours
+Total apneas + hypopneas: 337
+AHI: 46.2 events/hour
+Oxygen saturation nadir: 90%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: Obstructive sleep apnea, severe (G47.33).
+Electronically signed: Dr. Helen Okafor, MD

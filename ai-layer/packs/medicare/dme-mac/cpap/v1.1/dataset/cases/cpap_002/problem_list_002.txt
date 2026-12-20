@@ -1,0 +1,8 @@
+PROBLEM LIST
+PATIENT:  LATORIA LEANNON
+- Anemia (onset 2012)
+- Chronic kidney disease stage 1 (onset 2013)
+- Chronic kidney disease stage 2 (onset 2020)
+- Chronic kidney disease stage 3 (onset 2018)
+- Disorder of kidney due to diabetes mellitus (onset 2025)
+- Obstructive sleep apnea (G47.33), added 07/20/2026

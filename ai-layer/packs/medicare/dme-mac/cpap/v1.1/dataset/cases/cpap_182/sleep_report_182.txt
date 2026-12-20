@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Lakeshore Sleep Disorders Center
+Patient: Andrew Pollich
+DOB: 1982-08-26
+Study date: 2026-02-22
+Referring physician: Dr. Priya Raman
+Study type: Unattended home sleep apnea test, Type II device (7 channels)
+Setting: patient home
+Interpreting and supervising physician: Dr. Ruth Abernathy, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 5.1 hours
+Total apneas + hypopneas: 55
+AHI: 10.8 events/hour
+Oxygen saturation nadir: 83%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: Obstructive sleep apnea, mild (G47.33).
+Electronically signed: Dr. Ruth Abernathy, MD

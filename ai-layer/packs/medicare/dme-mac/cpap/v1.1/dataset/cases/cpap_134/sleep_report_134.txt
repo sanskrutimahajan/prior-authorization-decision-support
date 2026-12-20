@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Lakeshore Sleep Disorders Center
+Patient: Bennett Simonis
+DOB: 1960-02-02
+Study date: 2026-10-04
+Referring physician: Dr. Elena Petrova
+Study type: Unattended home sleep apnea test, Type II device (7 channels)
+Setting: patient home
+Interpreting and supervising physician: Dr. Ruth Abernathy, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 6.9 hours
+Total apneas + hypopneas: 219
+AHI: 31.7 events/hour
+Oxygen saturation nadir: 86%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: Obstructive sleep apnea, severe (G47.33).
+Electronically signed: Dr. Ruth Abernathy, MD

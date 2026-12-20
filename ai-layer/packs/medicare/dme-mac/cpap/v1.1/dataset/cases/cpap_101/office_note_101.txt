@@ -1,0 +1,14 @@
+OFFICE VISIT NOTE
+Clinic: Harbor View Internal Medicine
+Patient: Josh Jaskolski
+Date of service: 2026-04-14
+Provider: Dr. Tomas Herrera, MD
+Visit type: in-person office visit
+
+History of present illness:
+Patient seen in person today for evaluation of suspected obstructive sleep apnea. Bed partner reports loud snoring and witnessed pauses in breathing. 
+
+Past medical history: Anemia, Metabolic syndrome X, Polyp of colon, Recurrent rectal polyp.
+Family history: noncontributory.
+Exam: BMI 35.6, neck circumference 16 in, Mallampati III.
+Assessment and plan: Suspected obstructive sleep apnea. Sleep study ordered.

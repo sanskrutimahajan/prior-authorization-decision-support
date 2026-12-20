@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Lakeshore Sleep Disorders Center
+Patient: Eryn Nolan
+DOB: 1996-02-09
+Study date: 2026-09-07
+Referring physician: Dr. Elena Petrova
+Study type: Unattended home sleep apnea test, Type II device (7 channels)
+Setting: patient home
+Interpreting and supervising physician: Dr. Ruth Abernathy, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 6.0 hours
+Total apneas + hypopneas: 52
+AHI: 8.7 events/hour
+Oxygen saturation nadir: 88%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: Obstructive sleep apnea, mild (G47.33).
+Electronically signed: Dr. Ruth Abernathy, MD

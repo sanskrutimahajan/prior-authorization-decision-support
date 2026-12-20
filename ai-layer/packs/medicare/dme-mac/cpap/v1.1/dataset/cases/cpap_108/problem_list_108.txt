@@ -1,0 +1,7 @@
+PROBLEM LIST
+Patient: Ela White
+- Anemia (onset 2022)
+- Aortic valve stenosis (onset 2010)
+- Chronic sinusitis (onset 2014)
+- Osteoarthritis of knee (onset 2015)
+- Obstructive sleep apnea (G47.33), added 2026-03-27

@@ -1,0 +1,4 @@
+PROBLEM LIST
+Patient:Zack Schmitt
+- Anemia (onset 2019)
+- Obstructive sleep apnea (G47.33), added 06/22/2026

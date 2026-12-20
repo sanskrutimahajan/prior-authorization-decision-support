@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Lakeshore Sleep Disorders Center
+Patient: Elmo Torp
+DOB: 1983-08-10
+Study date: 2026-04-12
+Referring physician: Dr. Owen Castellano
+Study type: Unattended home sleep apnea test, Type III device (4 channels: nasal airflow, respiratory effort, heart rate, SpO2)
+Setting: patient home
+Interpreting and supervising physician: Dr. Helen Okafor, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 1.3 hours
+Total apneas + hypopneas: 28
+AHI: 21.5 events/hour
+Oxygen saturation nadir: 86%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: Obstructive sleep apnea, moderate (G47.33).
+Electronically signed: Dr. Helen Okafor, MD

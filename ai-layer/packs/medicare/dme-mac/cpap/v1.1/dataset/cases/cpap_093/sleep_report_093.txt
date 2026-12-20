@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Lakeshore Sleep Disorders Center
+Patient: Bertha Nikolaus
+DOB: 1964-11-19
+Study date: 2026-01-23
+Referring physician: Dr. Priya Raman
+Study type: Unattended home sleep apnea test, Type II device (7 channels)
+Setting: patient home
+Interpreting and supervising physician: Dr. Ruth Abernathy, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 7.2 hours
+Total apneas + hypopneas: 186
+AHI: 25.9 events/hour
+Oxygen saturation nadir: 83%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: Obstructive sleep apnea, moderate (G47.33).
+Electronically signed: Dr. Ruth Abernathy, MD

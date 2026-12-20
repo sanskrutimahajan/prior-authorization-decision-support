@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Lakeshore Sleep Disorders Center
+Patient: Angeline Purdy
+DOB: 1961-06-08
+Study date: 2026-05-01
+Referring physician: Dr. Grace Lindqvist
+Study type: Unattended home sleep apnea test, Type III device (4 channels: nasal airflow, respiratory effort, heart rate, SpO2)
+Setting: patient home
+Interpreting and supervising physician: Dr. Helen Okafor, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 7.3 hours
+Total apneas + hypopneas: 14
+AHI: 1.9 events/hour
+Oxygen saturation nadir: 79%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: No obstructive sleep apnea (AHI below 5).
+Electronically signed: Dr. Helen Okafor, MD

@@ -1,0 +1,8 @@
+PROBLEM LIST
+Patient: Carolann Trantow
+- Chronic kidney disease stage 1 (onset 2016)
+- Chronic kidney disease stage 2 (onset 2014)
+- Diabetes mellitus type 2 (onset 2020)
+- Disorder of kidney due to diabetes mellitus (onset 2019)
+- Hyperglycemia (onset 2019)
+- Obstructive sleep apnea (G47.33), added 2026-07-03

@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility:Summit Sleep Laboratory
+Patient:Vince Kerluke
+DOB: 08/15/1954
+Study date: 04/23/2026
+REFERRING PHYSICIAN:  DR. DANA WHITFIELD
+HSAT - type II device, 7 ch
+SETTING : PATIENT HOME
+Interpreting and supervising physician: Dr. Samuel Brightwater, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 7.4 hours
+Total apneas + hypopneas: 65
+AHI= 8.8 ev/hr
+Oxygen saturation nadir:  82%
+hypopneas scored w/ >=30% airflow drop >=10s + >=4% desat
+
+Impression: Obstructive sleep apnea, mild (G47.33).
+Electronically signed: Dr. Samuel Brightwater, MD

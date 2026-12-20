@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Lakeshore Sleep Disorders Center
+Patient: Rod Quigley
+DOB: 1996-03-02
+Study date: 2026-01-06
+Referring physician: Dr. Priya Raman
+Study type: Unattended home sleep apnea test, Type III device (4 channels: nasal airflow, respiratory effort, heart rate, SpO2)
+Setting: patient home
+Interpreting and supervising physician: Dr. Ruth Abernathy, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 7.3 hours
+Total apneas + hypopneas: 19
+AHI: 2.6 events/hour
+Oxygen saturation nadir: 83%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: No obstructive sleep apnea (AHI below 5).
+Electronically signed: Dr. Ruth Abernathy, MD

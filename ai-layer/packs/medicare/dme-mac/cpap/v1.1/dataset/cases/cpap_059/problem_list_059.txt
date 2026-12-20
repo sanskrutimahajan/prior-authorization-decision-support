@@ -1,0 +1,8 @@
+PROBLEM LIST
+Patient: Lamar Wisozk
+- Anemia (onset 2019)
+- Diabetes mellitus type 2 (onset 2012)
+- Hyperglycemia (onset 2013)
+- Hypertriglyceridemia (onset 2019)
+- Loss of teeth (onset 2022)
+- Obstructive sleep apnea (G47.33), added 2026-08-12

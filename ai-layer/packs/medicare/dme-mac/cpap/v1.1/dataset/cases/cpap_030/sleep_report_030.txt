@@ -1,0 +1,18 @@
+SLEEP STUDY REPORT
+Facility:  Summit Sleep Laboratory
+PATIENT:THEO BROWN
+DOB: 10/31/1975
+Study date: 05/26/2026
+Referring physician:Dr. Tomas Herrera
+HSAT - type II device, 7 ch
+Setting:  patient home
+Interpreting and supervising physician: Dr. Victor Nakamura, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 4.8 hours
+Total apneas + hypopneas: 35
+AHI= 7.2 ev/hr
+OXYGEN SATURATION NADIR:88%
+
+Impression: Obstructive sleep apnea, mild (G47.33).
+Electronically signed: Dr. Victor Nakamura, MD

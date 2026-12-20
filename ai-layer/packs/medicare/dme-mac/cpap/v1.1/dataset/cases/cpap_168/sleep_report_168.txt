@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Summit Sleep Laboratory
+Patient: Alfredo McDermott
+DOB: 1975-08-31
+Study date: 2026-07-11
+Referring physician: Dr. Dana Whitfield
+Study type: Unattended home sleep apnea test, Type IV device recording 3 channels (airflow, SpO2, heart rate)
+Setting: patient home
+Interpreting and supervising physician: Dr. Helen Okafor, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 6.8 hours
+Total apneas + hypopneas: 185
+AHI: 27.2 events/hour
+Oxygen saturation nadir: 80%
+Scoring: events were scored according to the current AASM Scoring Manual.
+
+Impression: Obstructive sleep apnea, moderate (G47.33).
+Electronically signed: Dr. Helen Okafor, MD

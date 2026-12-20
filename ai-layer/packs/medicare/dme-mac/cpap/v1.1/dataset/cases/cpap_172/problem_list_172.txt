@@ -1,0 +1,5 @@
+PROBLEM LIST
+Patient : Ernest Kemmer
+- Anemia (onset 2013)
+- Chronic sinusitis (onset 2014)
+- Obstructive sleep apnea (G47.33), added 01/08/2026

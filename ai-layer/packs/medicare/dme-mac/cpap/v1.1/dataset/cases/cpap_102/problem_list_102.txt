@@ -1,0 +1,8 @@
+PROBLEM LIST
+Patient: Halina Keebler
+- Anemia (onset 2016)
+- Chronic sinusitis (onset 2017)
+- Diabetes mellitus type 2 (onset 2012)
+- Hypertriglyceridemia (onset 2018)
+- Metabolic syndrome X (onset 2010)
+- Obstructive sleep apnea (G47.33), added 2026-07-27

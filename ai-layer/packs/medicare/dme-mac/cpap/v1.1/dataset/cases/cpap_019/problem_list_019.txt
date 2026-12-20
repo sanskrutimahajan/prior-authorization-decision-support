@@ -1,0 +1,7 @@
+PROBLEM LIST
+Patient:  Sherwood Jenkins
+- Anemia (onset 2010)
+- Chronic kidney disease stage 1 (onset 2014)
+- Disorder of kidney due to diabetes mellitus (onset 2022)
+- Loss of teeth (onset 2019)
+- Obstructive sleep apnea (G47.33), added 06/01/2026

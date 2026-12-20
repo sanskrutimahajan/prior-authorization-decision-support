@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility:Lakeshore Sleep Disorders Center
+Patient:  Manuel Pineda
+DOB: 08/21/1954
+Study date: 10/08/2026
+Referring physician : Dr. Grace Lindqvist
+HSAT type III (4 ch: airflow/effort/HR/SpO2)
+Setting:  patient home
+Interpreting and supervising physician: Dr. Victor Nakamura, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 6.3 hours
+Total apneas + hypopneas: 64
+AHI= 10.1 ev/hr
+Oxygen saturation nadir:83%
+hypopneas scored w/ >=30% airflow drop >=10s + >=4% desat
+
+Impression: Obstructive sleep apnea, mild (G47.33).
+Electronically signed: Dr. Victor Nakamura, MD

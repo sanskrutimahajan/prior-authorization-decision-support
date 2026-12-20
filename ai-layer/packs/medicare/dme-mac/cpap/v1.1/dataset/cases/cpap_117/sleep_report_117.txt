@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility : Lakeshore Sleep Disorders Center
+Patient : Zack Schmitt
+DOB: 11/11/1976
+Study date: 06/22/2026
+REFERRING PHYSICIAN:  DR. DANA WHITFIELD
+HSAT - type II device, 7 ch
+SETTING : PATIENT HOME
+Interpreting and supervising physician: Dr. Samuel Brightwater, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 5.5 hours
+Total apneas + hypopneas: 116
+AHI= 21.0 ev/hr
+Oxygen saturation nadir:83%
+hypopneas scored w/ >=30% airflow drop >=10s + >=4% desat
+
+Impression: Obstructive sleep apnea, moderate (G47.33).
+Electronically signed: Dr. Samuel Brightwater, MD

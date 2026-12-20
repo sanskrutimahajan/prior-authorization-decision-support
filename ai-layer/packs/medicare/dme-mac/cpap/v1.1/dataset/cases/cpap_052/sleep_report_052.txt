@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Summit Sleep Laboratory
+Patient: Daniell Spencer
+DOB: 1976-02-20
+Study date: 2026-02-09
+Referring physician: Dr. Rahul Mehra
+Study type: Unattended home sleep apnea test, Type II device (7 channels)
+Setting: patient home
+Interpreting and supervising physician: Dr. Victor Nakamura, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 4.6 hours
+Total apneas + hypopneas: 61
+AHI: 13.2 events/hour
+Oxygen saturation nadir: 89%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: Obstructive sleep apnea, mild (G47.33).
+Electronically signed: Dr. Victor Nakamura, MD

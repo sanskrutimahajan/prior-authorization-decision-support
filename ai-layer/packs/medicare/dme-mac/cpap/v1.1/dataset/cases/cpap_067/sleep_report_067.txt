@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Lakeshore Sleep Disorders Center
+Patient: Lesia Pagac
+DOB: 1962-03-08
+Study date: 2026-01-20
+Referring physician: Dr. Owen Castellano
+Study type: Unattended home sleep apnea test, Type IV device recording 3 channels (airflow, SpO2, heart rate)
+Setting: patient home
+Interpreting and supervising physician: Dr. Victor Nakamura, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 4.7 hours
+Total apneas + hypopneas: 29
+AHI: 6.1 events/hour
+Oxygen saturation nadir: 90%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow lasting ≥10 seconds with ≥3% oxygen desaturation or an arousal (AASM recommended rule).
+
+Impression: Obstructive sleep apnea, mild (G47.33).
+Electronically signed: Dr. Victor Nakamura, MD

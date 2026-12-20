@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Lakeshore Sleep Disorders Center
+Patient: Virgil Gerhold
+DOB: 1968-05-19
+Study date: 2026-07-22
+Referring physician: Dr. Marcus Oyelaran
+Study type: Home sleep test
+Setting: patient home
+Interpreting and supervising physician: Dr. Victor Nakamura, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 6.8 hours
+Total apneas + hypopneas: 172
+AHI: 25.3 events/hour
+Oxygen saturation nadir: 81%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: Obstructive sleep apnea, moderate (G47.33).
+Electronically signed: Dr. Victor Nakamura, MD

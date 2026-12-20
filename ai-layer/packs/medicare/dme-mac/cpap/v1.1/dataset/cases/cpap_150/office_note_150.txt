@@ -1,0 +1,14 @@
+OFFICE VISIT NOTE
+Clinic: Harbor View Internal Medicine
+Patient: Adelle Lowe
+Date of service: [not recorded]
+Provider: Dr. Elena Petrova, MD
+Visit type: in-person office visit
+
+History of present illness:
+Patient seen in person today for evaluation of suspected obstructive sleep apnea. Bed partner reports loud snoring and witnessed pauses in breathing. Reports excessive daytime sleepiness; Epworth Sleepiness Scale score 13. 
+
+Past medical history: none significant.
+Family history: noncontributory.
+Exam: BMI 40.1, neck circumference 18 in, Mallampati III.
+Assessment and plan: Suspected obstructive sleep apnea. Sleep study ordered.

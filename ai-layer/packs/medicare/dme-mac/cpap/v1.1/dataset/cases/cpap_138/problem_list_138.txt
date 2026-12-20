@@ -1,0 +1,6 @@
+PROBLEM LIST
+Patient: Phoebe Tremblay
+- Anemia (onset 2024)
+- Asthma (onset 2021)
+- Metabolic syndrome X (onset 2018)
+- Obstructive sleep apnea (G47.33), added 2026-08-31

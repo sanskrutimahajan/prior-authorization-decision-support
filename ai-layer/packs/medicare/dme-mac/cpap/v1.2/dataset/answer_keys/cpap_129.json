@@ -1,0 +1,668 @@
+{
+  "case_id": "cpap_129",
+  "checklist_version": "cpap-v1.2",
+  "generator_version": "gen-2.0",
+  "seed": 20261119129,
+  "profile": "p05_negation",
+  "expected_result": "documentation_incomplete",
+  "criteria": [
+    {
+      "criterion_id": "CPAP-00",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_129",
+          "start": 62,
+          "end": 73,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_129",
+          "start": 1181,
+          "end": 1220,
+          "page": 1
+        },
+        {
+          "doc_id": "problem_list_129",
+          "start": 211,
+          "end": 243,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-01",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_129",
+          "start": 128,
+          "end": 139,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_129",
+          "start": 108,
+          "end": 118,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_129",
+          "start": 217,
+          "end": 281,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-02",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "order_129",
+          "start": 238,
+          "end": 257,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_129",
+          "start": 370,
+          "end": 396,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-03",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_129",
+          "start": 192,
+          "end": 307,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-04",
+      "expected": "missing",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_129",
+          "start": 474,
+          "end": 495,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-05",
+      "expected": "missing",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_129",
+          "start": 474,
+          "end": 495,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_129",
+          "start": 350,
+          "end": 439,
+          "page": 1
+        }
+      ],
+      "hard_cases": [
+        "negation"
+      ]
+    },
+    {
+      "criterion_id": "CPAP-06",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_129",
+          "start": 417,
+          "end": 444,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-07",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_129",
+          "start": 525,
+          "end": 646,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "sleep_report_129",
+      "doc_type": "sleep_report",
+      "rendering": "text_layer",
+      "pages": [
+        "Lakeshore Sleep Disorders Center\nName: DAUGHERTY, Ramon | DOB 18-Feb-1968 | MRN 3689726\nSleep Diagnostic Report\nRecording date: 17-May-2026\nReferring physician: Dr. Marcus Oyelaran\nProcedure: Unattended home sleep apnea test, Type III device (4 channels: nasal airflow, respiratory effort,\nheart rate, SpO2)\nSetting: patient home\nInterpreting and supervising physician: Dr. Samuel Brightwater, MD\n\nSummary of results\nTotal recording time: 4.9 h\nTotal apneas + hypopneas: 57\nAHI: 11.7 events/hour\nOxygen saturation nadir: 86%\nHypopnea rule: at least 30% drop in airflow or effort for at least 10 seconds, with an oxygen desaturation of\n4% or more.\n\nRecording montage\n- nasal pressure\n- oronasal thermistor\n- thoracic effort belt\n- abdominal effort belt\n- pulse oximetry (SpO2)\n- heart rate\n- body position\n\nPositional analysis\nPosition   Time (min)   Events/h\nSupine   106   16.4\nNon-supine   256   8.5\n\nTechnician notes\nStudy started and ended without interruption. Signal quality adequate on all channels. Patient reported a\ntypical night of sleep.\nHeart rate ranged from 60 to 85 beats per minute; no sustained arrhythmia. Periodic limb movement index\n4.5 per hour.\n\nImpression: Obstructive sleep apnea, mild (G47.33).\nElectronically signed: Dr. Samuel Brightwater, MD\n-- Page 1 --"
+      ]
+    },
+    {
+      "doc_id": "office_note_129",
+      "doc_type": "office_note",
+      "rendering": "text_layer",
+      "pages": [
+        "Northgate Primary Care\nDaugherty, Ramon  (DOB 1968-02-18)  Acct# 3689726\nOFFICE VISIT NOTE\nDate of service: 2026-04-19\nProvider: Dr. Marcus Oyelaran, MD\nVisit type: in-person office visit\n\nHistory of present illness:\nFace-to-face visit to evaluate possible obstructive sleep apnea. Bed partner reports\nloud snoring and witnessed pauses in breathing. Specifically denies daytime\nsleepiness, insomnia, cognitive complaints or depressed mood. \nMedications: atorvastatin 20 mg daily; levothyroxine 75 mcg daily; albuterol inhaler\nas needed.\nPast medical history: Anemia.\nFamily history: noncontributory.\nSocial history: occasional alcohol, no tobacco; works as a nurse.\nReview of systems: negative for chest pain, palpitations, fever, weight loss,\ndysphagia and leg swelling, except as noted in the history of present illness.\n\nExam:\nBP 123/80, HR 63, SpO2 95% on room air. BMI 39.2, neck circumference 19 in,\nMallampati III.\nLungs clear bilaterally. Heart regular rate and rhythm. No peripheral edema.\n\nAssessment and plan:\nSuspected obstructive sleep apnea. Sleep study ordered.\nElectronically signed by Dr. Marcus Oyelaran, MD\nPage 1 of 1"
+      ]
+    },
+    {
+      "doc_id": "problem_list_129",
+      "doc_type": "problem_list",
+      "rendering": "scanned",
+      "pages": [
+        "FAX FROM: Northgate Primary Care   TEL (555) 0134   06/26/2026 18:51   P.1/1\nNorthgate Primary Care\nDaugherty, Ramon  (DOB 02/18/1968)  Acct# 3689726\nPROBLEM LIST\nProblem   Onset   Status\nAnemia   2021   Active\nObstructive sleep apnea (G47.33)   05/17/2026   Active\n1/1"
+      ]
+    },
+    {
+      "doc_id": "order_129",
+      "doc_type": "order",
+      "rendering": "scanned",
+      "pages": [
+        "FAX FROM: Northgate Primary Care   TEL (555) 0113   05/30/2026 09:35   P.1/1\nNorthgate Primary Care\nDaugherty, Ramon  (DOB February 18, 1968)  Acct# 3689726\nDiagnostic Sleep Study Requisition\nOrder date: April 22, 2026\nOrdering provider: Dr. Marcus Oyelaran, MD (treating physician)\nIndication: suspected obstructive sleep apnea (G47.30)\nTest requested: home sleep apnea test or in-lab polysomnography per sleep medicine\nPriority: routine\nPage 1 of 1"
+      ]
+    }
+  ],
+  "field_mentions": [
+    {
+      "field_id": "birth_date",
+      "doc_id": "sleep_report_129",
+      "value": "1968-02-18",
+      "assertion": null,
+      "raw": "18-Feb-1968",
+      "locations": [
+        {
+          "page": 1,
+          "start": 62,
+          "end": 73,
+          "quote": "18-Feb-1968"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "doc_id": "sleep_report_129",
+      "value": "2026-05-17",
+      "assertion": null,
+      "raw": "17-May-2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 128,
+          "end": 139,
+          "quote": "17-May-2026"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "doc_id": "sleep_report_129",
+      "value": "hst_type_iii",
+      "assertion": null,
+      "raw": "Unattended home sleep apnea test, Type III device (4 channels: nasal airflow, respiratory effort,\nheart rate, SpO2)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 192,
+          "end": 307,
+          "quote": "Unattended home sleep apnea test, Type III device (4 channels: nasal airflow, respiratory effort,\nheart rate, SpO2)"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_channels",
+      "doc_id": "sleep_report_129",
+      "value": 4,
+      "assertion": null,
+      "raw": "4 channels",
+      "locations": [
+        {
+          "page": 1,
+          "start": 243,
+          "end": 253,
+          "quote": "4 channels"
+        }
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "doc_id": "sleep_report_129",
+      "value": "Samuel Brightwater",
+      "assertion": null,
+      "raw": "Dr. Samuel Brightwater",
+      "locations": [
+        {
+          "page": 1,
+          "start": 370,
+          "end": 392,
+          "quote": "Dr. Samuel Brightwater"
+        },
+        {
+          "page": 1,
+          "start": 1244,
+          "end": 1266,
+          "quote": "Dr. Samuel Brightwater"
+        }
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "doc_id": "sleep_report_129",
+      "value": 4.9,
+      "assertion": null,
+      "raw": "Total recording time: 4.9 h",
+      "locations": [
+        {
+          "page": 1,
+          "start": 417,
+          "end": 444,
+          "quote": "Total recording time: 4.9 h"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "doc_id": "sleep_report_129",
+      "value": 57,
+      "assertion": null,
+      "raw": "Total apneas + hypopneas: 57",
+      "locations": [
+        {
+          "page": 1,
+          "start": 445,
+          "end": 473,
+          "quote": "Total apneas + hypopneas: 57"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "doc_id": "sleep_report_129",
+      "value": 11.7,
+      "assertion": null,
+      "raw": "11.7 events/hour",
+      "locations": [
+        {
+          "page": 1,
+          "start": 479,
+          "end": 495,
+          "quote": "11.7 events/hour"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "doc_id": "sleep_report_129",
+      "value": "AHI",
+      "assertion": null,
+      "raw": "AHI",
+      "locations": [
+        {
+          "page": 1,
+          "start": 474,
+          "end": 477,
+          "quote": "AHI"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "doc_id": "sleep_report_129",
+      "value": 30.0,
+      "assertion": null,
+      "raw": "at least 30% drop",
+      "locations": [
+        {
+          "page": 1,
+          "start": 540,
+          "end": 557,
+          "quote": "at least 30% drop"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "doc_id": "sleep_report_129",
+      "value": 10.0,
+      "assertion": null,
+      "raw": "at least 10 seconds",
+      "locations": [
+        {
+          "page": 1,
+          "start": 583,
+          "end": 602,
+          "quote": "at least 10 seconds"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "doc_id": "sleep_report_129",
+      "value": 4.0,
+      "assertion": null,
+      "raw": "desaturation of\n4% or more",
+      "locations": [
+        {
+          "page": 1,
+          "start": 619,
+          "end": 645,
+          "quote": "desaturation of\n4% or more"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "sleep_report_129",
+      "value": "present",
+      "assertion": null,
+      "raw": "Obstructive sleep apnea",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1181,
+          "end": 1204,
+          "quote": "Obstructive sleep apnea"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "office_note_129",
+      "value": "1968-02-18",
+      "assertion": null,
+      "raw": "1968-02-18",
+      "locations": [
+        {
+          "page": 1,
+          "start": 46,
+          "end": 56,
+          "quote": "1968-02-18"
+        }
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "doc_id": "office_note_129",
+      "value": "2026-04-19",
+      "assertion": null,
+      "raw": "2026-04-19",
+      "locations": [
+        {
+          "page": 1,
+          "start": 108,
+          "end": 118,
+          "quote": "2026-04-19"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "doc_id": "office_note_129",
+      "value": "excessive daytime sleepiness",
+      "assertion": "negated",
+      "raw": "Specifically denies daytime\nsleepiness, insomnia, cognitive complaints or depressed mood.",
+      "locations": [
+        {
+          "page": 1,
+          "start": 350,
+          "end": 439,
+          "quote": "Specifically denies daytime\nsleepiness, insomnia, cognitive complaints or depressed mood."
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "doc_id": "office_note_129",
+      "value": "impaired cognition",
+      "assertion": "negated",
+      "raw": "Specifically denies daytime\nsleepiness, insomnia, cognitive complaints or depressed mood.",
+      "locations": [
+        {
+          "page": 1,
+          "start": 350,
+          "end": 439,
+          "quote": "Specifically denies daytime\nsleepiness, insomnia, cognitive complaints or depressed mood."
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "doc_id": "office_note_129",
+      "value": "mood disorders",
+      "assertion": "negated",
+      "raw": "Specifically denies daytime\nsleepiness, insomnia, cognitive complaints or depressed mood.",
+      "locations": [
+        {
+          "page": 1,
+          "start": 350,
+          "end": 439,
+          "quote": "Specifically denies daytime\nsleepiness, insomnia, cognitive complaints or depressed mood."
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "doc_id": "office_note_129",
+      "value": "insomnia",
+      "assertion": "negated",
+      "raw": "Specifically denies daytime\nsleepiness, insomnia, cognitive complaints or depressed mood.",
+      "locations": [
+        {
+          "page": 1,
+          "start": 350,
+          "end": 439,
+          "quote": "Specifically denies daytime\nsleepiness, insomnia, cognitive complaints or depressed mood."
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "problem_list_129",
+      "value": "1968-02-18",
+      "assertion": null,
+      "raw": "02/18/1968",
+      "locations": [
+        {
+          "page": 1,
+          "start": 123,
+          "end": 133,
+          "quote": "02/18/1968"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "problem_list_129",
+      "value": "present",
+      "assertion": null,
+      "raw": "Obstructive sleep apnea (G47.33)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 211,
+          "end": 243,
+          "quote": "Obstructive sleep apnea (G47.33)"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "order_129",
+      "value": "1968-02-18",
+      "assertion": null,
+      "raw": "February 18, 1968",
+      "locations": [
+        {
+          "page": 1,
+          "start": 123,
+          "end": 140,
+          "quote": "February 18, 1968"
+        }
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "doc_id": "order_129",
+      "value": "Marcus Oyelaran",
+      "assertion": null,
+      "raw": "Dr. Marcus Oyelaran",
+      "locations": [
+        {
+          "page": 1,
+          "start": 238,
+          "end": 257,
+          "quote": "Dr. Marcus Oyelaran"
+        }
+      ]
+    }
+  ],
+  "field_answers": [
+    {
+      "field_id": "birth_date",
+      "status": "found",
+      "values": [
+        "1968-02-18"
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "status": "found",
+      "values": [
+        "present"
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "status": "found",
+      "values": [
+        "2026-04-19"
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "status": "found",
+      "values": [
+        "2026-05-17"
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "status": "found",
+      "values": [
+        "Marcus Oyelaran"
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "status": "found",
+      "values": [
+        "Samuel Brightwater"
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "status": "found",
+      "values": [
+        "hst_type_iii"
+      ]
+    },
+    {
+      "field_id": "sleep_test_channels",
+      "status": "found",
+      "values": [
+        4
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "status": "found",
+      "values": [
+        11.7
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "status": "found",
+      "values": [
+        "AHI"
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "status": "found",
+      "values": [
+        4.9
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "status": "found",
+      "values": [
+        57
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "status": "found",
+      "values": [
+        30.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "status": "found",
+      "values": [
+        10.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "status": "found",
+      "values": [
+        4.0
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "status": "found",
+      "values": [
+        "excessive daytime sleepiness|negated",
+        "impaired cognition|negated",
+        "insomnia|negated",
+        "mood disorders|negated"
+      ]
+    },
+    {
+      "field_id": "comorbid_conditions",
+      "status": "not_found"
+    }
+  ]
+}

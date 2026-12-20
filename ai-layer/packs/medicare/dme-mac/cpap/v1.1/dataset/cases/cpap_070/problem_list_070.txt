@@ -1,0 +1,9 @@
+PROBLEM LIST
+Patient: Natasha Wisozk
+- Chronic kidney disease stage 1 (onset 2023)
+- Chronic kidney disease stage 2 (onset 2011)
+- Chronic sinusitis (onset 2011)
+- Disorder of kidney due to diabetes mellitus (onset 2025)
+- Metabolic syndrome X (onset 2017)
+- Essential hypertension (I10)
+- Obstructive sleep apnea (G47.33), added 2026-07-15

@@ -1,0 +1,14 @@
+OFFICE VISIT NOTE
+Clinic: Harbor View Internal Medicine
+Patient: Lona Glover
+Date of service: 2026-02-17
+Provider: Dr. Dana Whitfield, MD
+Visit type: in-person office visit
+
+History of present illness:
+Patient seen in person today for evaluation of suspected obstructive sleep apnea. Bed partner reports loud snoring and witnessed pauses in breathing. Reports excessive daytime sleepiness; Epworth Sleepiness Scale score 19. 
+
+Past medical history: Anemia, Dependent drug abuse, Loss of teeth, Metabolic syndrome X.
+Family history: noncontributory.
+Exam: BMI 34.1, neck circumference 16 in, Mallampati III.
+Assessment and plan: Suspected obstructive sleep apnea. Sleep study ordered.

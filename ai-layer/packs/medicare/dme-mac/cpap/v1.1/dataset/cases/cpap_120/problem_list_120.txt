@@ -1,0 +1,4 @@
+PROBLEM LIST
+Patient: Donald Schumm
+- Anemia (onset 2013)
+- Obstructive sleep apnea (G47.33), added 2026-04-23

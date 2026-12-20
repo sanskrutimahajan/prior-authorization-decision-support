@@ -1,0 +1,14 @@
+OFFICE VISIT NOTE
+Clinic: Northgate Primary Care
+Patient: Hosea Kiehn
+Date of service: 2026-09-12
+Provider: Dr. Rahul Mehra, MD
+Visit type: in-person office visit
+
+History of present illness:
+Patient seen in person today for evaluation of suspected obstructive sleep apnea. Bed partner reports loud snoring and witnessed pauses in breathing. 
+
+Past medical history: Anemia, Chronic kidney disease stage 1, Chronic kidney disease stage 2, Disorder of kidney due to diabetes mellitus.
+Family history: noncontributory.
+Exam: BMI 39.0, neck circumference 15 in, Mallampati III.
+Assessment and plan: Suspected obstructive sleep apnea. Sleep study ordered.

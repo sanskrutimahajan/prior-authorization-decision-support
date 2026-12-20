@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Lakeshore Sleep Disorders Center
+Patient: Malik Jacobson
+DOB: 1992-12-07
+Study date: 2026-05-01
+Referring physician: Dr. Tomas Herrera
+Study type: Attended in-laboratory polysomnography (PSG)
+Setting: Lakeshore Sleep Disorders Center
+Interpreting and supervising physician: Dr. Helen Okafor, MD (board certified, sleep medicine)
+
+RESULTS
+Total sleep time: 6.6 hours
+Total apneas + hypopneas: 202
+AHI: 30.6 events/hour
+Oxygen saturation nadir: 81%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: Obstructive sleep apnea, severe (G47.33).
+Electronically signed: Dr. Helen Okafor, MD

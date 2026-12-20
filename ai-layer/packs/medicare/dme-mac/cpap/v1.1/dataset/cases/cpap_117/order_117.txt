@@ -1,0 +1,6 @@
+SLEEP STUDY ORDER
+Order date:05/27/2026
+Patient:Zack Schmitt
+Ordered by: Dr. Dana Whitfield, MD (treating physician)
+Indication: suspected obstructive sleep apnea (G47.30)
+Test requested: diagnostic sleep study

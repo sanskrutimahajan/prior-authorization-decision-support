@@ -1,0 +1,8 @@
+PROBLEM LIST
+Patient: Belkis Kunze
+- Anemia (onset 2022)
+- Chronic kidney disease stage 1 (onset 2016)
+- Chronic kidney disease stage 3 (onset 2024)
+- Chronic sinusitis (onset 2015)
+- Disorder of kidney due to diabetes mellitus (onset 2012)
+- Obstructive sleep apnea (G47.33), added 2026-09-28

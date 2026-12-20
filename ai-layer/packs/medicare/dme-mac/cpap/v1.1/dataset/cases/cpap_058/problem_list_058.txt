@@ -1,0 +1,9 @@
+PROBLEM LIST
+Patient: Lucienne Jacobs
+- Anemia (onset 2025)
+- Chronic intractable migraine without aura (onset 2024)
+- Chronic sinusitis (onset 2021)
+- Dependent drug abuse (onset 2011)
+- Impacted molars (onset 2011)
+- Essential hypertension (I10)
+- Obstructive sleep apnea (G47.33), added 2026-09-30

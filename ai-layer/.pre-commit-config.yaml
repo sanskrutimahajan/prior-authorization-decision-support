@@ -1,0 +1,28 @@
+# Run from the repo root: pre-commit install --config ai-layer/.pre-commit-config.yaml
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: bash -c 'cd ai-layer && uv run ruff check .'
+        language: system
+        pass_filenames: false
+        files: ^ai-layer/
+      - id: ruff-format
+        name: ruff format --check
+        entry: bash -c 'cd ai-layer && uv run ruff format --check .'
+        language: system
+        pass_filenames: false
+        files: ^ai-layer/
+      - id: mypy
+        name: mypy
+        entry: bash -c 'cd ai-layer && uv run mypy'
+        language: system
+        pass_filenames: false
+        files: ^ai-layer/.*\.py$
+      - id: unit-tests
+        name: pytest (unit + contract)
+        entry: bash -c 'cd ai-layer && uv run pytest -q'
+        language: system
+        pass_filenames: false
+        files: ^ai-layer/

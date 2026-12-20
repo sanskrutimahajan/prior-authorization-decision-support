@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Summit Sleep Laboratory
+Patient: Brande Paucek
+DOB: 1955-10-21
+Study date: 2026-06-28
+Referring physician: Dr. Marcus Oyelaran
+Study type: Unattended home sleep apnea test, Type II device (7 channels)
+Setting: patient home
+Interpreting and supervising physician: Dr. Samuel Brightwater, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: see technician log (not in this summary)
+Total apneas + hypopneas: 300
+AHI: 43.5 events/hour
+Oxygen saturation nadir: 87%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: Obstructive sleep apnea, severe (G47.33).
+Electronically signed: Dr. Samuel Brightwater, MD

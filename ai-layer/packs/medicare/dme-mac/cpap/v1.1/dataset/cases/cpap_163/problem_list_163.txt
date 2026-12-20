@@ -1,0 +1,7 @@
+PROBLEM LIST
+Patient: Karl Olson
+- Anemia (onset 2018)
+- Chronic sinusitis (onset 2019)
+- Loss of teeth (onset 2020)
+- Osteoarthritis of knee (onset 2024)
+- Obstructive sleep apnea (G47.33), added 2026-06-18

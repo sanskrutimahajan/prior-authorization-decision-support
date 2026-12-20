@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Lakeshore Sleep Disorders Center
+Patient: Merrill Collier
+DOB: 1957-12-26
+Study date: 2026-07-22
+Referring physician: Dr. Dana Whitfield
+Study type: Unattended home sleep apnea test, Type IV device recording 3 channels (airflow, SpO2, heart rate)
+Setting: patient home
+Interpreting and supervising physician: Dr. Ruth Abernathy, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 5.0 hours
+Total apneas + hypopneas: 6
+AHI: 1.3 events/hour
+Oxygen saturation nadir: 90%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: No obstructive sleep apnea (AHI below 5).
+Electronically signed: Dr. Ruth Abernathy, MD

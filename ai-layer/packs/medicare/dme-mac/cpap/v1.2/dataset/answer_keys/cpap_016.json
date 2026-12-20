@@ -1,0 +1,689 @@
+{
+  "case_id": "cpap_016",
+  "checklist_version": "cpap-v1.2",
+  "generator_version": "gen-2.0",
+  "seed": 20261119016,
+  "profile": "complete_ahi15",
+  "expected_result": "documentation_complete",
+  "criteria": [
+    {
+      "criterion_id": "CPAP-00",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_016",
+          "start": 143,
+          "end": 153,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_016",
+          "start": 708,
+          "end": 739,
+          "page": 1
+        },
+        {
+          "doc_id": "problem_list_016",
+          "start": 183,
+          "end": 215,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_016",
+          "start": 231,
+          "end": 254,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-01",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_016",
+          "start": 208,
+          "end": 218,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_016",
+          "start": 196,
+          "end": 207,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_016",
+          "start": 299,
+          "end": 380,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_016",
+          "start": 185,
+          "end": 195,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-02",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "order_016",
+          "start": 134,
+          "end": 149,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_016",
+          "start": 386,
+          "end": 440,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-03",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_016",
+          "start": 268,
+          "end": 312,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-04",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_016",
+          "start": 518,
+          "end": 555,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_016",
+          "start": 197,
+          "end": 217,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-05",
+      "expected": "missing",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_016",
+          "start": 518,
+          "end": 555,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_016",
+          "start": 197,
+          "end": 217,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-06",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_016",
+          "start": 487,
+          "end": 492,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-07",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_016",
+          "start": 573,
+          "end": 694,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "sleep_report_016",
+      "doc_type": "sleep_report",
+      "rendering": "scanned",
+      "pages": [
+        "FAX FROM: Lakeshore Sleep Disorders Center   TEL (555) 0127   04/24/2026 12:50   P.1/1\nLakeshore Sleep Disorders Center\nName: WELCH, Lea | DOB 1994-02-05 | MRN 3465962\nSleep Diagnostic Report\nRecording date: 2026-04-14\nReferring physician: Dr. Rahul Mehra\nStudy type: Attended in-laboratory polysomnography (PSG)\nSetting: Lakeshore Sleep Disorders Center\nInterpreted and supervised by: Dr. Helen Okafor, MD (board certified, sleep medicine)\n\nRESULTS\nParameter   Value\nTotal sleep time   7.5 h\nApneas + hypopneas   404\napnea-hypopnea index (AHI)   53.9 /hr\nSpO2 nadir   80%\nHypopnea rule: at least 30% drop in airflow or effort for at least 10 seconds, with an oxygen desaturation\nof 4% or more.\n\nImpression: Severe obstructive sleep apnea.\nElectronically signed: Dr. Helen Okafor, MD\n1/1"
+      ]
+    },
+    {
+      "doc_id": "office_note_016",
+      "doc_type": "office_note",
+      "rendering": "scanned",
+      "pages": [
+        "FAX FROM: Harbor View Internal Medicine   TEL (555) 0124   04/27/2026 09:51   P.1/1\nHarbor View Internal Medicine\nPatient: Lea Welch   DOB: 05-Feb-1994   MRN: 3465962\nOutpatient Clinic Visit\nDOS: 02-Apr-2026\nProvider: Dr. Rahul Mehra, MD\nEncounter: face-to-face, clinic\n\nHistory of present illness:\nPatient seen in person today for evaluation of suspected obstructive sleep apnea. Bed\npartner reports loud snoring and witnessed pauses in breathing. \n\nReview of systems\nConstitutional: no fever, chills or unintended weight change.\nEyes: no vision changes.\nENT: nasal congestion at night; no sore throat.\nCardiovascular: no chest pain, palpitations or leg swelling.\nRespiratory: no cough or wheezing; snoring as above.\nGastrointestinal: occasional heartburn; no abdominal pain.\nGenitourinary: nocturia once or twice nightly.\nMusculoskeletal: mild low back stiffness.\nSkin: no rashes.\nNeurological: morning headaches some days; no weakness.\nEndocrine: no heat or cold intolerance.\n\nMedication reconciliation\nMedication   Dose   Status\nAlbuterol   inhaler as needed   continue\nOmeprazole   20 mg daily   continue\nSertraline   50 mg daily   continue\nFluticasone   nasal spray daily   continue\nLevothyroxine   75 mcg daily   continue\nAtorvastatin   20 mg daily   reviewed\nCounseled on weight management, positional therapy and avoiding alcohol and sedatives\nnear bedtime. Drowsy-driving precautions reviewed. Questions answered.\nMedications: metformin 500 mg twice daily; levothyroxine 75 mcg daily.\nPast medical history: Asthma, Chronic sinusitis, Loss of teeth.\nFamily history: noncontributory.\nSocial history: occasional alcohol, no tobacco; works as a nurse.\n\nExam:\nBP 128/81, HR 66, SpO2 95% on room air. BMI 30.4, neck circumference 18 in,\nMallampati III.\nLungs clear bilaterally. Heart regular rate and rhythm. No peripheral edema.\n\nAssessment and plan:\nSuspected obstructive sleep apnea. Sleep study ordered.\nElectronically signed by Dr. Rahul Mehra, MD\n-- Page 1 --"
+      ]
+    },
+    {
+      "doc_id": "problem_list_016",
+      "doc_type": "problem_list",
+      "rendering": "text_layer",
+      "pages": [
+        "Harbor View Internal Medicine\nName: WELCH, Lea | DOB February 5, 1994 | MRN 3465962\nPROBLEM LIST\n- Asthma (onset 2020)\n- Chronic sinusitis (onset 2024)\n- Loss of teeth (onset 2021)\n- Obstructive sleep apnea (G47.33), added April 14, 2026\nPage 1 of 1"
+      ]
+    },
+    {
+      "doc_id": "order_016",
+      "doc_type": "order",
+      "rendering": "text_layer",
+      "pages": [
+        "Harbor View Internal Medicine\nName: WELCH, Lea | DOB 02/05/1994 | MRN 3465962\nOrder: Sleep Testing\nOrder date: 04/05/2026\nOrdered by: Dr. Rahul Mehra, MD (treating physician)\nIndication: suspected obstructive sleep apnea (G47.30)\nTest requested: home sleep apnea test or in-lab polysomnography per sleep medicine\nPriority: routine; schedule within 30 days\nSignature: /s/ Dr. Rahul Mehra, MD\nPage 1 of 1"
+      ]
+    },
+    {
+      "doc_id": "followup_note_016",
+      "doc_type": "followup_note",
+      "rendering": "text_layer",
+      "pages": [
+        "Harbor View Internal Medicine\nWelch, Lea  (DOB 1994-02-05)  Acct# 3465962\nTelephone Encounter\nDate: 2026-05-11\nClinician: Dr. Rahul Mehra\n\nCalled patient to review the sleep study from 2026-04-14: AHI 53.9 events/hour.\nAssessment: obstructive sleep apnea.\nPlan: discussed positive airway pressure therapy; patient agrees to proceed. Equipment referral to follow.\n1/1"
+      ]
+    }
+  ],
+  "field_mentions": [
+    {
+      "field_id": "birth_date",
+      "doc_id": "sleep_report_016",
+      "value": "1994-02-05",
+      "assertion": null,
+      "raw": "1994-02-05",
+      "locations": [
+        {
+          "page": 1,
+          "start": 143,
+          "end": 153,
+          "quote": "1994-02-05"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "doc_id": "sleep_report_016",
+      "value": "2026-04-14",
+      "assertion": null,
+      "raw": "2026-04-14",
+      "locations": [
+        {
+          "page": 1,
+          "start": 208,
+          "end": 218,
+          "quote": "2026-04-14"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "doc_id": "sleep_report_016",
+      "value": "attended_psg_lab",
+      "assertion": null,
+      "raw": "Attended in-laboratory polysomnography (PSG)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 268,
+          "end": 312,
+          "quote": "Attended in-laboratory polysomnography (PSG)"
+        }
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "doc_id": "sleep_report_016",
+      "value": "Helen Okafor",
+      "assertion": null,
+      "raw": "Dr. Helen Okafor",
+      "locations": [
+        {
+          "page": 1,
+          "start": 386,
+          "end": 402,
+          "quote": "Dr. Helen Okafor"
+        },
+        {
+          "page": 1,
+          "start": 763,
+          "end": 779,
+          "quote": "Dr. Helen Okafor"
+        }
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "doc_id": "sleep_report_016",
+      "value": 7.5,
+      "assertion": null,
+      "raw": "7.5 h",
+      "locations": [
+        {
+          "page": 1,
+          "start": 487,
+          "end": 492,
+          "quote": "7.5 h"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "doc_id": "sleep_report_016",
+      "value": 404,
+      "assertion": null,
+      "raw": "404",
+      "locations": [
+        {
+          "page": 1,
+          "start": 514,
+          "end": 517,
+          "quote": "404"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "doc_id": "sleep_report_016",
+      "value": 53.9,
+      "assertion": null,
+      "raw": "53.9 /hr",
+      "locations": [
+        {
+          "page": 1,
+          "start": 547,
+          "end": 555,
+          "quote": "53.9 /hr"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "doc_id": "sleep_report_016",
+      "value": "AHI",
+      "assertion": null,
+      "raw": "apnea-hypopnea index (AHI)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 518,
+          "end": 544,
+          "quote": "apnea-hypopnea index (AHI)"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "doc_id": "sleep_report_016",
+      "value": 30.0,
+      "assertion": null,
+      "raw": "at least 30% drop",
+      "locations": [
+        {
+          "page": 1,
+          "start": 588,
+          "end": 605,
+          "quote": "at least 30% drop"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "doc_id": "sleep_report_016",
+      "value": 10.0,
+      "assertion": null,
+      "raw": "at least 10 seconds",
+      "locations": [
+        {
+          "page": 1,
+          "start": 631,
+          "end": 650,
+          "quote": "at least 10 seconds"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "doc_id": "sleep_report_016",
+      "value": 4.0,
+      "assertion": null,
+      "raw": "desaturation\nof 4% or more",
+      "locations": [
+        {
+          "page": 1,
+          "start": 667,
+          "end": 693,
+          "quote": "desaturation\nof 4% or more"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "sleep_report_016",
+      "value": "present",
+      "assertion": null,
+      "raw": "obstructive sleep apnea",
+      "locations": [
+        {
+          "page": 1,
+          "start": 715,
+          "end": 738,
+          "quote": "obstructive sleep apnea"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "office_note_016",
+      "value": "1994-02-05",
+      "assertion": null,
+      "raw": "05-Feb-1994",
+      "locations": [
+        {
+          "page": 1,
+          "start": 140,
+          "end": 151,
+          "quote": "05-Feb-1994"
+        }
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "doc_id": "office_note_016",
+      "value": "2026-04-02",
+      "assertion": null,
+      "raw": "02-Apr-2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 196,
+          "end": 207,
+          "quote": "02-Apr-2026"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "problem_list_016",
+      "value": "1994-02-05",
+      "assertion": null,
+      "raw": "February 5, 1994",
+      "locations": [
+        {
+          "page": 1,
+          "start": 53,
+          "end": 69,
+          "quote": "February 5, 1994"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "problem_list_016",
+      "value": "present",
+      "assertion": null,
+      "raw": "Obstructive sleep apnea (G47.33)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 183,
+          "end": 215,
+          "quote": "Obstructive sleep apnea (G47.33)"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "order_016",
+      "value": "1994-02-05",
+      "assertion": null,
+      "raw": "02/05/1994",
+      "locations": [
+        {
+          "page": 1,
+          "start": 53,
+          "end": 63,
+          "quote": "02/05/1994"
+        }
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "doc_id": "order_016",
+      "value": "Rahul Mehra",
+      "assertion": null,
+      "raw": "Dr. Rahul Mehra",
+      "locations": [
+        {
+          "page": 1,
+          "start": 134,
+          "end": 149,
+          "quote": "Dr. Rahul Mehra"
+        },
+        {
+          "page": 1,
+          "start": 371,
+          "end": 386,
+          "quote": "Dr. Rahul Mehra"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "followup_note_016",
+      "value": "1994-02-05",
+      "assertion": null,
+      "raw": "1994-02-05",
+      "locations": [
+        {
+          "page": 1,
+          "start": 47,
+          "end": 57,
+          "quote": "1994-02-05"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "doc_id": "followup_note_016",
+      "value": "2026-04-14",
+      "assertion": null,
+      "raw": "2026-04-14",
+      "locations": [
+        {
+          "page": 1,
+          "start": 185,
+          "end": 195,
+          "quote": "2026-04-14"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "doc_id": "followup_note_016",
+      "value": 53.9,
+      "assertion": null,
+      "raw": "53.9 events/hour",
+      "locations": [
+        {
+          "page": 1,
+          "start": 201,
+          "end": 217,
+          "quote": "53.9 events/hour"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "doc_id": "followup_note_016",
+      "value": "AHI",
+      "assertion": null,
+      "raw": "AHI",
+      "locations": [
+        {
+          "page": 1,
+          "start": 197,
+          "end": 200,
+          "quote": "AHI"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "followup_note_016",
+      "value": "present",
+      "assertion": null,
+      "raw": "obstructive sleep apnea",
+      "locations": [
+        {
+          "page": 1,
+          "start": 231,
+          "end": 254,
+          "quote": "obstructive sleep apnea"
+        }
+      ]
+    }
+  ],
+  "field_answers": [
+    {
+      "field_id": "birth_date",
+      "status": "found",
+      "values": [
+        "1994-02-05"
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "status": "found",
+      "values": [
+        "present"
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "status": "found",
+      "values": [
+        "2026-04-02"
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "status": "found",
+      "values": [
+        "2026-04-14"
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "status": "found",
+      "values": [
+        "Rahul Mehra"
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "status": "found",
+      "values": [
+        "Helen Okafor"
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "status": "found",
+      "values": [
+        "attended_psg_lab"
+      ]
+    },
+    {
+      "field_id": "sleep_test_channels",
+      "status": "not_found"
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "status": "found",
+      "values": [
+        53.9
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "status": "found",
+      "values": [
+        "AHI"
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "status": "found",
+      "values": [
+        7.5
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "status": "found",
+      "values": [
+        404
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "status": "found",
+      "values": [
+        30.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "status": "found",
+      "values": [
+        10.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "status": "found",
+      "values": [
+        4.0
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "status": "not_found"
+    },
+    {
+      "field_id": "comorbid_conditions",
+      "status": "not_found"
+    }
+  ]
+}

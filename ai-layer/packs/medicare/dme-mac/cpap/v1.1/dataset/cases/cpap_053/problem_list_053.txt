@@ -1,0 +1,5 @@
+PROBLEM LIST
+Patient:Sammy Crooks
+- Chronic intractable migraine without aura (onset 2020)
+- Chronic sinusitis (onset 2023)
+- Obstructive sleep apnea (G47.33), added 08/24/2026

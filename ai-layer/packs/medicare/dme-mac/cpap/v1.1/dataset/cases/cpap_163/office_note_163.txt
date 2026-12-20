@@ -1,0 +1,14 @@
+OFFICE VISIT NOTE
+Clinic: Harbor View Internal Medicine
+Patient: Karl Olson
+Date of service: 2026-05-30
+Provider: Dr. Owen Castellano, MD
+Visit type: in-person office visit
+
+History of present illness:
+Follow-up visit for anemia. Medications reviewed and refilled. 
+
+Past medical history: Anemia, Chronic sinusitis, Loss of teeth, Osteoarthritis of knee.
+Family history: noncontributory.
+Exam: BMI 31.1, neck circumference 18 in, Mallampati III.
+Assessment and plan: Stable. Continue current medications.

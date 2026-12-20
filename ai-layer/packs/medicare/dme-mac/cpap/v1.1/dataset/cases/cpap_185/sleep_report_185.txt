@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Lakeshore Sleep Disorders Center
+Patient: Grisel McClure
+DOB: 1993-10-02
+Study date: 2026-03-28
+Referring physician: Dr. Grace Lindqvist
+Study type: Unattended home sleep apnea test, Type III device (4 channels: nasal airflow, respiratory effort, heart rate, SpO2)
+Setting: patient home
+Interpreting and supervising physician: Dr. Samuel Brightwater, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 6.5 hours
+Total apneas + hypopneas: 135
+AHI: 20.7 events/hour
+Oxygen saturation nadir: 89%
+Scoring: events were scored according to the current AASM Scoring Manual.
+
+Impression: Obstructive sleep apnea, moderate (G47.33).
+Electronically signed: Dr. Samuel Brightwater, MD

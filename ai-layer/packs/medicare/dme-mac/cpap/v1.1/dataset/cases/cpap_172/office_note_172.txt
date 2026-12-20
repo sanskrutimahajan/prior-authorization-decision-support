@@ -1,0 +1,14 @@
+OFFICE VISIT NOTE
+CLINIC:  NORTHGATE PRIMARY CARE
+Patient : Ernest Kemmer
+Date of service: 12/27/2025
+Provider: Dr. Tomas Herrera, MD
+VISIT TYPE:IN-PERSON OFFICE VISIT
+
+History of present illness:
+pt seen in clinic today for eval of suspected OSA. Bed partner reports loud snoring and witnessed pauses in breathing. 
+
+PAST MEDICAL HISTORY:ANEMIA, CHRONIC SINUSITIS.
+Family history: noncontributory.
+Exam: BMI 28.5, neck circumference 15 in, Mallampati III.
+Assessment and plan: Suspected obstructive sleep apnea. Sleep study ordered.

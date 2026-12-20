@@ -1,0 +1,5 @@
+PROBLEM LIST
+Patient: Man Gottlieb
+- Chronic intractable migraine without aura (onset 2017)
+- History of stroke (Z86.73)
+- Obstructive sleep apnea (G47.33), added 2026-03-27

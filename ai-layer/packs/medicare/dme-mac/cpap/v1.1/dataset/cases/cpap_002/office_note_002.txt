@@ -1,0 +1,14 @@
+OFFICE VISIT NOTE
+Clinic:  Harbor View Internal Medicine
+PATIENT:LATORIA LEANNON
+Date of service: 06/13/2026
+Provider: Dr. Rahul Mehra, MD
+VISIT TYPE:  IN-PERSON OFFICE VISIT
+
+HISTORY OF PRESENT ILLNESS:
+pt seen in clinic today for eval of suspected OSA. Bed partner reports loud snoring and witnessed pauses in breathing. 
+
+Past medical history:  Anemia, Chronic kidney disease stage 1, Chronic kidney disease stage 2, Chronic kidney disease stage 3.
+Family history: noncontributory.
+Exam: BMI 39.9, neck circumference 19 in, Mallampati III.
+Assessment and plan: Suspected obstructive sleep apnea. Sleep study ordered.

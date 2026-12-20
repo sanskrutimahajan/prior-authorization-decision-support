@@ -1,0 +1,8 @@
+PROBLEM LIST
+Patient: Houston Paucek
+- Anemia (onset 2024)
+- Epilepsy (onset 2022)
+- Metabolic syndrome X (onset 2020)
+- Osteoarthritis of knee (onset 2017)
+- Seizure disorder (onset 2012)
+- Obstructive sleep apnea (G47.33), added 2026-01-29

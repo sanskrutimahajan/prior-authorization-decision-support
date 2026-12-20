@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Summit Sleep Laboratory
+Patient: Matt Strosin
+DOB: 1961-06-04
+Study date: 2026-03-31
+Referring physician: Dr. Dana Whitfield
+Study type: Unattended home sleep apnea test, Type IV device recording 3 channels (airflow, SpO2, heart rate)
+Setting: patient home
+Interpreting and supervising physician: Dr. Ruth Abernathy, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 5.1 hours
+Total apneas + hypopneas: 94
+AHI: 18.5 events/hour
+Oxygen saturation nadir: 83%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow lasting ≥10 seconds with ≥3% oxygen desaturation or an arousal (AASM recommended rule).
+
+Impression: Obstructive sleep apnea, moderate (G47.33).
+Electronically signed: Dr. Ruth Abernathy, MD

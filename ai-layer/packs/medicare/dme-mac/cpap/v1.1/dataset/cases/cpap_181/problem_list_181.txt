@@ -1,0 +1,4 @@
+PROBLEM LIST
+Patient: Titus Greenholt
+- Anemia (onset 2022)
+- Obstructive sleep apnea (G47.33), added 2026-08-28

@@ -1,0 +1,567 @@
+{
+  "case_id": "cpap_003",
+  "checklist_version": "cpap-v1.2",
+  "generator_version": "gen-2.0",
+  "seed": 20261119003,
+  "profile": "p00_no_dx",
+  "expected_result": "documentation_incomplete",
+  "criteria": [
+    {
+      "criterion_id": "CPAP-00",
+      "expected": "unclear",
+      "planting": "ambiguous",
+      "spans": [
+        {
+          "doc_id": "sleep_report_003",
+          "start": 123,
+          "end": 133,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_003",
+          "start": 737,
+          "end": 800,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_003",
+          "start": 544,
+          "end": 555,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_003",
+          "start": 1021,
+          "end": 1076,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-01",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_003",
+          "start": 189,
+          "end": 199,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_003",
+          "start": 194,
+          "end": 205,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_003",
+          "start": 299,
+          "end": 380,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-02",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "order_003",
+          "start": 215,
+          "end": 232,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_003",
+          "start": 410,
+          "end": 461,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-03",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_003",
+          "start": 250,
+          "end": 347,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-04",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_003",
+          "start": 544,
+          "end": 555,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-05",
+      "expected": "missing",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_003",
+          "start": 544,
+          "end": 555,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-06",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_003",
+          "start": 482,
+          "end": 513,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-07",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_003",
+          "start": 602,
+          "end": 723,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "sleep_report_003",
+      "doc_type": "sleep_report",
+      "rendering": "scanned",
+      "pages": [
+        "FAX FROM: Summit Sleep Laboratory   TEL (555) 0153   04/03/2026 15:15   P.1/1\nSummit Sleep Laboratory\nBrown, Numbers  (DOB 05/23/1991)  Acct# 1571718\nSleep Diagnostic Report\nDate of study: 03/15/2026\nReferring physician: Dr. Elena Petrova\nProcedure: Unattended home sleep apnea test, Type IV device recording 3 channels (airflow, SpO2, heart\nrate)\nSetting: patient home\nInterpreting and supervising physician: Samuel Brightwater, MD, Diplomate in Sleep Medicine\n\nSummary of results\nTotal recording time: 6.5 hours\nTotal apneas + hypopneas: 173\nAHI: 26.6/h\nOxygen saturation nadir: 89%\nODI (4%): 19.1/h\nHypopnea rule: at least 30% drop in airflow or effort for at least 10 seconds, with an oxygen desaturation of\n4% or more.\n\nImpression: Results forwarded to the ordering physician for interpretation.\nElectronically signed: Dr. Samuel Brightwater, MD\n1/1"
+      ]
+    },
+    {
+      "doc_id": "office_note_003",
+      "doc_type": "office_note",
+      "rendering": "scanned",
+      "pages": [
+        "FAX FROM: Riverside Family Medicine   TEL (555) 0136   04/19/2026 13:58   P.1/1\nRiverside Family Medicine\nPatient: Numbers Brown   DOB: 23-May-1991   MRN: 1571718\nProgress Note\nDate of service: 03-Mar-2026\nProvider: Dr. Elena Petrova, MD\nEncounter: face-to-face, clinic\n\nHistory of present illness:\nPatient seen in person today for evaluation of suspected obstructive sleep apnea. Bed partner reports loud\nsnoring and witnessed pauses in breathing. \nMedications: atorvastatin 20 mg daily; vitamin D3 2000 IU daily; cetirizine 10 mg daily.\nPast medical history: none significant.\nFamily history: noncontributory.\nSocial history: never smoker; works as an accountant.\nReview of systems: negative for chest pain, palpitations, fever, weight loss, dysphagia and leg swelling,\nexcept as noted in the history of present illness.\n\nExam:\nBP 118/80, HR 76, SpO2 98% on room air. BMI 31.9, neck circumference 19 in, Mallampati III.\nLungs clear bilaterally. Heart regular rate and rhythm. No peripheral edema.\n\nAssessment and plan:\nSuspected obstructive sleep apnea. Sleep study ordered.\nElectronically signed by Dr. Elena Petrova, MD\n1/1"
+      ]
+    },
+    {
+      "doc_id": "problem_list_003",
+      "doc_type": "problem_list",
+      "rendering": "scanned",
+      "pages": [
+        "FAX FROM: Riverside Family Medicine   TEL (555) 0128   04/14/2026 10:33   P.1/1\nRiverside Family Medicine\nPatient: Numbers Brown   DOB: 05/23/1991   MRN: 1571718\nActive Problems\n1/1"
+      ]
+    },
+    {
+      "doc_id": "order_003",
+      "doc_type": "order",
+      "rendering": "scanned",
+      "pages": [
+        "FAX FROM: Riverside Family Medicine   TEL (555) 0195   04/14/2026 16:39   P.1/1\nRiverside Family Medicine\nPatient: Numbers Brown   DOB: 05/23/1991   MRN: 1571718\nSLEEP STUDY ORDER\nOrder date: 03/04/2026\nOrdered by: Dr. Elena Petrova, MD (treating physician)\nIndication: suspected obstructive sleep apnea (G47.30)\nTest requested: home sleep apnea test or in-lab polysomnography per sleep medicine\nPriority: routine; schedule within 30 days\n-- Page 1 --"
+      ]
+    }
+  ],
+  "field_mentions": [
+    {
+      "field_id": "birth_date",
+      "doc_id": "sleep_report_003",
+      "value": "1991-05-23",
+      "assertion": null,
+      "raw": "05/23/1991",
+      "locations": [
+        {
+          "page": 1,
+          "start": 123,
+          "end": 133,
+          "quote": "05/23/1991"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "doc_id": "sleep_report_003",
+      "value": "2026-03-15",
+      "assertion": null,
+      "raw": "03/15/2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 189,
+          "end": 199,
+          "quote": "03/15/2026"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "doc_id": "sleep_report_003",
+      "value": "hst_type_iv",
+      "assertion": null,
+      "raw": "Unattended home sleep apnea test, Type IV device recording 3 channels (airflow, SpO2, heart\nrate)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 250,
+          "end": 347,
+          "quote": "Unattended home sleep apnea test, Type IV device recording 3 channels (airflow, SpO2, heart\nrate)"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_channels",
+      "doc_id": "sleep_report_003",
+      "value": 3,
+      "assertion": null,
+      "raw": "3 channels",
+      "locations": [
+        {
+          "page": 1,
+          "start": 309,
+          "end": 319,
+          "quote": "3 channels"
+        }
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "doc_id": "sleep_report_003",
+      "value": "Samuel Brightwater",
+      "assertion": null,
+      "raw": "Samuel Brightwater",
+      "locations": [
+        {
+          "page": 1,
+          "start": 410,
+          "end": 428,
+          "quote": "Samuel Brightwater"
+        },
+        {
+          "page": 1,
+          "start": 824,
+          "end": 846,
+          "quote": "Dr. Samuel Brightwater"
+        }
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "doc_id": "sleep_report_003",
+      "value": 6.5,
+      "assertion": null,
+      "raw": "Total recording time: 6.5 hours",
+      "locations": [
+        {
+          "page": 1,
+          "start": 482,
+          "end": 513,
+          "quote": "Total recording time: 6.5 hours"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "doc_id": "sleep_report_003",
+      "value": 173,
+      "assertion": null,
+      "raw": "Total apneas + hypopneas: 173",
+      "locations": [
+        {
+          "page": 1,
+          "start": 514,
+          "end": 543,
+          "quote": "Total apneas + hypopneas: 173"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "doc_id": "sleep_report_003",
+      "value": 26.6,
+      "assertion": null,
+      "raw": "26.6/h",
+      "locations": [
+        {
+          "page": 1,
+          "start": 549,
+          "end": 555,
+          "quote": "26.6/h"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "doc_id": "sleep_report_003",
+      "value": "AHI",
+      "assertion": null,
+      "raw": "AHI",
+      "locations": [
+        {
+          "page": 1,
+          "start": 544,
+          "end": 547,
+          "quote": "AHI"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "doc_id": "sleep_report_003",
+      "value": 30.0,
+      "assertion": null,
+      "raw": "at least 30% drop",
+      "locations": [
+        {
+          "page": 1,
+          "start": 617,
+          "end": 634,
+          "quote": "at least 30% drop"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "doc_id": "sleep_report_003",
+      "value": 10.0,
+      "assertion": null,
+      "raw": "at least 10 seconds",
+      "locations": [
+        {
+          "page": 1,
+          "start": 660,
+          "end": 679,
+          "quote": "at least 10 seconds"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "doc_id": "sleep_report_003",
+      "value": 4.0,
+      "assertion": null,
+      "raw": "desaturation of\n4% or more",
+      "locations": [
+        {
+          "page": 1,
+          "start": 696,
+          "end": 722,
+          "quote": "desaturation of\n4% or more"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "office_note_003",
+      "value": "1991-05-23",
+      "assertion": null,
+      "raw": "23-May-1991",
+      "locations": [
+        {
+          "page": 1,
+          "start": 136,
+          "end": 147,
+          "quote": "23-May-1991"
+        }
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "doc_id": "office_note_003",
+      "value": "2026-03-03",
+      "assertion": null,
+      "raw": "03-Mar-2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 194,
+          "end": 205,
+          "quote": "03-Mar-2026"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "problem_list_003",
+      "value": "1991-05-23",
+      "assertion": null,
+      "raw": "05/23/1991",
+      "locations": [
+        {
+          "page": 1,
+          "start": 136,
+          "end": 146,
+          "quote": "05/23/1991"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "order_003",
+      "value": "1991-05-23",
+      "assertion": null,
+      "raw": "05/23/1991",
+      "locations": [
+        {
+          "page": 1,
+          "start": 136,
+          "end": 146,
+          "quote": "05/23/1991"
+        }
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "doc_id": "order_003",
+      "value": "Elena Petrova",
+      "assertion": null,
+      "raw": "Dr. Elena Petrova",
+      "locations": [
+        {
+          "page": 1,
+          "start": 215,
+          "end": 232,
+          "quote": "Dr. Elena Petrova"
+        }
+      ]
+    }
+  ],
+  "field_answers": [
+    {
+      "field_id": "birth_date",
+      "status": "found",
+      "values": [
+        "1991-05-23"
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "status": "not_found"
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "status": "found",
+      "values": [
+        "2026-03-03"
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "status": "found",
+      "values": [
+        "2026-03-15"
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "status": "found",
+      "values": [
+        "Elena Petrova"
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "status": "found",
+      "values": [
+        "Samuel Brightwater"
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "status": "found",
+      "values": [
+        "hst_type_iv"
+      ]
+    },
+    {
+      "field_id": "sleep_test_channels",
+      "status": "found",
+      "values": [
+        3
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "status": "found",
+      "values": [
+        26.6
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "status": "found",
+      "values": [
+        "AHI"
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "status": "found",
+      "values": [
+        6.5
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "status": "found",
+      "values": [
+        173
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "status": "found",
+      "values": [
+        30.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "status": "found",
+      "values": [
+        10.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "status": "found",
+      "values": [
+        4.0
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "status": "not_found"
+    },
+    {
+      "field_id": "comorbid_conditions",
+      "status": "not_found"
+    }
+  ]
+}

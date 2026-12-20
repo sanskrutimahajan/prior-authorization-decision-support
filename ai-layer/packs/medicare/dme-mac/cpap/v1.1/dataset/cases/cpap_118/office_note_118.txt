@@ -1,0 +1,14 @@
+OFFICE VISIT NOTE
+Clinic: Northgate Primary Care
+Patient: Dillon Romaguera
+Date of service: 2026-07-30
+Provider: Dr. Dana Whitfield, MD
+Visit type: in-person office visit
+
+History of present illness:
+Patient seen in person today for evaluation of suspected obstructive sleep apnea. Bed partner reports loud snoring and witnessed pauses in breathing. 
+
+Past medical history: Anemia, Localized, primary osteoarthritis of the hand, Osteoporosis.
+Family history: noncontributory.
+Exam: BMI 30.6, neck circumference 15 in, Mallampati III.
+Assessment and plan: Suspected obstructive sleep apnea. Sleep study ordered.

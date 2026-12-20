@@ -1,0 +1,663 @@
+{
+  "case_id": "cpap_060",
+  "checklist_version": "cpap-v1.2",
+  "generator_version": "gen-2.0",
+  "seed": 20261119060,
+  "profile": "p05_negation",
+  "expected_result": "documentation_incomplete",
+  "criteria": [
+    {
+      "criterion_id": "CPAP-00",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_060",
+          "start": 122,
+          "end": 132,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_060",
+          "start": 748,
+          "end": 787,
+          "page": 1
+        },
+        {
+          "doc_id": "problem_list_060",
+          "start": 148,
+          "end": 180,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-01",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_060",
+          "start": 184,
+          "end": 194,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_060",
+          "start": 116,
+          "end": 128,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_060",
+          "start": 226,
+          "end": 290,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-02",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "order_060",
+          "start": 148,
+          "end": 166,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_060",
+          "start": 355,
+          "end": 403,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-03",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_060",
+          "start": 246,
+          "end": 290,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-04",
+      "expected": "missing",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_060",
+          "start": 484,
+          "end": 530,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-05",
+      "expected": "missing",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_060",
+          "start": 484,
+          "end": 530,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_060",
+          "start": 359,
+          "end": 456,
+          "page": 1
+        }
+      ],
+      "hard_cases": [
+        "negation"
+      ]
+    },
+    {
+      "criterion_id": "CPAP-06",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_060",
+          "start": 450,
+          "end": 459,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-07",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_060",
+          "start": 590,
+          "end": 734,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "sleep_report_060",
+      "doc_type": "sleep_report",
+      "rendering": "scanned",
+      "pages": [
+        "FAX FROM: Summit Sleep Laboratory   TEL (555) 0133   07/17/2026 18:11   P.1/1\nSummit Sleep Laboratory\nConn, Jeffery  (DOB 03/09/1984)  Acct# 2261699\nSLEEP STUDY REPORT\nRecording date: 06/15/2026\nReferring physician: Dr. Dana Whitfield\nProcedure: Attended in-laboratory polysomnography (PSG)\nSetting: Summit Sleep Laboratory\nInterpreted and supervised by: Victor Nakamura, MD, Diplomate in Sleep Medicine\n\nRESULTS\nParameter   Value\nTotal sleep time   5.0 hours\nApneas + hypopneas   61\nrespiratory disturbance index (RDI)   12.2 /hr\nSpO2 nadir   88%\nOxygen desaturation index (ODI)   10.9 /h\nScoring: hypopneas were scored for a >=30% reduction in airflow or thoracoabdominal\nmovement lasting >=10 seconds with >=4% oxygen desaturation.\n\nImpression: Obstructive sleep apnea, mild (G47.33).\nElectronically signed: Dr. Victor Nakamura, MD\n-- Page 1 --"
+      ]
+    },
+    {
+      "doc_id": "office_note_060",
+      "doc_type": "office_note",
+      "rendering": "text_layer",
+      "pages": [
+        "Riverside Family Medicine\nName: CONN, Jeffery | DOB March 9, 1984 | MRN 2261699\nOutpatient Clinic Visit\nVisit date: May 16, 2026\nProvider: Dr. Dana Whitfield, MD\nVisit type: in-person office visit\n\nHistory of present illness:\nFace-to-face visit to evaluate possible obstructive sleep apnea. Bed partner reports loud\nsnoring and witnessed pauses in breathing. Denies excessive daytime sleepiness,\ninsomnia, memory or concentration problems, or mood changes. \n\nReview of systems\nConstitutional: no fever, chills or unintended weight change.\nEyes: no vision changes.\nENT: nasal congestion at night; no sore throat.\nCardiovascular: no chest pain, palpitations or leg swelling.\nRespiratory: no cough or wheezing; snoring as above.\nGastrointestinal: occasional heartburn; no abdominal pain.\nGenitourinary: nocturia once or twice nightly.\nMusculoskeletal: mild low back stiffness.\nSkin: no rashes.\nNeurological: morning headaches some days; no weakness.\nEndocrine: no heat or cold intolerance.\n\nMedication reconciliation\nMedication   Dose   Status\nOmeprazole   20 mg daily   reviewed\nFluticasone   nasal spray daily   reviewed\nLevothyroxine   75 mcg daily   reviewed\nCounseled on weight management, positional therapy and avoiding alcohol and sedatives\nnear bedtime. Drowsy-driving precautions reviewed. Questions answered.\nMedications: cetirizine 10 mg daily; fluticasone nasal spray daily.\nPast medical history: Chronic sinusitis.\nFamily history: noncontributory.\nSocial history: never smoker; works as an accountant.\n\n1/2",
+        "Riverside Family Medicine\nName: CONN, Jeffery | DOB March 9, 1984 | MRN 2261699\nExam:\nBP 113/72, HR 67, SpO2 95% on room air. BMI 30.8, neck circumference 15 in,\nMallampati III.\nLungs clear bilaterally. Heart regular rate and rhythm. No peripheral edema.\n\nAssessment and plan:\nSuspected obstructive sleep apnea. Sleep study ordered.\nElectronically signed by Dr. Dana Whitfield, MD\n2/2"
+      ]
+    },
+    {
+      "doc_id": "problem_list_060",
+      "doc_type": "problem_list",
+      "rendering": "text_layer",
+      "pages": [
+        "Riverside Family Medicine\nConn, Jeffery  (DOB March 9, 1984)  Acct# 2261699\nPROBLEM LIST\nProblem   Onset   Status\nChronic sinusitis   2023   Active\nObstructive sleep apnea (G47.33)   June 15, 2026   Active\nPage 1 of 1"
+      ]
+    },
+    {
+      "doc_id": "order_060",
+      "doc_type": "order",
+      "rendering": "text_layer",
+      "pages": [
+        "Riverside Family Medicine\nConn, Jeffery  (DOB March 9, 1984)  Acct# 2261699\nDiagnostic Sleep Study Requisition\nOrder date: May 18, 2026\nOrdered by: Dr. Dana Whitfield, MD (treating physician)\nIndication: suspected obstructive sleep apnea (G47.30)\nTest requested: home sleep apnea test or in-lab polysomnography per sleep medicine\nPriority: routine\nSignature: /s/ Dr. Dana Whitfield, MD\n1/1"
+      ]
+    }
+  ],
+  "field_mentions": [
+    {
+      "field_id": "birth_date",
+      "doc_id": "sleep_report_060",
+      "value": "1984-03-09",
+      "assertion": null,
+      "raw": "03/09/1984",
+      "locations": [
+        {
+          "page": 1,
+          "start": 122,
+          "end": 132,
+          "quote": "03/09/1984"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "doc_id": "sleep_report_060",
+      "value": "2026-06-15",
+      "assertion": null,
+      "raw": "06/15/2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 184,
+          "end": 194,
+          "quote": "06/15/2026"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "doc_id": "sleep_report_060",
+      "value": "attended_psg_lab",
+      "assertion": null,
+      "raw": "Attended in-laboratory polysomnography (PSG)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 246,
+          "end": 290,
+          "quote": "Attended in-laboratory polysomnography (PSG)"
+        }
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "doc_id": "sleep_report_060",
+      "value": "Victor Nakamura",
+      "assertion": null,
+      "raw": "Victor Nakamura",
+      "locations": [
+        {
+          "page": 1,
+          "start": 355,
+          "end": 370,
+          "quote": "Victor Nakamura"
+        },
+        {
+          "page": 1,
+          "start": 811,
+          "end": 830,
+          "quote": "Dr. Victor Nakamura"
+        }
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "doc_id": "sleep_report_060",
+      "value": 5.0,
+      "assertion": null,
+      "raw": "5.0 hours",
+      "locations": [
+        {
+          "page": 1,
+          "start": 450,
+          "end": 459,
+          "quote": "5.0 hours"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "doc_id": "sleep_report_060",
+      "value": 61,
+      "assertion": null,
+      "raw": "61",
+      "locations": [
+        {
+          "page": 1,
+          "start": 481,
+          "end": 483,
+          "quote": "61"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "doc_id": "sleep_report_060",
+      "value": 12.2,
+      "assertion": null,
+      "raw": "12.2 /hr",
+      "locations": [
+        {
+          "page": 1,
+          "start": 522,
+          "end": 530,
+          "quote": "12.2 /hr"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "doc_id": "sleep_report_060",
+      "value": "RDI",
+      "assertion": null,
+      "raw": "respiratory disturbance index (RDI)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 484,
+          "end": 519,
+          "quote": "respiratory disturbance index (RDI)"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "doc_id": "sleep_report_060",
+      "value": 30.0,
+      "assertion": null,
+      "raw": ">=30% reduction",
+      "locations": [
+        {
+          "page": 1,
+          "start": 627,
+          "end": 642,
+          "quote": ">=30% reduction"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "doc_id": "sleep_report_060",
+      "value": 10.0,
+      "assertion": null,
+      "raw": ">=10 seconds",
+      "locations": [
+        {
+          "page": 1,
+          "start": 691,
+          "end": 703,
+          "quote": ">=10 seconds"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "doc_id": "sleep_report_060",
+      "value": 4.0,
+      "assertion": null,
+      "raw": ">=4% oxygen desaturation",
+      "locations": [
+        {
+          "page": 1,
+          "start": 709,
+          "end": 733,
+          "quote": ">=4% oxygen desaturation"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "sleep_report_060",
+      "value": "present",
+      "assertion": null,
+      "raw": "Obstructive sleep apnea",
+      "locations": [
+        {
+          "page": 1,
+          "start": 748,
+          "end": 771,
+          "quote": "Obstructive sleep apnea"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "office_note_060",
+      "value": "1984-03-09",
+      "assertion": null,
+      "raw": "March 9, 1984",
+      "locations": [
+        {
+          "page": 1,
+          "start": 52,
+          "end": 65,
+          "quote": "March 9, 1984"
+        },
+        {
+          "page": 2,
+          "start": 52,
+          "end": 65,
+          "quote": "March 9, 1984"
+        }
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "doc_id": "office_note_060",
+      "value": "2026-05-16",
+      "assertion": null,
+      "raw": "May 16, 2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 116,
+          "end": 128,
+          "quote": "May 16, 2026"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "doc_id": "office_note_060",
+      "value": "excessive daytime sleepiness",
+      "assertion": "negated",
+      "raw": "Denies excessive daytime sleepiness,\ninsomnia, memory or concentration problems, or mood changes.",
+      "locations": [
+        {
+          "page": 1,
+          "start": 359,
+          "end": 456,
+          "quote": "Denies excessive daytime sleepiness,\ninsomnia, memory or concentration problems, or mood changes."
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "doc_id": "office_note_060",
+      "value": "impaired cognition",
+      "assertion": "negated",
+      "raw": "Denies excessive daytime sleepiness,\ninsomnia, memory or concentration problems, or mood changes.",
+      "locations": [
+        {
+          "page": 1,
+          "start": 359,
+          "end": 456,
+          "quote": "Denies excessive daytime sleepiness,\ninsomnia, memory or concentration problems, or mood changes."
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "doc_id": "office_note_060",
+      "value": "mood disorders",
+      "assertion": "negated",
+      "raw": "Denies excessive daytime sleepiness,\ninsomnia, memory or concentration problems, or mood changes.",
+      "locations": [
+        {
+          "page": 1,
+          "start": 359,
+          "end": 456,
+          "quote": "Denies excessive daytime sleepiness,\ninsomnia, memory or concentration problems, or mood changes."
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "doc_id": "office_note_060",
+      "value": "insomnia",
+      "assertion": "negated",
+      "raw": "Denies excessive daytime sleepiness,\ninsomnia, memory or concentration problems, or mood changes.",
+      "locations": [
+        {
+          "page": 1,
+          "start": 359,
+          "end": 456,
+          "quote": "Denies excessive daytime sleepiness,\ninsomnia, memory or concentration problems, or mood changes."
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "problem_list_060",
+      "value": "1984-03-09",
+      "assertion": null,
+      "raw": "March 9, 1984",
+      "locations": [
+        {
+          "page": 1,
+          "start": 46,
+          "end": 59,
+          "quote": "March 9, 1984"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "problem_list_060",
+      "value": "present",
+      "assertion": null,
+      "raw": "Obstructive sleep apnea (G47.33)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 148,
+          "end": 180,
+          "quote": "Obstructive sleep apnea (G47.33)"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "order_060",
+      "value": "1984-03-09",
+      "assertion": null,
+      "raw": "March 9, 1984",
+      "locations": [
+        {
+          "page": 1,
+          "start": 46,
+          "end": 59,
+          "quote": "March 9, 1984"
+        }
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "doc_id": "order_060",
+      "value": "Dana Whitfield",
+      "assertion": null,
+      "raw": "Dr. Dana Whitfield",
+      "locations": [
+        {
+          "page": 1,
+          "start": 148,
+          "end": 166,
+          "quote": "Dr. Dana Whitfield"
+        },
+        {
+          "page": 1,
+          "start": 363,
+          "end": 381,
+          "quote": "Dr. Dana Whitfield"
+        }
+      ]
+    }
+  ],
+  "field_answers": [
+    {
+      "field_id": "birth_date",
+      "status": "found",
+      "values": [
+        "1984-03-09"
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "status": "found",
+      "values": [
+        "present"
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "status": "found",
+      "values": [
+        "2026-05-16"
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "status": "found",
+      "values": [
+        "2026-06-15"
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "status": "found",
+      "values": [
+        "Dana Whitfield"
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "status": "found",
+      "values": [
+        "Victor Nakamura"
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "status": "found",
+      "values": [
+        "attended_psg_lab"
+      ]
+    },
+    {
+      "field_id": "sleep_test_channels",
+      "status": "not_found"
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "status": "found",
+      "values": [
+        12.2
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "status": "found",
+      "values": [
+        "RDI"
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "status": "found",
+      "values": [
+        5.0
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "status": "found",
+      "values": [
+        61
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "status": "found",
+      "values": [
+        30.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "status": "found",
+      "values": [
+        10.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "status": "found",
+      "values": [
+        4.0
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "status": "found",
+      "values": [
+        "excessive daytime sleepiness|negated",
+        "impaired cognition|negated",
+        "insomnia|negated",
+        "mood disorders|negated"
+      ]
+    },
+    {
+      "field_id": "comorbid_conditions",
+      "status": "not_found"
+    }
+  ]
+}

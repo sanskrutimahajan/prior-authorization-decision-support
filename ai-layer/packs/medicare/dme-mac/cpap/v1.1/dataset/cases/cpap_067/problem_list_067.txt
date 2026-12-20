@@ -1,0 +1,6 @@
+PROBLEM LIST
+Patient: Lesia Pagac
+- Metabolic syndrome X (onset 2012)
+- Osteoarthritis of knee (onset 2020)
+- Ischemic heart disease (I25.10)
+- Obstructive sleep apnea (G47.33), added 2026-01-20

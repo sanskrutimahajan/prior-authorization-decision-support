@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility:  Summit Sleep Laboratory
+PATIENT : SAMMY CROOKS
+DOB: 10/23/1966
+Study date: 08/24/2026
+REFERRING PHYSICIAN:  DR. ELENA PETROVA
+HSAT type IV - 3 channels (airflow, SpO2, HR)
+Setting:  patient home
+Interpreting and supervising physician: Dr. Victor Nakamura, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 6.6 hours
+Total apneas + hypopneas: 292
+AHI= 44.3 ev/hr
+Oxygen saturation nadir : 78%
+hypopneas scored w/ >=30% airflow drop >=10s + >=4% desat
+
+Impression: Obstructive sleep apnea, severe (G47.33).
+Electronically signed: Dr. Victor Nakamura, MD

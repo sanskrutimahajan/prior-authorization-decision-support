@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility:Summit Sleep Laboratory
+Patient:Willa Stoltenberg
+DOB: 09/13/1978
+Study date: 07/16/2026
+Referring physician:  Dr. Grace Lindqvist
+STUDY: attended PSG, sleep lab
+Setting:Summit Sleep Laboratory
+Interpreting and supervising physician: Dr. Ruth Abernathy, MD (board certified, sleep medicine)
+
+RESULTS
+Total sleep time: 6.3 hours
+Total apneas + hypopneas: 169
+AHI= 26.9 ev/hr
+Oxygen saturation nadir:  83%
+hypopneas scored w/ >=30% airflow drop >=10s + >=4% desat
+
+Impression: Obstructive sleep apnea, moderate (G47.33).
+Electronically signed: Dr. Ruth Abernathy, MD

@@ -1,0 +1,14 @@
+OFFICE VISIT NOTE
+Clinic: Harbor View Internal Medicine
+Patient: Steve Baumbach
+Date of service: 2026-04-04
+Provider: Dr. Tomas Herrera, MD
+Visit type: in-person office visit
+
+History of present illness:
+Follow-up visit for anemia. Medications reviewed and refilled. 
+
+Past medical history: Anemia, Diabetes mellitus type 2, Hypertriglyceridemia.
+Family history: noncontributory.
+Exam: BMI 38.4, neck circumference 15 in, Mallampati III.
+Assessment and plan: Stable. Continue current medications.

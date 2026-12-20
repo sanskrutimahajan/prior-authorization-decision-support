@@ -1,0 +1,4 @@
+PROBLEM LIST
+Patient: Conrad Schneider
+- Anemia (onset 2020)
+- Obstructive sleep apnea (G47.33), added 2026-08-21

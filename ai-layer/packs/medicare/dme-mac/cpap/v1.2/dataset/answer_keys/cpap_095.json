@@ -1,0 +1,664 @@
+{
+  "case_id": "cpap_095",
+  "checklist_version": "cpap-v1.2",
+  "generator_version": "gen-2.0",
+  "seed": 20261119095,
+  "profile": "p05_negation",
+  "expected_result": "documentation_incomplete",
+  "criteria": [
+    {
+      "criterion_id": "CPAP-00",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_095",
+          "start": 55,
+          "end": 66,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_095",
+          "start": 93,
+          "end": 132,
+          "page": 2
+        },
+        {
+          "doc_id": "problem_list_095",
+          "start": 140,
+          "end": 172,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-01",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_095",
+          "start": 112,
+          "end": 123,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_095",
+          "start": 195,
+          "end": 212,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_095",
+          "start": 308,
+          "end": 389,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-02",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "order_095",
+          "start": 160,
+          "end": 179,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_095",
+          "start": 290,
+          "end": 338,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-03",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_095",
+          "start": 181,
+          "end": 225,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-04",
+      "expected": "missing",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_095",
+          "start": 1110,
+          "end": 1155,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-05",
+      "expected": "missing",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_095",
+          "start": 1110,
+          "end": 1155,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_095",
+          "start": 458,
+          "end": 547,
+          "page": 1
+        }
+      ],
+      "hard_cases": [
+        "negation"
+      ]
+    },
+    {
+      "criterion_id": "CPAP-06",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_095",
+          "start": 1016,
+          "end": 1046,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-07",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_095",
+          "start": 1194,
+          "end": 1315,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "sleep_report_095",
+      "doc_type": "sleep_report",
+      "rendering": "text_layer",
+      "pages": [
+        "Summit Sleep Laboratory\nName: CHAMPLIN, Ivelisse | DOB 26-May-1980 | MRN 7382283\nSLEEP STUDY REPORT\nStudy date: 15-Jan-2026\nReferring physician: Dr. Grace Lindqvist\nTest performed: Attended in-laboratory polysomnography (PSG)\nSetting: Summit Sleep Laboratory\nInterpreted and supervised by: Victor Nakamura, MD, Diplomate in Sleep Medicine\n\nRecording montage\n- EEG (F4-M1, C4-M1, O2-M1)\n- left and right EOG\n- chin EMG\n- ECG\n- nasal pressure and oronasal thermistor\n- thoracic and abdominal RIP belts\n\nSleep architecture\nStage   Percent of sleep\nN1   10%\nN2   47%\nN3   20%\nREM   23%\nSleep efficiency 81%; sleep latency 25 minutes; REM latency 100 minutes.\n\nPositional analysis\nPosition   Time (min)   Events/h\nSupine   164   8.1\nNon-supine   192   2.5\n\nTechnician notes\nBrief nasal cannula displacement corrected by the patient; remainder of the recording technically\nadequate.\nHeart rate ranged from 54 to 104 beats per minute; no sustained arrhythmia. Periodic limb movement\nindex 1.7 per hour.\n\nSummary of results\nTotal sleep time was 4.5 hours, during which 27 apneas and hypopneas were recorded, giving an\napnea-hypopnea index (AHI) of 6.0 events/hour. The oxygen saturation nadir was 89%.\nHypopnea rule: at least 30% drop in airflow or effort for at least 10 seconds, with an oxygen desaturation\nof 4% or more.\n\n1/2",
+        "Summit Sleep Laboratory\nName: CHAMPLIN, Ivelisse | DOB 26-May-1980 | MRN 7382283\nImpression: Obstructive sleep apnea, mild (G47.33).\nElectronically signed: Dr. Victor Nakamura, MD\n2/2"
+      ]
+    },
+    {
+      "doc_id": "office_note_095",
+      "doc_type": "office_note",
+      "rendering": "scanned",
+      "pages": [
+        "FAX FROM: Northgate Primary Care   TEL (555) 0195   02/04/2026 10:47   P.1/2\nNorthgate Primary Care\nChamplin, Ivelisse  (DOB May 26, 1980)  Acct# 7382283\nOutpatient Clinic Visit\nDate of service: December 11, 2025\nProvider: Dr. Grace Lindqvist, MD\nEncounter: face-to-face, clinic\n\nHistory of present illness:\nPatient seen in person today for evaluation of suspected obstructive sleep apnea. Bed\npartner reports loud snoring and witnessed pauses in breathing. Specifically denies\ndaytime sleepiness, insomnia, cognitive complaints or depressed mood. \n\nReview of systems\nConstitutional: no fever, chills or unintended weight change.\nEyes: no vision changes.\nENT: nasal congestion at night; no sore throat.\nCardiovascular: no chest pain, palpitations or leg swelling.\nRespiratory: no cough or wheezing; snoring as above.\nGastrointestinal: occasional heartburn; no abdominal pain.\nGenitourinary: nocturia once or twice nightly.\nMusculoskeletal: mild low back stiffness.\nSkin: no rashes.\nNeurological: morning headaches some days; no weakness.\nEndocrine: no heat or cold intolerance.\n\nMedication reconciliation\nMedication   Dose   Status\nLevothyroxine   75 mcg daily   continue\nFluticasone   nasal spray daily   continue\nVitamin   D3 2000 IU daily   reviewed\nCounseled on weight management, positional therapy and avoiding alcohol and sedatives\nnear bedtime. Drowsy-driving precautions reviewed. Questions answered.\nMedications: cetirizine 10 mg daily; levothyroxine 75 mcg daily; metformin 500 mg twice\ndaily; omeprazole 20 mg daily.\nPast medical history: Anemia.\nFamily history: noncontributory.\n-- Page 1 --",
+        "FAX FROM: Northgate Primary Care   TEL (555) 0195   02/04/2026 10:47   P.2/2\nNorthgate Primary Care\nChamplin, Ivelisse  (DOB May 26, 1980)  Acct# 7382283\nSocial history: occasional alcohol, no tobacco; works as an accountant.\n\nExam:\nBP 123/80, HR 73, SpO2 99% on room air. BMI 32.1, neck circumference 16 in,\nMallampati III.\nLungs clear bilaterally. Heart regular rate and rhythm. No peripheral edema.\n\nAssessment and plan:\nSuspected obstructive sleep apnea. Sleep study ordered.\nElectronically signed by Dr. Grace Lindqvist, MD\n-- Page 2 --"
+      ]
+    },
+    {
+      "doc_id": "problem_list_095",
+      "doc_type": "problem_list",
+      "rendering": "text_layer",
+      "pages": [
+        "Northgate Primary Care\nName: CHAMPLIN, Ivelisse | DOB 1980-05-26 | MRN 7382283\nPROBLEM LIST\nProblem   Onset   Status\nAnemia   2019   Active\nObstructive sleep apnea (G47.33)   2026-01-15   Active\n1/1"
+      ]
+    },
+    {
+      "doc_id": "order_095",
+      "doc_type": "order",
+      "rendering": "text_layer",
+      "pages": [
+        "Northgate Primary Care\nPatient: Ivelisse Champlin   DOB: 1980-05-26   MRN: 7382283\nDiagnostic Sleep Study Requisition\nOrder date: 2025-12-11\nOrdering provider: Dr. Grace Lindqvist, MD (treating physician)\nIndication: suspected obstructive sleep apnea (G47.30)\nTest requested: diagnostic sleep study\nPriority: routine\n1/1"
+      ]
+    }
+  ],
+  "field_mentions": [
+    {
+      "field_id": "birth_date",
+      "doc_id": "sleep_report_095",
+      "value": "1980-05-26",
+      "assertion": null,
+      "raw": "26-May-1980",
+      "locations": [
+        {
+          "page": 1,
+          "start": 55,
+          "end": 66,
+          "quote": "26-May-1980"
+        },
+        {
+          "page": 2,
+          "start": 55,
+          "end": 66,
+          "quote": "26-May-1980"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "doc_id": "sleep_report_095",
+      "value": "2026-01-15",
+      "assertion": null,
+      "raw": "15-Jan-2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 112,
+          "end": 123,
+          "quote": "15-Jan-2026"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "doc_id": "sleep_report_095",
+      "value": "attended_psg_lab",
+      "assertion": null,
+      "raw": "Attended in-laboratory polysomnography (PSG)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 181,
+          "end": 225,
+          "quote": "Attended in-laboratory polysomnography (PSG)"
+        }
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "doc_id": "sleep_report_095",
+      "value": "Victor Nakamura",
+      "assertion": null,
+      "raw": "Victor Nakamura",
+      "locations": [
+        {
+          "page": 1,
+          "start": 290,
+          "end": 305,
+          "quote": "Victor Nakamura"
+        },
+        {
+          "page": 2,
+          "start": 156,
+          "end": 175,
+          "quote": "Dr. Victor Nakamura"
+        }
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "doc_id": "sleep_report_095",
+      "value": 4.5,
+      "assertion": null,
+      "raw": "Total sleep time was 4.5 hours",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1016,
+          "end": 1046,
+          "quote": "Total sleep time was 4.5 hours"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "doc_id": "sleep_report_095",
+      "value": 27,
+      "assertion": null,
+      "raw": "27 apneas and hypopneas",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1061,
+          "end": 1084,
+          "quote": "27 apneas and hypopneas"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "doc_id": "sleep_report_095",
+      "value": 6.0,
+      "assertion": null,
+      "raw": "6.0 events/hour",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1140,
+          "end": 1155,
+          "quote": "6.0 events/hour"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "doc_id": "sleep_report_095",
+      "value": "AHI",
+      "assertion": null,
+      "raw": "apnea-hypopnea index (AHI)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1110,
+          "end": 1136,
+          "quote": "apnea-hypopnea index (AHI)"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "doc_id": "sleep_report_095",
+      "value": 30.0,
+      "assertion": null,
+      "raw": "at least 30% drop",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1209,
+          "end": 1226,
+          "quote": "at least 30% drop"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "doc_id": "sleep_report_095",
+      "value": 10.0,
+      "assertion": null,
+      "raw": "at least 10 seconds",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1252,
+          "end": 1271,
+          "quote": "at least 10 seconds"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "doc_id": "sleep_report_095",
+      "value": 4.0,
+      "assertion": null,
+      "raw": "desaturation\nof 4% or more",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1288,
+          "end": 1314,
+          "quote": "desaturation\nof 4% or more"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "sleep_report_095",
+      "value": "present",
+      "assertion": null,
+      "raw": "Obstructive sleep apnea",
+      "locations": [
+        {
+          "page": 2,
+          "start": 93,
+          "end": 116,
+          "quote": "Obstructive sleep apnea"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "office_note_095",
+      "value": "1980-05-26",
+      "assertion": null,
+      "raw": "May 26, 1980",
+      "locations": [
+        {
+          "page": 1,
+          "start": 125,
+          "end": 137,
+          "quote": "May 26, 1980"
+        },
+        {
+          "page": 2,
+          "start": 125,
+          "end": 137,
+          "quote": "May 26, 1980"
+        }
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "doc_id": "office_note_095",
+      "value": "2025-12-11",
+      "assertion": null,
+      "raw": "December 11, 2025",
+      "locations": [
+        {
+          "page": 1,
+          "start": 195,
+          "end": 212,
+          "quote": "December 11, 2025"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "doc_id": "office_note_095",
+      "value": "excessive daytime sleepiness",
+      "assertion": "negated",
+      "raw": "Specifically denies\ndaytime sleepiness, insomnia, cognitive complaints or depressed mood.",
+      "locations": [
+        {
+          "page": 1,
+          "start": 458,
+          "end": 547,
+          "quote": "Specifically denies\ndaytime sleepiness, insomnia, cognitive complaints or depressed mood."
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "doc_id": "office_note_095",
+      "value": "impaired cognition",
+      "assertion": "negated",
+      "raw": "Specifically denies\ndaytime sleepiness, insomnia, cognitive complaints or depressed mood.",
+      "locations": [
+        {
+          "page": 1,
+          "start": 458,
+          "end": 547,
+          "quote": "Specifically denies\ndaytime sleepiness, insomnia, cognitive complaints or depressed mood."
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "doc_id": "office_note_095",
+      "value": "mood disorders",
+      "assertion": "negated",
+      "raw": "Specifically denies\ndaytime sleepiness, insomnia, cognitive complaints or depressed mood.",
+      "locations": [
+        {
+          "page": 1,
+          "start": 458,
+          "end": 547,
+          "quote": "Specifically denies\ndaytime sleepiness, insomnia, cognitive complaints or depressed mood."
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "doc_id": "office_note_095",
+      "value": "insomnia",
+      "assertion": "negated",
+      "raw": "Specifically denies\ndaytime sleepiness, insomnia, cognitive complaints or depressed mood.",
+      "locations": [
+        {
+          "page": 1,
+          "start": 458,
+          "end": 547,
+          "quote": "Specifically denies\ndaytime sleepiness, insomnia, cognitive complaints or depressed mood."
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "problem_list_095",
+      "value": "1980-05-26",
+      "assertion": null,
+      "raw": "1980-05-26",
+      "locations": [
+        {
+          "page": 1,
+          "start": 54,
+          "end": 64,
+          "quote": "1980-05-26"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "problem_list_095",
+      "value": "present",
+      "assertion": null,
+      "raw": "Obstructive sleep apnea (G47.33)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 140,
+          "end": 172,
+          "quote": "Obstructive sleep apnea (G47.33)"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "order_095",
+      "value": "1980-05-26",
+      "assertion": null,
+      "raw": "1980-05-26",
+      "locations": [
+        {
+          "page": 1,
+          "start": 57,
+          "end": 67,
+          "quote": "1980-05-26"
+        }
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "doc_id": "order_095",
+      "value": "Grace Lindqvist",
+      "assertion": null,
+      "raw": "Dr. Grace Lindqvist",
+      "locations": [
+        {
+          "page": 1,
+          "start": 160,
+          "end": 179,
+          "quote": "Dr. Grace Lindqvist"
+        }
+      ]
+    }
+  ],
+  "field_answers": [
+    {
+      "field_id": "birth_date",
+      "status": "found",
+      "values": [
+        "1980-05-26"
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "status": "found",
+      "values": [
+        "present"
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "status": "found",
+      "values": [
+        "2025-12-11"
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "status": "found",
+      "values": [
+        "2026-01-15"
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "status": "found",
+      "values": [
+        "Grace Lindqvist"
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "status": "found",
+      "values": [
+        "Victor Nakamura"
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "status": "found",
+      "values": [
+        "attended_psg_lab"
+      ]
+    },
+    {
+      "field_id": "sleep_test_channels",
+      "status": "not_found"
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "status": "found",
+      "values": [
+        6.0
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "status": "found",
+      "values": [
+        "AHI"
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "status": "found",
+      "values": [
+        4.5
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "status": "found",
+      "values": [
+        27
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "status": "found",
+      "values": [
+        30.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "status": "found",
+      "values": [
+        10.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "status": "found",
+      "values": [
+        4.0
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "status": "found",
+      "values": [
+        "excessive daytime sleepiness|negated",
+        "impaired cognition|negated",
+        "insomnia|negated",
+        "mood disorders|negated"
+      ]
+    },
+    {
+      "field_id": "comorbid_conditions",
+      "status": "not_found"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+PROBLEM LIST
+Patient : Andrew Lebsack
+- Anemia (onset 2018)
+- Asthma (onset 2025)
+- Diabetes mellitus type 2 (onset 2025)
+- Hyperglycemia (onset 2024)
+- Hyperlipidemia (onset 2019)
+- Obstructive sleep apnea (G47.33), added 08/06/2026

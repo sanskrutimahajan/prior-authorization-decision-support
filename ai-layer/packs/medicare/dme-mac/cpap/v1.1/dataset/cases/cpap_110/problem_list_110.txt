@@ -1,0 +1,8 @@
+PROBLEM LIST
+Patient: Brooks Hilpert
+- Chronic kidney disease stage 1 (onset 2014)
+- Chronic kidney disease stage 2 (onset 2018)
+- Chronic sinusitis (onset 2019)
+- Disorder of kidney due to diabetes mellitus (onset 2018)
+- Microalbuminuria due to type 2 diabetes mellitus (onset 2023)
+- Obstructive sleep apnea (G47.33), added 2026-05-31

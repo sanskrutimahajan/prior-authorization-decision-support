@@ -1,0 +1,804 @@
+{
+  "case_id": "cpap_094",
+  "checklist_version": "cpap-v1.2",
+  "generator_version": "gen-2.0",
+  "seed": 20261119094,
+  "profile": "p05_negation",
+  "expected_result": "documentation_incomplete",
+  "criteria": [
+    {
+      "criterion_id": "CPAP-00",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_094",
+          "start": 56,
+          "end": 69,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_094",
+          "start": 216,
+          "end": 245,
+          "page": 2
+        },
+        {
+          "doc_id": "problem_list_094",
+          "start": 235,
+          "end": 267,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_094",
+          "start": 335,
+          "end": 358,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-01",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_094",
+          "start": 125,
+          "end": 138,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_094",
+          "start": 202,
+          "end": 214,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_094",
+          "start": 306,
+          "end": 387,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_094",
+          "start": 252,
+          "end": 263,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-02",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "order_094",
+          "start": 133,
+          "end": 148,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_094",
+          "start": 356,
+          "end": 412,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-03",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_094",
+          "start": 187,
+          "end": 302,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-04",
+      "expected": "missing",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_094",
+          "start": 499,
+          "end": 534,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_094",
+          "start": 265,
+          "end": 288,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-05",
+      "expected": "missing",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_094",
+          "start": 499,
+          "end": 534,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_094",
+          "start": 456,
+          "end": 545,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_094",
+          "start": 265,
+          "end": 288,
+          "page": 1
+        }
+      ],
+      "hard_cases": [
+        "negation"
+      ]
+    },
+    {
+      "criterion_id": "CPAP-06",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_094",
+          "start": 463,
+          "end": 474,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-07",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_094",
+          "start": 552,
+          "end": 673,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "sleep_report_094",
+      "doc_type": "sleep_report",
+      "rendering": "text_layer",
+      "pages": [
+        "Summit Sleep Laboratory\nPatient: Gerardo Trantow   DOB: March 2, 1956   MRN: 8798839\nSleep Diagnostic Report\nRecording date: July 17, 2026\nReferring physician: Dr. Rahul Mehra\nProcedure: Unattended home sleep apnea test, Type III device (4 channels: nasal airflow,\nrespiratory effort, heart rate, SpO2)\nSetting: patient home\nInterpreted and supervised by: Dr. Ruth Abernathy, MD (board certified, sleep medicine)\n\nRESULTS\nParameter   Value\nTotal recording time   324 minutes\nApneas + hypopneas   43\napnea-hypopnea index (AHI)   7.9 /h\nSpO2 nadir   89%\nHypopnea rule: at least 30% drop in airflow or effort for at least 10 seconds, with an\noxygen desaturation of 4% or more.\n\nRecording montage\n- nasal pressure\n- oronasal thermistor\n- thoracic effort belt\n- abdominal effort belt\n- pulse oximetry (SpO2)\n- heart rate\n- body position\n\nPositional analysis\nPosition   Time (min)   Events/h\nSupine   97   12.4\nNon-supine   171   4.3\n\nTechnician notes\nBrief nasal cannula displacement corrected by the patient; remainder of the recording\ntechnically adequate.\n-- Page 1 --",
+        "Summit Sleep Laboratory\nPatient: Gerardo Trantow   DOB: March 2, 1956   MRN: 8798839\nHeart rate ranged from 60 to 91 beats per minute; no sustained arrhythmia. Periodic limb\nmovement index 5.4 per hour.\n\nImpression: Mild obstructive sleep apnea.\nElectronically signed: Dr. Ruth Abernathy, MD\n-- Page 2 --"
+      ]
+    },
+    {
+      "doc_id": "office_note_094",
+      "doc_type": "office_note",
+      "rendering": "scanned",
+      "pages": [
+        "FAX FROM: Northgate Primary Care   TEL (555) 0150   07/27/2026 12:37   P.1/2\nNorthgate Primary Care\nPatient: Gerardo Trantow   DOB: March 2, 1956   MRN: 8798839\nOutpatient Clinic Visit\nDate of service: July 5, 2026\nProvider: Dr. Rahul Mehra, MD\nEncounter: face-to-face, clinic\n\nHistory of present illness:\nPatient seen in person today for evaluation of suspected obstructive sleep apnea. Bed partner reports loud\nsnoring and witnessed pauses in breathing. Specifically denies daytime sleepiness, insomnia, cognitive\ncomplaints or depressed mood. \nMedications: sertraline 50 mg daily; omeprazole 20 mg daily; albuterol inhaler as needed.\nPast medical history: Chronic sinusitis, Loss of teeth, Osteoarthritis of knee.\nFamily history: noncontributory.\nSocial history: former smoker, quit 2015; works as a nurse.\n\nReview of systems\nConstitutional: no fever, chills or unintended weight change.\nEyes: no vision changes.\nENT: nasal congestion at night; no sore throat.\nCardiovascular: no chest pain, palpitations or leg swelling.\nRespiratory: no cough or wheezing; snoring as above.\nGastrointestinal: occasional heartburn; no abdominal pain.\nGenitourinary: nocturia once or twice nightly.\nMusculoskeletal: mild low back stiffness.\nSkin: no rashes.\nNeurological: morning headaches some days; no weakness.\nEndocrine: no heat or cold intolerance.\n\nMedication reconciliation\nMedication   Dose   Status\nCetirizine   10 mg daily   continue\nLevothyroxine   75 mcg daily   continue\nVitamin   D3 2000 IU daily   reviewed\nAlbuterol   inhaler as needed   continue\nCounseled on weight management, positional therapy and avoiding alcohol and sedatives near bedtime.\nDrowsy-driving precautions reviewed. Questions answered.\n\nExam:\nBP 124/75, HR 77, SpO2 97% on room air. BMI 37.6, neck circumference 16 in, Mallampati III.\nLungs clear bilaterally. Heart regular rate and rhythm. No peripheral edema.\n1/2",
+        "FAX FROM: Northgate Primary Care   TEL (555) 0150   07/27/2026 12:37   P.2/2\nNorthgate Primary Care\nPatient: Gerardo Trantow   DOB: March 2, 1956   MRN: 8798839\n\nAssessment and plan:\nSuspected obstructive sleep apnea. Sleep study ordered.\nElectronically signed by Dr. Rahul Mehra, MD\n2/2"
+      ]
+    },
+    {
+      "doc_id": "problem_list_094",
+      "doc_type": "problem_list",
+      "rendering": "text_layer",
+      "pages": [
+        "Northgate Primary Care\nPatient: Gerardo Trantow   DOB: 03/02/1956   MRN: 8798839\nProblem List (EHR export)\nProblem   Onset   Status\nChronic sinusitis   2024   Active\nLoss of teeth   2024   Active\nOsteoarthritis of knee   2013   Active\nObstructive sleep apnea (G47.33)   07/17/2026   Active\nPage 1 of 1"
+      ]
+    },
+    {
+      "doc_id": "order_094",
+      "doc_type": "order",
+      "rendering": "text_layer",
+      "pages": [
+        "Northgate Primary Care\nName: TRANTOW, Gerardo | DOB 03/02/1956 | MRN 8798839\nOrder: Sleep Testing\nOrder date: 07/08/2026\nOrdered by: Dr. Rahul Mehra, MD (treating physician)\nIndication: suspected obstructive sleep apnea (G47.30)\nTest requested: home sleep apnea test or in-lab polysomnography per sleep medicine\nPriority: routine; schedule within 30 days\n-- Page 1 --"
+      ]
+    },
+    {
+      "doc_id": "followup_note_094",
+      "doc_type": "followup_note",
+      "rendering": "scanned",
+      "pages": [
+        "FAX FROM: Northgate Primary Care   TEL (555) 0195   08/16/2026 09:36   P.1/1\nNorthgate Primary Care\nTrantow, Gerardo  (DOB 02-Mar-1956)  Acct# 8798839\nResults Review Visit\nDate: 13-Aug-2026\nClinician: Dr. Rahul Mehra\n\nReviewed the home sleep test from 17-Jul-2026: AHI 7.9 events per hour.\nAgain denies daytime sleepiness.\nAssessment: obstructive sleep apnea.\nPlan: discussed positive airway pressure therapy; patient agrees to proceed. Equipment referral to follow.\n1/1"
+      ]
+    }
+  ],
+  "field_mentions": [
+    {
+      "field_id": "birth_date",
+      "doc_id": "sleep_report_094",
+      "value": "1956-03-02",
+      "assertion": null,
+      "raw": "March 2, 1956",
+      "locations": [
+        {
+          "page": 1,
+          "start": 56,
+          "end": 69,
+          "quote": "March 2, 1956"
+        },
+        {
+          "page": 2,
+          "start": 56,
+          "end": 69,
+          "quote": "March 2, 1956"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "doc_id": "sleep_report_094",
+      "value": "2026-07-17",
+      "assertion": null,
+      "raw": "July 17, 2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 125,
+          "end": 138,
+          "quote": "July 17, 2026"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "doc_id": "sleep_report_094",
+      "value": "hst_type_iii",
+      "assertion": null,
+      "raw": "Unattended home sleep apnea test, Type III device (4 channels: nasal airflow,\nrespiratory effort, heart rate, SpO2)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 187,
+          "end": 302,
+          "quote": "Unattended home sleep apnea test, Type III device (4 channels: nasal airflow,\nrespiratory effort, heart rate, SpO2)"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_channels",
+      "doc_id": "sleep_report_094",
+      "value": 4,
+      "assertion": null,
+      "raw": "4 channels",
+      "locations": [
+        {
+          "page": 1,
+          "start": 238,
+          "end": 248,
+          "quote": "4 channels"
+        }
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "doc_id": "sleep_report_094",
+      "value": "Ruth Abernathy",
+      "assertion": null,
+      "raw": "Dr. Ruth Abernathy",
+      "locations": [
+        {
+          "page": 1,
+          "start": 356,
+          "end": 374,
+          "quote": "Dr. Ruth Abernathy"
+        },
+        {
+          "page": 2,
+          "start": 269,
+          "end": 287,
+          "quote": "Dr. Ruth Abernathy"
+        }
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "doc_id": "sleep_report_094",
+      "value": 5.4,
+      "assertion": null,
+      "raw": "324 minutes",
+      "locations": [
+        {
+          "page": 1,
+          "start": 463,
+          "end": 474,
+          "quote": "324 minutes"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "doc_id": "sleep_report_094",
+      "value": 43,
+      "assertion": null,
+      "raw": "43",
+      "locations": [
+        {
+          "page": 1,
+          "start": 496,
+          "end": 498,
+          "quote": "43"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "doc_id": "sleep_report_094",
+      "value": 7.9,
+      "assertion": null,
+      "raw": "7.9 /h",
+      "locations": [
+        {
+          "page": 1,
+          "start": 528,
+          "end": 534,
+          "quote": "7.9 /h"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "doc_id": "sleep_report_094",
+      "value": "AHI",
+      "assertion": null,
+      "raw": "apnea-hypopnea index (AHI)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 499,
+          "end": 525,
+          "quote": "apnea-hypopnea index (AHI)"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "doc_id": "sleep_report_094",
+      "value": 30.0,
+      "assertion": null,
+      "raw": "at least 30% drop",
+      "locations": [
+        {
+          "page": 1,
+          "start": 567,
+          "end": 584,
+          "quote": "at least 30% drop"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "doc_id": "sleep_report_094",
+      "value": 10.0,
+      "assertion": null,
+      "raw": "at least 10 seconds",
+      "locations": [
+        {
+          "page": 1,
+          "start": 610,
+          "end": 629,
+          "quote": "at least 10 seconds"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "doc_id": "sleep_report_094",
+      "value": 4.0,
+      "assertion": null,
+      "raw": "desaturation of 4% or more",
+      "locations": [
+        {
+          "page": 1,
+          "start": 646,
+          "end": 672,
+          "quote": "desaturation of 4% or more"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "sleep_report_094",
+      "value": "present",
+      "assertion": null,
+      "raw": "obstructive sleep apnea",
+      "locations": [
+        {
+          "page": 2,
+          "start": 221,
+          "end": 244,
+          "quote": "obstructive sleep apnea"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "office_note_094",
+      "value": "1956-03-02",
+      "assertion": null,
+      "raw": "March 2, 1956",
+      "locations": [
+        {
+          "page": 1,
+          "start": 132,
+          "end": 145,
+          "quote": "March 2, 1956"
+        },
+        {
+          "page": 2,
+          "start": 132,
+          "end": 145,
+          "quote": "March 2, 1956"
+        }
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "doc_id": "office_note_094",
+      "value": "2026-07-05",
+      "assertion": null,
+      "raw": "July 5, 2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 202,
+          "end": 214,
+          "quote": "July 5, 2026"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "doc_id": "office_note_094",
+      "value": "excessive daytime sleepiness",
+      "assertion": "negated",
+      "raw": "Specifically denies daytime sleepiness, insomnia, cognitive\ncomplaints or depressed mood.",
+      "locations": [
+        {
+          "page": 1,
+          "start": 456,
+          "end": 545,
+          "quote": "Specifically denies daytime sleepiness, insomnia, cognitive\ncomplaints or depressed mood."
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "doc_id": "office_note_094",
+      "value": "impaired cognition",
+      "assertion": "negated",
+      "raw": "Specifically denies daytime sleepiness, insomnia, cognitive\ncomplaints or depressed mood.",
+      "locations": [
+        {
+          "page": 1,
+          "start": 456,
+          "end": 545,
+          "quote": "Specifically denies daytime sleepiness, insomnia, cognitive\ncomplaints or depressed mood."
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "doc_id": "office_note_094",
+      "value": "mood disorders",
+      "assertion": "negated",
+      "raw": "Specifically denies daytime sleepiness, insomnia, cognitive\ncomplaints or depressed mood.",
+      "locations": [
+        {
+          "page": 1,
+          "start": 456,
+          "end": 545,
+          "quote": "Specifically denies daytime sleepiness, insomnia, cognitive\ncomplaints or depressed mood."
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "doc_id": "office_note_094",
+      "value": "insomnia",
+      "assertion": "negated",
+      "raw": "Specifically denies daytime sleepiness, insomnia, cognitive\ncomplaints or depressed mood.",
+      "locations": [
+        {
+          "page": 1,
+          "start": 456,
+          "end": 545,
+          "quote": "Specifically denies daytime sleepiness, insomnia, cognitive\ncomplaints or depressed mood."
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "problem_list_094",
+      "value": "1956-03-02",
+      "assertion": null,
+      "raw": "03/02/1956",
+      "locations": [
+        {
+          "page": 1,
+          "start": 55,
+          "end": 65,
+          "quote": "03/02/1956"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "problem_list_094",
+      "value": "present",
+      "assertion": null,
+      "raw": "Obstructive sleep apnea (G47.33)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 235,
+          "end": 267,
+          "quote": "Obstructive sleep apnea (G47.33)"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "order_094",
+      "value": "1956-03-02",
+      "assertion": null,
+      "raw": "03/02/1956",
+      "locations": [
+        {
+          "page": 1,
+          "start": 52,
+          "end": 62,
+          "quote": "03/02/1956"
+        }
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "doc_id": "order_094",
+      "value": "Rahul Mehra",
+      "assertion": null,
+      "raw": "Dr. Rahul Mehra",
+      "locations": [
+        {
+          "page": 1,
+          "start": 133,
+          "end": 148,
+          "quote": "Dr. Rahul Mehra"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "followup_note_094",
+      "value": "1956-03-02",
+      "assertion": null,
+      "raw": "02-Mar-1956",
+      "locations": [
+        {
+          "page": 1,
+          "start": 123,
+          "end": 134,
+          "quote": "02-Mar-1956"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "doc_id": "followup_note_094",
+      "value": "2026-07-17",
+      "assertion": null,
+      "raw": "17-Jul-2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 252,
+          "end": 263,
+          "quote": "17-Jul-2026"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "doc_id": "followup_note_094",
+      "value": 7.9,
+      "assertion": null,
+      "raw": "7.9 events per hour",
+      "locations": [
+        {
+          "page": 1,
+          "start": 269,
+          "end": 288,
+          "quote": "7.9 events per hour"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "doc_id": "followup_note_094",
+      "value": "AHI",
+      "assertion": null,
+      "raw": "AHI",
+      "locations": [
+        {
+          "page": 1,
+          "start": 265,
+          "end": 268,
+          "quote": "AHI"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "doc_id": "followup_note_094",
+      "value": "excessive daytime sleepiness",
+      "assertion": "negated",
+      "raw": "Again denies daytime sleepiness.",
+      "locations": [
+        {
+          "page": 1,
+          "start": 290,
+          "end": 322,
+          "quote": "Again denies daytime sleepiness."
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "followup_note_094",
+      "value": "present",
+      "assertion": null,
+      "raw": "obstructive sleep apnea",
+      "locations": [
+        {
+          "page": 1,
+          "start": 335,
+          "end": 358,
+          "quote": "obstructive sleep apnea"
+        }
+      ]
+    }
+  ],
+  "field_answers": [
+    {
+      "field_id": "birth_date",
+      "status": "found",
+      "values": [
+        "1956-03-02"
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "status": "found",
+      "values": [
+        "present"
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "status": "found",
+      "values": [
+        "2026-07-05"
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "status": "found",
+      "values": [
+        "2026-07-17"
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "status": "found",
+      "values": [
+        "Rahul Mehra"
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "status": "found",
+      "values": [
+        "Ruth Abernathy"
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "status": "found",
+      "values": [
+        "hst_type_iii"
+      ]
+    },
+    {
+      "field_id": "sleep_test_channels",
+      "status": "found",
+      "values": [
+        4
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "status": "found",
+      "values": [
+        7.9
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "status": "found",
+      "values": [
+        "AHI"
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "status": "found",
+      "values": [
+        5.4
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "status": "found",
+      "values": [
+        43
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "status": "found",
+      "values": [
+        30.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "status": "found",
+      "values": [
+        10.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "status": "found",
+      "values": [
+        4.0
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "status": "found",
+      "values": [
+        "excessive daytime sleepiness|negated",
+        "impaired cognition|negated",
+        "insomnia|negated",
+        "mood disorders|negated"
+      ]
+    },
+    {
+      "field_id": "comorbid_conditions",
+      "status": "not_found"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+PROBLEM LIST
+Patient: Romaine Crooks
+- Anemia (onset 2025)
+- Asthma (onset 2016)
+- Epilepsy (onset 2015)
+- Metabolic syndrome X (onset 2010)
+- Seizure disorder (onset 2019)
+- Ischemic heart disease (I25.10)
+- Obstructive sleep apnea (G47.33), added 2026-02-22

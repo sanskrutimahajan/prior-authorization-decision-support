@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility : Summit Sleep Laboratory
+Patient:  Inell Gerhold
+DOB: 01/25/1974
+Study date: 09/02/2026
+Referring physician:  Dr. Rahul Mehra
+overnight home oximetry
+Setting : patient home
+Interpreting and supervising physician: Dr. Victor Nakamura, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 5.7 hours
+Total apneas + hypopneas: 296
+AHI= 51.9 ev/hr
+Oxygen saturation nadir : 78%
+hypopneas scored w/ >=30% airflow drop >=10s + >=4% desat
+
+Impression: Obstructive sleep apnea, severe (G47.33).
+Electronically signed: Dr. Victor Nakamura, MD

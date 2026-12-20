@@ -1,0 +1,14 @@
+OFFICE VISIT NOTE
+Clinic:  Northgate Primary Care
+Patient : Leighann Wintheiser
+Date of service: 05/18/2026
+Provider: Dr. Dana Whitfield, MD
+VISIT TYPE:  IN-PERSON OFFICE VISIT
+
+History of present illness:
+pt seen in clinic today for eval of suspected OSA. Bed partner reports loud snoring and witnessed pauses in breathing. 
+
+Past medical history : none significant.
+Family history: noncontributory.
+Exam: BMI 36.7, neck circumference 19 in, Mallampati III.
+Assessment and plan: Suspected obstructive sleep apnea. Sleep study ordered.

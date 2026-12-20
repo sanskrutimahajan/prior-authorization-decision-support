@@ -1,0 +1,18 @@
+SLEEP STUDY REPORT
+Facility : Summit Sleep Laboratory
+Patient : Marvin Hilll
+DOB: 04/17/1968
+Study date: 09/15/2026
+REFERRING PHYSICIAN : DR. RAHUL MEHRA
+HSAT - type II device, 7 ch
+Setting:patient home
+Interpreting and supervising physician: Dr. Samuel Brightwater, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 6.5 hours
+Total apneas + hypopneas: 317
+AHI= 48.8 ev/hr
+Oxygen saturation nadir : 83%
+
+Impression: Obstructive sleep apnea, severe (G47.33).
+Electronically signed: Dr. Samuel Brightwater, MD

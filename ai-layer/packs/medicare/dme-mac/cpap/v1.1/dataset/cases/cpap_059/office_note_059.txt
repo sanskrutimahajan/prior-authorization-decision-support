@@ -1,0 +1,15 @@
+OFFICE VISIT NOTE
+Clinic: Riverside Family Medicine
+Patient: Lamar Wisozk
+Date of service: 2026-07-25
+Provider: Dr. Owen Castellano, MD
+Visit type: in-person office visit
+
+History of present illness:
+Patient seen in person today for evaluation of suspected obstructive sleep apnea. Bed partner reports loud snoring and witnessed pauses in breathing. 
+
+Past medical history: Anemia, Diabetes mellitus type 2, Hyperglycemia, Hypertriglyceridemia.
+Family history: noncontributory.
+Exam: BMI 37.8, neck circumference 17 in, Mallampati III.
+Assessment and plan: Suspected obstructive sleep apnea. Sleep study ordered.
+Addendum (2026-08-18): reviewed this patient's sleep study; AHI 8.6 events/hour.

@@ -1,0 +1,6 @@
+PROBLEM LIST
+Patient: Kiara Shields
+- Anemia (onset 2018)
+- Hyperlipidemia (onset 2023)
+- Essential hypertension (I10)
+- Obstructive sleep apnea (G47.33), added 2026-07-10

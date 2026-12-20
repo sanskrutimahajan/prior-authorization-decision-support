@@ -1,0 +1,18 @@
+SLEEP STUDY REPORT
+Facility: Summit Sleep Laboratory
+Patient: Christen Ferry
+DOB: 1956-03-18
+Study date: 2026-04-27
+Referring physician: Dr. Rahul Mehra
+Study type: Unattended home sleep apnea test, Type IV device recording 3 channels (airflow, SpO2, heart rate)
+Setting: patient home
+Interpreting and supervising physician: Dr. Victor Nakamura, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 6.1 hours
+Total apneas + hypopneas: 41
+AHI: 6.8 events/hour
+Oxygen saturation nadir: 82%
+
+Impression: Obstructive sleep apnea, mild (G47.33).
+Electronically signed: Dr. Victor Nakamura, MD

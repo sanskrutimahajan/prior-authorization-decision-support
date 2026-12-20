@@ -1,0 +1,546 @@
+{
+  "case_id": "cpap_056",
+  "checklist_version": "cpap-v1.2",
+  "generator_version": "gen-2.0",
+  "seed": 20261119056,
+  "profile": "p07_absent",
+  "expected_result": "documentation_incomplete",
+  "criteria": [
+    {
+      "criterion_id": "CPAP-00",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_056",
+          "start": 145,
+          "end": 155,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_056",
+          "start": 1288,
+          "end": 1327,
+          "page": 1
+        },
+        {
+          "doc_id": "problem_list_056",
+          "start": 311,
+          "end": 343,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-01",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_056",
+          "start": 210,
+          "end": 220,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_056",
+          "start": 110,
+          "end": 120,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_056",
+          "start": 201,
+          "end": 282,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-02",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "order_056",
+          "start": 149,
+          "end": 167,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_056",
+          "start": 400,
+          "end": 457,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-03",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_056",
+          "start": 273,
+          "end": 317,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-04",
+      "expected": "missing",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_056",
+          "start": 1232,
+          "end": 1245,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-05",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_056",
+          "start": 1232,
+          "end": 1245,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_056",
+          "start": 351,
+          "end": 423,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-06",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_056",
+          "start": 1175,
+          "end": 1202,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-07",
+      "expected": "missing",
+      "planting": "absent",
+      "spans": [],
+      "hard_cases": []
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "sleep_report_056",
+      "doc_type": "sleep_report",
+      "rendering": "scanned",
+      "pages": [
+        "FAX FROM: Lakeshore Sleep Disorders Center   TEL (555) 0171   03/29/2026 10:45   P.1/1\nLakeshore Sleep Disorders Center\nName: GLOVER, Lona | DOB 07/09/1960 | MRN 3787046\nSleep Diagnostic Report\nRecording date: 03/14/2026\nReferring physician: Dr. Dana Whitfield\nStudy type: Attended in-laboratory polysomnography (PSG)\nSetting: Lakeshore Sleep Disorders Center\nInterpreting and supervising physician: Dr. Victor Nakamura, MD (board certified,\nsleep medicine)\n\nRecording montage\n- EEG (F4-M1, C4-M1, O2-M1)\n- left and right EOG\n- chin EMG\n- ECG\n- nasal pressure and oronasal thermistor\n- thoracic and abdominal RIP belts\n- pulse oximetry (SpO2)\n- leg EMG\n- body position\n- snore sensor\n\nSleep architecture\nStage   Percent of sleep\nN1   14%\nN2   60%\nN3   14%\nREM   12%\nSleep efficiency 82%; sleep latency 39 minutes; REM latency 106 minutes.\n\nPositional analysis\nPosition   Time (min)   Events/h\nSupine   188   18.1\nNon-supine   203   8.7\n\nTechnician notes\nPatient slept mostly supine. Loud snoring noted throughout. No arrhythmias seen.\nHeart rate ranged from 49 to 105 beats per minute; no sustained arrhythmia. Periodic\nlimb movement index 10.2 per hour.\n\nSummary of results\nTotal sleep time: 6.3 hours\nTotal apneas + hypopneas: 72\nAHI: 11.4 /hr\nOxygen saturation nadir: 85%\n\nImpression: Obstructive sleep apnea, mild (G47.33).\nElectronically signed: Dr. Victor Nakamura, MD\n1/1"
+      ]
+    },
+    {
+      "doc_id": "office_note_056",
+      "doc_type": "office_note",
+      "rendering": "text_layer",
+      "pages": [
+        "Harbor View Internal Medicine\nName: GLOVER, Lona | DOB 07/09/1960 | MRN 3787046\nOFFICE VISIT NOTE\nVisit date: 02/17/2026\nProvider: Dr. Dana Whitfield, MD\nVisit type: in-person office visit\n\nSUBJECTIVE\nPatient seen in person today for evaluation of suspected obstructive sleep apnea. Bed partner reports loud\nsnoring and witnessed pauses in breathing. Reports excessive daytime sleepiness; Epworth Sleepiness\nScale score 17. \nMedications: levothyroxine 75 mcg daily; metformin 500 mg twice daily.\nPast medical history: Anemia, Dependent drug abuse, Loss of teeth, Metabolic syndrome X.\nFamily history: noncontributory.\nSocial history: former smoker, quit 2015; works as a teacher.\n\nReview of systems\nConstitutional: no fever, chills or unintended weight change.\nEyes: no vision changes.\nENT: nasal congestion at night; no sore throat.\nCardiovascular: no chest pain, palpitations or leg swelling.\nRespiratory: no cough or wheezing; snoring as above.\nGastrointestinal: occasional heartburn; no abdominal pain.\nGenitourinary: nocturia once or twice nightly.\nMusculoskeletal: mild low back stiffness.\nSkin: no rashes.\nNeurological: morning headaches some days; no weakness.\nEndocrine: no heat or cold intolerance.\n\nMedication reconciliation\nMedication   Dose   Status\nCetirizine   10 mg daily   continue\nAlbuterol   inhaler as needed   continue\nVitamin   D3 2000 IU daily   continue\nOmeprazole   20 mg daily   continue\nSertraline   50 mg daily   continue\nLevothyroxine   75 mcg daily   reviewed\nCounseled on weight management, positional therapy and avoiding alcohol and sedatives near bedtime.\nDrowsy-driving precautions reviewed. Questions answered.\n\nOBJECTIVE\nBP 112/78, HR 76, SpO2 95% on room air. BMI 30.7, neck circumference 18 in, Mallampati III.\nLungs clear bilaterally. Heart regular rate and rhythm. No peripheral edema.\n\nASSESSMENT AND PLAN\nSuspected obstructive sleep apnea. Sleep study ordered.\nPage 1 of 2",
+        "Harbor View Internal Medicine\nName: GLOVER, Lona | DOB 07/09/1960 | MRN 3787046\nElectronically signed by Dr. Dana Whitfield, MD\nPage 2 of 2"
+      ]
+    },
+    {
+      "doc_id": "problem_list_056",
+      "doc_type": "problem_list",
+      "rendering": "scanned",
+      "pages": [
+        "FAX FROM: Harbor View Internal Medicine   TEL (555) 0153   04/19/2026 16:04   P.1/1\nHarbor View Internal Medicine\nGlover, Lona  (DOB 1960-07-09)  Acct# 3787046\nProblem List (EHR export)\n- Anemia (onset 2014)\n- Dependent drug abuse (onset 2015)\n- Loss of teeth (onset 2010)\n- Metabolic syndrome X (onset 2023)\n- Obstructive sleep apnea (G47.33), added 2026-03-14\nPage 1 of 1"
+      ]
+    },
+    {
+      "doc_id": "order_056",
+      "doc_type": "order",
+      "rendering": "text_layer",
+      "pages": [
+        "Harbor View Internal Medicine\nPatient: Lona Glover   DOB: 09-Jul-1960   MRN: 3787046\nOrder: Sleep Testing\nOrder date: 18-Feb-2026\nOrdering provider: Dr. Dana Whitfield, MD (treating physician)\nIndication: suspected obstructive sleep apnea (G47.30)\nTest requested: home sleep apnea test or in-lab polysomnography per sleep medicine\nPriority: routine; schedule within 30 days\n1/1"
+      ]
+    }
+  ],
+  "field_mentions": [
+    {
+      "field_id": "birth_date",
+      "doc_id": "sleep_report_056",
+      "value": "1960-07-09",
+      "assertion": null,
+      "raw": "07/09/1960",
+      "locations": [
+        {
+          "page": 1,
+          "start": 145,
+          "end": 155,
+          "quote": "07/09/1960"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "doc_id": "sleep_report_056",
+      "value": "2026-03-14",
+      "assertion": null,
+      "raw": "03/14/2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 210,
+          "end": 220,
+          "quote": "03/14/2026"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "doc_id": "sleep_report_056",
+      "value": "attended_psg_lab",
+      "assertion": null,
+      "raw": "Attended in-laboratory polysomnography (PSG)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 273,
+          "end": 317,
+          "quote": "Attended in-laboratory polysomnography (PSG)"
+        }
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "doc_id": "sleep_report_056",
+      "value": "Victor Nakamura",
+      "assertion": null,
+      "raw": "Dr. Victor Nakamura",
+      "locations": [
+        {
+          "page": 1,
+          "start": 400,
+          "end": 419,
+          "quote": "Dr. Victor Nakamura"
+        },
+        {
+          "page": 1,
+          "start": 1351,
+          "end": 1370,
+          "quote": "Dr. Victor Nakamura"
+        }
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "doc_id": "sleep_report_056",
+      "value": 6.3,
+      "assertion": null,
+      "raw": "Total sleep time: 6.3 hours",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1175,
+          "end": 1202,
+          "quote": "Total sleep time: 6.3 hours"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "doc_id": "sleep_report_056",
+      "value": 72,
+      "assertion": null,
+      "raw": "Total apneas + hypopneas: 72",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1203,
+          "end": 1231,
+          "quote": "Total apneas + hypopneas: 72"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "doc_id": "sleep_report_056",
+      "value": 11.4,
+      "assertion": null,
+      "raw": "11.4 /hr",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1237,
+          "end": 1245,
+          "quote": "11.4 /hr"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "doc_id": "sleep_report_056",
+      "value": "AHI",
+      "assertion": null,
+      "raw": "AHI",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1232,
+          "end": 1235,
+          "quote": "AHI"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "sleep_report_056",
+      "value": "present",
+      "assertion": null,
+      "raw": "Obstructive sleep apnea",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1288,
+          "end": 1311,
+          "quote": "Obstructive sleep apnea"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "office_note_056",
+      "value": "1960-07-09",
+      "assertion": null,
+      "raw": "07/09/1960",
+      "locations": [
+        {
+          "page": 1,
+          "start": 55,
+          "end": 65,
+          "quote": "07/09/1960"
+        },
+        {
+          "page": 2,
+          "start": 55,
+          "end": 65,
+          "quote": "07/09/1960"
+        }
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "doc_id": "office_note_056",
+      "value": "2026-02-17",
+      "assertion": null,
+      "raw": "02/17/2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 110,
+          "end": 120,
+          "quote": "02/17/2026"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "doc_id": "office_note_056",
+      "value": "excessive daytime sleepiness",
+      "assertion": "present",
+      "raw": "Reports excessive daytime sleepiness; Epworth Sleepiness\nScale score 17.",
+      "locations": [
+        {
+          "page": 1,
+          "start": 351,
+          "end": 423,
+          "quote": "Reports excessive daytime sleepiness; Epworth Sleepiness\nScale score 17."
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "problem_list_056",
+      "value": "1960-07-09",
+      "assertion": null,
+      "raw": "1960-07-09",
+      "locations": [
+        {
+          "page": 1,
+          "start": 133,
+          "end": 143,
+          "quote": "1960-07-09"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "problem_list_056",
+      "value": "present",
+      "assertion": null,
+      "raw": "Obstructive sleep apnea (G47.33)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 311,
+          "end": 343,
+          "quote": "Obstructive sleep apnea (G47.33)"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "order_056",
+      "value": "1960-07-09",
+      "assertion": null,
+      "raw": "09-Jul-1960",
+      "locations": [
+        {
+          "page": 1,
+          "start": 58,
+          "end": 69,
+          "quote": "09-Jul-1960"
+        }
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "doc_id": "order_056",
+      "value": "Dana Whitfield",
+      "assertion": null,
+      "raw": "Dr. Dana Whitfield",
+      "locations": [
+        {
+          "page": 1,
+          "start": 149,
+          "end": 167,
+          "quote": "Dr. Dana Whitfield"
+        }
+      ]
+    }
+  ],
+  "field_answers": [
+    {
+      "field_id": "birth_date",
+      "status": "found",
+      "values": [
+        "1960-07-09"
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "status": "found",
+      "values": [
+        "present"
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "status": "found",
+      "values": [
+        "2026-02-17"
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "status": "found",
+      "values": [
+        "2026-03-14"
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "status": "found",
+      "values": [
+        "Dana Whitfield"
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "status": "found",
+      "values": [
+        "Victor Nakamura"
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "status": "found",
+      "values": [
+        "attended_psg_lab"
+      ]
+    },
+    {
+      "field_id": "sleep_test_channels",
+      "status": "not_found"
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "status": "found",
+      "values": [
+        11.4
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "status": "found",
+      "values": [
+        "AHI"
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "status": "found",
+      "values": [
+        6.3
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "status": "found",
+      "values": [
+        72
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "status": "not_found"
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "status": "not_found"
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "status": "not_found"
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "status": "found",
+      "values": [
+        "excessive daytime sleepiness|present"
+      ]
+    },
+    {
+      "field_id": "comorbid_conditions",
+      "status": "not_found"
+    }
+  ]
+}

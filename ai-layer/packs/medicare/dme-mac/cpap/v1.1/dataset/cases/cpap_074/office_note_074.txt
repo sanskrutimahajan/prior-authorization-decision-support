@@ -1,0 +1,14 @@
+OFFICE VISIT NOTE
+Clinic: Harbor View Internal Medicine
+Patient: Benjamín Guevara
+Date of service: 2026-09-02
+Provider: Dr. Grace Lindqvist, MD
+Visit type: in-person office visit
+
+History of present illness:
+Patient seen in person today for evaluation of suspected obstructive sleep apnea. Bed partner reports loud snoring and witnessed pauses in breathing. 
+
+Past medical history: Anemia, Chronic sinusitis, Hyperlipidemia.
+Family history: noncontributory.
+Exam: BMI 32.9, neck circumference 16 in, Mallampati III.
+Assessment and plan: Suspected obstructive sleep apnea. Sleep study ordered.

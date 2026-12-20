@@ -1,0 +1,14 @@
+OFFICE VISIT NOTE
+Clinic: Harbor View Internal Medicine
+Patient: Josefine Bartoletti
+Date of service: 2026-05-01
+Provider: Dr. Tomas Herrera, MD
+Visit type: in-person office visit
+
+History of present illness:
+Patient seen in person today for evaluation of suspected obstructive sleep apnea. Bed partner reports loud snoring and witnessed pauses in breathing. 
+
+Past medical history: Adolescent idiopathic scoliosis.
+Family history: noncontributory.
+Exam: BMI 31.3, neck circumference 19 in, Mallampati III.
+Assessment and plan: Suspected obstructive sleep apnea. Sleep study ordered.

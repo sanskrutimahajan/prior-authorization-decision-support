@@ -1,0 +1,8 @@
+PROBLEM LIST
+Patient: Dusty Waters
+- Chronic kidney disease stage 1 (onset 2020)
+- Chronic kidney disease stage 2 (onset 2024)
+- Chronic sinusitis (onset 2020)
+- Disorder of kidney due to diabetes mellitus (onset 2017)
+- Microalbuminuria due to type 2 diabetes mellitus (onset 2012)
+- Obstructive sleep apnea (G47.33), added 2026-08-08

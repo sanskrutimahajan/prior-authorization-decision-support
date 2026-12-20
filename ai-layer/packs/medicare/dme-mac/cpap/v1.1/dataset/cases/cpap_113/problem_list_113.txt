@@ -1,0 +1,6 @@
+PROBLEM LIST
+Patient: Jacques Abbott
+- Anemia (onset 2015)
+- Hyperlipidemia (onset 2017)
+- Impacted molars (onset 2017)
+- Obstructive sleep apnea (G47.33), added 2026-04-02

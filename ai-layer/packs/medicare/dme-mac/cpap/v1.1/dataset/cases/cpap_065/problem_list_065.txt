@@ -1,0 +1,8 @@
+PROBLEM LIST
+Patient: Hosea Kiehn
+- Anemia (onset 2015)
+- Chronic kidney disease stage 1 (onset 2022)
+- Chronic kidney disease stage 2 (onset 2021)
+- Disorder of kidney due to diabetes mellitus (onset 2024)
+- Loss of teeth (onset 2023)
+- Obstructive sleep apnea (G47.33), added 2026-09-25

@@ -1,0 +1,716 @@
+{
+  "case_id": "cpap_071",
+  "checklist_version": "cpap-v1.2",
+  "generator_version": "gen-2.0",
+  "seed": 20261119071,
+  "profile": "p01_after_test",
+  "expected_result": "documentation_incomplete",
+  "criteria": [
+    {
+      "criterion_id": "CPAP-00",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_071",
+          "start": 55,
+          "end": 65,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_071",
+          "start": 646,
+          "end": 687,
+          "page": 1
+        },
+        {
+          "doc_id": "problem_list_071",
+          "start": 154,
+          "end": 186,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_071",
+          "start": 238,
+          "end": 261,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-01",
+      "expected": "missing",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_071",
+          "start": 120,
+          "end": 130,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_071",
+          "start": 182,
+          "end": 192,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_071",
+          "start": 272,
+          "end": 336,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_071",
+          "start": 191,
+          "end": 202,
+          "page": 1
+        }
+      ],
+      "hard_cases": [
+        "eval_after_test"
+      ]
+    },
+    {
+      "criterion_id": "CPAP-02",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "order_071",
+          "start": 156,
+          "end": 173,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_071",
+          "start": 306,
+          "end": 362,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-03",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_071",
+          "start": 182,
+          "end": 243,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-04",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_071",
+          "start": 448,
+          "end": 493,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_071",
+          "start": 204,
+          "end": 224,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-05",
+      "expected": "missing",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_071",
+          "start": 448,
+          "end": 493,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_071",
+          "start": 204,
+          "end": 224,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-06",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_071",
+          "start": 413,
+          "end": 422,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-07",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_071",
+          "start": 511,
+          "end": 632,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "sleep_report_071",
+      "doc_type": "sleep_report",
+      "rendering": "text_layer",
+      "pages": [
+        "Summit Sleep Laboratory\nPatient: Rosa Sepúlveda   DOB: 1982-07-06   MRN: 8561507\nSleep Diagnostic Report\nDate of study: 2026-09-01\nReferring physician: Dr. Tomas Herrera\nStudy type: Unattended home sleep apnea test, Type II device (7 channels)\nSetting: patient home\nInterpreting and supervising physician: Dr. Ruth Abernathy, MD (board certified,\nsleep medicine)\n\nRESULTS\nParameter   Value\nTotal recording time   5.6 hours\nApneas + hypopneas   297\napnea-hypopnea index (AHI)   53.1 events/hour\nSpO2 nadir   79%\nHypopnea rule: at least 30% drop in airflow or effort for at least 10 seconds, with\nan oxygen desaturation of 4% or more.\n\nImpression: Obstructive sleep apnea, severe (G47.33).\nElectronically signed: Dr. Ruth Abernathy, MD\n-- Page 1 --"
+      ]
+    },
+    {
+      "doc_id": "office_note_071",
+      "doc_type": "office_note",
+      "rendering": "scanned",
+      "pages": [
+        "FAX FROM: Harbor View Internal Medicine   TEL (555) 0122   10/08/2026 15:26   P.1/2\nHarbor View Internal Medicine\nSepúlveda, Rosa  (DOB 1982-07-06)  Acct# 8561507\nProgress Note\nDOS: 2026-09-09\nProvider: Dr. Tomas Herrera, MD\nVisit type: in-person office visit\n\nSUBJECTIVE\nFace-to-face visit to evaluate possible obstructive sleep apnea. Bed partner reports loud snoring and\nwitnessed pauses in breathing. \nMedications: vitamin D3 2000 IU daily; atorvastatin 20 mg daily.\nPast medical history: Asthma, Loss of teeth.\nFamily history: noncontributory.\nSocial history: former smoker, quit 2015; works as a contractor.\n\nReview of systems\nConstitutional: no fever, chills or unintended weight change.\nEyes: no vision changes.\nENT: nasal congestion at night; no sore throat.\nCardiovascular: no chest pain, palpitations or leg swelling.\nRespiratory: no cough or wheezing; snoring as above.\nGastrointestinal: occasional heartburn; no abdominal pain.\nGenitourinary: nocturia once or twice nightly.\nMusculoskeletal: mild low back stiffness.\nSkin: no rashes.\nNeurological: morning headaches some days; no weakness.\nEndocrine: no heat or cold intolerance.\n\nMedication reconciliation\nMedication   Dose   Status\nAlbuterol   inhaler as needed   continue\nMetformin   500 mg twice daily   reviewed\nVitamin   D3 2000 IU daily   continue\nAtorvastatin   20 mg daily   reviewed\nSertraline   50 mg daily   continue\nCounseled on weight management, positional therapy and avoiding alcohol and sedatives near bedtime.\nDrowsy-driving precautions reviewed. Questions answered.\n\nOBJECTIVE\nBP 112/73, HR 87, SpO2 97% on room air. BMI 33.8, neck circumference 19 in, Mallampati III.\nLungs clear bilaterally. Heart regular rate and rhythm. No peripheral edema.\n1/2",
+        "FAX FROM: Harbor View Internal Medicine   TEL (555) 0122   10/08/2026 15:26   P.2/2\nHarbor View Internal Medicine\nSepúlveda, Rosa  (DOB 1982-07-06)  Acct# 8561507\n\nASSESSMENT AND PLAN\nSuspected obstructive sleep apnea. Sleep study ordered.\nElectronically signed by Dr. Tomas Herrera, MD\n2/2"
+      ]
+    },
+    {
+      "doc_id": "problem_list_071",
+      "doc_type": "problem_list",
+      "rendering": "text_layer",
+      "pages": [
+        "Harbor View Internal Medicine\nPatient: Rosa Sepúlveda   DOB: 06-Jul-1982   MRN: 8561507\nPROBLEM LIST\n- Asthma (onset 2010)\n- Loss of teeth (onset 2019)\n- Obstructive sleep apnea (G47.33), added 01-Sep-2026\nPage 1 of 1"
+      ]
+    },
+    {
+      "doc_id": "order_071",
+      "doc_type": "order",
+      "rendering": "text_layer",
+      "pages": [
+        "Harbor View Internal Medicine\nSepúlveda, Rosa  (DOB 07/06/1982)  Acct# 8561507\nDiagnostic Sleep Study Requisition\nOrder date: 08/26/2026\nOrdering provider: Dr. Tomas Herrera, MD (treating physician)\nIndication: suspected obstructive sleep apnea (G47.30)\nTest requested: home sleep apnea test or in-lab polysomnography per sleep medicine\nPriority: routine\nSignature: /s/ Dr. Tomas Herrera, MD\nPage 1 of 1"
+      ]
+    },
+    {
+      "doc_id": "followup_note_071",
+      "doc_type": "followup_note",
+      "rendering": "text_layer",
+      "pages": [
+        "Harbor View Internal Medicine\nPatient: Rosa Sepúlveda   DOB: 06-Jul-1982   MRN: 8561507\nResults Review Visit\nDate: 09-Sep-2026\nClinician: Dr. Tomas Herrera\n\nReviewed the home sleep test from 01-Sep-2026: AHI 53.1 events/hour.\nAssessment: obstructive sleep apnea.\nPlan: discussed positive airway pressure therapy; patient agrees to proceed. Equipment referral to follow.\nPage 1 of 1"
+      ]
+    }
+  ],
+  "field_mentions": [
+    {
+      "field_id": "birth_date",
+      "doc_id": "sleep_report_071",
+      "value": "1982-07-06",
+      "assertion": null,
+      "raw": "1982-07-06",
+      "locations": [
+        {
+          "page": 1,
+          "start": 55,
+          "end": 65,
+          "quote": "1982-07-06"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "doc_id": "sleep_report_071",
+      "value": "2026-09-01",
+      "assertion": null,
+      "raw": "2026-09-01",
+      "locations": [
+        {
+          "page": 1,
+          "start": 120,
+          "end": 130,
+          "quote": "2026-09-01"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "doc_id": "sleep_report_071",
+      "value": "hst_type_ii",
+      "assertion": null,
+      "raw": "Unattended home sleep apnea test, Type II device (7 channels)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 182,
+          "end": 243,
+          "quote": "Unattended home sleep apnea test, Type II device (7 channels)"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_channels",
+      "doc_id": "sleep_report_071",
+      "value": 7,
+      "assertion": null,
+      "raw": "7 channels",
+      "locations": [
+        {
+          "page": 1,
+          "start": 232,
+          "end": 242,
+          "quote": "7 channels"
+        }
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "doc_id": "sleep_report_071",
+      "value": "Ruth Abernathy",
+      "assertion": null,
+      "raw": "Dr. Ruth Abernathy",
+      "locations": [
+        {
+          "page": 1,
+          "start": 306,
+          "end": 324,
+          "quote": "Dr. Ruth Abernathy"
+        },
+        {
+          "page": 1,
+          "start": 711,
+          "end": 729,
+          "quote": "Dr. Ruth Abernathy"
+        }
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "doc_id": "sleep_report_071",
+      "value": 5.6,
+      "assertion": null,
+      "raw": "5.6 hours",
+      "locations": [
+        {
+          "page": 1,
+          "start": 413,
+          "end": 422,
+          "quote": "5.6 hours"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "doc_id": "sleep_report_071",
+      "value": 297,
+      "assertion": null,
+      "raw": "297",
+      "locations": [
+        {
+          "page": 1,
+          "start": 444,
+          "end": 447,
+          "quote": "297"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "doc_id": "sleep_report_071",
+      "value": 53.1,
+      "assertion": null,
+      "raw": "53.1 events/hour",
+      "locations": [
+        {
+          "page": 1,
+          "start": 477,
+          "end": 493,
+          "quote": "53.1 events/hour"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "doc_id": "sleep_report_071",
+      "value": "AHI",
+      "assertion": null,
+      "raw": "apnea-hypopnea index (AHI)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 448,
+          "end": 474,
+          "quote": "apnea-hypopnea index (AHI)"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "doc_id": "sleep_report_071",
+      "value": 30.0,
+      "assertion": null,
+      "raw": "at least 30% drop",
+      "locations": [
+        {
+          "page": 1,
+          "start": 526,
+          "end": 543,
+          "quote": "at least 30% drop"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "doc_id": "sleep_report_071",
+      "value": 10.0,
+      "assertion": null,
+      "raw": "at least 10 seconds",
+      "locations": [
+        {
+          "page": 1,
+          "start": 569,
+          "end": 588,
+          "quote": "at least 10 seconds"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "doc_id": "sleep_report_071",
+      "value": 4.0,
+      "assertion": null,
+      "raw": "desaturation of 4% or more",
+      "locations": [
+        {
+          "page": 1,
+          "start": 605,
+          "end": 631,
+          "quote": "desaturation of 4% or more"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "sleep_report_071",
+      "value": "present",
+      "assertion": null,
+      "raw": "Obstructive sleep apnea",
+      "locations": [
+        {
+          "page": 1,
+          "start": 646,
+          "end": 669,
+          "quote": "Obstructive sleep apnea"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "office_note_071",
+      "value": "1982-07-06",
+      "assertion": null,
+      "raw": "1982-07-06",
+      "locations": [
+        {
+          "page": 1,
+          "start": 136,
+          "end": 146,
+          "quote": "1982-07-06"
+        },
+        {
+          "page": 2,
+          "start": 136,
+          "end": 146,
+          "quote": "1982-07-06"
+        }
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "doc_id": "office_note_071",
+      "value": "2026-09-09",
+      "assertion": null,
+      "raw": "2026-09-09",
+      "locations": [
+        {
+          "page": 1,
+          "start": 182,
+          "end": 192,
+          "quote": "2026-09-09"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "problem_list_071",
+      "value": "1982-07-06",
+      "assertion": null,
+      "raw": "06-Jul-1982",
+      "locations": [
+        {
+          "page": 1,
+          "start": 61,
+          "end": 72,
+          "quote": "06-Jul-1982"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "problem_list_071",
+      "value": "present",
+      "assertion": null,
+      "raw": "Obstructive sleep apnea (G47.33)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 154,
+          "end": 186,
+          "quote": "Obstructive sleep apnea (G47.33)"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "order_071",
+      "value": "1982-07-06",
+      "assertion": null,
+      "raw": "07/06/1982",
+      "locations": [
+        {
+          "page": 1,
+          "start": 52,
+          "end": 62,
+          "quote": "07/06/1982"
+        }
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "doc_id": "order_071",
+      "value": "Tomas Herrera",
+      "assertion": null,
+      "raw": "Dr. Tomas Herrera",
+      "locations": [
+        {
+          "page": 1,
+          "start": 156,
+          "end": 173,
+          "quote": "Dr. Tomas Herrera"
+        },
+        {
+          "page": 1,
+          "start": 370,
+          "end": 387,
+          "quote": "Dr. Tomas Herrera"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "followup_note_071",
+      "value": "1982-07-06",
+      "assertion": null,
+      "raw": "06-Jul-1982",
+      "locations": [
+        {
+          "page": 1,
+          "start": 61,
+          "end": 72,
+          "quote": "06-Jul-1982"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "doc_id": "followup_note_071",
+      "value": "2026-09-01",
+      "assertion": null,
+      "raw": "01-Sep-2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 191,
+          "end": 202,
+          "quote": "01-Sep-2026"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "doc_id": "followup_note_071",
+      "value": 53.1,
+      "assertion": null,
+      "raw": "53.1 events/hour",
+      "locations": [
+        {
+          "page": 1,
+          "start": 208,
+          "end": 224,
+          "quote": "53.1 events/hour"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "doc_id": "followup_note_071",
+      "value": "AHI",
+      "assertion": null,
+      "raw": "AHI",
+      "locations": [
+        {
+          "page": 1,
+          "start": 204,
+          "end": 207,
+          "quote": "AHI"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "followup_note_071",
+      "value": "present",
+      "assertion": null,
+      "raw": "obstructive sleep apnea",
+      "locations": [
+        {
+          "page": 1,
+          "start": 238,
+          "end": 261,
+          "quote": "obstructive sleep apnea"
+        }
+      ]
+    }
+  ],
+  "field_answers": [
+    {
+      "field_id": "birth_date",
+      "status": "found",
+      "values": [
+        "1982-07-06"
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "status": "found",
+      "values": [
+        "present"
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "status": "found",
+      "values": [
+        "2026-09-09"
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "status": "found",
+      "values": [
+        "2026-09-01"
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "status": "found",
+      "values": [
+        "Tomas Herrera"
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "status": "found",
+      "values": [
+        "Ruth Abernathy"
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "status": "found",
+      "values": [
+        "hst_type_ii"
+      ]
+    },
+    {
+      "field_id": "sleep_test_channels",
+      "status": "found",
+      "values": [
+        7
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "status": "found",
+      "values": [
+        53.1
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "status": "found",
+      "values": [
+        "AHI"
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "status": "found",
+      "values": [
+        5.6
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "status": "found",
+      "values": [
+        297
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "status": "found",
+      "values": [
+        30.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "status": "found",
+      "values": [
+        10.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "status": "found",
+      "values": [
+        4.0
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "status": "not_found"
+    },
+    {
+      "field_id": "comorbid_conditions",
+      "status": "not_found"
+    }
+  ]
+}

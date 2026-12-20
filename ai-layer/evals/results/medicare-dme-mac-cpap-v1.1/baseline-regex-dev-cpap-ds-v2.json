@@ -1,0 +1,411 @@
+{
+  "run": {
+    "run_id": "2026-11-19T12:07Z_regex",
+    "system": "baseline-regex-v1",
+    "pack": "medicare/dme-mac/cpap/v1.1",
+    "git_commit": "4f05b2e-dirty",
+    "model": null,
+    "prompt_version": null,
+    "checklist_version": "cpap-v1.1",
+    "dataset_version": "cpap-ds-v2",
+    "split": "dev",
+    "split_answer_key_sha256": "d30824138fce3a4b3fd000408f9a8133eb92b88d704c551d3e7a724a69f4c211",
+    "milestone": null,
+    "cases": 96
+  },
+  "headline": {
+    "false_met_rate": 0.17575757575757575,
+    "recall_missing": 0.8591549295774648,
+    "recall_missing_flagged": 0.8591549295774648,
+    "macro_f1": 0.6180720201167001,
+    "abstention_rate": 0.0,
+    "accuracy_on_answered": 0.9440104166666666,
+    "case_accuracy": 0.7291666666666666,
+    "cases_all_criteria_correct": 0.5520833333333334
+  },
+  "ci95": {
+    "false_met_rate": [
+      0.12578616352201258,
+      0.22485207100591717
+    ],
+    "recall_missing": [
+      0.8076923076923077,
+      0.9090909090909091
+    ],
+    "recall_missing_flagged": [
+      0.8076923076923077,
+      0.9090909090909091
+    ],
+    "macro_f1": [
+      0.6065193104521093,
+      0.6298719572252708
+    ],
+    "abstention_rate": [
+      0.0,
+      0.0
+    ],
+    "accuracy_on_answered": [
+      0.9309895833333334,
+      0.9557291666666666
+    ],
+    "case_accuracy": [
+      0.6354166666666666,
+      0.8125
+    ],
+    "cases_all_criteria_correct": [
+      0.4479166666666667,
+      0.6458333333333334
+    ]
+  },
+  "per_criterion": {
+    "CPAP-00": {
+      "by_label": {
+        "met": {
+          "precision": 0.9375,
+          "recall": 1.0,
+          "f1": 0.967741935483871,
+          "support": 90
+        },
+        "missing": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        },
+        "unclear": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        }
+      },
+      "confusion": {
+        "met": {
+          "met": 90,
+          "missing": 0,
+          "unclear": 0
+        },
+        "missing": {
+          "met": 3,
+          "missing": 0,
+          "unclear": 0
+        },
+        "unclear": {
+          "met": 3,
+          "missing": 0,
+          "unclear": 0
+        }
+      }
+    },
+    "CPAP-01": {
+      "by_label": {
+        "met": {
+          "precision": 0.9139784946236559,
+          "recall": 1.0,
+          "f1": 0.9550561797752808,
+          "support": 85
+        },
+        "missing": {
+          "precision": 1.0,
+          "recall": 0.375,
+          "f1": 0.5454545454545454,
+          "support": 8
+        },
+        "unclear": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        }
+      },
+      "confusion": {
+        "met": {
+          "met": 85,
+          "missing": 0,
+          "unclear": 0
+        },
+        "missing": {
+          "met": 5,
+          "missing": 3,
+          "unclear": 0
+        },
+        "unclear": {
+          "met": 3,
+          "missing": 0,
+          "unclear": 0
+        }
+      }
+    },
+    "CPAP-02": {
+      "by_label": {
+        "met": {
+          "precision": 0.967741935483871,
+          "recall": 1.0,
+          "f1": 0.9836065573770492,
+          "support": 90
+        },
+        "missing": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 3
+        },
+        "unclear": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        }
+      },
+      "confusion": {
+        "met": {
+          "met": 90,
+          "missing": 0,
+          "unclear": 0
+        },
+        "missing": {
+          "met": 0,
+          "missing": 3,
+          "unclear": 0
+        },
+        "unclear": {
+          "met": 3,
+          "missing": 0,
+          "unclear": 0
+        }
+      }
+    },
+    "CPAP-03": {
+      "by_label": {
+        "met": {
+          "precision": 0.9777777777777777,
+          "recall": 1.0,
+          "f1": 0.9887640449438202,
+          "support": 88
+        },
+        "missing": {
+          "precision": 0.5,
+          "recall": 0.6,
+          "f1": 0.5454545454545454,
+          "support": 5
+        },
+        "unclear": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        }
+      },
+      "confusion": {
+        "met": {
+          "met": 88,
+          "missing": 0,
+          "unclear": 0
+        },
+        "missing": {
+          "met": 2,
+          "missing": 3,
+          "unclear": 0
+        },
+        "unclear": {
+          "met": 0,
+          "missing": 3,
+          "unclear": 0
+        }
+      }
+    },
+    "CPAP-04": {
+      "by_label": {
+        "met": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 55
+        },
+        "missing": {
+          "precision": 0.8780487804878049,
+          "recall": 1.0,
+          "f1": 0.9350649350649352,
+          "support": 36
+        },
+        "unclear": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 5
+        }
+      },
+      "confusion": {
+        "met": {
+          "met": 55,
+          "missing": 0,
+          "unclear": 0
+        },
+        "missing": {
+          "met": 0,
+          "missing": 36,
+          "unclear": 0
+        },
+        "unclear": {
+          "met": 0,
+          "missing": 5,
+          "unclear": 0
+        }
+      }
+    },
+    "CPAP-05": {
+      "by_label": {
+        "met": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8,
+          "support": 20
+        },
+        "missing": {
+          "precision": 1.0,
+          "recall": 0.868421052631579,
+          "f1": 0.9295774647887324,
+          "support": 76
+        },
+        "unclear": {
+          "precision": null,
+          "recall": null,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "confusion": {
+        "met": {
+          "met": 20,
+          "missing": 0,
+          "unclear": 0
+        },
+        "missing": {
+          "met": 10,
+          "missing": 66,
+          "unclear": 0
+        },
+        "unclear": {
+          "met": 0,
+          "missing": 0,
+          "unclear": 0
+        }
+      }
+    },
+    "CPAP-06": {
+      "by_label": {
+        "met": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 90
+        },
+        "missing": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "support": 3
+        },
+        "unclear": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        }
+      },
+      "confusion": {
+        "met": {
+          "met": 90,
+          "missing": 0,
+          "unclear": 0
+        },
+        "missing": {
+          "met": 0,
+          "missing": 3,
+          "unclear": 0
+        },
+        "unclear": {
+          "met": 0,
+          "missing": 3,
+          "unclear": 0
+        }
+      }
+    },
+    "CPAP-07": {
+      "by_label": {
+        "met": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 85
+        },
+        "missing": {
+          "precision": 0.7272727272727273,
+          "recall": 1.0,
+          "f1": 0.8421052631578948,
+          "support": 8
+        },
+        "unclear": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        }
+      },
+      "confusion": {
+        "met": {
+          "met": 85,
+          "missing": 0,
+          "unclear": 0
+        },
+        "missing": {
+          "met": 0,
+          "missing": 8,
+          "unclear": 0
+        },
+        "unclear": {
+          "met": 0,
+          "missing": 3,
+          "unclear": 0
+        }
+      }
+    }
+  },
+  "hard_cases": {
+    "negation": {
+      "criteria": 8,
+      "correct": 0,
+      "false_met": 8
+    },
+    "messy_format": {
+      "criteria": 96,
+      "correct": 92,
+      "false_met": 3
+    },
+    "eval_after_test": {
+      "criteria": 5,
+      "correct": 0,
+      "false_met": 5
+    },
+    "conflicting_ahi": {
+      "criteria": 10,
+      "correct": 5,
+      "false_met": 0
+    },
+    "family_history": {
+      "criteria": 5,
+      "correct": 0,
+      "false_met": 5
+    },
+    "hypopnea_3pct": {
+      "criteria": 5,
+      "correct": 5,
+      "false_met": 0
+    }
+  },
+  "prediction_counts": {
+    "met": 632,
+    "missing": 136
+  },
+  "notes": "Deterministic, so one run (no variance). Evidence metrics n/a (no quotes)."
+}

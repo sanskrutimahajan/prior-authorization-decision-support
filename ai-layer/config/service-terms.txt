@@ -1,0 +1,17 @@
+# Service- and payer-specific terms that must not appear in engine code (src/priorauth/**/*.py).
+# Generality rule 5: such content belongs in packs/. One term per line; matched case-insensitively
+# as whole words. "sleep" is left out on purpose (time.sleep). Add terms when a pack adds a service.
+cpap
+ahi
+rdi
+osa
+apnea
+hypopnea
+polysomnography
+polysomnogram
+e0601
+facet
+oxygen
+medicare
+ncd
+lcd

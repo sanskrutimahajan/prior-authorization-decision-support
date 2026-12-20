@@ -1,0 +1,569 @@
+{
+  "case_id": "cpap_190",
+  "checklist_version": "cpap-v1.2",
+  "generator_version": "gen-2.0",
+  "seed": 20261119190,
+  "profile": "p02_absent",
+  "expected_result": "documentation_incomplete",
+  "criteria": [
+    {
+      "criterion_id": "CPAP-00",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_190",
+          "start": 52,
+          "end": 59,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_190",
+          "start": 512,
+          "end": 530,
+          "page": 1
+        },
+        {
+          "doc_id": "problem_list_190",
+          "start": 244,
+          "end": 276,
+          "page": 1
+        }
+      ],
+      "hard_cases": [
+        "messy_format"
+      ]
+    },
+    {
+      "criterion_id": "CPAP-01",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_190",
+          "start": 106,
+          "end": 112,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_190",
+          "start": 192,
+          "end": 202,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_190",
+          "start": 279,
+          "end": 329,
+          "page": 1
+        }
+      ],
+      "hard_cases": [
+        "messy_format"
+      ]
+    },
+    {
+      "criterion_id": "CPAP-02",
+      "expected": "missing",
+      "planting": "absent",
+      "spans": [],
+      "hard_cases": [
+        "messy_format"
+      ]
+    },
+    {
+      "criterion_id": "CPAP-03",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_190",
+          "start": 168,
+          "end": 191,
+          "page": 1
+        }
+      ],
+      "hard_cases": [
+        "messy_format"
+      ]
+    },
+    {
+      "criterion_id": "CPAP-04",
+      "expected": "missing",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_190",
+          "start": 391,
+          "end": 430,
+          "page": 1
+        }
+      ],
+      "hard_cases": [
+        "messy_format"
+      ]
+    },
+    {
+      "criterion_id": "CPAP-05",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_190",
+          "start": 391,
+          "end": 430,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_190",
+          "start": 398,
+          "end": 428,
+          "page": 1
+        }
+      ],
+      "hard_cases": [
+        "messy_format"
+      ]
+    },
+    {
+      "criterion_id": "CPAP-06",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_190",
+          "start": 359,
+          "end": 366,
+          "page": 1
+        }
+      ],
+      "hard_cases": [
+        "messy_format"
+      ]
+    },
+    {
+      "criterion_id": "CPAP-07",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_190",
+          "start": 448,
+          "end": 505,
+          "page": 1
+        }
+      ],
+      "hard_cases": [
+        "messy_format"
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "sleep_report_190",
+      "doc_type": "sleep_report",
+      "rendering": "text_layer",
+      "pages": [
+        "Summit Sleep Laboratory\nName: LEBSACK, Andrew | DOB 10/7/70 | MRN 2089846\nsleep study rpt\nRecording date: 8/6/26\nReferring physician: Dr. Tomas Herrera\nTest performed: attended PSG, sleep lab\nSetting: Summit Sleep Laboratory\nInterpreted and supervised by: Helen Okafor, MD, Diplomate in Sleep Medicine\n\nSummary of results\nParameter   Value\nTotal sleep time   6.8 hrs\nApneas + hypopneas   75\napnea-hypopnea index (AHI)   11.1 ev/hr\nSpO2 nadir   84%\nhypopneas scored w/ >=30% airflow drop >=10s + >=4% desat\n\nImp: OSA, mild (G47.33)\nElectronically signed: Dr. Helen Okafor, MD\n1/1"
+      ]
+    },
+    {
+      "doc_id": "office_note_190",
+      "doc_type": "office_note",
+      "rendering": "scanned",
+      "pages": [
+        "FAX FROM: Harbor View Internal Medicine   TEL (555) 0185   09/01/2026 11:30   P.1/2\nHarbor View Internal Medicine\nName: LEBSACK, Andrew | DOB 10/07/1970 | MRN 2089846\noffice visit\nVisit date: 07/28/2026\nProvider: Dr. Tomas Herrera, MD\nEncounter: face-to-face, clinic\n\nSUBJECTIVE\npt seen in clinic today for eval of suspected OSA. Bed partner reports loud snoring and\nwitnessed pauses in breathing. mood disorder (MDD dx last yr) \n\nReview of systems\nConstitutional: no fever, chills or unintended weight change.\nEyes: no vision changes.\nENT: nasal congestion at night; no sore throat.\nCardiovascular: no chest pain, palpitations or leg swelling.\nRespiratory: no cough or wheezing; snoring as above.\nGastrointestinal: occasional heartburn; no abdominal pain.\nGenitourinary: nocturia once or twice nightly.\nMusculoskeletal: mild low back stiffness.\nSkin: no rashes.\nNeurological: morning headaches some days; no weakness.\nEndocrine: no heat or cold intolerance.\n\nMedication reconciliation\nMedication   Dose   Status\nLevothyroxine   75 mcg daily   continue\nOmeprazole   20 mg daily   continue\nCetirizine   10 mg daily   continue\nAlbuterol   inhaler as needed   continue\nSertraline   50 mg daily   continue\nCounseled on weight management, positional therapy and avoiding alcohol and sedatives\nnear bedtime. Drowsy-driving precautions reviewed. Questions answered.\nMedications: vitamin D3 2000 IU daily; fluticasone nasal spray daily; cetirizine 10 mg daily.\nPast medical history: Anemia, Asthma, Diabetes mellitus type 2, Hyperglycemia.\nFamily history: noncontributory.\n1/2",
+        "FAX FROM: Harbor View Internal Medicine   TEL (555) 0185   09/01/2026 11:30   P.2/2\nHarbor View Internal Medicine\nName: LEBSACK, Andrew | DOB 10/07/1970 | MRN 2089846\nSocial history: never smoker; works as an accountant.\n\nOBJECTIVE\nBP 116/72, HR 84, SpO2 96% on room air. BMI 33.0, neck circumference 16 in,\nMallampati III.\nLungs clear bilaterally. Heart regular rate and rhythm. No peripheral edema.\n\nASSESSMENT AND PLAN\nSuspected obstructive sleep apnea. Sleep study recommended; order to follow.\nElectronically signed by Dr. Tomas Herrera, MD\n2/2"
+      ]
+    },
+    {
+      "doc_id": "problem_list_190",
+      "doc_type": "problem_list",
+      "rendering": "text_layer",
+      "pages": [
+        "Harbor View Internal Medicine\nName: LEBSACK, Andrew | DOB 10/07/1970 | MRN 2089846\nActive Problems\n- Anemia (onset 2018)\n- Asthma (onset 2024)\n- Diabetes mellitus type 2 (onset 2011)\n- Hyperglycemia (onset 2023)\n- Hyperlipidemia (onset 2013)\n- Obstructive sleep apnea (G47.33), added 08/06/2026\n1/1"
+      ]
+    }
+  ],
+  "field_mentions": [
+    {
+      "field_id": "birth_date",
+      "doc_id": "sleep_report_190",
+      "value": "1970-10-07",
+      "assertion": null,
+      "raw": "10/7/70",
+      "locations": [
+        {
+          "page": 1,
+          "start": 52,
+          "end": 59,
+          "quote": "10/7/70"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "doc_id": "sleep_report_190",
+      "value": "2026-08-06",
+      "assertion": null,
+      "raw": "8/6/26",
+      "locations": [
+        {
+          "page": 1,
+          "start": 106,
+          "end": 112,
+          "quote": "8/6/26"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "doc_id": "sleep_report_190",
+      "value": "attended_psg_lab",
+      "assertion": null,
+      "raw": "attended PSG, sleep lab",
+      "locations": [
+        {
+          "page": 1,
+          "start": 168,
+          "end": 191,
+          "quote": "attended PSG, sleep lab"
+        }
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "doc_id": "sleep_report_190",
+      "value": "Helen Okafor",
+      "assertion": null,
+      "raw": "Helen Okafor",
+      "locations": [
+        {
+          "page": 1,
+          "start": 256,
+          "end": 268,
+          "quote": "Helen Okafor"
+        },
+        {
+          "page": 1,
+          "start": 554,
+          "end": 570,
+          "quote": "Dr. Helen Okafor"
+        }
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "doc_id": "sleep_report_190",
+      "value": 6.8,
+      "assertion": null,
+      "raw": "6.8 hrs",
+      "locations": [
+        {
+          "page": 1,
+          "start": 359,
+          "end": 366,
+          "quote": "6.8 hrs"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "doc_id": "sleep_report_190",
+      "value": 75,
+      "assertion": null,
+      "raw": "75",
+      "locations": [
+        {
+          "page": 1,
+          "start": 388,
+          "end": 390,
+          "quote": "75"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "doc_id": "sleep_report_190",
+      "value": 11.1,
+      "assertion": null,
+      "raw": "11.1 ev/hr",
+      "locations": [
+        {
+          "page": 1,
+          "start": 420,
+          "end": 430,
+          "quote": "11.1 ev/hr"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "doc_id": "sleep_report_190",
+      "value": "AHI",
+      "assertion": null,
+      "raw": "apnea-hypopnea index (AHI)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 391,
+          "end": 417,
+          "quote": "apnea-hypopnea index (AHI)"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "doc_id": "sleep_report_190",
+      "value": 30.0,
+      "assertion": null,
+      "raw": ">=30% airflow drop",
+      "locations": [
+        {
+          "page": 1,
+          "start": 468,
+          "end": 486,
+          "quote": ">=30% airflow drop"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "doc_id": "sleep_report_190",
+      "value": 10.0,
+      "assertion": null,
+      "raw": ">=10s",
+      "locations": [
+        {
+          "page": 1,
+          "start": 487,
+          "end": 492,
+          "quote": ">=10s"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "doc_id": "sleep_report_190",
+      "value": 4.0,
+      "assertion": null,
+      "raw": ">=4% desat",
+      "locations": [
+        {
+          "page": 1,
+          "start": 495,
+          "end": 505,
+          "quote": ">=4% desat"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "sleep_report_190",
+      "value": "present",
+      "assertion": null,
+      "raw": "OSA",
+      "locations": [
+        {
+          "page": 1,
+          "start": 512,
+          "end": 515,
+          "quote": "OSA"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "office_note_190",
+      "value": "1970-10-07",
+      "assertion": null,
+      "raw": "10/07/1970",
+      "locations": [
+        {
+          "page": 1,
+          "start": 142,
+          "end": 152,
+          "quote": "10/07/1970"
+        },
+        {
+          "page": 2,
+          "start": 142,
+          "end": 152,
+          "quote": "10/07/1970"
+        }
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "doc_id": "office_note_190",
+      "value": "2026-07-28",
+      "assertion": null,
+      "raw": "07/28/2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 192,
+          "end": 202,
+          "quote": "07/28/2026"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "doc_id": "office_note_190",
+      "value": "mood disorders",
+      "assertion": "present",
+      "raw": "mood disorder (MDD dx last yr)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 398,
+          "end": 428,
+          "quote": "mood disorder (MDD dx last yr)"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "problem_list_190",
+      "value": "1970-10-07",
+      "assertion": null,
+      "raw": "10/07/1970",
+      "locations": [
+        {
+          "page": 1,
+          "start": 58,
+          "end": 68,
+          "quote": "10/07/1970"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "problem_list_190",
+      "value": "present",
+      "assertion": null,
+      "raw": "Obstructive sleep apnea (G47.33)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 244,
+          "end": 276,
+          "quote": "Obstructive sleep apnea (G47.33)"
+        }
+      ]
+    }
+  ],
+  "field_answers": [
+    {
+      "field_id": "birth_date",
+      "status": "found",
+      "values": [
+        "1970-10-07"
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "status": "found",
+      "values": [
+        "present"
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "status": "found",
+      "values": [
+        "2026-07-28"
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "status": "found",
+      "values": [
+        "2026-08-06"
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "status": "not_found"
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "status": "found",
+      "values": [
+        "Helen Okafor"
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "status": "found",
+      "values": [
+        "attended_psg_lab"
+      ]
+    },
+    {
+      "field_id": "sleep_test_channels",
+      "status": "not_found"
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "status": "found",
+      "values": [
+        11.1
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "status": "found",
+      "values": [
+        "AHI"
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "status": "found",
+      "values": [
+        6.8
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "status": "found",
+      "values": [
+        75
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "status": "found",
+      "values": [
+        30.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "status": "found",
+      "values": [
+        10.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "status": "found",
+      "values": [
+        4.0
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "status": "found",
+      "values": [
+        "mood disorders|present"
+      ]
+    },
+    {
+      "field_id": "comorbid_conditions",
+      "status": "not_found"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility : Summit Sleep Laboratory
+Patient:Emilia Herman
+DOB: 11/27/1992
+Study date: 09/12/2026
+REFERRING PHYSICIAN:DR. ELENA PETROVA
+HSAT type III (4 ch: airflow/effort/HR/SpO2)
+SETTING:PATIENT HOME
+Interpreting and supervising physician: Dr. Ruth Abernathy, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 6.2 hours
+Total apneas + hypopneas: 251
+AHI= 40.5 ev/hr
+Oxygen saturation nadir : 81%
+hypopneas scored w/ >=30% airflow drop >=10s + >=4% desat
+
+Impression: Obstructive sleep apnea, severe (G47.33).
+Electronically signed: Dr. Ruth Abernathy, MD

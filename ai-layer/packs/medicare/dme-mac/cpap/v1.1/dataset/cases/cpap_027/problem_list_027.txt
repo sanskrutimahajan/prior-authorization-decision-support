@@ -1,0 +1,6 @@
+PROBLEM LIST
+Patient: Phebe Ebert
+- Anemia (onset 2024)
+- Localized, primary osteoarthritis of the hand (onset 2015)
+- Metabolic syndrome X (onset 2018)
+- Obstructive sleep apnea (G47.33), added 2026-02-19

@@ -1,0 +1,4 @@
+PROBLEM LIST
+Patient: Herman Bernier
+- Anemia (onset 2014)
+- Obstructive sleep apnea (G47.33), added 2026-04-21

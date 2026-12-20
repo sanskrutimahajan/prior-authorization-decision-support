@@ -1,0 +1,3227 @@
+[
+ {
+  "patient_id": "853e82a1-e155-20af-f1dc-56caee5c985f",
+  "given": "Aaron",
+  "family": "Mann",
+  "gender": "male",
+  "birth_date": "1979-03-11",
+  "background_conditions": [
+   "Cerebral palsy",
+   "Chronic intractable migraine without aura",
+   "Dependent drug abuse",
+   "Dystonia",
+   "Epilepsy",
+   "Gastroesophageal reflux disease",
+   "Impacted molars",
+   "Osteoporosis"
+  ],
+  "source_bundle": "Aaron697_Mann644_853e82a1-e155-20af-f1dc-56caee5c985f.json"
+ },
+ {
+  "patient_id": "fe84f86f-bd15-b28b-c210-2db56dac23e6",
+  "given": "Adelle",
+  "family": "Lowe",
+  "gender": "female",
+  "birth_date": "1970-06-29",
+  "background_conditions": [],
+  "source_bundle": "Adelle43_Carole948_Lowe577_fe84f86f-bd15-b28b-c210-2db56dac23e6.json"
+ },
+ {
+  "patient_id": "af601d2f-8947-6da2-4207-a4d0ee659098",
+  "given": "Adriana",
+  "family": "Roybal",
+  "gender": "female",
+  "birth_date": "1967-01-23",
+  "background_conditions": [
+   "Chronic intractable migraine without aura",
+   "Diabetes mellitus type 2",
+   "Hyperglycemia",
+   "Hyperlipidemia",
+   "Hypertriglyceridemia",
+   "Metabolic syndrome X",
+   "Neuropathy due to type 2 diabetes mellitus",
+   "Osteoarthritis of knee"
+  ],
+  "source_bundle": "Adriana394_Roybal79_af601d2f-8947-6da2-4207-a4d0ee659098.json"
+ },
+ {
+  "patient_id": "71bfbfc6-90bb-39fd-6dc6-2e87e0b955d9",
+  "given": "Alberto",
+  "family": "Glover",
+  "gender": "male",
+  "birth_date": "1970-06-07",
+  "background_conditions": [
+   "Atrial fibrillation",
+   "Chronic sinusitis"
+  ],
+  "source_bundle": "Alberto639_Glover433_71bfbfc6-90bb-39fd-6dc6-2e87e0b955d9.json"
+ },
+ {
+  "patient_id": "250fb3b1-7630-b741-ad31-1880e85a3fa2",
+  "given": "Alesha",
+  "family": "Barrows",
+  "gender": "female",
+  "birth_date": "1994-09-05",
+  "background_conditions": [
+   "Chronic sinusitis"
+  ],
+  "source_bundle": "Alesha810_Barrows492_250fb3b1-7630-b741-ad31-1880e85a3fa2.json"
+ },
+ {
+  "patient_id": "2408355d-76e1-ed4e-993c-0e0be4f06516",
+  "given": "Alexis",
+  "family": "Rath",
+  "gender": "male",
+  "birth_date": "1954-10-22",
+  "background_conditions": [
+   "Anemia",
+   "Chronic kidney disease stage 1",
+   "Chronic kidney disease stage 2",
+   "Chronic kidney disease stage 3",
+   "Disorder of kidney due to diabetes mellitus",
+   "Metabolic syndrome X",
+   "Microalbuminuria due to type 2 diabetes mellitus",
+   "Osteoarthritis of knee"
+  ],
+  "source_bundle": "Alexis664_Rath779_2408355d-76e1-ed4e-993c-0e0be4f06516.json"
+ },
+ {
+  "patient_id": "69bb233e-7029-b3e5-ad92-6e5dddfcc8e6",
+  "given": "Alfredo",
+  "family": "McDermott",
+  "gender": "male",
+  "birth_date": "1975-08-31",
+  "background_conditions": [
+   "Fibromyalgia"
+  ],
+  "source_bundle": "Alfredo17_McDermott739_69bb233e-7029-b3e5-ad92-6e5dddfcc8e6.json"
+ },
+ {
+  "patient_id": "d3801dc7-75cf-4b72-1051-66f875afef28",
+  "given": "Alona",
+  "family": "Yundt",
+  "gender": "female",
+  "birth_date": "1967-11-26",
+  "background_conditions": [
+   "Anemia",
+   "Mitral valve regurgitation"
+  ],
+  "source_bundle": "Alona471_Hester117_Yundt842_d3801dc7-75cf-4b72-1051-66f875afef28.json"
+ },
+ {
+  "patient_id": "d99677e6-9e78-f118-029f-ff59a999f2e2",
+  "given": "Alphonse",
+  "family": "Bartoletti",
+  "gender": "male",
+  "birth_date": "1984-08-03",
+  "background_conditions": [
+   "Anemia"
+  ],
+  "source_bundle": "Alphonse92_Bartoletti50_d99677e6-9e78-f118-029f-ff59a999f2e2.json"
+ },
+ {
+  "patient_id": "e4e8972a-91f3-b067-9819-f414c6ec26fa",
+  "given": "Alta",
+  "family": "Rosenbaum",
+  "gender": "female",
+  "birth_date": "1983-06-15",
+  "background_conditions": [
+   "Anemia"
+  ],
+  "source_bundle": "Alta896_Rosenbaum794_e4e8972a-91f3-b067-9819-f414c6ec26fa.json"
+ },
+ {
+  "patient_id": "bb9fdf31-110f-0b56-a03b-a4831f89522b",
+  "given": "Amanda",
+  "family": "Beier",
+  "gender": "female",
+  "birth_date": "1969-07-20",
+  "background_conditions": [
+   "Idiopathic atrophic hypothyroidism",
+   "Loss of teeth"
+  ],
+  "source_bundle": "Amanda238_Maryetta775_Beier427_bb9fdf31-110f-0b56-a03b-a4831f89522b.json"
+ },
+ {
+  "patient_id": "9e87f1be-7312-bd66-a7a1-71b8d85cd3f3",
+  "given": "Ambrose",
+  "family": "Murphy",
+  "gender": "male",
+  "birth_date": "1956-07-08",
+  "background_conditions": [
+   "Anemia",
+   "Asthma",
+   "Loss of teeth"
+  ],
+  "source_bundle": "Ambrose149_Murphy561_9e87f1be-7312-bd66-a7a1-71b8d85cd3f3.json"
+ },
+ {
+  "patient_id": "387b76a0-8be9-e5ec-87d8-9c0a4d01dee9",
+  "given": "Andrew",
+  "family": "Bergnaum",
+  "gender": "male",
+  "birth_date": "1994-10-16",
+  "background_conditions": [],
+  "source_bundle": "Andrew29_Bergnaum523_387b76a0-8be9-e5ec-87d8-9c0a4d01dee9.json"
+ },
+ {
+  "patient_id": "7e309f97-40c2-a01d-1ac9-954a162d5279",
+  "given": "Andrew",
+  "family": "Pollich",
+  "gender": "female",
+  "birth_date": "1982-08-26",
+  "background_conditions": [
+   "Chronic sinusitis",
+   "Fibromyalgia"
+  ],
+  "source_bundle": "Andrew29_Emma804_Pollich983_7e309f97-40c2-a01d-1ac9-954a162d5279.json"
+ },
+ {
+  "patient_id": "262d2376-2efd-fb2a-2fb9-a34cd978547b",
+  "given": "Andrew",
+  "family": "Lebsack",
+  "gender": "male",
+  "birth_date": "1970-10-07",
+  "background_conditions": [
+   "Anemia",
+   "Asthma",
+   "Diabetes mellitus type 2",
+   "Hyperglycemia",
+   "Hyperlipidemia",
+   "Hypertriglyceridemia",
+   "Metabolic syndrome X"
+  ],
+  "source_bundle": "Andrew29_Lebsack687_262d2376-2efd-fb2a-2fb9-a34cd978547b.json"
+ },
+ {
+  "patient_id": "43799906-7b86-fc32-a8aa-3ed9d2c6f567",
+  "given": "Angeline",
+  "family": "Purdy",
+  "gender": "female",
+  "birth_date": "1961-06-08",
+  "background_conditions": [
+   "Anemia",
+   "Chronic sinusitis",
+   "Diabetes mellitus type 2",
+   "Hyperglycemia",
+   "Hypertriglyceridemia",
+   "Metabolic syndrome X"
+  ],
+  "source_bundle": "Angeline97_Purdy2_43799906-7b86-fc32-a8aa-3ed9d2c6f567.json"
+ },
+ {
+  "patient_id": "233c447e-f504-8b76-66e2-b5e896398fed",
+  "given": "Antonetta",
+  "family": "Kshlerin",
+  "gender": "female",
+  "birth_date": "1977-01-28",
+  "background_conditions": [
+   "Chronic sinusitis",
+   "Osteoarthritis of knee"
+  ],
+  "source_bundle": "Antonetta450_Kshlerin58_233c447e-f504-8b76-66e2-b5e896398fed.json"
+ },
+ {
+  "patient_id": "220bf738-c3bb-f6f5-b5da-bef03aa5c648",
+  "given": "Ardath",
+  "family": "Jacobi",
+  "gender": "female",
+  "birth_date": "1996-09-29",
+  "background_conditions": [
+   "Anemia"
+  ],
+  "source_bundle": "Ardath226_Ashlie138_Jacobi462_220bf738-c3bb-f6f5-b5da-bef03aa5c648.json"
+ },
+ {
+  "patient_id": "c214e6f8-79e8-5b78-1989-8ddafb425004",
+  "given": "Ariel",
+  "family": "Veum",
+  "gender": "male",
+  "birth_date": "1978-06-08",
+  "background_conditions": [
+   "Transformed migraine"
+  ],
+  "source_bundle": "Ariel183_Veum823_c214e6f8-79e8-5b78-1989-8ddafb425004.json"
+ },
+ {
+  "patient_id": "5c12bccf-f0e3-301e-75cb-07b8b0634a50",
+  "given": "Ashlie",
+  "family": "Lind",
+  "gender": "female",
+  "birth_date": "1977-11-25",
+  "background_conditions": [],
+  "source_bundle": "Ashlie138_Lind531_5c12bccf-f0e3-301e-75cb-07b8b0634a50.json"
+ },
+ {
+  "patient_id": "7fb4a0ae-2f92-1cea-7908-dbe6bdc84446",
+  "given": "Augustus",
+  "family": "Trantow",
+  "gender": "male",
+  "birth_date": "1952-08-04",
+  "background_conditions": [
+   "Atrial fibrillation",
+   "Osteoarthritis of hip"
+  ],
+  "source_bundle": "Augustus49_Trantow673_7fb4a0ae-2f92-1cea-7908-dbe6bdc84446.json"
+ },
+ {
+  "patient_id": "2c70b2ae-82db-3c22-b510-981e65a69b3b",
+  "given": "Beatriz",
+  "family": "Pfannerstill",
+  "gender": "female",
+  "birth_date": "1972-03-15",
+  "background_conditions": [
+   "Anemia",
+   "Chronic sinusitis",
+   "Metabolic syndrome X"
+  ],
+  "source_bundle": "Beatriz277_Carroll471_Pfannerstill264_2c70b2ae-82db-3c22-b510-981e65a69b3b.json"
+ },
+ {
+  "patient_id": "9bcfc31a-ca2c-b3f6-a560-9f6c58df6a29",
+  "given": "Belkis",
+  "family": "Kunze",
+  "gender": "female",
+  "birth_date": "1966-01-10",
+  "background_conditions": [
+   "Anemia",
+   "Chronic kidney disease stage 1",
+   "Chronic kidney disease stage 3",
+   "Chronic sinusitis",
+   "Disorder of kidney due to diabetes mellitus",
+   "Loss of teeth",
+   "Metabolic syndrome X",
+   "Microalbuminuria due to type 2 diabetes mellitus"
+  ],
+  "source_bundle": "Belkis212_Michell380_Kunze215_9bcfc31a-ca2c-b3f6-a560-9f6c58df6a29.json"
+ },
+ {
+  "patient_id": "9b4206b4-b31b-be07-360f-98a3aa291540",
+  "given": "Benito",
+  "family": "Medrano",
+  "gender": "male",
+  "birth_date": "1985-02-10",
+  "background_conditions": [
+   "Anemia"
+  ],
+  "source_bundle": "Benito209_Medrano332_9b4206b4-b31b-be07-360f-98a3aa291540.json"
+ },
+ {
+  "patient_id": "8606aaf6-213d-ab3b-1ef1-971112794a98",
+  "given": "Benjam\u00edn",
+  "family": "Guevara",
+  "gender": "male",
+  "birth_date": "1968-06-07",
+  "background_conditions": [
+   "Anemia",
+   "Chronic sinusitis",
+   "Hyperlipidemia"
+  ],
+  "source_bundle": "Benjam\u00edn452_Guevara385_8606aaf6-213d-ab3b-1ef1-971112794a98.json"
+ },
+ {
+  "patient_id": "962abe8a-8175-4195-845e-ad1fe568ad05",
+  "given": "Bennett",
+  "family": "Simonis",
+  "gender": "male",
+  "birth_date": "1960-02-02",
+  "background_conditions": [],
+  "source_bundle": "Bennett146_Simonis280_962abe8a-8175-4195-845e-ad1fe568ad05.json"
+ },
+ {
+  "patient_id": "9b838337-cb21-3611-3a4d-bea7954daacc",
+  "given": "Berry",
+  "family": "Mueller",
+  "gender": "male",
+  "birth_date": "1977-09-20",
+  "background_conditions": [
+   "Chronic sinusitis"
+  ],
+  "source_bundle": "Berry486_Mueller846_9b838337-cb21-3611-3a4d-bea7954daacc.json"
+ },
+ {
+  "patient_id": "5601fbc4-4b54-2f09-38bf-32eff7ed43c2",
+  "given": "Berta",
+  "family": "Rodr\u00edgez",
+  "gender": "female",
+  "birth_date": "1996-08-06",
+  "background_conditions": [
+   "Anemia",
+   "Chronic intractable migraine without aura",
+   "Chronic sinusitis",
+   "Impacted molars"
+  ],
+  "source_bundle": "Berta524_Cristina921_Rodr\u00edgez614_5601fbc4-4b54-2f09-38bf-32eff7ed43c2.json"
+ },
+ {
+  "patient_id": "d83d9dd2-62f6-0a62-362f-103dad9b561e",
+  "given": "Berta",
+  "family": "L\u00f3pez",
+  "gender": "female",
+  "birth_date": "1952-11-26",
+  "background_conditions": [
+   "Anemia",
+   "Localized, primary osteoarthritis of the hand"
+  ],
+  "source_bundle": "Berta524_Raquel318_L\u00f3pez694_d83d9dd2-62f6-0a62-362f-103dad9b561e.json"
+ },
+ {
+  "patient_id": "2a51a346-c185-b985-aaed-c9dba395e5ba",
+  "given": "Bertha",
+  "family": "Nikolaus",
+  "gender": "female",
+  "birth_date": "1964-11-19",
+  "background_conditions": [
+   "Loss of teeth",
+   "Metabolic syndrome X",
+   "Osteoporosis"
+  ],
+  "source_bundle": "Bertha558_Nikolaus26_2a51a346-c185-b985-aaed-c9dba395e5ba.json"
+ },
+ {
+  "patient_id": "f25852a1-0d2b-a442-03ab-fe136822bb14",
+  "given": "Blake",
+  "family": "Gorczany",
+  "gender": "male",
+  "birth_date": "1989-10-20",
+  "background_conditions": [
+   "Loss of teeth"
+  ],
+  "source_bundle": "Blake449_Gorczany269_f25852a1-0d2b-a442-03ab-fe136822bb14.json"
+ },
+ {
+  "patient_id": "052885ad-c2f8-c284-a41f-42a5cc4452b3",
+  "given": "Blake",
+  "family": "Kohler",
+  "gender": "male",
+  "birth_date": "1984-06-13",
+  "background_conditions": [
+   "Anemia"
+  ],
+  "source_bundle": "Blake449_Kohler843_052885ad-c2f8-c284-a41f-42a5cc4452b3.json"
+ },
+ {
+  "patient_id": "e299ce80-79dd-aca1-e51e-0ec8cfb193b7",
+  "given": "Booker",
+  "family": "Koss",
+  "gender": "male",
+  "birth_date": "1994-07-07",
+  "background_conditions": [],
+  "source_bundle": "Booker670_Koss676_e299ce80-79dd-aca1-e51e-0ec8cfb193b7.json"
+ },
+ {
+  "patient_id": "08f4bb4c-5171-5948-3f3a-0bc176721a7a",
+  "given": "Bradley",
+  "family": "Kub",
+  "gender": "male",
+  "birth_date": "1974-09-22",
+  "background_conditions": [
+   "Anemia",
+   "Epilepsy",
+   "Hyperlipidemia",
+   "Osteoarthritis of knee",
+   "Polyp of colon",
+   "Seizure disorder"
+  ],
+  "source_bundle": "Bradley693_Kub800_08f4bb4c-5171-5948-3f3a-0bc176721a7a.json"
+ },
+ {
+  "patient_id": "70cb7ef5-d039-ebe5-fd16-bbe58d403168",
+  "given": "Brady",
+  "family": "Muller",
+  "gender": "male",
+  "birth_date": "1966-07-22",
+  "background_conditions": [
+   "Anemia",
+   "Atrial fibrillation",
+   "Osteoporosis"
+  ],
+  "source_bundle": "Brady998_Muller251_70cb7ef5-d039-ebe5-fd16-bbe58d403168.json"
+ },
+ {
+  "patient_id": "18e76407-fa45-c008-0527-5065fef47b8d",
+  "given": "Brande",
+  "family": "Paucek",
+  "gender": "female",
+  "birth_date": "1955-10-21",
+  "background_conditions": [
+   "Chronic sinusitis"
+  ],
+  "source_bundle": "Brande998_Paucek755_18e76407-fa45-c008-0527-5065fef47b8d.json"
+ },
+ {
+  "patient_id": "f1197387-e3ed-a31e-9927-81bceeda98b6",
+  "given": "Brandee",
+  "family": "Langosh",
+  "gender": "female",
+  "birth_date": "1962-06-27",
+  "background_conditions": [
+   "Chronic intractable migraine without aura",
+   "Chronic sinusitis",
+   "Loss of teeth"
+  ],
+  "source_bundle": "Brandee895_Langosh790_f1197387-e3ed-a31e-9927-81bceeda98b6.json"
+ },
+ {
+  "patient_id": "7ebaec0b-df80-0dcd-a9d9-0759bd84da2d",
+  "given": "Breanne",
+  "family": "Simonis",
+  "gender": "female",
+  "birth_date": "1974-02-14",
+  "background_conditions": [],
+  "source_bundle": "Breanne585_Beatriz277_Simonis280_7ebaec0b-df80-0dcd-a9d9-0759bd84da2d.json"
+ },
+ {
+  "patient_id": "38f74c73-ad1d-5887-c791-6c0f24ed1976",
+  "given": "Brian",
+  "family": "Casper",
+  "gender": "female",
+  "birth_date": "1960-02-19",
+  "background_conditions": [
+   "Chronic sinusitis"
+  ],
+  "source_bundle": "Brian582_Casper496_38f74c73-ad1d-5887-c791-6c0f24ed1976.json"
+ },
+ {
+  "patient_id": "3e91c7eb-8492-9b5f-4c6d-8fb6667bf4c1",
+  "given": "Britni",
+  "family": "Nienow",
+  "gender": "female",
+  "birth_date": "1955-11-23",
+  "background_conditions": [
+   "Anemia",
+   "Loss of teeth"
+  ],
+  "source_bundle": "Britni406_Kim439_Nienow652_3e91c7eb-8492-9b5f-4c6d-8fb6667bf4c1.json"
+ },
+ {
+  "patient_id": "f1fe61c1-d2b8-1338-932f-6afeea673012",
+  "given": "Brooks",
+  "family": "Hilpert",
+  "gender": "male",
+  "birth_date": "1991-09-03",
+  "background_conditions": [
+   "Chronic kidney disease stage 1",
+   "Chronic kidney disease stage 2",
+   "Chronic sinusitis",
+   "Disorder of kidney due to diabetes mellitus",
+   "Microalbuminuria due to type 2 diabetes mellitus"
+  ],
+  "source_bundle": "Brooks264_Hilpert278_f1fe61c1-d2b8-1338-932f-6afeea673012.json"
+ },
+ {
+  "patient_id": "49d993e6-b26b-b4b0-da7a-41cf56ebbb75",
+  "given": "Camellia",
+  "family": "Dickinson",
+  "gender": "female",
+  "birth_date": "1981-02-24",
+  "background_conditions": [
+   "Anemia"
+  ],
+  "source_bundle": "Camellia58_Melony418_Dickinson688_49d993e6-b26b-b4b0-da7a-41cf56ebbb75.json"
+ },
+ {
+  "patient_id": "c3188de2-4ad2-ae8a-a56e-d10b2febff92",
+  "given": "Candyce",
+  "family": "Goyette",
+  "gender": "female",
+  "birth_date": "1990-02-15",
+  "background_conditions": [],
+  "source_bundle": "Candyce305_Nelia669_Goyette777_c3188de2-4ad2-ae8a-a56e-d10b2febff92.json"
+ },
+ {
+  "patient_id": "84fb2739-1b40-2e05-2528-bd1109105989",
+  "given": "Carolann",
+  "family": "Trantow",
+  "gender": "female",
+  "birth_date": "1960-01-03",
+  "background_conditions": [
+   "Chronic kidney disease stage 1",
+   "Chronic kidney disease stage 2",
+   "Diabetes mellitus type 2",
+   "Disorder of kidney due to diabetes mellitus",
+   "Hyperglycemia",
+   "Hypertriglyceridemia",
+   "Loss of teeth",
+   "Metabolic syndrome X"
+  ],
+  "source_bundle": "Carolann504_Lorine399_Trantow673_84fb2739-1b40-2e05-2528-bd1109105989.json"
+ },
+ {
+  "patient_id": "ad90dee6-5869-acf4-90c2-03de575e5f7a",
+  "given": "Caterina",
+  "family": "Keebler",
+  "gender": "female",
+  "birth_date": "1995-04-20",
+  "background_conditions": [
+   "Anemia",
+   "Chronic sinusitis"
+  ],
+  "source_bundle": "Caterina17_Roxann426_Keebler762_ad90dee6-5869-acf4-90c2-03de575e5f7a.json"
+ },
+ {
+  "patient_id": "de81b5de-ac89-e110-c133-e11fd5ab80a6",
+  "given": "China",
+  "family": "Rutherford",
+  "gender": "female",
+  "birth_date": "1977-01-01",
+  "background_conditions": [
+   "Anemia",
+   "Asthma"
+  ],
+  "source_bundle": "China583_Marnie892_Rutherford999_de81b5de-ac89-e110-c133-e11fd5ab80a6.json"
+ },
+ {
+  "patient_id": "576ef57f-2b56-adee-7cd0-bd5c09191c8d",
+  "given": "Christen",
+  "family": "Ferry",
+  "gender": "female",
+  "birth_date": "1956-03-18",
+  "background_conditions": [
+   "Metabolic syndrome X",
+   "Osteoarthritis of knee",
+   "Osteoporosis"
+  ],
+  "source_bundle": "Christen366_Ferry570_576ef57f-2b56-adee-7cd0-bd5c09191c8d.json"
+ },
+ {
+  "patient_id": "382bc128-859f-0902-9f61-de67c52ce5e5",
+  "given": "Chrystal",
+  "family": "Rau",
+  "gender": "female",
+  "birth_date": "1977-06-25",
+  "background_conditions": [
+   "Anemia"
+  ],
+  "source_bundle": "Chrystal576_Leota851_Rau926_382bc128-859f-0902-9f61-de67c52ce5e5.json"
+ },
+ {
+  "patient_id": "27435edc-03de-0ea5-f2a1-2ea3e82ae983",
+  "given": "Cinthia",
+  "family": "Bergnaum",
+  "gender": "female",
+  "birth_date": "1982-03-06",
+  "background_conditions": [
+   "Adolescent idiopathic scoliosis",
+   "Chronic sinusitis",
+   "Dependent drug abuse",
+   "Impacted molars"
+  ],
+  "source_bundle": "Cinthia596_Bergnaum523_27435edc-03de-0ea5-f2a1-2ea3e82ae983.json"
+ },
+ {
+  "patient_id": "532ad5a9-3b33-d295-d73e-6545d136bae5",
+  "given": "Clarinda",
+  "family": "Daniel",
+  "gender": "female",
+  "birth_date": "1975-08-05",
+  "background_conditions": [],
+  "source_bundle": "Clarinda196_Adela471_Daniel959_532ad5a9-3b33-d295-d73e-6545d136bae5.json"
+ },
+ {
+  "patient_id": "29f60c66-8906-9c18-d0a0-b79b7da242db",
+  "given": "Claude",
+  "family": "Hintz",
+  "gender": "male",
+  "birth_date": "1984-04-12",
+  "background_conditions": [
+   "Anemia",
+   "Chronic sinusitis"
+  ],
+  "source_bundle": "Claude750_Hintz995_29f60c66-8906-9c18-d0a0-b79b7da242db.json"
+ },
+ {
+  "patient_id": "0cea88d7-2029-430f-8b0f-56eac5548187",
+  "given": "Cleora",
+  "family": "Feest",
+  "gender": "female",
+  "birth_date": "1971-02-14",
+  "background_conditions": [
+   "Metabolic syndrome X"
+  ],
+  "source_bundle": "Cleora578_Prudence900_Feest103_0cea88d7-2029-430f-8b0f-56eac5548187.json"
+ },
+ {
+  "patient_id": "2e2e95dc-89ea-1326-5e95-d6e17600e9ec",
+  "given": "Clint",
+  "family": "Johns",
+  "gender": "male",
+  "birth_date": "1983-01-16",
+  "background_conditions": [
+   "Loss of teeth"
+  ],
+  "source_bundle": "Clint766_Johns824_2e2e95dc-89ea-1326-5e95-d6e17600e9ec.json"
+ },
+ {
+  "patient_id": "9f4fcc57-b6c2-3f9e-cf6d-54ba7a3c6117",
+  "given": "Colby",
+  "family": "Marquardt",
+  "gender": "male",
+  "birth_date": "1982-07-23",
+  "background_conditions": [
+   "Anemia",
+   "Chronic sinusitis",
+   "Metabolic syndrome X"
+  ],
+  "source_bundle": "Colby655_Marquardt819_9f4fcc57-b6c2-3f9e-cf6d-54ba7a3c6117.json"
+ },
+ {
+  "patient_id": "aacc1cc8-d4b5-fb38-54b7-b94fdf2bef5e",
+  "given": "Columbus",
+  "family": "Hettinger",
+  "gender": "male",
+  "birth_date": "1962-11-20",
+  "background_conditions": [
+   "Chronic kidney disease stage 1",
+   "Chronic kidney disease stage 2",
+   "Disorder of kidney due to diabetes mellitus",
+   "Metabolic syndrome X",
+   "Microalbuminuria due to type 2 diabetes mellitus"
+  ],
+  "source_bundle": "Columbus656_Hettinger594_aacc1cc8-d4b5-fb38-54b7-b94fdf2bef5e.json"
+ },
+ {
+  "patient_id": "349ebd26-46c1-c3c6-c83a-66f9c595fe89",
+  "given": "Conrad",
+  "family": "Schneider",
+  "gender": "male",
+  "birth_date": "1981-03-10",
+  "background_conditions": [
+   "Anemia"
+  ],
+  "source_bundle": "Conrad619_Schneider199_349ebd26-46c1-c3c6-c83a-66f9c595fe89.json"
+ },
+ {
+  "patient_id": "a595c19a-a92b-ff07-a329-41e50d5bfad4",
+  "given": "Corey",
+  "family": "Auer",
+  "gender": "female",
+  "birth_date": "1960-11-06",
+  "background_conditions": [
+   "Anemia",
+   "Hyperlipidemia",
+   "Osteoarthritis of knee",
+   "Polyp of colon"
+  ],
+  "source_bundle": "Corey514_Auer97_a595c19a-a92b-ff07-a329-41e50d5bfad4.json"
+ },
+ {
+  "patient_id": "41b27fc0-0404-138f-14fb-1ae7cc02f1b1",
+  "given": "Cris",
+  "family": "Homenick",
+  "gender": "female",
+  "birth_date": "1987-08-19",
+  "background_conditions": [],
+  "source_bundle": "Cris921_Abbey813_Homenick806_41b27fc0-0404-138f-14fb-1ae7cc02f1b1.json"
+ },
+ {
+  "patient_id": "3861c08c-eb0d-3613-bce4-acbcb4a37f12",
+  "given": "Cyrus",
+  "family": "Brakus",
+  "gender": "male",
+  "birth_date": "1970-10-21",
+  "background_conditions": [
+   "Anemia"
+  ],
+  "source_bundle": "Cyrus914_Brakus656_3861c08c-eb0d-3613-bce4-acbcb4a37f12.json"
+ },
+ {
+  "patient_id": "c5329fa4-32f6-3218-56fc-01455b47993c",
+  "given": "Danelle",
+  "family": "Schmidt",
+  "gender": "female",
+  "birth_date": "1964-09-19",
+  "background_conditions": [
+   "Anemia",
+   "Chronic sinusitis",
+   "Hyperlipidemia",
+   "Osteoarthritis of hip"
+  ],
+  "source_bundle": "Danelle47_Tracy345_Schmidt332_c5329fa4-32f6-3218-56fc-01455b47993c.json"
+ },
+ {
+  "patient_id": "81d37885-0613-536e-81a3-37009625168e",
+  "given": "Danial",
+  "family": "Cartwright",
+  "gender": "male",
+  "birth_date": "1959-12-14",
+  "background_conditions": [
+   "Anemia",
+   "Carcinoma in situ of prostate",
+   "Chronic kidney disease stage 1",
+   "Disorder of kidney due to diabetes mellitus",
+   "Loss of teeth",
+   "Metabolic syndrome X",
+   "Neoplasm of prostate",
+   "Osteoarthritis of knee"
+  ],
+  "source_bundle": "Danial835_Cartwright189_81d37885-0613-536e-81a3-37009625168e.json"
+ },
+ {
+  "patient_id": "8cb8accb-83b6-1d1b-575f-2974a8fa266c",
+  "given": "Daniell",
+  "family": "Spencer",
+  "gender": "female",
+  "birth_date": "1976-02-20",
+  "background_conditions": [
+   "Asthma",
+   "Chronic sinusitis"
+  ],
+  "source_bundle": "Daniell603_Phung894_Spencer878_8cb8accb-83b6-1d1b-575f-2974a8fa266c.json"
+ },
+ {
+  "patient_id": "a089a5c9-c448-d5dc-ceb7-4ba9ee9c1408",
+  "given": "Danielle",
+  "family": "Littel",
+  "gender": "female",
+  "birth_date": "1963-07-24",
+  "background_conditions": [
+   "Cerebral palsy",
+   "Chronic sinusitis",
+   "Excessive salivation",
+   "Hyperlipidemia",
+   "Osteoporosis"
+  ],
+  "source_bundle": "Danielle72_Toccara373_Littel644_a089a5c9-c448-d5dc-ceb7-4ba9ee9c1408.json"
+ },
+ {
+  "patient_id": "3ff194f8-5b9d-7a59-c8df-f3daa477eeeb",
+  "given": "Delana",
+  "family": "Turner",
+  "gender": "female",
+  "birth_date": "1991-05-20",
+  "background_conditions": [
+   "Transformed migraine"
+  ],
+  "source_bundle": "Delana41_Altha90_Turner526_3ff194f8-5b9d-7a59-c8df-f3daa477eeeb.json"
+ },
+ {
+  "patient_id": "138e448a-3b02-cefb-e543-a638a58dbe42",
+  "given": "Denna",
+  "family": "Wilderman",
+  "gender": "female",
+  "birth_date": "1996-09-21",
+  "background_conditions": [],
+  "source_bundle": "Denna536_Wilderman619_138e448a-3b02-cefb-e543-a638a58dbe42.json"
+ },
+ {
+  "patient_id": "ed313b27-6536-1696-a9a8-fc6db7a7017e",
+  "given": "Deshawn",
+  "family": "Flatley",
+  "gender": "male",
+  "birth_date": "1991-05-02",
+  "background_conditions": [],
+  "source_bundle": "Deshawn686_Flatley871_ed313b27-6536-1696-a9a8-fc6db7a7017e.json"
+ },
+ {
+  "patient_id": "3034edd7-e1b6-8616-a0d8-d9fa9c5b1b7b",
+  "given": "Dexter",
+  "family": "Ondricka",
+  "gender": "male",
+  "birth_date": "1994-06-15",
+  "background_conditions": [
+   "Dependent drug abuse"
+  ],
+  "source_bundle": "Dexter530_Ondricka197_3034edd7-e1b6-8616-a0d8-d9fa9c5b1b7b.json"
+ },
+ {
+  "patient_id": "26f0bd72-7543-affc-4e11-e0433801a1ed",
+  "given": "Dillon",
+  "family": "Romaguera",
+  "gender": "male",
+  "birth_date": "1958-01-04",
+  "background_conditions": [
+   "Anemia",
+   "Localized, primary osteoarthritis of the hand",
+   "Osteoporosis"
+  ],
+  "source_bundle": "Dillon740_Romaguera67_26f0bd72-7543-affc-4e11-e0433801a1ed.json"
+ },
+ {
+  "patient_id": "3ecc64f1-0d8f-7d51-6135-86348fbc0334",
+  "given": "Dolly",
+  "family": "Tromp",
+  "gender": "female",
+  "birth_date": "1979-09-06",
+  "background_conditions": [
+   "Osteoarthritis of hip"
+  ],
+  "source_bundle": "Dolly486_Tromp100_3ecc64f1-0d8f-7d51-6135-86348fbc0334.json"
+ },
+ {
+  "patient_id": "34539c84-8d95-bc5d-840c-4a7e50e957e4",
+  "given": "Don",
+  "family": "Dare",
+  "gender": "male",
+  "birth_date": "1964-07-02",
+  "background_conditions": [
+   "Anemia",
+   "Chronic sinusitis",
+   "Diabetes mellitus type 2"
+  ],
+  "source_bundle": "Don899_Dare640_34539c84-8d95-bc5d-840c-4a7e50e957e4.json"
+ },
+ {
+  "patient_id": "03114b9b-d41b-1d8f-7a24-fe88ec09a971",
+  "given": "Donald",
+  "family": "Schumm",
+  "gender": "male",
+  "birth_date": "1992-01-10",
+  "background_conditions": [
+   "Anemia"
+  ],
+  "source_bundle": "Donald774_Schumm995_03114b9b-d41b-1d8f-7a24-fe88ec09a971.json"
+ },
+ {
+  "patient_id": "1ae4e5a1-843a-8a6c-02d4-1d640336fce6",
+  "given": "Donnie",
+  "family": "Towne",
+  "gender": "female",
+  "birth_date": "1968-07-25",
+  "background_conditions": [
+   "Chronic kidney disease stage 1",
+   "Chronic kidney disease stage 2",
+   "Chronic kidney disease stage 3",
+   "Disorder of kidney due to diabetes mellitus",
+   "Fibromyalgia",
+   "Metabolic syndrome X",
+   "Microalbuminuria due to type 2 diabetes mellitus",
+   "Proteinuria due to type 2 diabetes mellitus"
+  ],
+  "source_bundle": "Donnie175_Towne435_1ae4e5a1-843a-8a6c-02d4-1d640336fce6.json"
+ },
+ {
+  "patient_id": "7f8f1e64-b781-f691-075b-8a6aac402caf",
+  "given": "Dusty",
+  "family": "Waters",
+  "gender": "male",
+  "birth_date": "1979-12-20",
+  "background_conditions": [
+   "Chronic kidney disease stage 1",
+   "Chronic kidney disease stage 2",
+   "Chronic sinusitis",
+   "Disorder of kidney due to diabetes mellitus",
+   "Microalbuminuria due to type 2 diabetes mellitus"
+  ],
+  "source_bundle": "Dusty207_Waters156_7f8f1e64-b781-f691-075b-8a6aac402caf.json"
+ },
+ {
+  "patient_id": "ccb78d1f-fbbd-3224-8837-b6c5a2f592ff",
+  "given": "Ebony",
+  "family": "Goldner",
+  "gender": "female",
+  "birth_date": "1967-11-03",
+  "background_conditions": [
+   "Anemia",
+   "Chronic kidney disease stage 1",
+   "Chronic kidney disease stage 2",
+   "Diabetes mellitus type 2",
+   "Disorder of kidney due to diabetes mellitus",
+   "Hyperglycemia",
+   "Hyperlipidemia",
+   "Hypertriglyceridemia"
+  ],
+  "source_bundle": "Ebony669_Bobby524_Goldner995_ccb78d1f-fbbd-3224-8837-b6c5a2f592ff.json"
+ },
+ {
+  "patient_id": "147f8906-8b22-daa0-30cf-43cab880ac9b",
+  "given": "Edie",
+  "family": "Schinner",
+  "gender": "female",
+  "birth_date": "1952-04-24",
+  "background_conditions": [
+   "Hyperlipidemia",
+   "Localized, primary osteoarthritis of the hand",
+   "Loss of teeth"
+  ],
+  "source_bundle": "Edie35_Elinor7_Schinner682_147f8906-8b22-daa0-30cf-43cab880ac9b.json"
+ },
+ {
+  "patient_id": "49ad9626-17a6-e256-769a-f13335470965",
+  "given": "Ela",
+  "family": "White",
+  "gender": "female",
+  "birth_date": "1966-07-02",
+  "background_conditions": [
+   "Anemia",
+   "Aortic valve stenosis",
+   "Chronic sinusitis",
+   "Osteoarthritis of knee"
+  ],
+  "source_bundle": "Ela754_Telma919_White193_49ad9626-17a6-e256-769a-f13335470965.json"
+ },
+ {
+  "patient_id": "cbc8fe3c-b08a-9333-88ba-a94d6adf276b",
+  "given": "Elaine",
+  "family": "Bednar",
+  "gender": "female",
+  "birth_date": "1967-05-20",
+  "background_conditions": [],
+  "source_bundle": "Elaine830_Bednar518_cbc8fe3c-b08a-9333-88ba-a94d6adf276b.json"
+ },
+ {
+  "patient_id": "d7092afb-dec1-816c-067a-b16845a5367c",
+  "given": "Eliza",
+  "family": "Adams",
+  "gender": "female",
+  "birth_date": "1984-11-22",
+  "background_conditions": [],
+  "source_bundle": "Eliza161_Adams676_d7092afb-dec1-816c-067a-b16845a5367c.json"
+ },
+ {
+  "patient_id": "2e3ab583-5aae-6c35-c6ef-cd4a41766e46",
+  "given": "Elliot",
+  "family": "Kuvalis",
+  "gender": "male",
+  "birth_date": "1981-04-14",
+  "background_conditions": [
+   "Hyperlipidemia"
+  ],
+  "source_bundle": "Elliot577_Kuvalis369_2e3ab583-5aae-6c35-c6ef-cd4a41766e46.json"
+ },
+ {
+  "patient_id": "fb70b2be-8f86-1bf0-aae7-5177545edfc4",
+  "given": "Elliot",
+  "family": "Mosciski",
+  "gender": "male",
+  "birth_date": "1989-07-06",
+  "background_conditions": [
+   "Anemia"
+  ],
+  "source_bundle": "Elliot577_Mosciski958_fb70b2be-8f86-1bf0-aae7-5177545edfc4.json"
+ },
+ {
+  "patient_id": "a72a9538-3242-1eaa-e5b2-df7bcaedf50a",
+  "given": "Elmo",
+  "family": "Torp",
+  "gender": "male",
+  "birth_date": "1983-08-10",
+  "background_conditions": [],
+  "source_bundle": "Elmo857_Torp761_a72a9538-3242-1eaa-e5b2-df7bcaedf50a.json"
+ },
+ {
+  "patient_id": "5e970f88-9e1f-de7f-cf74-ce00ea0ec9ef",
+  "given": "Emilia",
+  "family": "Herman",
+  "gender": "female",
+  "birth_date": "1992-11-27",
+  "background_conditions": [
+   "Chronic sinusitis",
+   "Loss of teeth"
+  ],
+  "source_bundle": "Emilia403_Herman763_5e970f88-9e1f-de7f-cf74-ce00ea0ec9ef.json"
+ },
+ {
+  "patient_id": "3585034c-094e-8e3f-2b12-c37dbb7686ab",
+  "given": "Ernest",
+  "family": "Kemmer",
+  "gender": "male",
+  "birth_date": "1956-12-06",
+  "background_conditions": [
+   "Anemia",
+   "Chronic sinusitis"
+  ],
+  "source_bundle": "Ernest565_Kemmer137_3585034c-094e-8e3f-2b12-c37dbb7686ab.json"
+ },
+ {
+  "patient_id": "bc748082-e2f1-a849-3619-dafd00fad2dc",
+  "given": "Errol",
+  "family": "D'Amore",
+  "gender": "male",
+  "birth_date": "1984-09-24",
+  "background_conditions": [
+   "Anemia",
+   "Chronic intractable migraine without aura",
+   "Dependent drug abuse",
+   "Impacted molars"
+  ],
+  "source_bundle": "Errol226_D'Amore443_bc748082-e2f1-a849-3619-dafd00fad2dc.json"
+ },
+ {
+  "patient_id": "d5836611-d655-de79-b082-163132b45746",
+  "given": "Eryn",
+  "family": "Nolan",
+  "gender": "female",
+  "birth_date": "1996-02-09",
+  "background_conditions": [
+   "Anemia"
+  ],
+  "source_bundle": "Eryn994_Doretta917_Nolan344_d5836611-d655-de79-b082-163132b45746.json"
+ },
+ {
+  "patient_id": "b9f79010-4d55-08ed-5cf6-5c24c3d00e41",
+  "given": "Everett",
+  "family": "Turcotte",
+  "gender": "male",
+  "birth_date": "1966-03-07",
+  "background_conditions": [],
+  "source_bundle": "Everett935_Turcotte120_b9f79010-4d55-08ed-5cf6-5c24c3d00e41.json"
+ },
+ {
+  "patient_id": "de9a98f3-59ca-58d1-d219-27750a91bc66",
+  "given": "Ferdinand",
+  "family": "Fadel",
+  "gender": "male",
+  "birth_date": "1979-02-25",
+  "background_conditions": [
+   "Chronic sinusitis",
+   "Hyperlipidemia"
+  ],
+  "source_bundle": "Ferdinand55_Fadel536_de9a98f3-59ca-58d1-d219-27750a91bc66.json"
+ },
+ {
+  "patient_id": "32fa1e3b-13b4-67b1-ffb9-11e48b814976",
+  "given": "Filiberto",
+  "family": "Hahn",
+  "gender": "male",
+  "birth_date": "1965-01-10",
+  "background_conditions": [
+   "Alcoholism",
+   "Anemia"
+  ],
+  "source_bundle": "Filiberto722_Hahn503_32fa1e3b-13b4-67b1-ffb9-11e48b814976.json"
+ },
+ {
+  "patient_id": "79004958-6a27-e9db-ca6c-2f5553676154",
+  "given": "Florene",
+  "family": "Dare",
+  "gender": "female",
+  "birth_date": "1991-09-29",
+  "background_conditions": [
+   "Anemia"
+  ],
+  "source_bundle": "Florene115_Kathey482_Dare640_79004958-6a27-e9db-ca6c-2f5553676154.json"
+ },
+ {
+  "patient_id": "0fcc5793-7233-8ced-6a1b-d37f1b47732e",
+  "given": "Francis",
+  "family": "Russel",
+  "gender": "male",
+  "birth_date": "1953-02-21",
+  "background_conditions": [
+   "Chronic sinusitis",
+   "Hyperlipidemia",
+   "Leukemia, disease",
+   "Osteoarthritis of hip"
+  ],
+  "source_bundle": "Francis500_Russel238_0fcc5793-7233-8ced-6a1b-d37f1b47732e.json"
+ },
+ {
+  "patient_id": "98717a9f-2256-28ce-a00d-94f236368d30",
+  "given": "Gabriel",
+  "family": "Schumm",
+  "gender": "male",
+  "birth_date": "1984-06-16",
+  "background_conditions": [
+   "Chronic sinusitis",
+   "Dependent drug abuse"
+  ],
+  "source_bundle": "Gabriel934_Schumm995_98717a9f-2256-28ce-a00d-94f236368d30.json"
+ },
+ {
+  "patient_id": "f7d6c1fc-e04f-cc91-f005-dd7dab11a12a",
+  "given": "Garth",
+  "family": "Emmerich",
+  "gender": "male",
+  "birth_date": "1959-06-18",
+  "background_conditions": [
+   "Chronic intractable migraine without aura",
+   "Dependent drug abuse",
+   "Hyperlipidemia",
+   "Impacted molars"
+  ],
+  "source_bundle": "Garth972_Emmerich580_f7d6c1fc-e04f-cc91-f005-dd7dab11a12a.json"
+ },
+ {
+  "patient_id": "f5d7a063-08b9-17d7-7519-cc213da9f56d",
+  "given": "Georgeanna",
+  "family": "Dickinson",
+  "gender": "female",
+  "birth_date": "1989-10-12",
+  "background_conditions": [
+   "Adolescent idiopathic scoliosis",
+   "Dependent drug abuse"
+  ],
+  "source_bundle": "Georgeanna785_Synthia172_Dickinson688_f5d7a063-08b9-17d7-7519-cc213da9f56d.json"
+ },
+ {
+  "patient_id": "c83df0e8-3459-29e9-3016-64afb6a7742a",
+  "given": "Gerardo",
+  "family": "Trantow",
+  "gender": "male",
+  "birth_date": "1956-03-02",
+  "background_conditions": [
+   "Chronic sinusitis",
+   "Loss of teeth",
+   "Osteoarthritis of knee"
+  ],
+  "source_bundle": "Gerardo48_Trantow673_c83df0e8-3459-29e9-3016-64afb6a7742a.json"
+ },
+ {
+  "patient_id": "d2eb09a1-89b6-86a8-d0c5-cd644a39f3e7",
+  "given": "Gertie",
+  "family": "Marquardt",
+  "gender": "female",
+  "birth_date": "1973-01-31",
+  "background_conditions": [
+   "Anemia",
+   "Chronic sinusitis",
+   "Osteoarthritis of knee"
+  ],
+  "source_bundle": "Gertie348_Deann56_Marquardt819_d2eb09a1-89b6-86a8-d0c5-cd644a39f3e7.json"
+ },
+ {
+  "patient_id": "5e98f29e-b6fe-7728-97e3-2c0ea0006a90",
+  "given": "Gregg",
+  "family": "Auer",
+  "gender": "male",
+  "birth_date": "1995-04-19",
+  "background_conditions": [
+   "Anemia"
+  ],
+  "source_bundle": "Gregg522_Auer97_5e98f29e-b6fe-7728-97e3-2c0ea0006a90.json"
+ },
+ {
+  "patient_id": "2211ab5a-14ff-3077-0656-5dd00359db53",
+  "given": "Grisel",
+  "family": "McClure",
+  "gender": "female",
+  "birth_date": "1993-10-02",
+  "background_conditions": [],
+  "source_bundle": "Grisel924_Stacy406_McClure239_2211ab5a-14ff-3077-0656-5dd00359db53.json"
+ },
+ {
+  "patient_id": "ef62ce27-740d-2194-a0f4-5c8c6627e80c",
+  "given": "Halina",
+  "family": "Keebler",
+  "gender": "female",
+  "birth_date": "1953-01-21",
+  "background_conditions": [
+   "Anemia",
+   "Chronic sinusitis",
+   "Diabetes mellitus type 2",
+   "Hypertriglyceridemia",
+   "Metabolic syndrome X"
+  ],
+  "source_bundle": "Halina47_Bridgett849_Keebler762_ef62ce27-740d-2194-a0f4-5c8c6627e80c.json"
+ },
+ {
+  "patient_id": "4ac00baa-2f9f-5c1c-b842-3ac9cda0493d",
+  "given": "Hans",
+  "family": "Pfeffer",
+  "gender": "male",
+  "birth_date": "1980-02-10",
+  "background_conditions": [
+   "Anemia"
+  ],
+  "source_bundle": "Hans694_Pfeffer420_4ac00baa-2f9f-5c1c-b842-3ac9cda0493d.json"
+ },
+ {
+  "patient_id": "63701ad5-0026-da13-93d5-2570d00f4b4e",
+  "given": "Harmony",
+  "family": "Gusikowski",
+  "gender": "female",
+  "birth_date": "1967-10-11",
+  "background_conditions": [
+   "Chronic sinusitis"
+  ],
+  "source_bundle": "Harmony242_Starla601_Gusikowski974_63701ad5-0026-da13-93d5-2570d00f4b4e.json"
+ },
+ {
+  "patient_id": "ba898d67-98f9-eae6-d40d-9289e49d3483",
+  "given": "Helen",
+  "family": "Friesen",
+  "gender": "female",
+  "birth_date": "1973-04-17",
+  "background_conditions": [
+   "Hyperlipidemia",
+   "Seizure disorder"
+  ],
+  "source_bundle": "Helen432_Friesen796_ba898d67-98f9-eae6-d40d-9289e49d3483.json"
+ },
+ {
+  "patient_id": "1496dd5e-9d6a-b064-2b04-dc8ed0d56678",
+  "given": "Herman",
+  "family": "Bernier",
+  "gender": "male",
+  "birth_date": "1983-11-21",
+  "background_conditions": [
+   "Anemia"
+  ],
+  "source_bundle": "Herman763_Bernier607_1496dd5e-9d6a-b064-2b04-dc8ed0d56678.json"
+ },
+ {
+  "patient_id": "3c355137-f86c-91d1-7590-6d54f78c9ae2",
+  "given": "Hilario",
+  "family": "Cartwright",
+  "gender": "male",
+  "birth_date": "1964-06-20",
+  "background_conditions": [
+   "Anemia"
+  ],
+  "source_bundle": "Hilario934_Cartwright189_3c355137-f86c-91d1-7590-6d54f78c9ae2.json"
+ },
+ {
+  "patient_id": "9bbcb501-d9dd-b3fb-9f6f-fe54eb5888ae",
+  "given": "Hosea",
+  "family": "Cassin",
+  "gender": "male",
+  "birth_date": "1996-06-15",
+  "background_conditions": [
+   "Loss of teeth"
+  ],
+  "source_bundle": "Hosea56_Cassin499_9bbcb501-d9dd-b3fb-9f6f-fe54eb5888ae.json"
+ },
+ {
+  "patient_id": "f77ca0d4-3d3b-3c92-01a0-af468f9f37ea",
+  "given": "Hosea",
+  "family": "Kiehn",
+  "gender": "male",
+  "birth_date": "1965-11-11",
+  "background_conditions": [
+   "Anemia",
+   "Chronic kidney disease stage 1",
+   "Chronic kidney disease stage 2",
+   "Disorder of kidney due to diabetes mellitus",
+   "Loss of teeth",
+   "Microalbuminuria due to type 2 diabetes mellitus",
+   "Polyp of colon"
+  ],
+  "source_bundle": "Hosea56_Kiehn525_f77ca0d4-3d3b-3c92-01a0-af468f9f37ea.json"
+ },
+ {
+  "patient_id": "19d5f155-8bdd-59a7-f36b-77fd6856686c",
+  "given": "Houston",
+  "family": "Paucek",
+  "gender": "male",
+  "birth_date": "1967-12-30",
+  "background_conditions": [
+   "Anemia",
+   "Epilepsy",
+   "Metabolic syndrome X",
+   "Osteoarthritis of knee",
+   "Seizure disorder"
+  ],
+  "source_bundle": "Houston994_Paucek755_19d5f155-8bdd-59a7-f36b-77fd6856686c.json"
+ },
+ {
+  "patient_id": "2b5b9921-ab5c-7655-41fd-685d7cb5521b",
+  "given": "Hunter",
+  "family": "Green",
+  "gender": "male",
+  "birth_date": "1966-04-25",
+  "background_conditions": [
+   "Hyperlipidemia",
+   "Osteoarthritis of knee"
+  ],
+  "source_bundle": "Hunter736_Green467_2b5b9921-ab5c-7655-41fd-685d7cb5521b.json"
+ },
+ {
+  "patient_id": "0d757c0e-447c-29e1-f744-682ca301cedc",
+  "given": "Inell",
+  "family": "Gerhold",
+  "gender": "female",
+  "birth_date": "1974-01-25",
+  "background_conditions": [
+   "Chronic sinusitis"
+  ],
+  "source_bundle": "Inell560_Gerhold939_0d757c0e-447c-29e1-f744-682ca301cedc.json"
+ },
+ {
+  "patient_id": "f557ff73-3fc3-054f-e3ac-51f4c868ac08",
+  "given": "Ira",
+  "family": "O'Kon",
+  "gender": "male",
+  "birth_date": "1952-04-30",
+  "background_conditions": [
+   "Anemia",
+   "Atrial fibrillation",
+   "Disorder of kidney due to diabetes mellitus",
+   "Hyperlipidemia",
+   "Loss of teeth",
+   "Metabolic syndrome X",
+   "Microalbuminuria due to type 2 diabetes mellitus",
+   "Proteinuria due to type 2 diabetes mellitus"
+  ],
+  "source_bundle": "Ira784_O'Kon634_f557ff73-3fc3-054f-e3ac-51f4c868ac08.json"
+ },
+ {
+  "patient_id": "8dc645c0-87a6-972d-4df9-f4409c30e326",
+  "given": "Ivelisse",
+  "family": "Champlin",
+  "gender": "female",
+  "birth_date": "1980-05-26",
+  "background_conditions": [
+   "Anemia"
+  ],
+  "source_bundle": "Ivelisse712_Cherish740_Champlin946_8dc645c0-87a6-972d-4df9-f4409c30e326.json"
+ },
+ {
+  "patient_id": "726018ba-0ae1-0d68-0124-2fee9052f098",
+  "given": "Jackie",
+  "family": "MacGyver",
+  "gender": "male",
+  "birth_date": "1982-06-06",
+  "background_conditions": [
+   "Anemia"
+  ],
+  "source_bundle": "Jackie93_MacGyver246_726018ba-0ae1-0d68-0124-2fee9052f098.json"
+ },
+ {
+  "patient_id": "7022b90f-ad28-b951-8cd7-7dedea3934f9",
+  "given": "Jacques",
+  "family": "Abbott",
+  "gender": "male",
+  "birth_date": "1960-03-12",
+  "background_conditions": [
+   "Anemia",
+   "Hyperlipidemia",
+   "Impacted molars"
+  ],
+  "source_bundle": "Jacques50_Abbott774_7022b90f-ad28-b951-8cd7-7dedea3934f9.json"
+ },
+ {
+  "patient_id": "daa5f9e8-d61c-ed2b-8c6b-79ae6e13104d",
+  "given": "Jae",
+  "family": "Hegmann",
+  "gender": "male",
+  "birth_date": "1957-03-24",
+  "background_conditions": [
+   "Alcoholism",
+   "Anemia",
+   "Carcinoma in situ of prostate",
+   "Chronic kidney disease stage 1",
+   "Chronic kidney disease stage 2",
+   "Chronic kidney disease stage 3",
+   "Disorder of kidney due to diabetes mellitus",
+   "Loss of teeth"
+  ],
+  "source_bundle": "Jae222_Hegmann834_daa5f9e8-d61c-ed2b-8c6b-79ae6e13104d.json"
+ },
+ {
+  "patient_id": "4032a3c9-9b26-e4e9-b2e5-e9d708ca7478",
+  "given": "Jamar",
+  "family": "Auer",
+  "gender": "male",
+  "birth_date": "1974-06-26",
+  "background_conditions": [
+   "Anemia"
+  ],
+  "source_bundle": "Jamar151_Auer97_4032a3c9-9b26-e4e9-b2e5-e9d708ca7478.json"
+ },
+ {
+  "patient_id": "5ac755c6-df51-e4ae-9655-49ff2453b3f6",
+  "given": "Jamie",
+  "family": "Larkin",
+  "gender": "male",
+  "birth_date": "1969-04-29",
+  "background_conditions": [
+   "Anemia",
+   "Chronic sinusitis"
+  ],
+  "source_bundle": "Jamie386_Larkin917_5ac755c6-df51-e4ae-9655-49ff2453b3f6.json"
+ },
+ {
+  "patient_id": "a3904723-5da6-4b6b-673b-b4dfd1b28112",
+  "given": "Jasper",
+  "family": "Satterfield",
+  "gender": "male",
+  "birth_date": "1985-10-03",
+  "background_conditions": [],
+  "source_bundle": "Jasper743_Satterfield305_a3904723-5da6-4b6b-673b-b4dfd1b28112.json"
+ },
+ {
+  "patient_id": "27b0a7da-18b9-3104-4b93-668676ac564e",
+  "given": "Javier",
+  "family": "Skiles",
+  "gender": "male",
+  "birth_date": "1987-12-04",
+  "background_conditions": [
+   "Anemia",
+   "Chronic sinusitis"
+  ],
+  "source_bundle": "Javier97_Skiles927_27b0a7da-18b9-3104-4b93-668676ac564e.json"
+ },
+ {
+  "patient_id": "598373cd-9c98-0674-7829-ac0bcef5b5ce",
+  "given": "Jefferey",
+  "family": "Franecki",
+  "gender": "male",
+  "birth_date": "1978-12-15",
+  "background_conditions": [],
+  "source_bundle": "Jefferey580_Franecki195_598373cd-9c98-0674-7829-ac0bcef5b5ce.json"
+ },
+ {
+  "patient_id": "8aa781f9-a6d3-e16f-c19e-18bb665fbc14",
+  "given": "Jeffery",
+  "family": "Conn",
+  "gender": "male",
+  "birth_date": "1984-03-09",
+  "background_conditions": [
+   "Chronic sinusitis"
+  ],
+  "source_bundle": "Jeffery551_Conn188_8aa781f9-a6d3-e16f-c19e-18bb665fbc14.json"
+ },
+ {
+  "patient_id": "3575ead5-2067-ebbb-d08b-b1a1037b148e",
+  "given": "Jeffie",
+  "family": "Bode",
+  "gender": "female",
+  "birth_date": "1972-05-03",
+  "background_conditions": [
+   "Anemia",
+   "Diabetes mellitus type 2",
+   "Metabolic syndrome X"
+  ],
+  "source_bundle": "Jeffie441_Bode78_3575ead5-2067-ebbb-d08b-b1a1037b148e.json"
+ },
+ {
+  "patient_id": "adaa15f9-5ca6-771d-e263-1cb0946160d3",
+  "given": "Jenae",
+  "family": "Keeling",
+  "gender": "female",
+  "birth_date": "1964-06-30",
+  "background_conditions": [
+   "Chronic sinusitis",
+   "Impacted molars",
+   "Loss of teeth",
+   "Malignant neoplasm of breast",
+   "Osteoarthritis of knee"
+  ],
+  "source_bundle": "Jenae263_Keeling57_adaa15f9-5ca6-771d-e263-1cb0946160d3.json"
+ },
+ {
+  "patient_id": "fc2917ee-07cd-0bb8-fc5b-0f3faf9e4936",
+  "given": "Jeni",
+  "family": "Satterfield",
+  "gender": "female",
+  "birth_date": "1968-11-14",
+  "background_conditions": [
+   "Anemia",
+   "Hyperlipidemia",
+   "Loss of teeth"
+  ],
+  "source_bundle": "Jeni110_Satterfield305_fc2917ee-07cd-0bb8-fc5b-0f3faf9e4936.json"
+ },
+ {
+  "patient_id": "493a79b5-060e-25de-ad30-2940985f4373",
+  "given": "Jer\u00f3nimo",
+  "family": "Lemus",
+  "gender": "male",
+  "birth_date": "1965-12-03",
+  "background_conditions": [
+   "Anemia",
+   "Polyp of colon"
+  ],
+  "source_bundle": "Jer\u00f3nimo599_Lemus978_493a79b5-060e-25de-ad30-2940985f4373.json"
+ },
+ {
+  "patient_id": "6ee59bbd-1df7-c853-a8bc-914b9d8aa539",
+  "given": "Jillian",
+  "family": "Zieme",
+  "gender": "female",
+  "birth_date": "1968-05-14",
+  "background_conditions": [
+   "Chronic sinusitis"
+  ],
+  "source_bundle": "Jillian231_Lelia627_Zieme486_6ee59bbd-1df7-c853-a8bc-914b9d8aa539.json"
+ },
+ {
+  "patient_id": "3db133c4-d266-07ce-9c9e-6bbb2104cb74",
+  "given": "Joanna",
+  "family": "Vandervort",
+  "gender": "female",
+  "birth_date": "1975-06-27",
+  "background_conditions": [
+   "Anemia",
+   "Metabolic syndrome X"
+  ],
+  "source_bundle": "Joanna347_Lan153_Vandervort697_3db133c4-d266-07ce-9c9e-6bbb2104cb74.json"
+ },
+ {
+  "patient_id": "9cfbcf92-7f93-99c0-69d7-b05eae4ad0de",
+  "given": "Johnetta",
+  "family": "Ruecker",
+  "gender": "female",
+  "birth_date": "1953-03-09",
+  "background_conditions": [
+   "Chronic intractable migraine without aura",
+   "Dependent drug abuse",
+   "Osteoarthritis of hip"
+  ],
+  "source_bundle": "Johnetta529_Melodee943_Ruecker817_9cfbcf92-7f93-99c0-69d7-b05eae4ad0de.json"
+ },
+ {
+  "patient_id": "4d4287db-cdf8-1be1-59df-b7a437305589",
+  "given": "Josefine",
+  "family": "Bartoletti",
+  "gender": "female",
+  "birth_date": "1986-01-26",
+  "background_conditions": [
+   "Adolescent idiopathic scoliosis"
+  ],
+  "source_bundle": "Josefine519_Silvana620_Bartoletti50_4d4287db-cdf8-1be1-59df-b7a437305589.json"
+ },
+ {
+  "patient_id": "52f07161-6002-d052-3f3f-0e4779974756",
+  "given": "Josh",
+  "family": "Jaskolski",
+  "gender": "male",
+  "birth_date": "1954-05-23",
+  "background_conditions": [
+   "Anemia",
+   "Metabolic syndrome X",
+   "Polyp of colon",
+   "Recurrent rectal polyp"
+  ],
+  "source_bundle": "Josh874_Jaskolski867_52f07161-6002-d052-3f3f-0e4779974756.json"
+ },
+ {
+  "patient_id": "232666fa-848a-f15f-456c-58b82502cd35",
+  "given": "Joyce",
+  "family": "Kshlerin",
+  "gender": "female",
+  "birth_date": "1987-12-22",
+  "background_conditions": [
+   "Chronic sinusitis"
+  ],
+  "source_bundle": "Joyce806_Kirsten270_Kshlerin58_232666fa-848a-f15f-456c-58b82502cd35.json"
+ },
+ {
+  "patient_id": "e9341a02-8b78-c573-3e82-e1db3a1d8655",
+  "given": "Juan",
+  "family": "Fern\u00e1ndez",
+  "gender": "male",
+  "birth_date": "1971-09-12",
+  "background_conditions": [
+   "Anemia",
+   "Chronic intractable migraine without aura",
+   "Dependent drug abuse",
+   "Impacted molars",
+   "Polyp of colon"
+  ],
+  "source_bundle": "Juan88_Fern\u00e1ndez399_e9341a02-8b78-c573-3e82-e1db3a1d8655.json"
+ },
+ {
+  "patient_id": "2535c0ca-9cf8-53ff-698f-c9310563ab50",
+  "given": "Julio",
+  "family": "Valladares",
+  "gender": "male",
+  "birth_date": "1987-12-12",
+  "background_conditions": [
+   "Anemia"
+  ],
+  "source_bundle": "Julio255_Valladares149_2535c0ca-9cf8-53ff-698f-c9310563ab50.json"
+ },
+ {
+  "patient_id": "e938f62d-064e-bda5-0332-8596801cbf48",
+  "given": "Junior",
+  "family": "Hahn",
+  "gender": "male",
+  "birth_date": "1987-07-14",
+  "background_conditions": [
+   "Anemia"
+  ],
+  "source_bundle": "Junior695_Hahn503_e938f62d-064e-bda5-0332-8596801cbf48.json"
+ },
+ {
+  "patient_id": "53c53c70-7133-7482-df97-2a9a47ec4758",
+  "given": "Kari",
+  "family": "Homenick",
+  "gender": "female",
+  "birth_date": "1954-08-28",
+  "background_conditions": [
+   "Anemia",
+   "Disorder of kidney due to diabetes mellitus",
+   "Impacted molars",
+   "Metabolic syndrome X",
+   "Microalbuminuria due to type 2 diabetes mellitus",
+   "Proteinuria due to type 2 diabetes mellitus"
+  ],
+  "source_bundle": "Kari181_Kecia457_Homenick806_53c53c70-7133-7482-df97-2a9a47ec4758.json"
+ },
+ {
+  "patient_id": "fafe3cc6-e0ff-188a-2a8e-4fc3f084f55a",
+  "given": "Karl",
+  "family": "Olson",
+  "gender": "male",
+  "birth_date": "1961-11-22",
+  "background_conditions": [
+   "Anemia",
+   "Chronic sinusitis",
+   "Loss of teeth",
+   "Osteoarthritis of knee"
+  ],
+  "source_bundle": "Karl184_Olson653_fafe3cc6-e0ff-188a-2a8e-4fc3f084f55a.json"
+ },
+ {
+  "patient_id": "9c2d0130-9238-23db-46cd-fd51f9232f10",
+  "given": "Katherin",
+  "family": "Schultz",
+  "gender": "female",
+  "birth_date": "1970-02-12",
+  "background_conditions": [],
+  "source_bundle": "Katherin596_Schultz619_9c2d0130-9238-23db-46cd-fd51f9232f10.json"
+ },
+ {
+  "patient_id": "ba73cf50-1ee5-95e5-e39c-692ff277ff50",
+  "given": "Keira",
+  "family": "Pacocha",
+  "gender": "female",
+  "birth_date": "1968-09-20",
+  "background_conditions": [
+   "Chronic intractable migraine without aura"
+  ],
+  "source_bundle": "Keira502_Pacocha935_ba73cf50-1ee5-95e5-e39c-692ff277ff50.json"
+ },
+ {
+  "patient_id": "de4bb59a-5c9a-d8f2-e9d1-d5ec49cc102d",
+  "given": "Kena",
+  "family": "Buckridge",
+  "gender": "female",
+  "birth_date": "1960-06-10",
+  "background_conditions": [
+   "Malignant neoplasm of breast",
+   "Non-small cell carcinoma of lung, TNM stage 1",
+   "Non-small cell lung cancer",
+   "Polyp of colon",
+   "Recurrent rectal polyp"
+  ],
+  "source_bundle": "Kena893_Buckridge80_de4bb59a-5c9a-d8f2-e9d1-d5ec49cc102d.json"
+ },
+ {
+  "patient_id": "b09b4777-b3ad-89af-0088-d98bbd7680a6",
+  "given": "Keven",
+  "family": "Wisozk",
+  "gender": "male",
+  "birth_date": "1992-01-04",
+  "background_conditions": [
+   "Anemia",
+   "Chronic sinusitis",
+   "Loss of teeth"
+  ],
+  "source_bundle": "Keven605_Wisozk929_b09b4777-b3ad-89af-0088-d98bbd7680a6.json"
+ },
+ {
+  "patient_id": "6ac861e6-1890-bc10-c1aa-7f109ad8b48d",
+  "given": "Kiara",
+  "family": "Shields",
+  "gender": "female",
+  "birth_date": "1966-07-06",
+  "background_conditions": [
+   "Anemia",
+   "Hyperlipidemia"
+  ],
+  "source_bundle": "Kiara978_Shields502_6ac861e6-1890-bc10-c1aa-7f109ad8b48d.json"
+ },
+ {
+  "patient_id": "02b08c1d-0272-3773-2776-0afa35971cc1",
+  "given": "Lamar",
+  "family": "Wisozk",
+  "gender": "male",
+  "birth_date": "1960-10-02",
+  "background_conditions": [
+   "Anemia",
+   "Diabetes mellitus type 2",
+   "Hyperglycemia",
+   "Hypertriglyceridemia",
+   "Loss of teeth",
+   "Metabolic syndrome X",
+   "Neuropathy due to type 2 diabetes mellitus"
+  ],
+  "source_bundle": "Lamar193_Wisozk929_02b08c1d-0272-3773-2776-0afa35971cc1.json"
+ },
+ {
+  "patient_id": "c4979c56-fe25-25bb-428a-6136d6be666f",
+  "given": "Lang",
+  "family": "Brown",
+  "gender": "female",
+  "birth_date": "1976-01-26",
+  "background_conditions": [
+   "Anemia",
+   "Chronic sinusitis",
+   "Idiopathic atrophic hypothyroidism"
+  ],
+  "source_bundle": "Lang846_Dalia295_Brown30_c4979c56-fe25-25bb-428a-6136d6be666f.json"
+ },
+ {
+  "patient_id": "9e09e896-41f4-4ff6-0b5b-3fb7fa480951",
+  "given": "Latoria",
+  "family": "Leannon",
+  "gender": "female",
+  "birth_date": "1952-11-14",
+  "background_conditions": [
+   "Anemia",
+   "Chronic kidney disease stage 1",
+   "Chronic kidney disease stage 2",
+   "Chronic kidney disease stage 3",
+   "Disorder of kidney due to diabetes mellitus",
+   "Idiopathic atrophic hypothyroidism",
+   "Localized, primary osteoarthritis of the hand",
+   "Loss of teeth"
+  ],
+  "source_bundle": "Latoria810_Leannon79_9e09e896-41f4-4ff6-0b5b-3fb7fa480951.json"
+ },
+ {
+  "patient_id": "341c18c4-87ed-42ae-abc9-c913f05d9bb9",
+  "given": "Latricia",
+  "family": "Abshire",
+  "gender": "female",
+  "birth_date": "1986-11-21",
+  "background_conditions": [],
+  "source_bundle": "Latricia419_Abshire638_341c18c4-87ed-42ae-abc9-c913f05d9bb9.json"
+ },
+ {
+  "patient_id": "b44283fd-ea0b-5d91-e845-e2682fae321a",
+  "given": "Lazaro",
+  "family": "O'Reilly",
+  "gender": "male",
+  "birth_date": "1982-05-16",
+  "background_conditions": [
+   "Anemia",
+   "Chronic sinusitis",
+   "Loss of teeth",
+   "Metabolic syndrome X"
+  ],
+  "source_bundle": "Lazaro919_O'Reilly797_b44283fd-ea0b-5d91-e845-e2682fae321a.json"
+ },
+ {
+  "patient_id": "4a9ac10b-4018-ee75-d0d0-937b1789426b",
+  "given": "Lea",
+  "family": "Welch",
+  "gender": "female",
+  "birth_date": "1994-02-05",
+  "background_conditions": [
+   "Asthma",
+   "Chronic sinusitis",
+   "Loss of teeth"
+  ],
+  "source_bundle": "Lea264_Jocelyn538_Welch179_4a9ac10b-4018-ee75-d0d0-937b1789426b.json"
+ },
+ {
+  "patient_id": "9bbb2dd1-5ffe-dc5e-4d26-62aaee26f0d1",
+  "given": "Leighann",
+  "family": "Wintheiser",
+  "gender": "female",
+  "birth_date": "1993-05-14",
+  "background_conditions": [],
+  "source_bundle": "Leighann368_Mariam937_Wintheiser220_9bbb2dd1-5ffe-dc5e-4d26-62aaee26f0d1.json"
+ },
+ {
+  "patient_id": "b83b3f84-b1e0-d0e6-62a1-8716ed1e0df2",
+  "given": "Leoma",
+  "family": "Hauck",
+  "gender": "female",
+  "birth_date": "1974-07-19",
+  "background_conditions": [
+   "Anemia"
+  ],
+  "source_bundle": "Leoma634_Stephine916_Hauck852_b83b3f84-b1e0-d0e6-62a1-8716ed1e0df2.json"
+ },
+ {
+  "patient_id": "a053d966-0234-1066-69b2-7c305b5951ba",
+  "given": "Leonida",
+  "family": "Toy",
+  "gender": "female",
+  "birth_date": "1956-11-05",
+  "background_conditions": [
+   "Chronic kidney disease stage 1",
+   "Chronic kidney disease stage 2",
+   "Chronic kidney disease stage 3",
+   "Disorder of kidney due to diabetes mellitus",
+   "Hyperlipidemia",
+   "Microalbuminuria due to type 2 diabetes mellitus",
+   "Proteinuria due to type 2 diabetes mellitus"
+  ],
+  "source_bundle": "Leonida214_Rowena386_Toy286_a053d966-0234-1066-69b2-7c305b5951ba.json"
+ },
+ {
+  "patient_id": "ec1cf5e3-ecce-68eb-3fc0-4ef764ffb39c",
+  "given": "Leonie",
+  "family": "Abbott",
+  "gender": "female",
+  "birth_date": "1975-03-27",
+  "background_conditions": [
+   "Pulmonic valve stenosis"
+  ],
+  "source_bundle": "Leonie332_Abbott774_ec1cf5e3-ecce-68eb-3fc0-4ef764ffb39c.json"
+ },
+ {
+  "patient_id": "e806540e-f1f7-9359-5a85-9f15d08ee0be",
+  "given": "Leonie",
+  "family": "Larkin",
+  "gender": "female",
+  "birth_date": "1983-10-14",
+  "background_conditions": [
+   "Chronic intractable migraine without aura",
+   "Dependent drug abuse",
+   "Impacted molars",
+   "Osteoarthritis of hip"
+  ],
+  "source_bundle": "Leonie332_Georgette866_Larkin917_e806540e-f1f7-9359-5a85-9f15d08ee0be.json"
+ },
+ {
+  "patient_id": "a27a878e-2842-7262-eb0d-773555bf44e1",
+  "given": "Lesia",
+  "family": "Pagac",
+  "gender": "female",
+  "birth_date": "1962-03-08",
+  "background_conditions": [
+   "Metabolic syndrome X",
+   "Osteoarthritis of knee"
+  ],
+  "source_bundle": "Lesia354_Raisa16_Pagac496_a27a878e-2842-7262-eb0d-773555bf44e1.json"
+ },
+ {
+  "patient_id": "bcd619ce-da38-d0b0-b92b-2baf36b03b6c",
+  "given": "Lianne",
+  "family": "Dibbert",
+  "gender": "female",
+  "birth_date": "1967-01-28",
+  "background_conditions": [
+   "Hyperlipidemia",
+   "Malignant neoplasm of breast"
+  ],
+  "source_bundle": "Lianne167_Carolynn568_Dibbert990_bcd619ce-da38-d0b0-b92b-2baf36b03b6c.json"
+ },
+ {
+  "patient_id": "bc0b1c44-8b4b-3837-a805-e258111da75d",
+  "given": "Lilian",
+  "family": "Stehr",
+  "gender": "female",
+  "birth_date": "1959-02-18",
+  "background_conditions": [
+   "Anemia",
+   "Chronic sinusitis",
+   "Hyperlipidemia"
+  ],
+  "source_bundle": "Lilian665_Stehr398_bc0b1c44-8b4b-3837-a805-e258111da75d.json"
+ },
+ {
+  "patient_id": "952f9072-9973-c863-edf1-367b5142b7d6",
+  "given": "Lizabeth",
+  "family": "Hermiston",
+  "gender": "female",
+  "birth_date": "1962-01-06",
+  "background_conditions": [
+   "Chronic sinusitis",
+   "Loss of teeth",
+   "Osteoporosis"
+  ],
+  "source_bundle": "Lizabeth515_Christiane220_Hermiston71_952f9072-9973-c863-edf1-367b5142b7d6.json"
+ },
+ {
+  "patient_id": "6e3c569d-c8d7-fad7-5563-2a7a708acb3a",
+  "given": "Lona",
+  "family": "Glover",
+  "gender": "female",
+  "birth_date": "1960-07-09",
+  "background_conditions": [
+   "Anemia",
+   "Dependent drug abuse",
+   "Loss of teeth",
+   "Metabolic syndrome X"
+  ],
+  "source_bundle": "Lona294_Maryrose226_Glover433_6e3c569d-c8d7-fad7-5563-2a7a708acb3a.json"
+ },
+ {
+  "patient_id": "674c523c-ea2d-7516-8e07-ceb0d12f15ab",
+  "given": "Long",
+  "family": "Kassulke",
+  "gender": "male",
+  "birth_date": "1960-02-12",
+  "background_conditions": [
+   "Loss of teeth",
+   "Polyp of colon"
+  ],
+  "source_bundle": "Long300_Kassulke119_674c523c-ea2d-7516-8e07-ceb0d12f15ab.json"
+ },
+ {
+  "patient_id": "a6fa8e58-3e7b-dc9a-61dd-614a9ec154c5",
+  "given": "Lou",
+  "family": "Kuvalis",
+  "gender": "male",
+  "birth_date": "1980-10-01",
+  "background_conditions": [
+   "Anemia",
+   "Metabolic syndrome X",
+   "Osteoarthritis of knee"
+  ],
+  "source_bundle": "Lou594_Kuvalis369_a6fa8e58-3e7b-dc9a-61dd-614a9ec154c5.json"
+ },
+ {
+  "patient_id": "e97e5f2c-5121-5f2f-6a37-26f89c5a2d38",
+  "given": "Lourie",
+  "family": "Bosco",
+  "gender": "female",
+  "birth_date": "1982-10-19",
+  "background_conditions": [
+   "Anemia",
+   "Asthma",
+   "Atopic dermatitis",
+   "Chronic intractable migraine without aura",
+   "Dependent drug abuse",
+   "Impacted molars"
+  ],
+  "source_bundle": "Lourie532_Bosco882_e97e5f2c-5121-5f2f-6a37-26f89c5a2d38.json"
+ },
+ {
+  "patient_id": "1267a032-ad08-db1a-49a4-25cbe879a48b",
+  "given": "Lucienne",
+  "family": "Jacobs",
+  "gender": "female",
+  "birth_date": "1975-06-27",
+  "background_conditions": [
+   "Anemia",
+   "Chronic intractable migraine without aura",
+   "Chronic sinusitis",
+   "Dependent drug abuse",
+   "Impacted molars",
+   "Rheumatoid arthritis"
+  ],
+  "source_bundle": "Lucienne673_Irena775_Jacobs452_1267a032-ad08-db1a-49a4-25cbe879a48b.json"
+ },
+ {
+  "patient_id": "472ee85c-2383-1910-5a6c-c79441834740",
+  "given": "Luigi",
+  "family": "Bruen",
+  "gender": "male",
+  "birth_date": "1991-02-15",
+  "background_conditions": [],
+  "source_bundle": "Luigi346_Bruen238_472ee85c-2383-1910-5a6c-c79441834740.json"
+ },
+ {
+  "patient_id": "b1d69cbf-e0c6-95a9-de86-1f73b90420f2",
+  "given": "Luke",
+  "family": "Walker",
+  "gender": "male",
+  "birth_date": "1974-03-16",
+  "background_conditions": [
+   "Anemia",
+   "Chronic kidney disease stage 1",
+   "Chronic kidney disease stage 2",
+   "Chronic kidney disease stage 3",
+   "Chronic kidney disease stage 4",
+   "Disorder of kidney due to diabetes mellitus",
+   "End-stage renal disease",
+   "Metabolic syndrome X"
+  ],
+  "source_bundle": "Luke971_Walker122_b1d69cbf-e0c6-95a9-de86-1f73b90420f2.json"
+ },
+ {
+  "patient_id": "aed10985-0cbd-8c35-483c-3979880c751f",
+  "given": "Lupe",
+  "family": "Kautzer",
+  "gender": "male",
+  "birth_date": "1983-03-27",
+  "background_conditions": [
+   "Localized, primary osteoarthritis of the hand"
+  ],
+  "source_bundle": "Lupe126_Kautzer186_aed10985-0cbd-8c35-483c-3979880c751f.json"
+ },
+ {
+  "patient_id": "92492fac-d4c9-8ab4-2724-f08739a42af4",
+  "given": "Malik",
+  "family": "Jacobson",
+  "gender": "male",
+  "birth_date": "1992-12-07",
+  "background_conditions": [],
+  "source_bundle": "Malik994_Jacobson885_92492fac-d4c9-8ab4-2724-f08739a42af4.json"
+ },
+ {
+  "patient_id": "a4d1e882-693a-87a5-a423-2e80d6510d1e",
+  "given": "Man",
+  "family": "Gottlieb",
+  "gender": "male",
+  "birth_date": "1991-03-08",
+  "background_conditions": [
+   "Chronic intractable migraine without aura"
+  ],
+  "source_bundle": "Man114_Gottlieb798_a4d1e882-693a-87a5-a423-2e80d6510d1e.json"
+ },
+ {
+  "patient_id": "b103ab7d-8d15-7870-58fa-56f592ef5b79",
+  "given": "Manuel",
+  "family": "O'Hara",
+  "gender": "male",
+  "birth_date": "1975-02-23",
+  "background_conditions": [
+   "Chronic kidney disease stage 1",
+   "Chronic kidney disease stage 2",
+   "Chronic kidney disease stage 3",
+   "Disorder of kidney due to diabetes mellitus",
+   "Loss of teeth",
+   "Metabolic syndrome X",
+   "Microalbuminuria due to type 2 diabetes mellitus",
+   "Proteinuria due to type 2 diabetes mellitus"
+  ],
+  "source_bundle": "Manuel446_O'Hara248_b103ab7d-8d15-7870-58fa-56f592ef5b79.json"
+ },
+ {
+  "patient_id": "89b3eb69-be80-e884-867c-22d284c805a6",
+  "given": "Manuel",
+  "family": "Pineda",
+  "gender": "male",
+  "birth_date": "1954-08-21",
+  "background_conditions": [
+   "Anemia",
+   "Fibromyalgia",
+   "Localized, primary osteoarthritis of the hand"
+  ],
+  "source_bundle": "Manuel446_Pineda243_89b3eb69-be80-e884-867c-22d284c805a6.json"
+ },
+ {
+  "patient_id": "b8589409-792f-626f-c5c3-30658e67d200",
+  "given": "Margareta",
+  "family": "Prosacco",
+  "gender": "female",
+  "birth_date": "1960-10-09",
+  "background_conditions": [
+   "Anemia",
+   "Diabetes mellitus type 2",
+   "Hypertriglyceridemia",
+   "Loss of teeth",
+   "Metabolic syndrome X"
+  ],
+  "source_bundle": "Margareta320_Cindy893_Prosacco716_b8589409-792f-626f-c5c3-30658e67d200.json"
+ },
+ {
+  "patient_id": "8e5a1dba-653a-6ea5-4a21-a8b835da78d5",
+  "given": "Marianna",
+  "family": "Kris",
+  "gender": "female",
+  "birth_date": "1955-03-30",
+  "background_conditions": [
+   "Chronic sinusitis",
+   "Hyperlipidemia",
+   "Leukemia, disease",
+   "Osteoporosis"
+  ],
+  "source_bundle": "Marianna323_Kris249_8e5a1dba-653a-6ea5-4a21-a8b835da78d5.json"
+ },
+ {
+  "patient_id": "6fca0441-10bf-fc9e-ba9f-010a04c59ad8",
+  "given": "Mariano",
+  "family": "Simonis",
+  "gender": "male",
+  "birth_date": "1994-02-21",
+  "background_conditions": [
+   "Pulmonic valve stenosis"
+  ],
+  "source_bundle": "Mariano761_Simonis280_6fca0441-10bf-fc9e-ba9f-010a04c59ad8.json"
+ },
+ {
+  "patient_id": "6698da25-a844-560f-929e-a7cfdea354ec",
+  "given": "Marica",
+  "family": "Zboncak",
+  "gender": "female",
+  "birth_date": "1964-08-03",
+  "background_conditions": [
+   "Chronic sinusitis",
+   "Loss of teeth"
+  ],
+  "source_bundle": "Marica887_Zboncak558_6698da25-a844-560f-929e-a7cfdea354ec.json"
+ },
+ {
+  "patient_id": "dcb1b866-3c1f-a40a-7eca-c01aa9d4aeee",
+  "given": "Marvin",
+  "family": "Hilll",
+  "gender": "male",
+  "birth_date": "1968-04-17",
+  "background_conditions": [
+   "Anemia",
+   "Diabetes mellitus type 2",
+   "Hyperglycemia",
+   "Hypertriglyceridemia",
+   "Metabolic syndrome X",
+   "Osteoarthritis of hip"
+  ],
+  "source_bundle": "Marvin195_Hilll811_dcb1b866-3c1f-a40a-7eca-c01aa9d4aeee.json"
+ },
+ {
+  "patient_id": "5615bb72-6aab-34bb-a9e6-a1ac7f7055c0",
+  "given": "Mary",
+  "family": "Gutmann",
+  "gender": "male",
+  "birth_date": "1994-10-07",
+  "background_conditions": [
+   "Anemia"
+  ],
+  "source_bundle": "Mary779_Gutmann970_5615bb72-6aab-34bb-a9e6-a1ac7f7055c0.json"
+ },
+ {
+  "patient_id": "9fd565a6-7041-fe3a-6668-74c5ae44f7d3",
+  "given": "Mar\u00eda del Carmen",
+  "family": "Villarreal",
+  "gender": "female",
+  "birth_date": "1965-11-14",
+  "background_conditions": [
+   "Anemia",
+   "Loss of teeth",
+   "Osteoarthritis of knee"
+  ],
+  "source_bundle": "Mar\u00eda_del_Carmen27_Villarreal550_9fd565a6-7041-fe3a-6668-74c5ae44f7d3.json"
+ },
+ {
+  "patient_id": "7598d0e1-4da7-b5da-0795-0c3c1d8b475a",
+  "given": "Mathew",
+  "family": "Cummerata",
+  "gender": "male",
+  "birth_date": "1978-02-04",
+  "background_conditions": [
+   "Anemia",
+   "Metabolic syndrome X"
+  ],
+  "source_bundle": "Mathew182_Cummerata161_7598d0e1-4da7-b5da-0795-0c3c1d8b475a.json"
+ },
+ {
+  "patient_id": "568d7963-644c-980d-e309-22f9da5c4e49",
+  "given": "Matt",
+  "family": "Strosin",
+  "gender": "male",
+  "birth_date": "1961-06-04",
+  "background_conditions": [
+   "Anemia",
+   "Chronic intractable migraine without aura",
+   "Dependent drug abuse",
+   "Epilepsy",
+   "Impacted molars",
+   "Metabolic syndrome X",
+   "Seizure disorder"
+  ],
+  "source_bundle": "Matt836_Strosin214_568d7963-644c-980d-e309-22f9da5c4e49.json"
+ },
+ {
+  "patient_id": "19a47e01-9ca2-a3d9-33bb-a838178e72e0",
+  "given": "Matthew",
+  "family": "Greenfelder",
+  "gender": "male",
+  "birth_date": "1985-08-10",
+  "background_conditions": [
+   "Anemia"
+  ],
+  "source_bundle": "Matthew562_Greenfelder433_19a47e01-9ca2-a3d9-33bb-a838178e72e0.json"
+ },
+ {
+  "patient_id": "66d6cd15-473f-2c2a-6611-eabebed0d74e",
+  "given": "Mauro",
+  "family": "Ritchie",
+  "gender": "male",
+  "birth_date": "1972-04-15",
+  "background_conditions": [
+   "Anemia",
+   "Chronic intractable migraine without aura",
+   "Chronic kidney disease stage 1",
+   "Chronic kidney disease stage 2",
+   "Chronic kidney disease stage 3",
+   "Dependent drug abuse",
+   "Diabetes mellitus type 2",
+   "Disorder of kidney due to diabetes mellitus"
+  ],
+  "source_bundle": "Mauro926_Ritchie586_66d6cd15-473f-2c2a-6611-eabebed0d74e.json"
+ },
+ {
+  "patient_id": "558939ff-22b0-ce4a-4752-b3a17e9a08ae",
+  "given": "Melinda",
+  "family": "Cole",
+  "gender": "female",
+  "birth_date": "1959-05-13",
+  "background_conditions": [
+   "Anemia",
+   "Dependent drug abuse",
+   "Hyperlipidemia",
+   "Impacted molars",
+   "Localized, primary osteoarthritis of the hand"
+  ],
+  "source_bundle": "Melinda114_Cole117_558939ff-22b0-ce4a-4752-b3a17e9a08ae.json"
+ },
+ {
+  "patient_id": "3836e29f-2712-124e-b6c0-d593c51999b3",
+  "given": "Melvin",
+  "family": "Shields",
+  "gender": "female",
+  "birth_date": "1984-02-04",
+  "background_conditions": [
+   "Anemia"
+  ],
+  "source_bundle": "Melvin857_Jammie261_Shields502_3836e29f-2712-124e-b6c0-d593c51999b3.json"
+ },
+ {
+  "patient_id": "5682f9a9-a4dc-3075-6e61-75fefa3eb06f",
+  "given": "Merrill",
+  "family": "Collier",
+  "gender": "male",
+  "birth_date": "1957-12-26",
+  "background_conditions": [
+   "Chronic sinusitis"
+  ],
+  "source_bundle": "Merrill415_Collier206_5682f9a9-a4dc-3075-6e61-75fefa3eb06f.json"
+ },
+ {
+  "patient_id": "fe2d9b26-7ca8-364e-3a00-dcee4762b1d3",
+  "given": "Merrill",
+  "family": "O'Hara",
+  "gender": "female",
+  "birth_date": "1989-07-17",
+  "background_conditions": [],
+  "source_bundle": "Merrill415_O'Hara248_fe2d9b26-7ca8-364e-3a00-dcee4762b1d3.json"
+ },
+ {
+  "patient_id": "c26b81e8-040f-2fd8-059e-bdae426f3af7",
+  "given": "Michale",
+  "family": "Rice",
+  "gender": "male",
+  "birth_date": "1964-05-20",
+  "background_conditions": [],
+  "source_bundle": "Michale231_Rice937_c26b81e8-040f-2fd8-059e-bdae426f3af7.json"
+ },
+ {
+  "patient_id": "7eb1f84d-adc1-9fa8-d211-47d1cde4439f",
+  "given": "Miguel",
+  "family": "Lynch",
+  "gender": "male",
+  "birth_date": "1975-01-22",
+  "background_conditions": [
+   "Anemia",
+   "Chronic intractable migraine without aura",
+   "Chronic kidney disease stage 1",
+   "Chronic kidney disease stage 2",
+   "Chronic sinusitis",
+   "Dependent drug abuse",
+   "Disorder of kidney due to diabetes mellitus",
+   "Impacted molars"
+  ],
+  "source_bundle": "Miguel815_Lynch190_7eb1f84d-adc1-9fa8-d211-47d1cde4439f.json"
+ },
+ {
+  "patient_id": "9891a549-cfb7-5cd6-f521-3e3b30572511",
+  "given": "Miranda",
+  "family": "Waelchi",
+  "gender": "female",
+  "birth_date": "1978-12-27",
+  "background_conditions": [],
+  "source_bundle": "Miranda712_Waelchi213_9891a549-cfb7-5cd6-f521-3e3b30572511.json"
+ },
+ {
+  "patient_id": "e884a982-2c42-593a-80ad-587d251bdbd4",
+  "given": "Modesto",
+  "family": "Weissnat",
+  "gender": "male",
+  "birth_date": "1974-08-15",
+  "background_conditions": [
+   "Chronic intractable migraine without aura",
+   "Dependent drug abuse",
+   "Impacted molars"
+  ],
+  "source_bundle": "Modesto621_Weissnat378_e884a982-2c42-593a-80ad-587d251bdbd4.json"
+ },
+ {
+  "patient_id": "bd25d19c-c136-f952-5868-2ad13cf079cd",
+  "given": "Monique",
+  "family": "Okuneva",
+  "gender": "female",
+  "birth_date": "1957-06-22",
+  "background_conditions": [
+   "Hyperlipidemia",
+   "Osteoarthritis of hip"
+  ],
+  "source_bundle": "Monique148_Latesha830_Okuneva707_bd25d19c-c136-f952-5868-2ad13cf079cd.json"
+ },
+ {
+  "patient_id": "362ce328-5eb8-cd4d-15f7-293f2c21ec09",
+  "given": "Monroe",
+  "family": "Wilderman",
+  "gender": "male",
+  "birth_date": "1969-09-11",
+  "background_conditions": [
+   "Anemia",
+   "Chronic sinusitis",
+   "Impacted molars"
+  ],
+  "source_bundle": "Monroe732_Wilderman619_362ce328-5eb8-cd4d-15f7-293f2c21ec09.json"
+ },
+ {
+  "patient_id": "ec7139bd-6953-867a-0b4a-6d55d25c409e",
+  "given": "Moshe",
+  "family": "Langworth",
+  "gender": "male",
+  "birth_date": "1978-04-14",
+  "background_conditions": [
+   "Anemia"
+  ],
+  "source_bundle": "Moshe758_Langworth352_ec7139bd-6953-867a-0b4a-6d55d25c409e.json"
+ },
+ {
+  "patient_id": "4c738751-84c2-2708-2fbc-d3a3f04f300f",
+  "given": "Natalia",
+  "family": "Lemus",
+  "gender": "female",
+  "birth_date": "1965-08-29",
+  "background_conditions": [
+   "Anemia",
+   "Chronic sinusitis",
+   "Dependent drug abuse",
+   "Impacted molars",
+   "Polyp of colon",
+   "Recurrent rectal polyp"
+  ],
+  "source_bundle": "Natalia964_Lemus978_4c738751-84c2-2708-2fbc-d3a3f04f300f.json"
+ },
+ {
+  "patient_id": "9392fb58-232e-e409-0534-d8167be123d6",
+  "given": "Natasha",
+  "family": "Wisozk",
+  "gender": "female",
+  "birth_date": "1961-06-20",
+  "background_conditions": [
+   "Chronic kidney disease stage 1",
+   "Chronic kidney disease stage 2",
+   "Chronic sinusitis",
+   "Disorder of kidney due to diabetes mellitus",
+   "Metabolic syndrome X",
+   "Microalbuminuria due to type 2 diabetes mellitus",
+   "Osteoarthritis of hip"
+  ],
+  "source_bundle": "Natasha268_Lucina142_Wisozk929_9392fb58-232e-e409-0534-d8167be123d6.json"
+ },
+ {
+  "patient_id": "ddf3ceb0-3443-1829-d47a-bce99fdef309",
+  "given": "Nathan",
+  "family": "D'Amore",
+  "gender": "male",
+  "birth_date": "1981-08-18",
+  "background_conditions": [],
+  "source_bundle": "Nathan164_D'Amore443_ddf3ceb0-3443-1829-d47a-bce99fdef309.json"
+ },
+ {
+  "patient_id": "8df835e5-67c9-516f-1538-917332c2173c",
+  "given": "Nathan",
+  "family": "Powlowski",
+  "gender": "male",
+  "birth_date": "1995-11-10",
+  "background_conditions": [
+   "Chronic intractable migraine without aura",
+   "Dependent drug abuse",
+   "Impacted molars",
+   "Sinusitis"
+  ],
+  "source_bundle": "Nathan164_Powlowski563_8df835e5-67c9-516f-1538-917332c2173c.json"
+ },
+ {
+  "patient_id": "50f94ff9-2951-7d60-ae08-a92a19d5c600",
+  "given": "Nathaniel",
+  "family": "Hammes",
+  "gender": "male",
+  "birth_date": "1981-05-31",
+  "background_conditions": [
+   "Anemia",
+   "Chronic sinusitis"
+  ],
+  "source_bundle": "Nathaniel596_Hammes673_50f94ff9-2951-7d60-ae08-a92a19d5c600.json"
+ },
+ {
+  "patient_id": "b3755c54-1e26-b01b-040d-b5cf922e90ad",
+  "given": "Nigel",
+  "family": "Christiansen",
+  "gender": "male",
+  "birth_date": "1973-01-21",
+  "background_conditions": [
+   "Anemia",
+   "Hyperlipidemia"
+  ],
+  "source_bundle": "Nigel915_Christiansen251_b3755c54-1e26-b01b-040d-b5cf922e90ad.json"
+ },
+ {
+  "patient_id": "9e83d63d-679c-946e-aeda-c69ddab3fdb3",
+  "given": "Nikita",
+  "family": "Torphy",
+  "gender": "female",
+  "birth_date": "1954-05-06",
+  "background_conditions": [
+   "Chronic kidney disease stage 1",
+   "Chronic kidney disease stage 2",
+   "Chronic kidney disease stage 3",
+   "Diabetes mellitus type 2",
+   "Disorder of kidney due to diabetes mellitus",
+   "Hypertriglyceridemia",
+   "Loss of teeth",
+   "Metabolic syndrome X"
+  ],
+  "source_bundle": "Nikita578_Jonnie215_Torphy630_9e83d63d-679c-946e-aeda-c69ddab3fdb3.json"
+ },
+ {
+  "patient_id": "ec00b035-a825-488a-ec15-2a382cbeef20",
+  "given": "Normand",
+  "family": "O'Conner",
+  "gender": "male",
+  "birth_date": "1971-11-14",
+  "background_conditions": [
+   "Anemia"
+  ],
+  "source_bundle": "Normand813_O'Conner199_ec00b035-a825-488a-ec15-2a382cbeef20.json"
+ },
+ {
+  "patient_id": "c6288bbc-435e-7e73-1ff3-7a759417ab3a",
+  "given": "Numbers",
+  "family": "Brown",
+  "gender": "female",
+  "birth_date": "1991-05-23",
+  "background_conditions": [],
+  "source_bundle": "Numbers230_Brown30_c6288bbc-435e-7e73-1ff3-7a759417ab3a.json"
+ },
+ {
+  "patient_id": "e38b0aaa-cbb5-ed2e-e1b4-175faf7017bc",
+  "given": "Odell",
+  "family": "Ebert",
+  "gender": "female",
+  "birth_date": "1967-08-29",
+  "background_conditions": [
+   "Anemia",
+   "Chronic intractable migraine without aura",
+   "Dependent drug abuse",
+   "Hyperlipidemia",
+   "Impacted molars",
+   "Metabolic syndrome X",
+   "Osteoarthritis of knee"
+  ],
+  "source_bundle": "Odell776_Novella551_Ebert178_e38b0aaa-cbb5-ed2e-e1b4-175faf7017bc.json"
+ },
+ {
+  "patient_id": "e64e7d0f-7ddc-3211-9456-25a0612a0e00",
+  "given": "Oleta",
+  "family": "Kihn",
+  "gender": "female",
+  "birth_date": "1988-11-17",
+  "background_conditions": [],
+  "source_bundle": "Oleta341_Kihn564_e64e7d0f-7ddc-3211-9456-25a0612a0e00.json"
+ },
+ {
+  "patient_id": "a1feab86-00f2-1c50-5223-319d9d364e7a",
+  "given": "Orlando",
+  "family": "Nolan",
+  "gender": "male",
+  "birth_date": "1969-01-10",
+  "background_conditions": [
+   "Anemia",
+   "Loss of teeth"
+  ],
+  "source_bundle": "Orlando897_Nolan344_a1feab86-00f2-1c50-5223-319d9d364e7a.json"
+ },
+ {
+  "patient_id": "015b28c9-b68d-8aa8-8f23-880362e59000",
+  "given": "Perry",
+  "family": "Lowe",
+  "gender": "male",
+  "birth_date": "1954-06-16",
+  "background_conditions": [
+   "Chronic sinusitis",
+   "Hyperlipidemia",
+   "Osteoarthritis of hip",
+   "Osteoporosis",
+   "Overlapping malignant neoplasm of colon",
+   "Polyp of colon",
+   "Recurrent rectal polyp"
+  ],
+  "source_bundle": "Perry780_Lowe577_015b28c9-b68d-8aa8-8f23-880362e59000.json"
+ },
+ {
+  "patient_id": "1e25718c-88af-262e-3466-454b8ae4cfb9",
+  "given": "Peter",
+  "family": "Bayer",
+  "gender": "male",
+  "birth_date": "1966-04-29",
+  "background_conditions": [
+   "Chronic kidney disease stage 1",
+   "Chronic kidney disease stage 2",
+   "Chronic kidney disease stage 3",
+   "Chronic kidney disease stage 4",
+   "Chronic sinusitis",
+   "Disorder of kidney due to diabetes mellitus",
+   "End-stage renal disease",
+   "Microalbuminuria due to type 2 diabetes mellitus"
+  ],
+  "source_bundle": "Peter292_Bayer639_1e25718c-88af-262e-3466-454b8ae4cfb9.json"
+ },
+ {
+  "patient_id": "03ee05a4-4d10-1e6c-2824-8779202cdf07",
+  "given": "Phebe",
+  "family": "Ebert",
+  "gender": "female",
+  "birth_date": "1972-12-08",
+  "background_conditions": [
+   "Anemia",
+   "Localized, primary osteoarthritis of the hand",
+   "Metabolic syndrome X"
+  ],
+  "source_bundle": "Phebe144_Ebert178_03ee05a4-4d10-1e6c-2824-8779202cdf07.json"
+ },
+ {
+  "patient_id": "c4e6070e-f419-7e29-907b-9921cd527d7c",
+  "given": "Phoebe",
+  "family": "Tremblay",
+  "gender": "female",
+  "birth_date": "1979-08-15",
+  "background_conditions": [
+   "Anemia",
+   "Asthma",
+   "Metabolic syndrome X"
+  ],
+  "source_bundle": "Phoebe31_Frankie174_Tremblay80_c4e6070e-f419-7e29-907b-9921cd527d7c.json"
+ },
+ {
+  "patient_id": "ef107cc4-1023-29fa-1f92-70091fd3695c",
+  "given": "Queenie",
+  "family": "Hagenes",
+  "gender": "female",
+  "birth_date": "1954-05-18",
+  "background_conditions": [],
+  "source_bundle": "Queenie922_Sherlene302_Hagenes547_ef107cc4-1023-29fa-1f92-70091fd3695c.json"
+ },
+ {
+  "patient_id": "4319298d-401f-1fb1-e860-2953ab32f9b8",
+  "given": "Ramiro",
+  "family": "Olivares",
+  "gender": "male",
+  "birth_date": "1965-12-16",
+  "background_conditions": [
+   "Chronic sinusitis",
+   "Hyperlipidemia",
+   "Osteoarthritis of knee"
+  ],
+  "source_bundle": "Ramiro608_Olivares593_4319298d-401f-1fb1-e860-2953ab32f9b8.json"
+ },
+ {
+  "patient_id": "71d0edd5-6c9d-8555-3327-5f94af5fc674",
+  "given": "Ramon",
+  "family": "Daugherty",
+  "gender": "male",
+  "birth_date": "1968-02-18",
+  "background_conditions": [
+   "Anemia"
+  ],
+  "source_bundle": "Ramon749_Daugherty69_71d0edd5-6c9d-8555-3327-5f94af5fc674.json"
+ },
+ {
+  "patient_id": "20761f7f-95ce-4e98-0fb3-d9391f1aa264",
+  "given": "Reginald",
+  "family": "Kilback",
+  "gender": "male",
+  "birth_date": "1995-04-05",
+  "background_conditions": [
+   "Anemia"
+  ],
+  "source_bundle": "Reginald96_Kilback373_20761f7f-95ce-4e98-0fb3-d9391f1aa264.json"
+ },
+ {
+  "patient_id": "91f26d7a-599b-99b8-5b79-1095e1301e37",
+  "given": "Rema",
+  "family": "Casper",
+  "gender": "female",
+  "birth_date": "1995-04-28",
+  "background_conditions": [],
+  "source_bundle": "Rema399_Tonda472_Casper496_91f26d7a-599b-99b8-5b79-1095e1301e37.json"
+ },
+ {
+  "patient_id": "47f4be05-f965-4435-cd5d-40749a35b262",
+  "given": "Renata",
+  "family": "Tillman",
+  "gender": "female",
+  "birth_date": "1961-07-21",
+  "background_conditions": [
+   "Chronic intractable migraine without aura",
+   "Dependent drug abuse",
+   "Impacted molars"
+  ],
+  "source_bundle": "Renata373_Camila223_Tillman293_47f4be05-f965-4435-cd5d-40749a35b262.json"
+ },
+ {
+  "patient_id": "c80f6edf-2b96-9e75-5045-c8bdf7db8d27",
+  "given": "Reyes",
+  "family": "Kautzer",
+  "gender": "male",
+  "birth_date": "1956-08-31",
+  "background_conditions": [
+   "Chronic sinusitis"
+  ],
+  "source_bundle": "Reyes140_Kautzer186_c80f6edf-2b96-9e75-5045-c8bdf7db8d27.json"
+ },
+ {
+  "patient_id": "0d3746fc-b74c-a2aa-4498-9c6292bd8cf9",
+  "given": "Risa",
+  "family": "Bartell",
+  "gender": "female",
+  "birth_date": "1992-05-19",
+  "background_conditions": [],
+  "source_bundle": "Risa429_Kasi212_Bartell116_0d3746fc-b74c-a2aa-4498-9c6292bd8cf9.json"
+ },
+ {
+  "patient_id": "d4929f3a-a204-53b3-82c8-146fa16bdec1",
+  "given": "Robert",
+  "family": "Hyatt",
+  "gender": "male",
+  "birth_date": "1970-07-22",
+  "background_conditions": [
+   "Chronic sinusitis",
+   "Osteoarthritis of knee"
+  ],
+  "source_bundle": "Robert854_Hyatt152_d4929f3a-a204-53b3-82c8-146fa16bdec1.json"
+ },
+ {
+  "patient_id": "b7dc0540-157d-dd90-69a0-e9681ca1f8c4",
+  "given": "Rochelle",
+  "family": "Mayert",
+  "gender": "female",
+  "birth_date": "1965-03-23",
+  "background_conditions": [
+   "Chronic sinusitis",
+   "Hyperlipidemia"
+  ],
+  "source_bundle": "Rochelle550_Edward499_Mayert710_b7dc0540-157d-dd90-69a0-e9681ca1f8c4.json"
+ },
+ {
+  "patient_id": "4ea6e9f4-bd70-e834-695a-f9d3197501e1",
+  "given": "Rod",
+  "family": "Quigley",
+  "gender": "male",
+  "birth_date": "1996-03-02",
+  "background_conditions": [
+   "Anemia"
+  ],
+  "source_bundle": "Rod343_Quigley282_4ea6e9f4-bd70-e834-695a-f9d3197501e1.json"
+ },
+ {
+  "patient_id": "9c664464-9377-63aa-12a9-5b14ee0a8ce1",
+  "given": "Rodrick",
+  "family": "D'Amore",
+  "gender": "male",
+  "birth_date": "1987-05-21",
+  "background_conditions": [
+   "Chronic sinusitis"
+  ],
+  "source_bundle": "Rodrick370_D'Amore443_9c664464-9377-63aa-12a9-5b14ee0a8ce1.json"
+ },
+ {
+  "patient_id": "4e0bb44f-fc66-a123-b008-a21272712959",
+  "given": "Romaine",
+  "family": "Crooks",
+  "gender": "female",
+  "birth_date": "1977-12-11",
+  "background_conditions": [
+   "Anemia",
+   "Asthma",
+   "Epilepsy",
+   "Metabolic syndrome X",
+   "Seizure disorder"
+  ],
+  "source_bundle": "Romaine793_Sybil495_Crooks415_4e0bb44f-fc66-a123-b008-a21272712959.json"
+ },
+ {
+  "patient_id": "84fd6615-0473-da70-865e-b4272e52418c",
+  "given": "Romaine",
+  "family": "Wisozk",
+  "gender": "female",
+  "birth_date": "1971-02-12",
+  "background_conditions": [],
+  "source_bundle": "Romaine793_Wisozk929_84fd6615-0473-da70-865e-b4272e52418c.json"
+ },
+ {
+  "patient_id": "4212c7f6-4c7f-2fab-17a2-3e62b0a61f6d",
+  "given": "Romeo",
+  "family": "Nicolas",
+  "gender": "male",
+  "birth_date": "1981-08-07",
+  "background_conditions": [
+   "Anemia"
+  ],
+  "source_bundle": "Romeo514_Nicolas769_4212c7f6-4c7f-2fab-17a2-3e62b0a61f6d.json"
+ },
+ {
+  "patient_id": "a318d289-a2bc-a434-2666-ede12602869f",
+  "given": "Rosa",
+  "family": "Sep\u00falveda",
+  "gender": "female",
+  "birth_date": "1982-07-06",
+  "background_conditions": [
+   "Asthma",
+   "Loss of teeth"
+  ],
+  "source_bundle": "Rosa195_Margarita164_Sep\u00falveda884_a318d289-a2bc-a434-2666-ede12602869f.json"
+ },
+ {
+  "patient_id": "a56aa7de-d3ab-0d6d-6870-8594c7aaeb96",
+  "given": "Rosaria",
+  "family": "Ortiz",
+  "gender": "female",
+  "birth_date": "1966-05-02",
+  "background_conditions": [
+   "Chronic sinusitis"
+  ],
+  "source_bundle": "Rosaria177_Ortiz186_a56aa7de-d3ab-0d6d-6870-8594c7aaeb96.json"
+ },
+ {
+  "patient_id": "114540a1-0101-c1ec-fe77-26f5b26ff298",
+  "given": "Rub\u00e9n",
+  "family": "Vaca",
+  "gender": "male",
+  "birth_date": "1993-09-30",
+  "background_conditions": [
+   "Anemia",
+   "Chronic intractable migraine without aura",
+   "Dependent drug abuse",
+   "Impacted molars"
+  ],
+  "source_bundle": "Rub\u00e9n780_Vaca409_114540a1-0101-c1ec-fe77-26f5b26ff298.json"
+ },
+ {
+  "patient_id": "efa4977a-f85f-b1c2-a762-13175ba51fbc",
+  "given": "Rudolph",
+  "family": "Mueller",
+  "gender": "male",
+  "birth_date": "1983-05-27",
+  "background_conditions": [
+   "Anemia",
+   "Dependent drug abuse"
+  ],
+  "source_bundle": "Rudolph554_Mueller846_efa4977a-f85f-b1c2-a762-13175ba51fbc.json"
+ },
+ {
+  "patient_id": "cd7be810-a0d9-9d07-e317-345794c25595",
+  "given": "Russ",
+  "family": "Purdy",
+  "gender": "male",
+  "birth_date": "1963-10-06",
+  "background_conditions": [
+   "Anemia",
+   "Metabolic syndrome X"
+  ],
+  "source_bundle": "Russ979_Purdy2_cd7be810-a0d9-9d07-e317-345794c25595.json"
+ },
+ {
+  "patient_id": "af0f92bf-7020-dc17-c205-b1ac0e60692d",
+  "given": "Russell",
+  "family": "Hand",
+  "gender": "male",
+  "birth_date": "1990-04-21",
+  "background_conditions": [
+   "Asthma",
+   "Loss of teeth"
+  ],
+  "source_bundle": "Russell422_Hand679_af0f92bf-7020-dc17-c205-b1ac0e60692d.json"
+ },
+ {
+  "patient_id": "89363c12-4ee9-b216-a74c-3b75a3efd273",
+  "given": "Ruthie",
+  "family": "Casper",
+  "gender": "female",
+  "birth_date": "1954-11-13",
+  "background_conditions": [
+   "Anemia",
+   "Metabolic syndrome X"
+  ],
+  "source_bundle": "Ruthie901_Lavonna163_Casper496_89363c12-4ee9-b216-a74c-3b75a3efd273.json"
+ },
+ {
+  "patient_id": "8f3c0b13-faa0-72cc-9482-f80bedea7086",
+  "given": "Sabrina",
+  "family": "O'Connell",
+  "gender": "female",
+  "birth_date": "1984-06-28",
+  "background_conditions": [
+   "Chronic sinusitis"
+  ],
+  "source_bundle": "Sabrina514_Noel608_O'Connell601_8f3c0b13-faa0-72cc-9482-f80bedea7086.json"
+ },
+ {
+  "patient_id": "c4c1f8a4-d4aa-8c78-f9dd-a6769c638426",
+  "given": "Sammy",
+  "family": "Crooks",
+  "gender": "male",
+  "birth_date": "1966-10-23",
+  "background_conditions": [
+   "Chronic intractable migraine without aura",
+   "Chronic sinusitis"
+  ],
+  "source_bundle": "Sammy219_Crooks415_c4c1f8a4-d4aa-8c78-f9dd-a6769c638426.json"
+ },
+ {
+  "patient_id": "55419564-48b5-d377-4b82-2053039f19cb",
+  "given": "Saul",
+  "family": "Nader",
+  "gender": "male",
+  "birth_date": "1979-04-02",
+  "background_conditions": [
+   "Anemia"
+  ],
+  "source_bundle": "Saul605_Nader710_55419564-48b5-d377-4b82-2053039f19cb.json"
+ },
+ {
+  "patient_id": "198221fa-5b52-81f2-bd19-349687984a4d",
+  "given": "Shantae",
+  "family": "Huel",
+  "gender": "female",
+  "birth_date": "1971-03-05",
+  "background_conditions": [
+   "Seizure disorder"
+  ],
+  "source_bundle": "Shantae970_Tamela350_Huel628_198221fa-5b52-81f2-bd19-349687984a4d.json"
+ },
+ {
+  "patient_id": "df79ad85-5a5f-6b5e-ddeb-056cca78de22",
+  "given": "Sherwood",
+  "family": "Jenkins",
+  "gender": "male",
+  "birth_date": "1984-12-27",
+  "background_conditions": [
+   "Anemia",
+   "Chronic kidney disease stage 1",
+   "Disorder of kidney due to diabetes mellitus",
+   "Loss of teeth"
+  ],
+  "source_bundle": "Sherwood961_Jenkins714_df79ad85-5a5f-6b5e-ddeb-056cca78de22.json"
+ },
+ {
+  "patient_id": "85e1a61a-f724-8b3c-eb8a-224374d703c9",
+  "given": "Sonja",
+  "family": "Altenwerth",
+  "gender": "female",
+  "birth_date": "1975-10-29",
+  "background_conditions": [
+   "Anemia",
+   "Dependent drug abuse"
+  ],
+  "source_bundle": "Sonja137_Jayna69_Altenwerth646_85e1a61a-f724-8b3c-eb8a-224374d703c9.json"
+ },
+ {
+  "patient_id": "0d2953be-bf93-06c7-88cc-bc5ae99b6f16",
+  "given": "Steve",
+  "family": "Baumbach",
+  "gender": "male",
+  "birth_date": "1981-03-02",
+  "background_conditions": [
+   "Anemia",
+   "Diabetes mellitus type 2",
+   "Hypertriglyceridemia"
+  ],
+  "source_bundle": "Steve819_Baumbach677_0d2953be-bf93-06c7-88cc-bc5ae99b6f16.json"
+ },
+ {
+  "patient_id": "7f459d5f-2c2b-8269-fc29-e760e868c430",
+  "given": "Stewart",
+  "family": "Jacobs",
+  "gender": "male",
+  "birth_date": "1978-02-13",
+  "background_conditions": [
+   "Localized, primary osteoarthritis of the hand"
+  ],
+  "source_bundle": "Stewart672_Jacobs452_7f459d5f-2c2b-8269-fc29-e760e868c430.json"
+ },
+ {
+  "patient_id": "6affc80d-03e9-41ef-a144-0ad0ad2f8481",
+  "given": "Tai",
+  "family": "Williamson",
+  "gender": "female",
+  "birth_date": "1981-02-13",
+  "background_conditions": [],
+  "source_bundle": "Tai836_Williamson769_6affc80d-03e9-41ef-a144-0ad0ad2f8481.json"
+ },
+ {
+  "patient_id": "f17b7d08-0f68-ce56-f4f2-84590359b9c6",
+  "given": "Tammara",
+  "family": "Marks",
+  "gender": "female",
+  "birth_date": "1968-05-18",
+  "background_conditions": [
+   "Chronic sinusitis"
+  ],
+  "source_bundle": "Tammara379_Mark765_Marks830_f17b7d08-0f68-ce56-f4f2-84590359b9c6.json"
+ },
+ {
+  "patient_id": "6b588ee9-d0c8-a36b-c9c4-5aaea82c2038",
+  "given": "Taryn",
+  "family": "Marvin",
+  "gender": "female",
+  "birth_date": "1959-09-09",
+  "background_conditions": [],
+  "source_bundle": "Taryn906_Marvin195_6b588ee9-d0c8-a36b-c9c4-5aaea82c2038.json"
+ },
+ {
+  "patient_id": "49ed39f1-0cfd-abcf-f6e9-b12bb4d639b6",
+  "given": "Thaddeus",
+  "family": "Senger",
+  "gender": "male",
+  "birth_date": "1957-01-01",
+  "background_conditions": [
+   "Impacted molars",
+   "Osteoarthritis of knee"
+  ],
+  "source_bundle": "Thaddeus38_Senger904_49ed39f1-0cfd-abcf-f6e9-b12bb4d639b6.json"
+ },
+ {
+  "patient_id": "a8e63729-3829-83fb-80ca-3edf16b72105",
+  "given": "Thanh",
+  "family": "Zboncak",
+  "gender": "male",
+  "birth_date": "1954-02-25",
+  "background_conditions": [
+   "Anemia",
+   "Chronic sinusitis",
+   "Osteoarthritis of hip",
+   "Osteoporosis",
+   "Pulmonary emphysema"
+  ],
+  "source_bundle": "Thanh759_Zboncak558_a8e63729-3829-83fb-80ca-3edf16b72105.json"
+ },
+ {
+  "patient_id": "ec3e621d-e859-930e-e518-cc242498c7a6",
+  "given": "Theo",
+  "family": "Brown",
+  "gender": "male",
+  "birth_date": "1975-10-31",
+  "background_conditions": [
+   "Anemia",
+   "Hyperlipidemia"
+  ],
+  "source_bundle": "Theo630_Brown30_ec3e621d-e859-930e-e518-cc242498c7a6.json"
+ },
+ {
+  "patient_id": "118fc2ea-19cd-cef0-2f19-3435db4ed293",
+  "given": "Titus",
+  "family": "Greenholt",
+  "gender": "male",
+  "birth_date": "1980-10-20",
+  "background_conditions": [
+   "Anemia"
+  ],
+  "source_bundle": "Titus37_Greenholt190_118fc2ea-19cd-cef0-2f19-3435db4ed293.json"
+ },
+ {
+  "patient_id": "20ee127c-4e7c-d112-5bdd-9c07879d4e5c",
+  "given": "Toney",
+  "family": "Jenkins",
+  "gender": "male",
+  "birth_date": "1969-06-06",
+  "background_conditions": [
+   "Anemia"
+  ],
+  "source_bundle": "Toney527_Jenkins714_20ee127c-4e7c-d112-5bdd-9c07879d4e5c.json"
+ },
+ {
+  "patient_id": "906509eb-cc94-0555-0b12-0f1294a93fe3",
+  "given": "Trent",
+  "family": "Padberg",
+  "gender": "male",
+  "birth_date": "1969-09-19",
+  "background_conditions": [
+   "Anemia",
+   "Disorder of kidney due to diabetes mellitus",
+   "Loss of teeth",
+   "Metabolic syndrome X",
+   "Microalbuminuria due to type 2 diabetes mellitus",
+   "Proteinuria due to type 2 diabetes mellitus"
+  ],
+  "source_bundle": "Trent525_Padberg411_906509eb-cc94-0555-0b12-0f1294a93fe3.json"
+ },
+ {
+  "patient_id": "fce8d3a3-2251-a394-39a7-dde0aa91796f",
+  "given": "Trey",
+  "family": "Conn",
+  "gender": "male",
+  "birth_date": "1980-03-29",
+  "background_conditions": [
+   "Atopic dermatitis",
+   "Transformed migraine"
+  ],
+  "source_bundle": "Trey250_Conn188_fce8d3a3-2251-a394-39a7-dde0aa91796f.json"
+ },
+ {
+  "patient_id": "0c2ce002-8184-75ce-8705-5703553db883",
+  "given": "Tristan",
+  "family": "Davis",
+  "gender": "male",
+  "birth_date": "1985-03-04",
+  "background_conditions": [
+   "Chronic kidney disease stage 1",
+   "Chronic sinusitis",
+   "Disorder of kidney due to diabetes mellitus"
+  ],
+  "source_bundle": "Tristan353_Davis923_0c2ce002-8184-75ce-8705-5703553db883.json"
+ },
+ {
+  "patient_id": "264857c3-da37-a6e8-5dad-283cd9c7d15e",
+  "given": "Ursula",
+  "family": "Prohaska",
+  "gender": "female",
+  "birth_date": "1985-11-11",
+  "background_conditions": [
+   "Anemia",
+   "Chronic intractable migraine without aura",
+   "Dependent drug abuse",
+   "Impacted molars"
+  ],
+  "source_bundle": "Ursula220_Brandy18_Prohaska837_264857c3-da37-a6e8-5dad-283cd9c7d15e.json"
+ },
+ {
+  "patient_id": "34879b06-4748-5bd6-88a9-1ecaf3d4357b",
+  "given": "Vada",
+  "family": "Jaskolski",
+  "gender": "female",
+  "birth_date": "1971-09-05",
+  "background_conditions": [],
+  "source_bundle": "Vada440_Natosha194_Jaskolski867_34879b06-4748-5bd6-88a9-1ecaf3d4357b.json"
+ },
+ {
+  "patient_id": "5d91cc71-7bee-8a3b-90b3-b659c7d79a2f",
+  "given": "Valentina",
+  "family": "Kuhlman",
+  "gender": "female",
+  "birth_date": "1974-02-15",
+  "background_conditions": [
+   "Anemia",
+   "Hyperlipidemia",
+   "Malignant neoplasm of breast"
+  ],
+  "source_bundle": "Valentina258_Shaina440_Kuhlman484_5d91cc71-7bee-8a3b-90b3-b659c7d79a2f.json"
+ },
+ {
+  "patient_id": "c7a1b95d-840a-10ab-466c-6ecf37bde3e8",
+  "given": "Victor",
+  "family": "Nicolas",
+  "gender": "male",
+  "birth_date": "1958-09-20",
+  "background_conditions": [
+   "Anemia",
+   "Chronic sinusitis",
+   "Diabetes mellitus type 2",
+   "Hypertriglyceridemia",
+   "Metabolic syndrome X",
+   "Neuropathy due to type 2 diabetes mellitus"
+  ],
+  "source_bundle": "Victor265_Nicolas769_c7a1b95d-840a-10ab-466c-6ecf37bde3e8.json"
+ },
+ {
+  "patient_id": "907e5a1a-2025-9f04-08da-04361f908810",
+  "given": "Vince",
+  "family": "Kerluke",
+  "gender": "male",
+  "birth_date": "1954-08-15",
+  "background_conditions": [
+   "Anemia",
+   "Chronic sinusitis",
+   "Metabolic syndrome X",
+   "Osteoarthritis of hip"
+  ],
+  "source_bundle": "Vince741_Kerluke267_907e5a1a-2025-9f04-08da-04361f908810.json"
+ },
+ {
+  "patient_id": "8d68a463-0d93-3bd2-83ad-6e2fdc34334f",
+  "given": "Virgil",
+  "family": "Gerhold",
+  "gender": "male",
+  "birth_date": "1968-05-19",
+  "background_conditions": [
+   "Adolescent idiopathic scoliosis",
+   "Anemia",
+   "Chronic sinusitis"
+  ],
+  "source_bundle": "Virgil85_Gerhold939_8d68a463-0d93-3bd2-83ad-6e2fdc34334f.json"
+ },
+ {
+  "patient_id": "014b2a34-e4f7-d0e7-6e18-a55a476be398",
+  "given": "Waldo",
+  "family": "Beer",
+  "gender": "male",
+  "birth_date": "1952-12-26",
+  "background_conditions": [
+   "Chronic intractable migraine without aura",
+   "Dependent drug abuse",
+   "Impacted molars",
+   "Osteoporosis"
+  ],
+  "source_bundle": "Waldo53_Beer512_014b2a34-e4f7-d0e7-6e18-a55a476be398.json"
+ },
+ {
+  "patient_id": "9c174262-7c60-793b-0dd4-70ae8ebd9313",
+  "given": "Wilhelmina",
+  "family": "Bogan",
+  "gender": "female",
+  "birth_date": "1985-01-22",
+  "background_conditions": [],
+  "source_bundle": "Wilhelmina724_Sherilyn598_Bogan287_9c174262-7c60-793b-0dd4-70ae8ebd9313.json"
+ },
+ {
+  "patient_id": "2afeede1-6031-3fcd-3498-55ecbe4eee2b",
+  "given": "Willa",
+  "family": "Stoltenberg",
+  "gender": "female",
+  "birth_date": "1978-09-13",
+  "background_conditions": [
+   "Anemia"
+  ],
+  "source_bundle": "Willa615_Elinor7_Stoltenberg489_2afeede1-6031-3fcd-3498-55ecbe4eee2b.json"
+ },
+ {
+  "patient_id": "6588988b-d456-e210-21b3-09066b8f0e7b",
+  "given": "Williemae",
+  "family": "Moen",
+  "gender": "female",
+  "birth_date": "1988-05-03",
+  "background_conditions": [],
+  "source_bundle": "Williemae619_Moen819_6588988b-d456-e210-21b3-09066b8f0e7b.json"
+ },
+ {
+  "patient_id": "3167ca90-75f9-21b1-fa45-65e0ad02d390",
+  "given": "Winnie",
+  "family": "Predovic",
+  "gender": "female",
+  "birth_date": "1958-03-24",
+  "background_conditions": [
+   "Diabetes mellitus type 2",
+   "Hypertriglyceridemia",
+   "Metabolic syndrome X",
+   "Neuropathy due to type 2 diabetes mellitus"
+  ],
+  "source_bundle": "Winnie378_Predovic534_3167ca90-75f9-21b1-fa45-65e0ad02d390.json"
+ },
+ {
+  "patient_id": "65b1b80e-d3b4-a66f-c457-1431764b3c38",
+  "given": "Yael",
+  "family": "Hahn",
+  "gender": "female",
+  "birth_date": "1954-05-18",
+  "background_conditions": [
+   "Anemia",
+   "Hyperlipidemia",
+   "Osteoarthritis of knee"
+  ],
+  "source_bundle": "Yael855_Gricelda41_Hahn503_65b1b80e-d3b4-a66f-c457-1431764b3c38.json"
+ },
+ {
+  "patient_id": "42a84e6b-7e62-868e-7611-7b50341acd83",
+  "given": "Yer",
+  "family": "Hintz",
+  "gender": "female",
+  "birth_date": "1980-01-12",
+  "background_conditions": [],
+  "source_bundle": "Yer774_Mirta419_Hintz995_42a84e6b-7e62-868e-7611-7b50341acd83.json"
+ },
+ {
+  "patient_id": "a6f52c1d-d29f-f28a-8286-305a010a876d",
+  "given": "Yuriko",
+  "family": "Heidenreich",
+  "gender": "female",
+  "birth_date": "1991-02-15",
+  "background_conditions": [],
+  "source_bundle": "Yuriko393_Heidenreich818_a6f52c1d-d29f-f28a-8286-305a010a876d.json"
+ },
+ {
+  "patient_id": "332608ec-9741-c41f-1060-94023233c8f3",
+  "given": "Zack",
+  "family": "Schmitt",
+  "gender": "male",
+  "birth_date": "1976-11-11",
+  "background_conditions": [
+   "Anemia"
+  ],
+  "source_bundle": "Zack583_Schmitt836_332608ec-9741-c41f-1060-94023233c8f3.json"
+ }
+]

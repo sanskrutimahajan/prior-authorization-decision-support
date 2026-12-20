@@ -1,0 +1,6 @@
+PROBLEM LIST
+Patient: Steve Baumbach
+- Anemia (onset 2019)
+- Diabetes mellitus type 2 (onset 2012)
+- Hypertriglyceridemia (onset 2011)
+- Obstructive sleep apnea (G47.33), added 2026-05-19

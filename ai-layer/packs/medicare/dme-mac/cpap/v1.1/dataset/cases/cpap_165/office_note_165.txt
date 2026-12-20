@@ -1,0 +1,14 @@
+OFFICE VISIT NOTE
+Clinic:  Harbor View Internal Medicine
+Patient:Manuel Pineda
+Date of service: 08/25/2026
+Provider: Dr. Grace Lindqvist, MD
+VISIT TYPE:  IN-PERSON OFFICE VISIT
+
+History of present illness:
+pt seen in clinic today for eval of suspected OSA. Bed partner reports loud snoring and witnessed pauses in breathing. pt denies EDS, insomnia, memory/concentration issues, mood sx 
+
+Past medical history:Anemia, Fibromyalgia, Localized, primary osteoarthritis of the hand.
+Family history: noncontributory.
+Exam: BMI 34.8, neck circumference 15 in, Mallampati III.
+Assessment and plan: Suspected obstructive sleep apnea. Sleep study ordered.

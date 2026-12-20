@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Lakeshore Sleep Disorders Center
+Patient: Brooks Hilpert
+DOB: 1991-09-03
+Study date: 2026-05-31
+Referring physician: Dr. Marcus Oyelaran
+Study type: Unattended home sleep apnea test, Type III device (4 channels: nasal airflow, respiratory effort, heart rate, SpO2)
+Setting: patient home
+Interpreting and supervising physician: Dr. Helen Okafor, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 7.3 hours
+Total apneas + hypopneas: 183
+AHI: 25.1 events/hour
+Oxygen saturation nadir: 80%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow lasting ≥10 seconds with ≥3% oxygen desaturation or an arousal (AASM recommended rule).
+
+Impression: Obstructive sleep apnea, moderate (G47.33).
+Electronically signed: Dr. Helen Okafor, MD

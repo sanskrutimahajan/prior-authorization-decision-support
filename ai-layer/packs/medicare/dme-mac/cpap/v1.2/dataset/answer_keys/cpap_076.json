@@ -1,0 +1,722 @@
+{
+  "case_id": "cpap_076",
+  "checklist_version": "cpap-v1.2",
+  "generator_version": "gen-2.0",
+  "seed": 20261119076,
+  "profile": "p03_oximetry",
+  "expected_result": "documentation_incomplete",
+  "criteria": [
+    {
+      "criterion_id": "CPAP-00",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_076",
+          "start": 54,
+          "end": 67,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_076",
+          "start": 1032,
+          "end": 1061,
+          "page": 1
+        },
+        {
+          "doc_id": "problem_list_076",
+          "start": 308,
+          "end": 340,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_076",
+          "start": 263,
+          "end": 286,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-01",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_076",
+          "start": 123,
+          "end": 139,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_076",
+          "start": 202,
+          "end": 212,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_076",
+          "start": 309,
+          "end": 373,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_076",
+          "start": 188,
+          "end": 198,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-02",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "order_076",
+          "start": 147,
+          "end": 164,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_076",
+          "start": 278,
+          "end": 301,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-03",
+      "expected": "missing",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_076",
+          "start": 195,
+          "end": 224,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-04",
+      "expected": "missing",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_076",
+          "start": 816,
+          "end": 828,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_076",
+          "start": 200,
+          "end": 219,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-05",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_076",
+          "start": 816,
+          "end": 828,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_076",
+          "start": 442,
+          "end": 491,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_076",
+          "start": 200,
+          "end": 219,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-06",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_076",
+          "start": 755,
+          "end": 786,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-07",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_076",
+          "start": 874,
+          "end": 1018,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "sleep_report_076",
+      "doc_type": "sleep_report",
+      "rendering": "text_layer",
+      "pages": [
+        "Lakeshore Sleep Disorders Center\nKeeling, Jenae  (DOB June 30, 1964)  Acct# 9547373\nSleep Diagnostic Report\nDate of study: February 5, 2026\nReferring physician: Dr. Elena Petrova\nTest performed: Overnight home pulse oximetry\nSetting: patient home\nInterpreted and supervised by: Dr. Victor Nakamura, MD\n\nRecording montage\n- nasal pressure\n- oronasal thermistor\n- thoracic effort belt\n- abdominal effort belt\n- pulse oximetry (SpO2)\n\nPositional analysis\nPosition   Time (min)   Events/h\nSupine   135   11.6\nNon-supine   107   2.4\n\nTechnician notes\nPatient slept mostly supine. Loud snoring noted throughout. No arrhythmias seen.\nHeart rate ranged from 56 to 95 beats per minute; no sustained arrhythmia. Periodic\nlimb movement index 6.0 per hour.\n\nFindings\nTotal recording time: 5.7 hours\nTotal apneas + hypopneas: 45\nAHI: 7.9 /hr\nOxygen saturation nadir: 83%\nODI (4%): 5.1/h\nScoring: hypopneas were scored for a >=30% reduction in airflow or thoracoabdominal\nmovement lasting >=10 seconds with >=4% oxygen desaturation.\n\nImpression: Mild obstructive sleep apnea.\nElectronically signed: Dr. Victor Nakamura, MD\n1/1"
+      ]
+    },
+    {
+      "doc_id": "office_note_076",
+      "doc_type": "office_note",
+      "rendering": "scanned",
+      "pages": [
+        "FAX FROM: Harbor View Internal Medicine   TEL (555) 0185   02/27/2026 10:18   P.1/1\nHarbor View Internal Medicine\nName: KEELING, Jenae | DOB 06/30/1964 | MRN 9547373\nOutpatient Clinic Visit\nVisit date: 01/17/2026\nProvider: Dr. Elena Petrova, MD\nVisit type: in-person office visit\n\nHistory of present illness:\nFace-to-face visit to evaluate possible obstructive sleep apnea. Bed partner reports\nloud snoring and witnessed pauses in breathing. Has insomnia, waking three to four\ntimes a night. \nMedications: sertraline 50 mg daily; levothyroxine 75 mcg daily; vitamin D3 2000 IU\ndaily; atorvastatin 20 mg daily; fluticasone nasal spray daily.\nPast medical history: Chronic sinusitis, Impacted molars, Loss of teeth, Malignant\nneoplasm of breast.\nFamily history: noncontributory.\nSocial history: occasional alcohol, no tobacco; works as a teacher.\nReview of systems: negative for chest pain, palpitations, fever, weight loss,\ndysphagia and leg swelling, except as noted in the history of present illness.\n\nExam:\nBP 118/71, HR 73, SpO2 95% on room air. BMI 33.3, neck circumference 19 in,\nMallampati III.\nLungs clear bilaterally. Heart regular rate and rhythm. No peripheral edema.\n\nAssessment and plan:\nSuspected obstructive sleep apnea. Sleep study ordered.\nElectronically signed by Dr. Elena Petrova, MD\n1/1"
+      ]
+    },
+    {
+      "doc_id": "problem_list_076",
+      "doc_type": "problem_list",
+      "rendering": "text_layer",
+      "pages": [
+        "Harbor View Internal Medicine\nPatient: Jenae Keeling   DOB: 30-Jun-1964   MRN: 9547373\nActive Problems\nProblem   Onset   Status\nChronic sinusitis   2021   Active\nImpacted molars   2013   Active\nLoss of teeth   2011   Active\nMalignant neoplasm of breast   2011   Active\nOsteoarthritis of knee   2012   Active\nObstructive sleep apnea (G47.33)   05-Feb-2026   Active\n1/1"
+      ]
+    },
+    {
+      "doc_id": "order_076",
+      "doc_type": "order",
+      "rendering": "text_layer",
+      "pages": [
+        "Harbor View Internal Medicine\nName: KEELING, Jenae | DOB 30-Jun-1964 | MRN 9547373\nOrder: Sleep Testing\nOrder date: 18-Jan-2026\nOrdering provider: Dr. Elena Petrova, MD (treating physician)\nIndication: suspected obstructive sleep apnea (G47.30)\nTest requested: diagnostic sleep study\nPriority: routine; schedule within 30 days\nPage 1 of 1"
+      ]
+    },
+    {
+      "doc_id": "followup_note_076",
+      "doc_type": "followup_note",
+      "rendering": "text_layer",
+      "pages": [
+        "Harbor View Internal Medicine\nName: KEELING, Jenae | DOB 06/30/1964 | MRN 9547373\nSleep Medicine Follow-up\nDate: 02/16/2026\nClinician: Dr. Elena Petrova\n\nReviewed the home sleep test from 02/05/2026: AHI 7.9 events/hour.\nContinues to report insomnia.\nAssessment: obstructive sleep apnea.\nPlan: discussed positive airway pressure therapy; patient agrees to proceed. Equipment referral to follow.\n1/1"
+      ]
+    }
+  ],
+  "field_mentions": [
+    {
+      "field_id": "birth_date",
+      "doc_id": "sleep_report_076",
+      "value": "1964-06-30",
+      "assertion": null,
+      "raw": "June 30, 1964",
+      "locations": [
+        {
+          "page": 1,
+          "start": 54,
+          "end": 67,
+          "quote": "June 30, 1964"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "doc_id": "sleep_report_076",
+      "value": "2026-02-05",
+      "assertion": null,
+      "raw": "February 5, 2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 123,
+          "end": 139,
+          "quote": "February 5, 2026"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "doc_id": "sleep_report_076",
+      "value": "home_pulse_oximetry",
+      "assertion": null,
+      "raw": "Overnight home pulse oximetry",
+      "locations": [
+        {
+          "page": 1,
+          "start": 195,
+          "end": 224,
+          "quote": "Overnight home pulse oximetry"
+        }
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "doc_id": "sleep_report_076",
+      "value": "Victor Nakamura",
+      "assertion": null,
+      "raw": "Dr. Victor Nakamura",
+      "locations": [
+        {
+          "page": 1,
+          "start": 278,
+          "end": 297,
+          "quote": "Dr. Victor Nakamura"
+        },
+        {
+          "page": 1,
+          "start": 1085,
+          "end": 1104,
+          "quote": "Dr. Victor Nakamura"
+        }
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "doc_id": "sleep_report_076",
+      "value": 5.7,
+      "assertion": null,
+      "raw": "Total recording time: 5.7 hours",
+      "locations": [
+        {
+          "page": 1,
+          "start": 755,
+          "end": 786,
+          "quote": "Total recording time: 5.7 hours"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "doc_id": "sleep_report_076",
+      "value": 45,
+      "assertion": null,
+      "raw": "Total apneas + hypopneas: 45",
+      "locations": [
+        {
+          "page": 1,
+          "start": 787,
+          "end": 815,
+          "quote": "Total apneas + hypopneas: 45"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "doc_id": "sleep_report_076",
+      "value": 7.9,
+      "assertion": null,
+      "raw": "7.9 /hr",
+      "locations": [
+        {
+          "page": 1,
+          "start": 821,
+          "end": 828,
+          "quote": "7.9 /hr"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "doc_id": "sleep_report_076",
+      "value": "AHI",
+      "assertion": null,
+      "raw": "AHI",
+      "locations": [
+        {
+          "page": 1,
+          "start": 816,
+          "end": 819,
+          "quote": "AHI"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "doc_id": "sleep_report_076",
+      "value": 30.0,
+      "assertion": null,
+      "raw": ">=30% reduction",
+      "locations": [
+        {
+          "page": 1,
+          "start": 911,
+          "end": 926,
+          "quote": ">=30% reduction"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "doc_id": "sleep_report_076",
+      "value": 10.0,
+      "assertion": null,
+      "raw": ">=10 seconds",
+      "locations": [
+        {
+          "page": 1,
+          "start": 975,
+          "end": 987,
+          "quote": ">=10 seconds"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "doc_id": "sleep_report_076",
+      "value": 4.0,
+      "assertion": null,
+      "raw": ">=4% oxygen desaturation",
+      "locations": [
+        {
+          "page": 1,
+          "start": 993,
+          "end": 1017,
+          "quote": ">=4% oxygen desaturation"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "sleep_report_076",
+      "value": "present",
+      "assertion": null,
+      "raw": "obstructive sleep apnea",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1037,
+          "end": 1060,
+          "quote": "obstructive sleep apnea"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "office_note_076",
+      "value": "1964-06-30",
+      "assertion": null,
+      "raw": "06/30/1964",
+      "locations": [
+        {
+          "page": 1,
+          "start": 141,
+          "end": 151,
+          "quote": "06/30/1964"
+        }
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "doc_id": "office_note_076",
+      "value": "2026-01-17",
+      "assertion": null,
+      "raw": "01/17/2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 202,
+          "end": 212,
+          "quote": "01/17/2026"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "doc_id": "office_note_076",
+      "value": "insomnia",
+      "assertion": "present",
+      "raw": "Has insomnia, waking three to four\ntimes a night.",
+      "locations": [
+        {
+          "page": 1,
+          "start": 442,
+          "end": 491,
+          "quote": "Has insomnia, waking three to four\ntimes a night."
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "problem_list_076",
+      "value": "1964-06-30",
+      "assertion": null,
+      "raw": "30-Jun-1964",
+      "locations": [
+        {
+          "page": 1,
+          "start": 60,
+          "end": 71,
+          "quote": "30-Jun-1964"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "problem_list_076",
+      "value": "present",
+      "assertion": null,
+      "raw": "Obstructive sleep apnea (G47.33)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 308,
+          "end": 340,
+          "quote": "Obstructive sleep apnea (G47.33)"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "order_076",
+      "value": "1964-06-30",
+      "assertion": null,
+      "raw": "30-Jun-1964",
+      "locations": [
+        {
+          "page": 1,
+          "start": 57,
+          "end": 68,
+          "quote": "30-Jun-1964"
+        }
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "doc_id": "order_076",
+      "value": "Elena Petrova",
+      "assertion": null,
+      "raw": "Dr. Elena Petrova",
+      "locations": [
+        {
+          "page": 1,
+          "start": 147,
+          "end": 164,
+          "quote": "Dr. Elena Petrova"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "followup_note_076",
+      "value": "1964-06-30",
+      "assertion": null,
+      "raw": "06/30/1964",
+      "locations": [
+        {
+          "page": 1,
+          "start": 57,
+          "end": 67,
+          "quote": "06/30/1964"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "doc_id": "followup_note_076",
+      "value": "2026-02-05",
+      "assertion": null,
+      "raw": "02/05/2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 188,
+          "end": 198,
+          "quote": "02/05/2026"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "doc_id": "followup_note_076",
+      "value": 7.9,
+      "assertion": null,
+      "raw": "7.9 events/hour",
+      "locations": [
+        {
+          "page": 1,
+          "start": 204,
+          "end": 219,
+          "quote": "7.9 events/hour"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "doc_id": "followup_note_076",
+      "value": "AHI",
+      "assertion": null,
+      "raw": "AHI",
+      "locations": [
+        {
+          "page": 1,
+          "start": 200,
+          "end": 203,
+          "quote": "AHI"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "doc_id": "followup_note_076",
+      "value": "insomnia",
+      "assertion": "present",
+      "raw": "insomnia",
+      "locations": [
+        {
+          "page": 1,
+          "start": 241,
+          "end": 249,
+          "quote": "insomnia"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "followup_note_076",
+      "value": "present",
+      "assertion": null,
+      "raw": "obstructive sleep apnea",
+      "locations": [
+        {
+          "page": 1,
+          "start": 263,
+          "end": 286,
+          "quote": "obstructive sleep apnea"
+        }
+      ]
+    }
+  ],
+  "field_answers": [
+    {
+      "field_id": "birth_date",
+      "status": "found",
+      "values": [
+        "1964-06-30"
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "status": "found",
+      "values": [
+        "present"
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "status": "found",
+      "values": [
+        "2026-01-17"
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "status": "found",
+      "values": [
+        "2026-02-05"
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "status": "found",
+      "values": [
+        "Elena Petrova"
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "status": "found",
+      "values": [
+        "Victor Nakamura"
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "status": "found",
+      "values": [
+        "home_pulse_oximetry"
+      ]
+    },
+    {
+      "field_id": "sleep_test_channels",
+      "status": "not_found"
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "status": "found",
+      "values": [
+        7.9
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "status": "found",
+      "values": [
+        "AHI"
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "status": "found",
+      "values": [
+        5.7
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "status": "found",
+      "values": [
+        45
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "status": "found",
+      "values": [
+        30.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "status": "found",
+      "values": [
+        10.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "status": "found",
+      "values": [
+        4.0
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "status": "found",
+      "values": [
+        "insomnia|present"
+      ]
+    },
+    {
+      "field_id": "comorbid_conditions",
+      "status": "not_found"
+    }
+  ]
+}

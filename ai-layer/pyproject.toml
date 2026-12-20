@@ -1,0 +1,62 @@
+[project]
+name = "priorauth-ai"
+version = "0.1.0"
+description = "Criterion-by-criterion documentation check for prior-authorization requests (synthetic data, local LLM)."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.27",
+    "pillow>=11.0",
+    "pydantic>=2.9",
+    "pypdfium2>=4.30",
+    "pyyaml>=6.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-cov>=6.0",
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "types-pyyaml>=6.0",
+    "pre-commit>=4.0",
+    "reportlab>=4.2",
+    "types-reportlab>=5.1.0.20261104",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/priorauth", "src/priorauth_datagen", "src/priorauth_evals"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "integration: needs local services (Ollama, Phoenix)",
+    "contract: schema/data contract checks on committed files",
+]
+addopts = "-m 'not integration'"
+
+[tool.coverage.run]
+branch = true
+source = ["src/priorauth", "src/priorauth_datagen", "src/priorauth_evals"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "src"
+packages = ["priorauth", "priorauth_datagen", "priorauth_evals"]
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["pypdfium2", "pypdfium2.*"]  # ships no type information
+ignore_missing_imports = true

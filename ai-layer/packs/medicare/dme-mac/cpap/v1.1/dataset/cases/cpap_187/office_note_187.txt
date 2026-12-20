@@ -1,0 +1,14 @@
+OFFICE VISIT NOTE
+Clinic: Riverside Family Medicine
+Patient: Mathew Cummerata
+Date of service: 2026-06-18
+Provider: Dr. Marcus Oyelaran, MD
+Visit type: in-person office visit
+
+History of present illness:
+Patient seen in person today for evaluation of suspected obstructive sleep apnea. Bed partner reports loud snoring and witnessed pauses in breathing. Reports a mood disorder; diagnosed with major depressive disorder last year. 
+
+Past medical history: Anemia, Metabolic syndrome X.
+Family history: noncontributory.
+Exam: BMI 32.3, neck circumference 15 in, Mallampati III.
+Assessment and plan: Suspected obstructive sleep apnea. Sleep study ordered.

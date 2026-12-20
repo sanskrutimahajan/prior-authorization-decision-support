@@ -1,0 +1,7 @@
+PROBLEM LIST
+Patient : Lazaro O'Reilly
+- Anemia (onset 2022)
+- Chronic sinusitis (onset 2010)
+- Loss of teeth (onset 2023)
+- Metabolic syndrome X (onset 2017)
+- hx CVA / stroke (Z86.73)

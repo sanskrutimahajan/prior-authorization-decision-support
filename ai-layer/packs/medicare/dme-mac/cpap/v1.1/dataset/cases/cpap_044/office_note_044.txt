@@ -1,0 +1,14 @@
+OFFICE VISIT NOTE
+Clinic:  Harbor View Internal Medicine
+Patient : Leoma Hauck
+Date of service: 05/26/2026
+Provider: Dr. Marcus Oyelaran, MD
+Visit type:  in-person office visit
+
+HISTORY OF PRESENT ILLNESS:
+pt seen in clinic today for eval of suspected OSA. Bed partner reports loud snoring and witnessed pauses in breathing. 
+
+Past medical history:Anemia.
+Family history: noncontributory.
+Exam: BMI 28.0, neck circumference 15 in, Mallampati III.
+Assessment and plan: Suspected obstructive sleep apnea. Sleep study ordered.

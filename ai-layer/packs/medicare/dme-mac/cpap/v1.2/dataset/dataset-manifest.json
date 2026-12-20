@@ -1,0 +1,37 @@
+{
+  "dataset_version": "cpap-ds-v3",
+  "generator_version": "gen-2.0",
+  "checklist_version": "cpap-v1.2",
+  "fieldset_version": "cpap-fields-v1",
+  "seed": 20261119,
+  "cases": 192,
+  "documents": 875,
+  "documents_by_type_and_rendering": {
+    "followup_note|scanned": 34,
+    "followup_note|text_layer": 79,
+    "office_note|scanned": 58,
+    "office_note|text_layer": 134,
+    "order|scanned": 56,
+    "order|text_layer": 130,
+    "problem_list|scanned": 58,
+    "problem_list|text_layer": 134,
+    "sleep_report|scanned": 58,
+    "sleep_report|text_layer": 134
+  },
+  "documents_by_page_count": {
+    "1": 777,
+    "2": 98
+  },
+  "scanned_share_target": 0.3,
+  "roster": {
+    "path": "dataset/roster-v1.json",
+    "sha256": "4506674e64566224994f53ddb190aa78f9e1cd30b996612f0e2e6f0cc7e3d396"
+  },
+  "pdf_sha256": "c5897621166413436f2e96b565e69a702134143cac457111177fe798df2edd71",
+  "answer_keys_sha256": "9072085cd72f71b0a418c01ac073ed522b1d6cf5cf4e30f35716cde45f62f8eb",
+  "libraries": {
+    "reportlab": "5.1.0",
+    "pypdfium2": "5.15.2",
+    "pillow": "13.0.0"
+  }
+}

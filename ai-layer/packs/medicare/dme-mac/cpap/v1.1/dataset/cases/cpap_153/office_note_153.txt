@@ -1,0 +1,14 @@
+OFFICE VISIT NOTE
+Clinic: Riverside Family Medicine
+Patient: China Rutherford
+Date of service: 2026-01-21
+Provider: Dr. Dana Whitfield, MD
+Visit type: in-person office visit
+
+History of present illness:
+Patient seen in person today for evaluation of suspected obstructive sleep apnea. Bed partner reports loud snoring and witnessed pauses in breathing. 
+
+Past medical history: Anemia, Asthma.
+Family history: noncontributory.
+Exam: BMI 30.3, neck circumference 15 in, Mallampati III.
+Assessment and plan: Suspected obstructive sleep apnea. Sleep study ordered.

@@ -1,0 +1,6 @@
+SLEEP STUDY ORDER
+ORDER DATE : 01/19/2026
+Patient : Andrew Bergnaum
+Ordered by: Dr. Dana Whitfield, MD (treating physician)
+Indication: suspected obstructive sleep apnea (G47.30)
+Test requested: diagnostic sleep study

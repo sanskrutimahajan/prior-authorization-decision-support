@@ -1,0 +1,14 @@
+OFFICE VISIT NOTE
+CLINIC : RIVERSIDE FAMILY MEDICINE
+PATIENT:PERRY LOWE
+Date of service: 04/22/2026
+Provider: Dr. Dana Whitfield, MD
+Visit type : in-person office visit
+
+HISTORY OF PRESENT ILLNESS:
+pt seen in clinic today for eval of suspected OSA. Bed partner reports loud snoring and witnessed pauses in breathing. pt notes impaired cognition - trouble concentrating, memory lapses 
+
+Past medical history:  Chronic sinusitis, Hyperlipidemia, Osteoarthritis of hip, Osteoporosis.
+Family history: noncontributory.
+Exam: BMI 35.0, neck circumference 15 in, Mallampati III.
+Assessment and plan: Suspected obstructive sleep apnea. Sleep study ordered.

@@ -1,0 +1,14 @@
+OFFICE VISIT NOTE
+Clinic: Northgate Primary Care
+Patient: Halina Keebler
+Date of service: [not recorded]
+Provider: Dr. Grace Lindqvist, MD
+Visit type: in-person office visit
+
+History of present illness:
+Patient seen in person today for evaluation of suspected obstructive sleep apnea. Bed partner reports loud snoring and witnessed pauses in breathing. Reports excessive daytime sleepiness; Epworth Sleepiness Scale score 19. 
+
+Past medical history: Anemia, Chronic sinusitis, Diabetes mellitus type 2, Hypertriglyceridemia.
+Family history: noncontributory.
+Exam: BMI 39.5, neck circumference 19 in, Mallampati III.
+Assessment and plan: Suspected obstructive sleep apnea. Sleep study ordered.

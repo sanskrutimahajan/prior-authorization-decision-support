@@ -1,0 +1,6 @@
+PROBLEM LIST
+Patient: Benjamín Guevara
+- Anemia (onset 2011)
+- Chronic sinusitis (onset 2013)
+- Hyperlipidemia (onset 2022)
+- Obstructive sleep apnea (G47.33), added 2026-09-23

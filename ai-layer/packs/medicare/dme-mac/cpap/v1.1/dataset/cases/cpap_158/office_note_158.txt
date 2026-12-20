@@ -1,0 +1,15 @@
+OFFICE VISIT NOTE
+Clinic: Northgate Primary Care
+Patient: Danial Cartwright
+Date of service: 2026-07-25
+Provider: Dr. Elena Petrova, MD
+Visit type: in-person office visit
+
+History of present illness:
+Patient seen in person today for evaluation of suspected obstructive sleep apnea. Bed partner reports loud snoring and witnessed pauses in breathing. 
+
+Past medical history: Anemia, Carcinoma in situ of prostate, Chronic kidney disease stage 1, Disorder of kidney due to diabetes mellitus.
+Family history: noncontributory.
+Exam: BMI 30.5, neck circumference 19 in, Mallampati III.
+Assessment and plan: Suspected obstructive sleep apnea. Sleep study ordered.
+Addendum (2026-08-20): reviewed this patient's sleep study; AHI 8.3 events/hour.

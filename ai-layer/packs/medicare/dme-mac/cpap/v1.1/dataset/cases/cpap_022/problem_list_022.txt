@@ -1,0 +1,5 @@
+PROBLEM LIST
+Patient: Gregg Auer
+- Anemia (onset 2017)
+- Essential hypertension (I10)
+- Obstructive sleep apnea (G47.33), added 2026-09-26

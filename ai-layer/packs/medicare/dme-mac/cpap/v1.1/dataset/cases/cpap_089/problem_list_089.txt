@@ -1,0 +1,4 @@
+PROBLEM LIST
+Patient: Mariano Simonis
+- Pulmonic valve stenosis (onset 2019)
+- Obstructive sleep apnea (G47.33), added 2026-09-20

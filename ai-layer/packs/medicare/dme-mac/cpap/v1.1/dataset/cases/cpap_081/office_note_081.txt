@@ -1,0 +1,14 @@
+OFFICE VISIT NOTE
+Clinic: Riverside Family Medicine
+Patient: Kena Buckridge
+Date of service: 2026-03-09
+Provider: Dr. Owen Castellano, MD
+Visit type: in-person office visit
+
+History of present illness:
+Follow-up visit for malignant neoplasm of breast. Medications reviewed and refilled. 
+
+Past medical history: Malignant neoplasm of breast, Non-small cell carcinoma of lung, TNM stage 1, Non-small cell lung cancer, Polyp of colon.
+Family history: noncontributory.
+Exam: BMI 39.3, neck circumference 19 in, Mallampati III.
+Assessment and plan: Stable. Continue current medications.

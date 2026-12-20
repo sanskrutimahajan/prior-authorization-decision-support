@@ -1,0 +1,5 @@
+PROBLEM LIST
+Patient: Augustus Trantow
+- Atrial fibrillation (onset 2025)
+- Osteoarthritis of hip (onset 2015)
+- Obstructive sleep apnea (G47.33), added 2026-01-25

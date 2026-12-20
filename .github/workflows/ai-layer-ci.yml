@@ -1,0 +1,30 @@
+name: ai-layer CI
+
+on:
+  push:
+    paths: ["ai-layer/**", ".github/workflows/ai-layer-ci.yml"]
+  pull_request:
+    paths: ["ai-layer/**", ".github/workflows/ai-layer-ci.yml"]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ai-layer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Install Tesseract (OCR for image-only PDF pages)
+        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy
+      - name: No service-specific terms in engine code (generality rule 5)
+        run: uv run pytest tests/unit/test_service_terms.py -q
+      - name: Unit and contract tests (rules engine needs full branch coverage)
+        run: uv run pytest --cov --cov-branch --cov-report=term-missing
+      - name: Rules engine branch coverage gate
+        run: uv run coverage report --include='src/priorauth/rules/*' --fail-under=100
+      # Eval smoke set (regression gate vs committed baseline) is added in Phase 2.

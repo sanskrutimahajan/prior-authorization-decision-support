@@ -4,6 +4,34 @@ A Power Platform application that brings case intake, evidence checks and review
 
 ![Main dashboard](docs/screenshots/app-dashboard.png)
 
+## In progress: AI documentation-readiness layer
+
+I'm extending this app with an AI layer that checks a patient's chart against a payer's written coverage
+criteria **before** a prior-auth request is submitted. For each criterion it shows the specialist whether
+the documentation is met, missing or unclear, with an exact quote and its location, and a clinician attests
+the final answers. It never approves or denies. It is a general engine: each service and payer is a
+versioned policy pack, starting with CPAP for obstructive sleep apnea (Medicare NCD 240.4) and then facet
+joint interventions. It runs a local LLM (Qwen 2.5 7B on Ollama), reads FHIR R4 data, and uses synthetic
+patients only.
+
+```mermaid
+flowchart LR
+  PA["Power Apps<br/>work queue"] -- "custom connector +<br/>on-premises gateway" --> API["API (FastAPI)<br/>roles · audit"]
+  API --> DB[("Postgres<br/>cases · audit · jobs")]
+  W["Worker<br/>readiness check"] -- "job table" --> DB
+  PK["Policy packs"] --> W
+  W --> FHIR[("FHIR server<br/>synthetic EHR")]
+  W --> LLM["Local LLM<br/>facts as JSON"]
+  W --> R["Python check types + grounding<br/>met / missing / unclear"]
+```
+
+**Status (Nov 2026):** design done (26 architecture decision records) and Phase 1 built: a policy-traced
+checklist, 192 synthetic cases with a planted answer key and hard cases (negation, family history,
+evaluation after the test, conflicting values), a frozen dev/test split and a regex baseline
+(false-"met" rate 0.176, 95% CI 0.126–0.225, on dev). The LLM pipeline is next; no LLM results yet.
+
+Full overview, architecture, workflow and roadmap: [ai-layer/README.md](ai-layer/README.md).
+
 ## What it does
 
 - **Manage cases:** create cases, save them in Dataverse, and search/filter by status, payer, reviewer and urgency.

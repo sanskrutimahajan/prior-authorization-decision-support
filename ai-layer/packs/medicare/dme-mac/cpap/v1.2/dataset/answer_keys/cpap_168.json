@@ -1,0 +1,660 @@
+{
+  "case_id": "cpap_168",
+  "checklist_version": "cpap-v1.2",
+  "generator_version": "gen-2.0",
+  "seed": 20261119168,
+  "profile": "p07_vague",
+  "expected_result": "documentation_incomplete",
+  "criteria": [
+    {
+      "criterion_id": "CPAP-00",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_168",
+          "start": 58,
+          "end": 68,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_168",
+          "start": 1061,
+          "end": 1094,
+          "page": 1
+        },
+        {
+          "doc_id": "problem_list_168",
+          "start": 149,
+          "end": 181,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_168",
+          "start": 233,
+          "end": 256,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-01",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_168",
+          "start": 124,
+          "end": 134,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_168",
+          "start": 111,
+          "end": 123,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_168",
+          "start": 221,
+          "end": 285,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_168",
+          "start": 194,
+          "end": 207,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-02",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "order_168",
+          "start": 136,
+          "end": 154,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_168",
+          "start": 338,
+          "end": 392,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-03",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_168",
+          "start": 187,
+          "end": 284,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-04",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_168",
+          "start": 475,
+          "end": 500,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_168",
+          "start": 209,
+          "end": 219,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-05",
+      "expected": "missing",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_168",
+          "start": 475,
+          "end": 500,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_168",
+          "start": 209,
+          "end": 219,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-06",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_168",
+          "start": 413,
+          "end": 444,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-07",
+      "expected": "unclear",
+      "planting": "ambiguous",
+      "spans": [
+        {
+          "doc_id": "sleep_report_168",
+          "start": 530,
+          "end": 603,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "sleep_report_168",
+      "doc_type": "sleep_report",
+      "rendering": "text_layer",
+      "pages": [
+        "Summit Sleep Laboratory\nPatient: Alfredo McDermott   DOB: 08/31/1975   MRN: 4889356\nSleep Diagnostic Report\nRecording date: 07/11/2026\nReferring physician: Dr. Dana Whitfield\nStudy type: Unattended home sleep apnea test, Type IV device recording 3 channels\n(airflow, SpO2, heart rate)\nSetting: patient home\nInterpreted and supervised by: Dr. Helen Okafor, MD (board certified, sleep medicine)\n\nSummary of results\nTotal recording time: 6.8 hours\nTotal apneas + hypopneas: 185\nAHI: 27.2 events per hour\nOxygen saturation nadir: 86%\nScoring: events were scored according to the current AASM Scoring Manual.\n\nRecording montage\n- nasal pressure\n- oronasal thermistor\n- thoracic effort belt\n- abdominal effort belt\n- pulse oximetry (SpO2)\n\nPositional analysis\nPosition   Time (min)   Events/h\nSupine   83   42.7\nNon-supine   191   11.7\n\nTechnician notes\nPatient slept mostly supine. Loud snoring noted throughout. No arrhythmias seen.\nHeart rate ranged from 59 to 100 beats per minute; no sustained arrhythmia. Periodic\nlimb movement index 1.6 per hour.\n\nImpression: Moderate obstructive sleep apnea.\nElectronically signed: Dr. Helen Okafor, MD\n-- Page 1 --"
+      ]
+    },
+    {
+      "doc_id": "office_note_168",
+      "doc_type": "office_note",
+      "rendering": "text_layer",
+      "pages": [
+        "Northgate Primary Care\nPatient: Alfredo McDermott   DOB: August 31, 1975   MRN: 4889356\nOFFICE VISIT NOTE\nDOS: July 1, 2026\nProvider: Dr. Dana Whitfield, MD\nVisit type: in-person office visit\n\nHistory of present illness:\nFace-to-face visit to evaluate possible obstructive sleep apnea. Bed partner reports loud snoring and\nwitnessed pauses in breathing. \n\nReview of systems\nConstitutional: no fever, chills or unintended weight change.\nEyes: no vision changes.\nENT: nasal congestion at night; no sore throat.\nCardiovascular: no chest pain, palpitations or leg swelling.\nRespiratory: no cough or wheezing; snoring as above.\nGastrointestinal: occasional heartburn; no abdominal pain.\nGenitourinary: nocturia once or twice nightly.\nMusculoskeletal: mild low back stiffness.\nSkin: no rashes.\nNeurological: morning headaches some days; no weakness.\nEndocrine: no heat or cold intolerance.\n\nMedication reconciliation\nMedication   Dose   Status\nOmeprazole   20 mg daily   continue\nVitamin   D3 2000 IU daily   reviewed\nFluticasone   nasal spray daily   reviewed\nCounseled on weight management, positional therapy and avoiding alcohol and sedatives near bedtime.\nDrowsy-driving precautions reviewed. Questions answered.\nMedications: metformin 500 mg twice daily; levothyroxine 75 mcg daily.\nPast medical history: Fibromyalgia.\nFamily history: noncontributory.\nSocial history: former smoker, quit 2015; works as an accountant.\n\nExam:\nBP 118/77, HR 88, SpO2 97% on room air. BMI 32.1, neck circumference 19 in, Mallampati III.\nLungs clear bilaterally. Heart regular rate and rhythm. No peripheral edema.\n\nAssessment and plan:\nSuspected obstructive sleep apnea. Sleep study ordered.\n1/2",
+        "Northgate Primary Care\nPatient: Alfredo McDermott   DOB: August 31, 1975   MRN: 4889356\nElectronically signed by Dr. Dana Whitfield, MD\n2/2"
+      ]
+    },
+    {
+      "doc_id": "problem_list_168",
+      "doc_type": "problem_list",
+      "rendering": "text_layer",
+      "pages": [
+        "Northgate Primary Care\nName: MCDERMOTT, Alfredo | DOB 08/31/1975 | MRN 4889356\nActive Problems\nProblem   Onset   Status\nFibromyalgia   2012   Active\nObstructive sleep apnea (G47.33)   07/11/2026   Active\n-- Page 1 --"
+      ]
+    },
+    {
+      "doc_id": "order_168",
+      "doc_type": "order",
+      "rendering": "text_layer",
+      "pages": [
+        "Northgate Primary Care\nPatient: Alfredo McDermott   DOB: 1975-08-31   MRN: 4889356\nSLEEP STUDY ORDER\nOrder date: 2026-07-01\nOrdered by: Dr. Dana Whitfield, MD (treating physician)\nIndication: suspected obstructive sleep apnea (G47.30)\nTest requested: home sleep apnea test or in-lab polysomnography per sleep medicine\nPriority: routine\nSignature: /s/ Dr. Dana Whitfield, MD\n1/1"
+      ]
+    },
+    {
+      "doc_id": "followup_note_168",
+      "doc_type": "followup_note",
+      "rendering": "text_layer",
+      "pages": [
+        "Northgate Primary Care\nPatient: Alfredo McDermott   DOB: August 31, 1975   MRN: 4889356\nResults Review Visit\nDate: July 28, 2026\nClinician: Dr. Dana Whitfield\n\nReviewed the home sleep test from July 11, 2026: AHI 27.2/h.\nAssessment: obstructive sleep apnea.\nPlan: discussed positive airway pressure therapy; patient agrees to proceed.\nEquipment referral to follow.\n-- Page 1 --"
+      ]
+    }
+  ],
+  "field_mentions": [
+    {
+      "field_id": "birth_date",
+      "doc_id": "sleep_report_168",
+      "value": "1975-08-31",
+      "assertion": null,
+      "raw": "08/31/1975",
+      "locations": [
+        {
+          "page": 1,
+          "start": 58,
+          "end": 68,
+          "quote": "08/31/1975"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "doc_id": "sleep_report_168",
+      "value": "2026-07-11",
+      "assertion": null,
+      "raw": "07/11/2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 124,
+          "end": 134,
+          "quote": "07/11/2026"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "doc_id": "sleep_report_168",
+      "value": "hst_type_iv",
+      "assertion": null,
+      "raw": "Unattended home sleep apnea test, Type IV device recording 3 channels\n(airflow, SpO2, heart rate)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 187,
+          "end": 284,
+          "quote": "Unattended home sleep apnea test, Type IV device recording 3 channels\n(airflow, SpO2, heart rate)"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_channels",
+      "doc_id": "sleep_report_168",
+      "value": 3,
+      "assertion": null,
+      "raw": "3 channels",
+      "locations": [
+        {
+          "page": 1,
+          "start": 246,
+          "end": 256,
+          "quote": "3 channels"
+        }
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "doc_id": "sleep_report_168",
+      "value": "Helen Okafor",
+      "assertion": null,
+      "raw": "Dr. Helen Okafor",
+      "locations": [
+        {
+          "page": 1,
+          "start": 338,
+          "end": 354,
+          "quote": "Dr. Helen Okafor"
+        },
+        {
+          "page": 1,
+          "start": 1118,
+          "end": 1134,
+          "quote": "Dr. Helen Okafor"
+        }
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "doc_id": "sleep_report_168",
+      "value": 6.8,
+      "assertion": null,
+      "raw": "Total recording time: 6.8 hours",
+      "locations": [
+        {
+          "page": 1,
+          "start": 413,
+          "end": 444,
+          "quote": "Total recording time: 6.8 hours"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "doc_id": "sleep_report_168",
+      "value": 185,
+      "assertion": null,
+      "raw": "Total apneas + hypopneas: 185",
+      "locations": [
+        {
+          "page": 1,
+          "start": 445,
+          "end": 474,
+          "quote": "Total apneas + hypopneas: 185"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "doc_id": "sleep_report_168",
+      "value": 27.2,
+      "assertion": null,
+      "raw": "27.2 events per hour",
+      "locations": [
+        {
+          "page": 1,
+          "start": 480,
+          "end": 500,
+          "quote": "27.2 events per hour"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "doc_id": "sleep_report_168",
+      "value": "AHI",
+      "assertion": null,
+      "raw": "AHI",
+      "locations": [
+        {
+          "page": 1,
+          "start": 475,
+          "end": 478,
+          "quote": "AHI"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "sleep_report_168",
+      "value": "present",
+      "assertion": null,
+      "raw": "obstructive sleep apnea",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1070,
+          "end": 1093,
+          "quote": "obstructive sleep apnea"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "office_note_168",
+      "value": "1975-08-31",
+      "assertion": null,
+      "raw": "August 31, 1975",
+      "locations": [
+        {
+          "page": 1,
+          "start": 57,
+          "end": 72,
+          "quote": "August 31, 1975"
+        },
+        {
+          "page": 2,
+          "start": 57,
+          "end": 72,
+          "quote": "August 31, 1975"
+        }
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "doc_id": "office_note_168",
+      "value": "2026-07-01",
+      "assertion": null,
+      "raw": "July 1, 2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 111,
+          "end": 123,
+          "quote": "July 1, 2026"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "problem_list_168",
+      "value": "1975-08-31",
+      "assertion": null,
+      "raw": "08/31/1975",
+      "locations": [
+        {
+          "page": 1,
+          "start": 54,
+          "end": 64,
+          "quote": "08/31/1975"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "problem_list_168",
+      "value": "present",
+      "assertion": null,
+      "raw": "Obstructive sleep apnea (G47.33)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 149,
+          "end": 181,
+          "quote": "Obstructive sleep apnea (G47.33)"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "order_168",
+      "value": "1975-08-31",
+      "assertion": null,
+      "raw": "1975-08-31",
+      "locations": [
+        {
+          "page": 1,
+          "start": 57,
+          "end": 67,
+          "quote": "1975-08-31"
+        }
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "doc_id": "order_168",
+      "value": "Dana Whitfield",
+      "assertion": null,
+      "raw": "Dr. Dana Whitfield",
+      "locations": [
+        {
+          "page": 1,
+          "start": 136,
+          "end": 154,
+          "quote": "Dr. Dana Whitfield"
+        },
+        {
+          "page": 1,
+          "start": 351,
+          "end": 369,
+          "quote": "Dr. Dana Whitfield"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "followup_note_168",
+      "value": "1975-08-31",
+      "assertion": null,
+      "raw": "August 31, 1975",
+      "locations": [
+        {
+          "page": 1,
+          "start": 57,
+          "end": 72,
+          "quote": "August 31, 1975"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "doc_id": "followup_note_168",
+      "value": "2026-07-11",
+      "assertion": null,
+      "raw": "July 11, 2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 194,
+          "end": 207,
+          "quote": "July 11, 2026"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "doc_id": "followup_note_168",
+      "value": 27.2,
+      "assertion": null,
+      "raw": "27.2/h",
+      "locations": [
+        {
+          "page": 1,
+          "start": 213,
+          "end": 219,
+          "quote": "27.2/h"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "doc_id": "followup_note_168",
+      "value": "AHI",
+      "assertion": null,
+      "raw": "AHI",
+      "locations": [
+        {
+          "page": 1,
+          "start": 209,
+          "end": 212,
+          "quote": "AHI"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "followup_note_168",
+      "value": "present",
+      "assertion": null,
+      "raw": "obstructive sleep apnea",
+      "locations": [
+        {
+          "page": 1,
+          "start": 233,
+          "end": 256,
+          "quote": "obstructive sleep apnea"
+        }
+      ]
+    }
+  ],
+  "field_answers": [
+    {
+      "field_id": "birth_date",
+      "status": "found",
+      "values": [
+        "1975-08-31"
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "status": "found",
+      "values": [
+        "present"
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "status": "found",
+      "values": [
+        "2026-07-01"
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "status": "found",
+      "values": [
+        "2026-07-11"
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "status": "found",
+      "values": [
+        "Dana Whitfield"
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "status": "found",
+      "values": [
+        "Helen Okafor"
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "status": "found",
+      "values": [
+        "hst_type_iv"
+      ]
+    },
+    {
+      "field_id": "sleep_test_channels",
+      "status": "found",
+      "values": [
+        3
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "status": "found",
+      "values": [
+        27.2
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "status": "found",
+      "values": [
+        "AHI"
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "status": "found",
+      "values": [
+        6.8
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "status": "found",
+      "values": [
+        185
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "status": "not_found"
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "status": "not_found"
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "status": "not_found"
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "status": "not_found"
+    },
+    {
+      "field_id": "comorbid_conditions",
+      "status": "not_found"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Summit Sleep Laboratory
+Patient: Jackie MacGyver
+DOB: 1982-06-06
+Study date: 2026-09-12
+Referring physician: Dr. Tomas Herrera
+Study type: Attended in-laboratory polysomnography (PSG)
+Setting: Summit Sleep Laboratory
+Interpreting and supervising physician: Dr. Victor Nakamura, MD (board certified, sleep medicine)
+
+RESULTS
+Total sleep time: 6.0 hours
+Total apneas + hypopneas: 31
+AHI: 5.1 events/hour
+Oxygen saturation nadir: 83%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: Obstructive sleep apnea, mild (G47.33).
+Electronically signed: Dr. Victor Nakamura, MD

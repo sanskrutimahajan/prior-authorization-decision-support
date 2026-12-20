@@ -1,0 +1,8 @@
+PROBLEM LIST
+Patient:Perry Lowe
+- Chronic sinusitis (onset 2020)
+- Hyperlipidemia (onset 2025)
+- Osteoarthritis of hip (onset 2023)
+- Osteoporosis (onset 2019)
+- Overlapping malignant neoplasm of colon (onset 2012)
+- Obstructive sleep apnea (G47.33), added 04/30/2026

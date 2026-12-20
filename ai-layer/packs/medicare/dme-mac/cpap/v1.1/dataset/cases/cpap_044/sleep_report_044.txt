@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility : Lakeshore Sleep Disorders Center
+PATIENT : LEOMA HAUCK
+DOB: 07/19/1974
+Study date: 06/11/2026
+REFERRING PHYSICIAN:  DR. MARCUS OYELARAN
+HSAT type III (4 ch: airflow/effort/HR/SpO2)
+Setting:  patient home
+Interpreting and supervising physician: Dr. Helen Okafor, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 6.3 hours
+Total apneas + hypopneas: 304
+AHI= 48.2 ev/hr
+OXYGEN SATURATION NADIR:  86%
+hypopneas scored w/ >=30% airflow drop >=10s + >=4% desat
+
+Impression: Obstructive sleep apnea, severe (G47.33).
+Electronically signed: Dr. Helen Okafor, MD

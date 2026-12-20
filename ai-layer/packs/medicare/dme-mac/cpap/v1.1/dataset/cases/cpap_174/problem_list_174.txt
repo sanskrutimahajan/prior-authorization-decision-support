@@ -1,0 +1,5 @@
+PROBLEM LIST
+Patient: Javier Skiles
+- Anemia (onset 2019)
+- Chronic sinusitis (onset 2010)
+- Obstructive sleep apnea (G47.33), added 2026-02-26

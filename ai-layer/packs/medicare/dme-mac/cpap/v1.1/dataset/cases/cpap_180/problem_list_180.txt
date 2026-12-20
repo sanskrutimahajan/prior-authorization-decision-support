@@ -1,0 +1,8 @@
+PROBLEM LIST
+PATIENT:  MARVIN HILLL
+- Anemia (onset 2020)
+- Diabetes mellitus type 2 (onset 2016)
+- Hyperglycemia (onset 2021)
+- Hypertriglyceridemia (onset 2011)
+- Metabolic syndrome X (onset 2010)
+- Obstructive sleep apnea (G47.33), added 09/15/2026

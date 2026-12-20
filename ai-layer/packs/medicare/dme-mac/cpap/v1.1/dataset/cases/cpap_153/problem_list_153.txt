@@ -1,0 +1,5 @@
+PROBLEM LIST
+Patient: China Rutherford
+- Anemia (onset 2019)
+- Asthma (onset 2014)
+- Obstructive sleep apnea (G47.33), added 2026-02-25

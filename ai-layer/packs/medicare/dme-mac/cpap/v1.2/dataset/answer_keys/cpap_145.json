@@ -1,0 +1,680 @@
+{
+  "case_id": "cpap_145",
+  "checklist_version": "cpap-v1.2",
+  "generator_version": "gen-2.0",
+  "seed": 20261119145,
+  "profile": "p00_no_dx",
+  "expected_result": "documentation_incomplete",
+  "criteria": [
+    {
+      "criterion_id": "CPAP-00",
+      "expected": "unclear",
+      "planting": "ambiguous",
+      "spans": [
+        {
+          "doc_id": "sleep_report_145",
+          "start": 63,
+          "end": 73,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_145",
+          "start": 704,
+          "end": 767,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_145",
+          "start": 451,
+          "end": 487,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_145",
+          "start": 1010,
+          "end": 1065,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-01",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_145",
+          "start": 128,
+          "end": 138,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_145",
+          "start": 111,
+          "end": 128,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_145",
+          "start": 223,
+          "end": 287,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_145",
+          "start": 181,
+          "end": 191,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-02",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "order_145",
+          "start": 130,
+          "end": 148,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_145",
+          "start": 317,
+          "end": 373,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-03",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_145",
+          "start": 190,
+          "end": 234,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-04",
+      "expected": "missing",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_145",
+          "start": 451,
+          "end": 487,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_145",
+          "start": 193,
+          "end": 202,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-05",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_145",
+          "start": 451,
+          "end": 487,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_145",
+          "start": 356,
+          "end": 420,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_145",
+          "start": 193,
+          "end": 202,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-06",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_145",
+          "start": 421,
+          "end": 426,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-07",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_145",
+          "start": 546,
+          "end": 690,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "sleep_report_145",
+      "doc_type": "sleep_report",
+      "rendering": "text_layer",
+      "pages": [
+        "Lakeshore Sleep Disorders Center\nPatient: Elaine Bednar   DOB: 05/20/1967   MRN: 6139696\nSleep Diagnostic Report\nDate of study: 03/31/2026\nReferring physician: Dr. Dana Whitfield\nProcedure: Attended in-laboratory polysomnography (PSG)\nSetting: Lakeshore Sleep Disorders Center\nInterpreting and supervising physician: Dr. Ruth Abernathy, MD (board certified, sleep medicine)\n\nFindings\nParameter   Value\nTotal sleep time   7.0 h\nApneas + hypopneas   55\napnea-hypopnea index (AHI)   7.8 /hr\nSpO2 nadir   83%\nOxygen desaturation index (ODI)   6.5 /h\nScoring: hypopneas were scored for a >=30% reduction in airflow or thoracoabdominal movement lasting\n>=10 seconds with >=4% oxygen desaturation.\n\nImpression: Results forwarded to the ordering physician for interpretation.\nElectronically signed: Dr. Ruth Abernathy, MD\nPage 1 of 1"
+      ]
+    },
+    {
+      "doc_id": "office_note_145",
+      "doc_type": "office_note",
+      "rendering": "text_layer",
+      "pages": [
+        "Riverside Family Medicine\nBednar, Elaine  (DOB May 20, 1967)  Acct# 6139696\nOFFICE VISIT NOTE\nDate of service: February 26, 2026\nProvider: Dr. Dana Whitfield, MD\nEncounter: face-to-face, clinic\n\nHistory of present illness:\nFace-to-face visit to evaluate possible obstructive sleep apnea. Bed partner reports loud\nsnoring and witnessed pauses in breathing. Reports insomnia with frequent nighttime\nawakenings most nights. \nMedications: albuterol inhaler as needed; atorvastatin 20 mg daily; vitamin D3 2000 IU\ndaily.\nPast medical history: none significant.\nFamily history: noncontributory.\nSocial history: former smoker, quit 2015; works as an accountant.\nReview of systems: negative for chest pain, palpitations, fever, weight loss, dysphagia and\nleg swelling, except as noted in the history of present illness.\n\nExam:\nBP 112/80, HR 81, SpO2 96% on room air. BMI 40.0, neck circumference 15 in,\nMallampati III.\nLungs clear bilaterally. Heart regular rate and rhythm. No peripheral edema.\n\nAssessment and plan:\nSuspected obstructive sleep apnea. Sleep study ordered.\nElectronically signed by Dr. Dana Whitfield, MD\n1/1"
+      ]
+    },
+    {
+      "doc_id": "problem_list_145",
+      "doc_type": "problem_list",
+      "rendering": "text_layer",
+      "pages": [
+        "Riverside Family Medicine\nBednar, Elaine  (DOB 1967-05-20)  Acct# 6139696\nPROBLEM LIST\n1/1"
+      ]
+    },
+    {
+      "doc_id": "order_145",
+      "doc_type": "order",
+      "rendering": "text_layer",
+      "pages": [
+        "Riverside Family Medicine\nBednar, Elaine  (DOB 1967-05-20)  Acct# 6139696\nOrder: Sleep Testing\nOrder date: 2026-02-26\nOrdered by: Dr. Dana Whitfield, MD (treating physician)\nIndication: suspected obstructive sleep apnea (G47.30)\nTest requested: home sleep apnea test or in-lab polysomnography per sleep medicine\nPriority: routine; schedule within 30 days\nSignature: /s/ Dr. Dana Whitfield, MD\n-- Page 1 --"
+      ]
+    },
+    {
+      "doc_id": "followup_note_145",
+      "doc_type": "followup_note",
+      "rendering": "text_layer",
+      "pages": [
+        "Riverside Family Medicine\nPatient: Elaine Bednar   DOB: 1967-05-20   MRN: 6139696\nResults Review Visit\nDate: 2026-04-19\nClinician: Dr. Ruth Abernathy\n\nReviewed the sleep study from 2026-03-31: AHI 7.8/h.\nContinues to report insomnia.\nAssessment: sleep study reviewed; formal interpretation pending.\nPlan: follow up after the interpreting physician's report.\n-- Page 1 --"
+      ]
+    }
+  ],
+  "field_mentions": [
+    {
+      "field_id": "birth_date",
+      "doc_id": "sleep_report_145",
+      "value": "1967-05-20",
+      "assertion": null,
+      "raw": "05/20/1967",
+      "locations": [
+        {
+          "page": 1,
+          "start": 63,
+          "end": 73,
+          "quote": "05/20/1967"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "doc_id": "sleep_report_145",
+      "value": "2026-03-31",
+      "assertion": null,
+      "raw": "03/31/2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 128,
+          "end": 138,
+          "quote": "03/31/2026"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "doc_id": "sleep_report_145",
+      "value": "attended_psg_lab",
+      "assertion": null,
+      "raw": "Attended in-laboratory polysomnography (PSG)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 190,
+          "end": 234,
+          "quote": "Attended in-laboratory polysomnography (PSG)"
+        }
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "doc_id": "sleep_report_145",
+      "value": "Ruth Abernathy",
+      "assertion": null,
+      "raw": "Dr. Ruth Abernathy",
+      "locations": [
+        {
+          "page": 1,
+          "start": 317,
+          "end": 335,
+          "quote": "Dr. Ruth Abernathy"
+        },
+        {
+          "page": 1,
+          "start": 791,
+          "end": 809,
+          "quote": "Dr. Ruth Abernathy"
+        }
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "doc_id": "sleep_report_145",
+      "value": 7.0,
+      "assertion": null,
+      "raw": "7.0 h",
+      "locations": [
+        {
+          "page": 1,
+          "start": 421,
+          "end": 426,
+          "quote": "7.0 h"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "doc_id": "sleep_report_145",
+      "value": 55,
+      "assertion": null,
+      "raw": "55",
+      "locations": [
+        {
+          "page": 1,
+          "start": 448,
+          "end": 450,
+          "quote": "55"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "doc_id": "sleep_report_145",
+      "value": 7.8,
+      "assertion": null,
+      "raw": "7.8 /hr",
+      "locations": [
+        {
+          "page": 1,
+          "start": 480,
+          "end": 487,
+          "quote": "7.8 /hr"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "doc_id": "sleep_report_145",
+      "value": "AHI",
+      "assertion": null,
+      "raw": "apnea-hypopnea index (AHI)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 451,
+          "end": 477,
+          "quote": "apnea-hypopnea index (AHI)"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "doc_id": "sleep_report_145",
+      "value": 30.0,
+      "assertion": null,
+      "raw": ">=30% reduction",
+      "locations": [
+        {
+          "page": 1,
+          "start": 583,
+          "end": 598,
+          "quote": ">=30% reduction"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "doc_id": "sleep_report_145",
+      "value": 10.0,
+      "assertion": null,
+      "raw": ">=10 seconds",
+      "locations": [
+        {
+          "page": 1,
+          "start": 647,
+          "end": 659,
+          "quote": ">=10 seconds"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "doc_id": "sleep_report_145",
+      "value": 4.0,
+      "assertion": null,
+      "raw": ">=4% oxygen desaturation",
+      "locations": [
+        {
+          "page": 1,
+          "start": 665,
+          "end": 689,
+          "quote": ">=4% oxygen desaturation"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "office_note_145",
+      "value": "1967-05-20",
+      "assertion": null,
+      "raw": "May 20, 1967",
+      "locations": [
+        {
+          "page": 1,
+          "start": 47,
+          "end": 59,
+          "quote": "May 20, 1967"
+        }
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "doc_id": "office_note_145",
+      "value": "2026-02-26",
+      "assertion": null,
+      "raw": "February 26, 2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 111,
+          "end": 128,
+          "quote": "February 26, 2026"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "doc_id": "office_note_145",
+      "value": "insomnia",
+      "assertion": "present",
+      "raw": "Reports insomnia with frequent nighttime\nawakenings most nights.",
+      "locations": [
+        {
+          "page": 1,
+          "start": 356,
+          "end": 420,
+          "quote": "Reports insomnia with frequent nighttime\nawakenings most nights."
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "problem_list_145",
+      "value": "1967-05-20",
+      "assertion": null,
+      "raw": "1967-05-20",
+      "locations": [
+        {
+          "page": 1,
+          "start": 47,
+          "end": 57,
+          "quote": "1967-05-20"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "order_145",
+      "value": "1967-05-20",
+      "assertion": null,
+      "raw": "1967-05-20",
+      "locations": [
+        {
+          "page": 1,
+          "start": 47,
+          "end": 57,
+          "quote": "1967-05-20"
+        }
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "doc_id": "order_145",
+      "value": "Dana Whitfield",
+      "assertion": null,
+      "raw": "Dr. Dana Whitfield",
+      "locations": [
+        {
+          "page": 1,
+          "start": 130,
+          "end": 148,
+          "quote": "Dr. Dana Whitfield"
+        },
+        {
+          "page": 1,
+          "start": 370,
+          "end": 388,
+          "quote": "Dr. Dana Whitfield"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "followup_note_145",
+      "value": "1967-05-20",
+      "assertion": null,
+      "raw": "1967-05-20",
+      "locations": [
+        {
+          "page": 1,
+          "start": 56,
+          "end": 66,
+          "quote": "1967-05-20"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "doc_id": "followup_note_145",
+      "value": "2026-03-31",
+      "assertion": null,
+      "raw": "2026-03-31",
+      "locations": [
+        {
+          "page": 1,
+          "start": 181,
+          "end": 191,
+          "quote": "2026-03-31"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "doc_id": "followup_note_145",
+      "value": 7.8,
+      "assertion": null,
+      "raw": "7.8/h",
+      "locations": [
+        {
+          "page": 1,
+          "start": 197,
+          "end": 202,
+          "quote": "7.8/h"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "doc_id": "followup_note_145",
+      "value": "AHI",
+      "assertion": null,
+      "raw": "AHI",
+      "locations": [
+        {
+          "page": 1,
+          "start": 193,
+          "end": 196,
+          "quote": "AHI"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "doc_id": "followup_note_145",
+      "value": "insomnia",
+      "assertion": "present",
+      "raw": "insomnia",
+      "locations": [
+        {
+          "page": 1,
+          "start": 224,
+          "end": 232,
+          "quote": "insomnia"
+        }
+      ]
+    }
+  ],
+  "field_answers": [
+    {
+      "field_id": "birth_date",
+      "status": "found",
+      "values": [
+        "1967-05-20"
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "status": "not_found"
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "status": "found",
+      "values": [
+        "2026-02-26"
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "status": "found",
+      "values": [
+        "2026-03-31"
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "status": "found",
+      "values": [
+        "Dana Whitfield"
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "status": "found",
+      "values": [
+        "Ruth Abernathy"
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "status": "found",
+      "values": [
+        "attended_psg_lab"
+      ]
+    },
+    {
+      "field_id": "sleep_test_channels",
+      "status": "not_found"
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "status": "found",
+      "values": [
+        7.8
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "status": "found",
+      "values": [
+        "AHI"
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "status": "found",
+      "values": [
+        7.0
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "status": "found",
+      "values": [
+        55
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "status": "found",
+      "values": [
+        30.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "status": "found",
+      "values": [
+        10.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "status": "found",
+      "values": [
+        4.0
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "status": "found",
+      "values": [
+        "insomnia|present"
+      ]
+    },
+    {
+      "field_id": "comorbid_conditions",
+      "status": "not_found"
+    }
+  ]
+}

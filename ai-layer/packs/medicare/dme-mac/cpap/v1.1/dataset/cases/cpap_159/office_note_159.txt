@@ -1,0 +1,14 @@
+OFFICE VISIT NOTE
+Clinic : Riverside Family Medicine
+Patient:  Lazaro O'Reilly
+Date of service: 06/26/2026
+Provider: Dr. Priya Raman, MD
+VISIT TYPE:IN-PERSON OFFICE VISIT
+
+HISTORY OF PRESENT ILLNESS:
+pt seen in clinic today for eval of suspected OSA. Bed partner reports loud snoring and witnessed pauses in breathing. 
+
+Past medical history : Anemia, Chronic sinusitis, Loss of teeth, Metabolic syndrome X.
+Family history: noncontributory.
+Exam: BMI 38.4, neck circumference 16 in, Mallampati III.
+Assessment and plan: Suspected obstructive sleep apnea. Sleep study ordered.

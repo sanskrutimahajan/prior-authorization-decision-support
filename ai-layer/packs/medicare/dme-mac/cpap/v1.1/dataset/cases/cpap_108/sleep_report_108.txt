@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Lakeshore Sleep Disorders Center
+Patient: Ela White
+DOB: 1966-07-02
+Study date: 2026-03-27
+Referring physician: Dr. Dana Whitfield
+Study type: Unattended home sleep apnea test, Type IV device recording 3 channels (airflow, SpO2, heart rate)
+Setting: patient home
+Interpreting and supervising physician: Dr. Victor Nakamura, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 6.6 hours
+Total apneas + hypopneas: 302
+AHI: 45.7 events/hour
+Oxygen saturation nadir: 80%
+Scoring: events were scored according to the current AASM Scoring Manual.
+
+Impression: Obstructive sleep apnea, severe (G47.33).
+Electronically signed: Dr. Victor Nakamura, MD

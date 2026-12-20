@@ -1,0 +1,5 @@
+PROBLEM LIST
+Patient: Josefine Bartoletti
+- Adolescent idiopathic scoliosis (onset 2016)
+- Ischemic heart disease (I25.10)
+- Obstructive sleep apnea (G47.33), added 2026-05-22

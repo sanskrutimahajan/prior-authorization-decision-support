@@ -1,0 +1,6 @@
+PROBLEM LIST
+Patient: Jeni Satterfield
+- Anemia (onset 2016)
+- Hyperlipidemia (onset 2012)
+- Loss of teeth (onset 2023)
+- Obstructive sleep apnea (G47.33), added 2026-04-16

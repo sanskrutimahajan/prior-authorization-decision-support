@@ -1,0 +1,14 @@
+OFFICE VISIT NOTE
+Clinic: Northgate Primary Care
+Patient: Nathan Powlowski
+Date of service: 2026-03-01
+Provider: Dr. Marcus Oyelaran, MD
+Visit type: in-person office visit
+
+History of present illness:
+Patient seen in person today for evaluation of suspected obstructive sleep apnea. Bed partner reports loud snoring and witnessed pauses in breathing. 
+
+Past medical history: Chronic intractable migraine without aura, Dependent drug abuse, Impacted molars, Sinusitis.
+Family history: noncontributory.
+Exam: BMI 39.1, neck circumference 19 in, Mallampati III.
+Assessment and plan: Suspected obstructive sleep apnea. Sleep study ordered.

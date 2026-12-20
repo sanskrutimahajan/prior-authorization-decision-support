@@ -1,0 +1,5 @@
+PROBLEM LIST
+Patient: Lianne Dibbert
+- Hyperlipidemia (onset 2015)
+- Malignant neoplasm of breast (onset 2023)
+- Obstructive sleep apnea (G47.33), added 2026-04-26

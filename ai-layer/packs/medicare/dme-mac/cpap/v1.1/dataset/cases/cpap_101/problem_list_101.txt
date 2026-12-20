@@ -1,0 +1,8 @@
+PROBLEM LIST
+Patient: Josh Jaskolski
+- Anemia (onset 2021)
+- Metabolic syndrome X (onset 2017)
+- Polyp of colon (onset 2021)
+- Recurrent rectal polyp (onset 2012)
+- History of stroke (Z86.73)
+- Obstructive sleep apnea (G47.33), added 2026-04-27

@@ -1,0 +1,6 @@
+SLEEP STUDY ORDER
+Order date: 2026-09-08
+Patient: Britni Nienow
+Ordered by: Dr. Elena Petrova, MD (treating physician)
+Indication: suspected obstructive sleep apnea (G47.30)
+Test requested: diagnostic sleep study

@@ -1,0 +1,14 @@
+OFFICE VISIT NOTE
+Clinic : Northgate Primary Care
+Patient:  Sherwood Jenkins
+Date of service: 05/07/2026
+Provider: Dr. Owen Castellano, MD
+Visit type : in-person office visit
+
+HISTORY OF PRESENT ILLNESS:
+pt seen in clinic today for eval of suspected OSA. Bed partner reports loud snoring and witnessed pauses in breathing. 
+
+Past medical history : Anemia, Chronic kidney disease stage 1, Disorder of kidney due to diabetes mellitus, Loss of teeth.
+Family history: noncontributory.
+Exam: BMI 40.5, neck circumference 18 in, Mallampati III.
+Assessment and plan: Suspected obstructive sleep apnea. Sleep study ordered.

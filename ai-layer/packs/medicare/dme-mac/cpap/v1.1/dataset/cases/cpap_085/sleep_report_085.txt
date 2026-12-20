@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Summit Sleep Laboratory
+Patient: Monroe Wilderman
+DOB: 1969-09-11
+Study date: 2026-02-14
+Referring physician: Dr. Rahul Mehra
+Study type: Unattended home sleep apnea test, Type II device (7 channels)
+Setting: patient home
+Interpreting and supervising physician: Dr. Helen Okafor, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 6.5 hours
+Total apneas + hypopneas: 103
+AHI: 15.8 events/hour
+Oxygen saturation nadir: 85%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: Obstructive sleep apnea, moderate (G47.33).
+Electronically signed: Dr. Helen Okafor, MD

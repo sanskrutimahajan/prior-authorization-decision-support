@@ -1,0 +1,344 @@
+{
+  "run": {
+    "date": "2026-11-21",
+    "pack": "medicare/dme-mac/cpap/v1.2",
+    "dataset_version": "cpap-ds-v3",
+    "split": "dev",
+    "milestone": null,
+    "cases": 96,
+    "ocr_engine": "tesseract 5.5.1 (psm 4, lang eng)",
+    "ingest_settings": {
+      "min_text_chars": 20,
+      "ocr_dpi": 300,
+      "tesseract_cmd": "tesseract",
+      "tesseract_psm": 4,
+      "tesseract_lang": "eng",
+      "ocr_timeout_s": 120.0
+    },
+    "elapsed_seconds_incl_cache": 2.6
+  },
+  "pages": {
+    "total": 486,
+    "text_layer": 337,
+    "ocr": 149,
+    "method_matches_rendering": {
+      "n": 486,
+      "rate": 1.0
+    }
+  },
+  "text_layer": {
+    "exact_match_after_whitespace_normalization": {
+      "n": 337,
+      "rate": 1.0
+    },
+    "cer": {
+      "n": 337,
+      "mean": 0.0,
+      "median": 0.0,
+      "p90": 0.0,
+      "max": 0.0
+    }
+  },
+  "ocr": {
+    "cer": {
+      "n": 149,
+      "mean": 0.0403,
+      "median": 0.0262,
+      "p90": 0.0801,
+      "max": 0.3194
+    },
+    "alnum_cer": {
+      "n": 149,
+      "mean": 0.0208,
+      "median": 0.0069,
+      "p90": 0.0579,
+      "max": 0.2943
+    },
+    "wer": {
+      "n": 149,
+      "mean": 0.138,
+      "median": 0.1212,
+      "p90": 0.2343,
+      "max": 0.4531
+    },
+    "mean_word_confidence": {
+      "n": 149,
+      "mean": 87.8414,
+      "median": 88.53,
+      "p90": 91.91,
+      "max": 95.47
+    },
+    "cer_by_doc_type": {
+      "followup_note": {
+        "n": 16,
+        "mean": 0.0502,
+        "median": 0.0322,
+        "p90": 0.121,
+        "max": 0.2227
+      },
+      "office_note": {
+        "n": 41,
+        "mean": 0.0418,
+        "median": 0.0266,
+        "p90": 0.1053,
+        "max": 0.2325
+      },
+      "order": {
+        "n": 28,
+        "mean": 0.0237,
+        "median": 0.0218,
+        "p90": 0.0334,
+        "max": 0.0905
+      },
+      "problem_list": {
+        "n": 29,
+        "mean": 0.0414,
+        "median": 0.0388,
+        "p90": 0.0783,
+        "max": 0.1019
+      },
+      "sleep_report": {
+        "n": 35,
+        "mean": 0.0465,
+        "median": 0.0255,
+        "p90": 0.1422,
+        "max": 0.3194
+      }
+    }
+  },
+  "field_quote_survival": {
+    "definition": "share of gold field mentions with at least one location whose quote is found in the ingested page text, exactly or within a 10% character error rate (after whitespace normalization)",
+    "by": {
+      "ocr": {
+        "n": 629,
+        "exact": 0.8728,
+        "within_10pct": 0.9682
+      },
+      "ocr|birth_date": {
+        "n": 131,
+        "exact": 0.9237,
+        "within_10pct": 0.9771
+      },
+      "ocr|comorbid_conditions": {
+        "n": 11,
+        "exact": 0.3636,
+        "within_10pct": 1.0
+      },
+      "ocr|evaluation_visit_date": {
+        "n": 26,
+        "exact": 0.9615,
+        "within_10pct": 1.0
+      },
+      "ocr|followup_note": {
+        "n": 81,
+        "exact": 0.9012,
+        "within_10pct": 0.9753
+      },
+      "ocr|hypopnea_airflow_reduction_pct": {
+        "n": 26,
+        "exact": 0.8846,
+        "within_10pct": 0.9231
+      },
+      "ocr|hypopnea_desaturation_pct": {
+        "n": 26,
+        "exact": 0.8077,
+        "within_10pct": 0.9231
+      },
+      "ocr|hypopnea_min_duration_seconds": {
+        "n": 26,
+        "exact": 0.9231,
+        "within_10pct": 0.9615
+      },
+      "ocr|office_note": {
+        "n": 72,
+        "exact": 0.9167,
+        "within_10pct": 0.9861
+      },
+      "ocr|order": {
+        "n": 55,
+        "exact": 0.9455,
+        "within_10pct": 0.9818
+      },
+      "ocr|osa_diagnosis": {
+        "n": 72,
+        "exact": 0.8889,
+        "within_10pct": 1.0
+      },
+      "ocr|problem_list": {
+        "n": 63,
+        "exact": 0.7937,
+        "within_10pct": 1.0
+      },
+      "ocr|recording_hours": {
+        "n": 27,
+        "exact": 0.7407,
+        "within_10pct": 0.8889
+      },
+      "ocr|respiratory_event_count": {
+        "n": 29,
+        "exact": 0.8276,
+        "within_10pct": 0.9655
+      },
+      "ocr|respiratory_event_index": {
+        "n": 46,
+        "exact": 0.8696,
+        "within_10pct": 0.9565
+      },
+      "ocr|respiratory_event_index_type": {
+        "n": 46,
+        "exact": 0.9348,
+        "within_10pct": 0.9783
+      },
+      "ocr|sleep_report": {
+        "n": 358,
+        "exact": 0.8603,
+        "within_10pct": 0.9553
+      },
+      "ocr|sleep_symptoms": {
+        "n": 12,
+        "exact": 0.8333,
+        "within_10pct": 0.9167
+      },
+      "ocr|sleep_test_channels": {
+        "n": 21,
+        "exact": 0.9524,
+        "within_10pct": 1.0
+      },
+      "ocr|sleep_test_date": {
+        "n": 45,
+        "exact": 0.9333,
+        "within_10pct": 0.9778
+      },
+      "ocr|sleep_test_type": {
+        "n": 29,
+        "exact": 0.4138,
+        "within_10pct": 0.8966
+      },
+      "ocr|test_ordering_physician": {
+        "n": 27,
+        "exact": 1.0,
+        "within_10pct": 1.0
+      },
+      "ocr|test_supervising_physician": {
+        "n": 29,
+        "exact": 1.0,
+        "within_10pct": 1.0
+      },
+      "text_layer": {
+        "n": 1446,
+        "exact": 1.0,
+        "within_10pct": 1.0
+      },
+      "text_layer|birth_date": {
+        "n": 302,
+        "exact": 1.0,
+        "within_10pct": 1.0
+      },
+      "text_layer|comorbid_conditions": {
+        "n": 9,
+        "exact": 1.0,
+        "within_10pct": 1.0
+      },
+      "text_layer|evaluation_visit_date": {
+        "n": 64,
+        "exact": 1.0,
+        "within_10pct": 1.0
+      },
+      "text_layer|followup_note": {
+        "n": 183,
+        "exact": 1.0,
+        "within_10pct": 1.0
+      },
+      "text_layer|hypopnea_airflow_reduction_pct": {
+        "n": 64,
+        "exact": 1.0,
+        "within_10pct": 1.0
+      },
+      "text_layer|hypopnea_desaturation_pct": {
+        "n": 64,
+        "exact": 1.0,
+        "within_10pct": 1.0
+      },
+      "text_layer|hypopnea_min_duration_seconds": {
+        "n": 64,
+        "exact": 1.0,
+        "within_10pct": 1.0
+      },
+      "text_layer|office_note": {
+        "n": 164,
+        "exact": 1.0,
+        "within_10pct": 1.0
+      },
+      "text_layer|order": {
+        "n": 128,
+        "exact": 1.0,
+        "within_10pct": 1.0
+      },
+      "text_layer|osa_diagnosis": {
+        "n": 161,
+        "exact": 1.0,
+        "within_10pct": 1.0
+      },
+      "text_layer|problem_list": {
+        "n": 133,
+        "exact": 1.0,
+        "within_10pct": 1.0
+      },
+      "text_layer|recording_hours": {
+        "n": 66,
+        "exact": 1.0,
+        "within_10pct": 1.0
+      },
+      "text_layer|respiratory_event_count": {
+        "n": 67,
+        "exact": 1.0,
+        "within_10pct": 1.0
+      },
+      "text_layer|respiratory_event_index": {
+        "n": 107,
+        "exact": 1.0,
+        "within_10pct": 1.0
+      },
+      "text_layer|respiratory_event_index_type": {
+        "n": 107,
+        "exact": 1.0,
+        "within_10pct": 1.0
+      },
+      "text_layer|sleep_report": {
+        "n": 838,
+        "exact": 1.0,
+        "within_10pct": 1.0
+      },
+      "text_layer|sleep_symptoms": {
+        "n": 24,
+        "exact": 1.0,
+        "within_10pct": 1.0
+      },
+      "text_layer|sleep_test_channels": {
+        "n": 47,
+        "exact": 1.0,
+        "within_10pct": 1.0
+      },
+      "text_layer|sleep_test_date": {
+        "n": 103,
+        "exact": 1.0,
+        "within_10pct": 1.0
+      },
+      "text_layer|sleep_test_type": {
+        "n": 67,
+        "exact": 1.0,
+        "within_10pct": 1.0
+      },
+      "text_layer|test_ordering_physician": {
+        "n": 63,
+        "exact": 1.0,
+        "within_10pct": 1.0
+      },
+      "text_layer|test_supervising_physician": {
+        "n": 67,
+        "exact": 1.0,
+        "within_10pct": 1.0
+      }
+    }
+  }
+}

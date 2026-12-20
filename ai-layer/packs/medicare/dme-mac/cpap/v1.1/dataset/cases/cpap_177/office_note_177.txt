@@ -1,0 +1,14 @@
+OFFICE VISIT NOTE
+Clinic:Harbor View Internal Medicine
+Patient:Andrew Bergnaum
+Date of service: 01/16/2026
+Provider: Dr. Dana Whitfield, MD
+VISIT TYPE : IN-PERSON OFFICE VISIT
+
+HISTORY OF PRESENT ILLNESS:
+pt seen in clinic today for eval of suspected OSA. Bed partner reports loud snoring and witnessed pauses in breathing. mood disorder (MDD dx last yr) 
+
+Past medical history:  none significant.
+Family history: noncontributory.
+Exam: BMI 31.1, neck circumference 18 in, Mallampati III.
+Assessment and plan: Suspected obstructive sleep apnea. Sleep study ordered.

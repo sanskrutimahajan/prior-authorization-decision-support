@@ -1,0 +1,15 @@
+OFFICE VISIT NOTE
+Clinic: Northgate Primary Care
+Patient: Gertie Marquardt
+Date of service: 2026-02-09
+Provider: Dr. Elena Petrova, MD
+Visit type: in-person office visit
+
+History of present illness:
+Patient seen in person today for evaluation of suspected obstructive sleep apnea. Bed partner reports loud snoring and witnessed pauses in breathing. 
+
+Past medical history: Anemia, Chronic sinusitis, Osteoarthritis of knee.
+Family history: noncontributory.
+Exam: BMI 33.0, neck circumference 15 in, Mallampati III.
+Assessment and plan: Suspected obstructive sleep apnea. Sleep study ordered.
+Addendum (2026-02-25): reviewed this patient's sleep study; AHI 9.8 events/hour.

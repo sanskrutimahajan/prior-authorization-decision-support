@@ -1,0 +1,710 @@
+{
+  "case_id": "cpap_176",
+  "checklist_version": "cpap-v1.2",
+  "generator_version": "gen-2.0",
+  "seed": 20261119176,
+  "profile": "p01_after_test",
+  "expected_result": "documentation_incomplete",
+  "criteria": [
+    {
+      "criterion_id": "CPAP-00",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_176",
+          "start": 148,
+          "end": 162,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_176",
+          "start": 1352,
+          "end": 1395,
+          "page": 1
+        },
+        {
+          "doc_id": "problem_list_176",
+          "start": 199,
+          "end": 231,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_176",
+          "start": 323,
+          "end": 346,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-01",
+      "expected": "missing",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_176",
+          "start": 213,
+          "end": 224,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_176",
+          "start": 184,
+          "end": 196,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_176",
+          "start": 295,
+          "end": 359,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_176",
+          "start": 273,
+          "end": 283,
+          "page": 1
+        }
+      ],
+      "hard_cases": [
+        "eval_after_test"
+      ]
+    },
+    {
+      "criterion_id": "CPAP-02",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "order_176",
+          "start": 136,
+          "end": 155,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_176",
+          "start": 456,
+          "end": 501,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-03",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_176",
+          "start": 278,
+          "end": 393,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-04",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_176",
+          "start": 1105,
+          "end": 1155,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_176",
+          "start": 285,
+          "end": 309,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-05",
+      "expected": "missing",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_176",
+          "start": 1105,
+          "end": 1155,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_176",
+          "start": 285,
+          "end": 309,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-06",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_176",
+          "start": 1004,
+          "end": 1040,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-07",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_176",
+          "start": 1194,
+          "end": 1338,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "sleep_report_176",
+      "doc_type": "sleep_report",
+      "rendering": "scanned",
+      "pages": [
+        "FAX FROM: Lakeshore Sleep Disorders Center   TEL (555) 0172   05/26/2026 16:03   P.1/1\nLakeshore Sleep Disorders Center\nName: ZBONCAK, Marica | DOB August 3, 1964 | MRN 1653011\nSleep Diagnostic Report\nStudy date: May 9, 2026\nReferring physician: Dr. Marcus Oyelaran\nStudy type: Unattended home sleep apnea test, Type III device (4 channels: nasal\nairflow, respiratory effort, heart rate, SpO2)\nSetting: patient home\nInterpreting and supervising physician: Helen Okafor, MD, Diplomate in Sleep Medicine\n\nRecording montage\n- nasal pressure\n- oronasal thermistor\n- thoracic effort belt\n- abdominal effort belt\n- pulse oximetry (SpO2)\n\nPositional analysis\nPosition   Time (min)   Events/h\nSupine   167   37.2\nNon-supine   191   10.0\n\nTechnician notes\nStudy started and ended without interruption. Signal quality adequate on all\nchannels. Patient reported a typical night of sleep.\nHeart rate ranged from 52 to 88 beats per minute; no sustained arrhythmia. Periodic\nlimb movement index 4.0 per hour.\n\nRESULTS\nTotal recording time was 312 minutes, during which 136 apneas and hypopneas were\nrecorded, giving an apnea-hypopnea index (AHI) of 26.1 events per hour. The oxygen\nsaturation nadir was 80%.\nScoring: hypopneas were scored for a >=30% reduction in airflow or thoracoabdominal\nmovement lasting >=10 seconds with >=4% oxygen desaturation.\n\nImpression: Obstructive sleep apnea, moderate (G47.33).\nElectronically signed: Dr. Helen Okafor, MD\n1/1"
+      ]
+    },
+    {
+      "doc_id": "office_note_176",
+      "doc_type": "office_note",
+      "rendering": "scanned",
+      "pages": [
+        "FAX FROM: Northgate Primary Care   TEL (555) 0146   05/29/2026 10:41   P.1/2\nNorthgate Primary Care\nPatient: Marica Zboncak   DOB: August 3, 1964   MRN: 1653011\nOFFICE VISIT NOTE\nDOS: May 29, 2026\nProvider: Dr. Marcus Oyelaran, MD\nVisit type: in-person office visit\n\nHistory of present illness:\nFace-to-face visit to evaluate possible obstructive sleep apnea. Bed partner reports loud\nsnoring and witnessed pauses in breathing. \n\nReview of systems\nConstitutional: no fever, chills or unintended weight change.\nEyes: no vision changes.\nENT: nasal congestion at night; no sore throat.\nCardiovascular: no chest pain, palpitations or leg swelling.\nRespiratory: no cough or wheezing; snoring as above.\nGastrointestinal: occasional heartburn; no abdominal pain.\nGenitourinary: nocturia once or twice nightly.\nMusculoskeletal: mild low back stiffness.\nSkin: no rashes.\nNeurological: morning headaches some days; no weakness.\nEndocrine: no heat or cold intolerance.\n\nMedication reconciliation\nMedication   Dose   Status\nFluticasone   nasal spray daily   continue\nVitamin   D3 2000 IU daily   continue\nMetformin   500 mg twice daily   continue\nCounseled on weight management, positional therapy and avoiding alcohol and sedatives\nnear bedtime. Drowsy-driving precautions reviewed. Questions answered.\nMedications: albuterol inhaler as needed; sertraline 50 mg daily; fluticasone nasal spray\ndaily; omeprazole 20 mg daily; cetirizine 10 mg daily.\nPast medical history: Chronic sinusitis, Loss of teeth.\nFamily history: noncontributory.\nSocial history: former smoker, quit 2015; works as an accountant.\n-- Page 1 --",
+        "FAX FROM: Northgate Primary Care   TEL (555) 0146   05/29/2026 10:41   P.2/2\nNorthgate Primary Care\nPatient: Marica Zboncak   DOB: August 3, 1964   MRN: 1653011\n\nExam:\nBP 117/78, HR 83, SpO2 95% on room air. BMI 39.1, neck circumference 15 in,\nMallampati III.\nLungs clear bilaterally. Heart regular rate and rhythm. No peripheral edema.\n\nAssessment and plan:\nSuspected obstructive sleep apnea. Sleep study ordered.\nElectronically signed by Dr. Marcus Oyelaran, MD\n-- Page 2 --"
+      ]
+    },
+    {
+      "doc_id": "problem_list_176",
+      "doc_type": "problem_list",
+      "rendering": "text_layer",
+      "pages": [
+        "Northgate Primary Care\nPatient: Marica Zboncak   DOB: August 3, 1964   MRN: 1653011\nProblem List (EHR export)\nProblem   Onset   Status\nChronic sinusitis   2022   Active\nLoss of teeth   2016   Active\nObstructive sleep apnea (G47.33)   May 9, 2026   Active\nPage 1 of 1"
+      ]
+    },
+    {
+      "doc_id": "order_176",
+      "doc_type": "order",
+      "rendering": "text_layer",
+      "pages": [
+        "Northgate Primary Care\nName: ZBONCAK, Marica | DOB 1964-08-03 | MRN 1653011\nSLEEP STUDY ORDER\nOrder date: 2026-05-05\nOrdering provider: Dr. Marcus Oyelaran, MD (treating physician)\nIndication: suspected obstructive sleep apnea (G47.30)\nTest requested: diagnostic sleep study\nPriority: routine\nPage 1 of 1"
+      ]
+    },
+    {
+      "doc_id": "followup_note_176",
+      "doc_type": "followup_note",
+      "rendering": "scanned",
+      "pages": [
+        "FAX FROM: Northgate Primary Care   TEL (555) 0115   05/20/2026 12:27   P.1/1\nNorthgate Primary Care\nPatient: Marica Zboncak   DOB: 08/03/1964   MRN: 1653011\nTelephone Encounter\nDate: 05/30/2026\nClinician: Dr. Helen Okafor\n\nCalled patient to review the home sleep test from 05/09/2026: AHI 26.1 events per hour.\nAssessment: obstructive sleep apnea.\nPlan: discussed positive airway pressure therapy; patient agrees to proceed. Equipment\nreferral to follow.\nPage 1 of 1"
+      ]
+    }
+  ],
+  "field_mentions": [
+    {
+      "field_id": "birth_date",
+      "doc_id": "sleep_report_176",
+      "value": "1964-08-03",
+      "assertion": null,
+      "raw": "August 3, 1964",
+      "locations": [
+        {
+          "page": 1,
+          "start": 148,
+          "end": 162,
+          "quote": "August 3, 1964"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "doc_id": "sleep_report_176",
+      "value": "2026-05-09",
+      "assertion": null,
+      "raw": "May 9, 2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 213,
+          "end": 224,
+          "quote": "May 9, 2026"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "doc_id": "sleep_report_176",
+      "value": "hst_type_iii",
+      "assertion": null,
+      "raw": "Unattended home sleep apnea test, Type III device (4 channels: nasal\nairflow, respiratory effort, heart rate, SpO2)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 278,
+          "end": 393,
+          "quote": "Unattended home sleep apnea test, Type III device (4 channels: nasal\nairflow, respiratory effort, heart rate, SpO2)"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_channels",
+      "doc_id": "sleep_report_176",
+      "value": 4,
+      "assertion": null,
+      "raw": "4 channels",
+      "locations": [
+        {
+          "page": 1,
+          "start": 329,
+          "end": 339,
+          "quote": "4 channels"
+        }
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "doc_id": "sleep_report_176",
+      "value": "Helen Okafor",
+      "assertion": null,
+      "raw": "Helen Okafor",
+      "locations": [
+        {
+          "page": 1,
+          "start": 456,
+          "end": 468,
+          "quote": "Helen Okafor"
+        },
+        {
+          "page": 1,
+          "start": 1419,
+          "end": 1435,
+          "quote": "Dr. Helen Okafor"
+        }
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "doc_id": "sleep_report_176",
+      "value": 5.2,
+      "assertion": null,
+      "raw": "Total recording time was 312 minutes",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1004,
+          "end": 1040,
+          "quote": "Total recording time was 312 minutes"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "doc_id": "sleep_report_176",
+      "value": 136,
+      "assertion": null,
+      "raw": "136 apneas and hypopneas",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1055,
+          "end": 1079,
+          "quote": "136 apneas and hypopneas"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "doc_id": "sleep_report_176",
+      "value": 26.1,
+      "assertion": null,
+      "raw": "26.1 events per hour",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1135,
+          "end": 1155,
+          "quote": "26.1 events per hour"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "doc_id": "sleep_report_176",
+      "value": "AHI",
+      "assertion": null,
+      "raw": "apnea-hypopnea index (AHI)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1105,
+          "end": 1131,
+          "quote": "apnea-hypopnea index (AHI)"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "doc_id": "sleep_report_176",
+      "value": 30.0,
+      "assertion": null,
+      "raw": ">=30% reduction",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1231,
+          "end": 1246,
+          "quote": ">=30% reduction"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "doc_id": "sleep_report_176",
+      "value": 10.0,
+      "assertion": null,
+      "raw": ">=10 seconds",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1295,
+          "end": 1307,
+          "quote": ">=10 seconds"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "doc_id": "sleep_report_176",
+      "value": 4.0,
+      "assertion": null,
+      "raw": ">=4% oxygen desaturation",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1313,
+          "end": 1337,
+          "quote": ">=4% oxygen desaturation"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "sleep_report_176",
+      "value": "present",
+      "assertion": null,
+      "raw": "Obstructive sleep apnea",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1352,
+          "end": 1375,
+          "quote": "Obstructive sleep apnea"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "office_note_176",
+      "value": "1964-08-03",
+      "assertion": null,
+      "raw": "August 3, 1964",
+      "locations": [
+        {
+          "page": 1,
+          "start": 131,
+          "end": 145,
+          "quote": "August 3, 1964"
+        },
+        {
+          "page": 2,
+          "start": 131,
+          "end": 145,
+          "quote": "August 3, 1964"
+        }
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "doc_id": "office_note_176",
+      "value": "2026-05-29",
+      "assertion": null,
+      "raw": "May 29, 2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 184,
+          "end": 196,
+          "quote": "May 29, 2026"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "problem_list_176",
+      "value": "1964-08-03",
+      "assertion": null,
+      "raw": "August 3, 1964",
+      "locations": [
+        {
+          "page": 1,
+          "start": 54,
+          "end": 68,
+          "quote": "August 3, 1964"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "problem_list_176",
+      "value": "present",
+      "assertion": null,
+      "raw": "Obstructive sleep apnea (G47.33)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 199,
+          "end": 231,
+          "quote": "Obstructive sleep apnea (G47.33)"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "order_176",
+      "value": "1964-08-03",
+      "assertion": null,
+      "raw": "1964-08-03",
+      "locations": [
+        {
+          "page": 1,
+          "start": 51,
+          "end": 61,
+          "quote": "1964-08-03"
+        }
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "doc_id": "order_176",
+      "value": "Marcus Oyelaran",
+      "assertion": null,
+      "raw": "Dr. Marcus Oyelaran",
+      "locations": [
+        {
+          "page": 1,
+          "start": 136,
+          "end": 155,
+          "quote": "Dr. Marcus Oyelaran"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "followup_note_176",
+      "value": "1964-08-03",
+      "assertion": null,
+      "raw": "08/03/1964",
+      "locations": [
+        {
+          "page": 1,
+          "start": 131,
+          "end": 141,
+          "quote": "08/03/1964"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "doc_id": "followup_note_176",
+      "value": "2026-05-09",
+      "assertion": null,
+      "raw": "05/09/2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 273,
+          "end": 283,
+          "quote": "05/09/2026"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "doc_id": "followup_note_176",
+      "value": 26.1,
+      "assertion": null,
+      "raw": "26.1 events per hour",
+      "locations": [
+        {
+          "page": 1,
+          "start": 289,
+          "end": 309,
+          "quote": "26.1 events per hour"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "doc_id": "followup_note_176",
+      "value": "AHI",
+      "assertion": null,
+      "raw": "AHI",
+      "locations": [
+        {
+          "page": 1,
+          "start": 285,
+          "end": 288,
+          "quote": "AHI"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "followup_note_176",
+      "value": "present",
+      "assertion": null,
+      "raw": "obstructive sleep apnea",
+      "locations": [
+        {
+          "page": 1,
+          "start": 323,
+          "end": 346,
+          "quote": "obstructive sleep apnea"
+        }
+      ]
+    }
+  ],
+  "field_answers": [
+    {
+      "field_id": "birth_date",
+      "status": "found",
+      "values": [
+        "1964-08-03"
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "status": "found",
+      "values": [
+        "present"
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "status": "found",
+      "values": [
+        "2026-05-29"
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "status": "found",
+      "values": [
+        "2026-05-09"
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "status": "found",
+      "values": [
+        "Marcus Oyelaran"
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "status": "found",
+      "values": [
+        "Helen Okafor"
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "status": "found",
+      "values": [
+        "hst_type_iii"
+      ]
+    },
+    {
+      "field_id": "sleep_test_channels",
+      "status": "found",
+      "values": [
+        4
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "status": "found",
+      "values": [
+        26.1
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "status": "found",
+      "values": [
+        "AHI"
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "status": "found",
+      "values": [
+        5.2
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "status": "found",
+      "values": [
+        136
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "status": "found",
+      "values": [
+        30.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "status": "found",
+      "values": [
+        10.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "status": "found",
+      "values": [
+        4.0
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "status": "not_found"
+    },
+    {
+      "field_id": "comorbid_conditions",
+      "status": "not_found"
+    }
+  ]
+}

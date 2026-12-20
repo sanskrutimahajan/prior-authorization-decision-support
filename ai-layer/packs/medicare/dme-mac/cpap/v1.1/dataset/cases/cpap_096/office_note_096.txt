@@ -1,0 +1,14 @@
+OFFICE VISIT NOTE
+Clinic: Riverside Family Medicine
+Patient: Ardath Jacobi
+Date of service: 2026-04-06
+Provider: Dr. Marcus Oyelaran, MD
+Visit type: in-person office visit
+
+History of present illness:
+Patient seen in person today for evaluation of suspected obstructive sleep apnea. Bed partner reports loud snoring and witnessed pauses in breathing. 
+
+Past medical history: Anemia.
+Family history: noncontributory.
+Exam: BMI 35.7, neck circumference 15 in, Mallampati III.
+Assessment and plan: Suspected obstructive sleep apnea. Sleep study ordered.

@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+FACILITY:SUMMIT SLEEP LABORATORY
+Patient:  Jefferey Franecki
+DOB: 12/15/1978
+Study date: 09/24/2026
+Referring physician:Dr. Priya Raman
+HSAT type IV - 3 channels (airflow, SpO2, HR)
+Setting:patient home
+Interpreting and supervising physician: Dr. Samuel Brightwater, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 6.3 hours
+Total apneas + hypopneas: 244
+AHI= 38.7 ev/hr
+Oxygen saturation nadir : 83%
+hypopneas scored w/ >=30% airflow drop >=10s + >=4% desat
+
+Impression: Obstructive sleep apnea, severe (G47.33).
+Electronically signed: Dr. Samuel Brightwater, MD

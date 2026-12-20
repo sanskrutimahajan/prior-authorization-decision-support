@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Lakeshore Sleep Disorders Center
+Patient: Toney Jenkins
+DOB: 1969-06-06
+Study date: 2026-09-27
+Referring physician: Dr. Priya Raman
+Study type: Attended in-laboratory polysomnography (PSG)
+Setting: Lakeshore Sleep Disorders Center
+Interpreting and supervising physician: Dr. Ruth Abernathy, MD (board certified, sleep medicine)
+
+RESULTS
+Total sleep time: 6.6 hours
+Total apneas + hypopneas: 59
+AHI: 9.0 events/hour
+Oxygen saturation nadir: 81%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: Obstructive sleep apnea, mild (G47.33).
+Electronically signed: Dr. Ruth Abernathy, MD

@@ -1,0 +1,14 @@
+OFFICE VISIT NOTE
+Clinic:  Riverside Family Medicine
+PATIENT:  THEO BROWN
+Date of service: 04/19/2026
+Provider: Dr. Tomas Herrera, MD
+VISIT TYPE:IN-PERSON OFFICE VISIT
+
+History of present illness:
+pt seen in clinic today for eval of suspected OSA. Bed partner reports loud snoring and witnessed pauses in breathing. 
+
+Past medical history:  Anemia, Hyperlipidemia.
+Family history: noncontributory.
+Exam: BMI 33.8, neck circumference 16 in, Mallampati III.
+Assessment and plan: Suspected obstructive sleep apnea. Sleep study ordered.

@@ -1,0 +1,18 @@
+SLEEP STUDY REPORT
+Facility: Lakeshore Sleep Disorders Center
+Patient: Josefine Bartoletti
+DOB: 1986-01-26
+Study date: 2026-05-22
+Referring physician: Dr. Tomas Herrera
+Study type: Unattended home sleep apnea test, Type III device (4 channels: nasal airflow, respiratory effort, heart rate, SpO2)
+Setting: patient home
+Interpreting and supervising physician: Dr. Ruth Abernathy, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 6.4 hours
+Total apneas + hypopneas: 33
+AHI: 5.1 events/hour
+Oxygen saturation nadir: 87%
+
+Impression: Obstructive sleep apnea, mild (G47.33).
+Electronically signed: Dr. Ruth Abernathy, MD

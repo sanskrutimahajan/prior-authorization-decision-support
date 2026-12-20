@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Summit Sleep Laboratory
+Patient: Houston Paucek
+DOB: 1967-12-30
+Study date: 2026-01-29
+Referring physician: Dr. Elena Petrova
+Study type: Unattended home sleep apnea test, Type II device (7 channels)
+Setting: patient home
+Interpreting and supervising physician: Dr. Helen Okafor, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 5.4 hours
+Total apneas + hypopneas: 221
+AHI: 41.0 events/hour
+Oxygen saturation nadir: 87%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow lasting ≥10 seconds with ≥3% oxygen desaturation or an arousal (AASM recommended rule).
+
+Impression: Obstructive sleep apnea, severe (G47.33).
+Electronically signed: Dr. Helen Okafor, MD

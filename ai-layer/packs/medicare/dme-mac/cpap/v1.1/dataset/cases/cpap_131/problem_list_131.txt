@@ -1,0 +1,4 @@
+PROBLEM LIST
+Patient: Reginald Kilback
+- Anemia (onset 2024)
+- Obstructive sleep apnea (G47.33), added 2026-04-23

@@ -1,0 +1,729 @@
+{
+  "case_id": "cpap_051",
+  "checklist_version": "cpap-v1.2",
+  "generator_version": "gen-2.0",
+  "seed": 20261119051,
+  "profile": "p03_unspecified",
+  "expected_result": "documentation_incomplete",
+  "criteria": [
+    {
+      "criterion_id": "CPAP-00",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_051",
+          "start": 43,
+          "end": 53,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_051",
+          "start": 562,
+          "end": 591,
+          "page": 1
+        },
+        {
+          "doc_id": "problem_list_051",
+          "start": 274,
+          "end": 306,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_051",
+          "start": 262,
+          "end": 285,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-01",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_051",
+          "start": 102,
+          "end": 112,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_051",
+          "start": 106,
+          "end": 117,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_051",
+          "start": 192,
+          "end": 273,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_051",
+          "start": 184,
+          "end": 196,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-02",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "order_051",
+          "start": 128,
+          "end": 143,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_051",
+          "start": 230,
+          "end": 278,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-03",
+      "expected": "unclear",
+      "planting": "ambiguous",
+      "spans": [
+        {
+          "doc_id": "sleep_report_051",
+          "start": 161,
+          "end": 176,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-04",
+      "expected": "missing",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_051",
+          "start": 356,
+          "end": 381,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_051",
+          "start": 198,
+          "end": 208,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-05",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_051",
+          "start": 356,
+          "end": 381,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_051",
+          "start": 342,
+          "end": 425,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_051",
+          "start": 198,
+          "end": 208,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-06",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_051",
+          "start": 299,
+          "end": 326,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-07",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_051",
+          "start": 427,
+          "end": 548,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "sleep_report_051",
+      "doc_type": "sleep_report",
+      "rendering": "text_layer",
+      "pages": [
+        "Summit Sleep Laboratory\nKuvalis, Lou  (DOB 1980-10-01)  Acct# 1188973\nSleep Study Results\nStudy date: 2026-06-02\nReferring physician: Dr. Priya Raman\nProcedure: Home sleep test\nSetting: patient home\nInterpreted and supervised by: Victor Nakamura, MD, Diplomate in Sleep Medicine\n\nSummary of results\nTotal recording time: 7.0 h\nTotal apneas + hypopneas: 83\nAHI: 11.9 events per hour\nOxygen saturation nadir: 88%\nODI (4%): 8.9/h\nHypopnea rule: at least 30% drop in airflow or effort for at least 10 seconds, with\nan oxygen desaturation of 4% or more.\n\nImpression: Mild obstructive sleep apnea.\nElectronically signed: Dr. Victor Nakamura, MD\n-- Page 1 --"
+      ]
+    },
+    {
+      "doc_id": "office_note_051",
+      "doc_type": "office_note",
+      "rendering": "text_layer",
+      "pages": [
+        "Riverside Family Medicine\nName: KUVALIS, Lou | DOB 01-Oct-1980 | MRN 1188973\nOutpatient Clinic Visit\nDOS: 18-May-2026\nProvider: Dr. Priya Raman, MD\nEncounter: face-to-face, clinic\n\nSUBJECTIVE\nPatient seen in person today for evaluation of suspected obstructive sleep apnea. Bed partner reports loud\nsnoring and witnessed pauses in breathing. Reports impaired cognition with difficulty concentrating and\nmemory lapses at work. \nMedications: atorvastatin 20 mg daily; sertraline 50 mg daily; omeprazole 20 mg daily; albuterol inhaler\nas needed.\nPast medical history: Anemia, Metabolic syndrome X, Osteoarthritis of knee.\nFamily history: noncontributory.\nSocial history: occasional alcohol, no tobacco; works as a contractor.\n\nReview of systems\nConstitutional: no fever, chills or unintended weight change.\nEyes: no vision changes.\nENT: nasal congestion at night; no sore throat.\nCardiovascular: no chest pain, palpitations or leg swelling.\nRespiratory: no cough or wheezing; snoring as above.\nGastrointestinal: occasional heartburn; no abdominal pain.\nGenitourinary: nocturia once or twice nightly.\nMusculoskeletal: mild low back stiffness.\nSkin: no rashes.\nNeurological: morning headaches some days; no weakness.\nEndocrine: no heat or cold intolerance.\n\nMedication reconciliation\nMedication   Dose   Status\nLevothyroxine   75 mcg daily   continue\nCetirizine   10 mg daily   continue\nAlbuterol   inhaler as needed   reviewed\nSertraline   50 mg daily   reviewed\nOmeprazole   20 mg daily   continue\nCounseled on weight management, positional therapy and avoiding alcohol and sedatives near bedtime.\nDrowsy-driving precautions reviewed. Questions answered.\n\nOBJECTIVE\nBP 121/71, HR 87, SpO2 97% on room air. BMI 29.9, neck circumference 18 in, Mallampati III.\nPage 1 of 2",
+        "Riverside Family Medicine\nName: KUVALIS, Lou | DOB 01-Oct-1980 | MRN 1188973\nLungs clear bilaterally. Heart regular rate and rhythm. No peripheral edema.\n\nASSESSMENT AND PLAN\nSuspected obstructive sleep apnea. Sleep study ordered.\nElectronically signed by Dr. Priya Raman, MD\nPage 2 of 2"
+      ]
+    },
+    {
+      "doc_id": "problem_list_051",
+      "doc_type": "problem_list",
+      "rendering": "scanned",
+      "pages": [
+        "FAX FROM: Riverside Family Medicine   TEL (555) 0160   07/10/2026 07:03   P.1/1\nRiverside Family Medicine\nPatient: Lou Kuvalis   DOB: 1980-10-01   MRN: 1188973\nActive Problems\n- Anemia (onset 2025)\n- Metabolic syndrome X (onset 2017)\n- Osteoarthritis of knee (onset 2014)\n- Obstructive sleep apnea (G47.33), added 2026-06-02\n-- Page 1 --"
+      ]
+    },
+    {
+      "doc_id": "order_051",
+      "doc_type": "order",
+      "rendering": "text_layer",
+      "pages": [
+        "Riverside Family Medicine\nKuvalis, Lou  (DOB 1980-10-01)  Acct# 1188973\nOrder: Sleep Testing\nOrder date: 2026-05-20\nOrdered by: Dr. Priya Raman, MD (treating physician)\nIndication: suspected obstructive sleep apnea (G47.30)\nTest requested: home sleep apnea test or in-lab polysomnography per sleep medicine\nPriority: routine\nPage 1 of 1"
+      ]
+    },
+    {
+      "doc_id": "followup_note_051",
+      "doc_type": "followup_note",
+      "rendering": "text_layer",
+      "pages": [
+        "Riverside Family Medicine\nKuvalis, Lou  (DOB October 1, 1980)  Acct# 1188973\nResults Review Visit\nDate: June 10, 2026\nClinician: Dr. Victor Nakamura\n\nReviewed the home sleep test from June 2, 2026: AHI 11.9/h.\nContinues to report impaired cognition.\nAssessment: obstructive sleep apnea.\nPlan: discussed positive airway pressure therapy; patient agrees to proceed.\nEquipment referral to follow.\n-- Page 1 --"
+      ]
+    }
+  ],
+  "field_mentions": [
+    {
+      "field_id": "birth_date",
+      "doc_id": "sleep_report_051",
+      "value": "1980-10-01",
+      "assertion": null,
+      "raw": "1980-10-01",
+      "locations": [
+        {
+          "page": 1,
+          "start": 43,
+          "end": 53,
+          "quote": "1980-10-01"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "doc_id": "sleep_report_051",
+      "value": "2026-06-02",
+      "assertion": null,
+      "raw": "2026-06-02",
+      "locations": [
+        {
+          "page": 1,
+          "start": 102,
+          "end": 112,
+          "quote": "2026-06-02"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "doc_id": "sleep_report_051",
+      "value": "home_test_unspecified_type",
+      "assertion": null,
+      "raw": "Home sleep test",
+      "locations": [
+        {
+          "page": 1,
+          "start": 161,
+          "end": 176,
+          "quote": "Home sleep test"
+        }
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "doc_id": "sleep_report_051",
+      "value": "Victor Nakamura",
+      "assertion": null,
+      "raw": "Victor Nakamura",
+      "locations": [
+        {
+          "page": 1,
+          "start": 230,
+          "end": 245,
+          "quote": "Victor Nakamura"
+        },
+        {
+          "page": 1,
+          "start": 615,
+          "end": 634,
+          "quote": "Dr. Victor Nakamura"
+        }
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "doc_id": "sleep_report_051",
+      "value": 7.0,
+      "assertion": null,
+      "raw": "Total recording time: 7.0 h",
+      "locations": [
+        {
+          "page": 1,
+          "start": 299,
+          "end": 326,
+          "quote": "Total recording time: 7.0 h"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "doc_id": "sleep_report_051",
+      "value": 83,
+      "assertion": null,
+      "raw": "Total apneas + hypopneas: 83",
+      "locations": [
+        {
+          "page": 1,
+          "start": 327,
+          "end": 355,
+          "quote": "Total apneas + hypopneas: 83"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "doc_id": "sleep_report_051",
+      "value": 11.9,
+      "assertion": null,
+      "raw": "11.9 events per hour",
+      "locations": [
+        {
+          "page": 1,
+          "start": 361,
+          "end": 381,
+          "quote": "11.9 events per hour"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "doc_id": "sleep_report_051",
+      "value": "AHI",
+      "assertion": null,
+      "raw": "AHI",
+      "locations": [
+        {
+          "page": 1,
+          "start": 356,
+          "end": 359,
+          "quote": "AHI"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "doc_id": "sleep_report_051",
+      "value": 30.0,
+      "assertion": null,
+      "raw": "at least 30% drop",
+      "locations": [
+        {
+          "page": 1,
+          "start": 442,
+          "end": 459,
+          "quote": "at least 30% drop"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "doc_id": "sleep_report_051",
+      "value": 10.0,
+      "assertion": null,
+      "raw": "at least 10 seconds",
+      "locations": [
+        {
+          "page": 1,
+          "start": 485,
+          "end": 504,
+          "quote": "at least 10 seconds"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "doc_id": "sleep_report_051",
+      "value": 4.0,
+      "assertion": null,
+      "raw": "desaturation of 4% or more",
+      "locations": [
+        {
+          "page": 1,
+          "start": 521,
+          "end": 547,
+          "quote": "desaturation of 4% or more"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "sleep_report_051",
+      "value": "present",
+      "assertion": null,
+      "raw": "obstructive sleep apnea",
+      "locations": [
+        {
+          "page": 1,
+          "start": 567,
+          "end": 590,
+          "quote": "obstructive sleep apnea"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "office_note_051",
+      "value": "1980-10-01",
+      "assertion": null,
+      "raw": "01-Oct-1980",
+      "locations": [
+        {
+          "page": 1,
+          "start": 51,
+          "end": 62,
+          "quote": "01-Oct-1980"
+        },
+        {
+          "page": 2,
+          "start": 51,
+          "end": 62,
+          "quote": "01-Oct-1980"
+        }
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "doc_id": "office_note_051",
+      "value": "2026-05-18",
+      "assertion": null,
+      "raw": "18-May-2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 106,
+          "end": 117,
+          "quote": "18-May-2026"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "doc_id": "office_note_051",
+      "value": "impaired cognition",
+      "assertion": "present",
+      "raw": "Reports impaired cognition with difficulty concentrating and\nmemory lapses at work.",
+      "locations": [
+        {
+          "page": 1,
+          "start": 342,
+          "end": 425,
+          "quote": "Reports impaired cognition with difficulty concentrating and\nmemory lapses at work."
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "problem_list_051",
+      "value": "1980-10-01",
+      "assertion": null,
+      "raw": "1980-10-01",
+      "locations": [
+        {
+          "page": 1,
+          "start": 134,
+          "end": 144,
+          "quote": "1980-10-01"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "problem_list_051",
+      "value": "present",
+      "assertion": null,
+      "raw": "Obstructive sleep apnea (G47.33)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 274,
+          "end": 306,
+          "quote": "Obstructive sleep apnea (G47.33)"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "order_051",
+      "value": "1980-10-01",
+      "assertion": null,
+      "raw": "1980-10-01",
+      "locations": [
+        {
+          "page": 1,
+          "start": 45,
+          "end": 55,
+          "quote": "1980-10-01"
+        }
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "doc_id": "order_051",
+      "value": "Priya Raman",
+      "assertion": null,
+      "raw": "Dr. Priya Raman",
+      "locations": [
+        {
+          "page": 1,
+          "start": 128,
+          "end": 143,
+          "quote": "Dr. Priya Raman"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "followup_note_051",
+      "value": "1980-10-01",
+      "assertion": null,
+      "raw": "October 1, 1980",
+      "locations": [
+        {
+          "page": 1,
+          "start": 45,
+          "end": 60,
+          "quote": "October 1, 1980"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "doc_id": "followup_note_051",
+      "value": "2026-06-02",
+      "assertion": null,
+      "raw": "June 2, 2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 184,
+          "end": 196,
+          "quote": "June 2, 2026"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "doc_id": "followup_note_051",
+      "value": 11.9,
+      "assertion": null,
+      "raw": "11.9/h",
+      "locations": [
+        {
+          "page": 1,
+          "start": 202,
+          "end": 208,
+          "quote": "11.9/h"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "doc_id": "followup_note_051",
+      "value": "AHI",
+      "assertion": null,
+      "raw": "AHI",
+      "locations": [
+        {
+          "page": 1,
+          "start": 198,
+          "end": 201,
+          "quote": "AHI"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "doc_id": "followup_note_051",
+      "value": "impaired cognition",
+      "assertion": "present",
+      "raw": "impaired cognition",
+      "locations": [
+        {
+          "page": 1,
+          "start": 230,
+          "end": 248,
+          "quote": "impaired cognition"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "followup_note_051",
+      "value": "present",
+      "assertion": null,
+      "raw": "obstructive sleep apnea",
+      "locations": [
+        {
+          "page": 1,
+          "start": 262,
+          "end": 285,
+          "quote": "obstructive sleep apnea"
+        }
+      ]
+    }
+  ],
+  "field_answers": [
+    {
+      "field_id": "birth_date",
+      "status": "found",
+      "values": [
+        "1980-10-01"
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "status": "found",
+      "values": [
+        "present"
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "status": "found",
+      "values": [
+        "2026-05-18"
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "status": "found",
+      "values": [
+        "2026-06-02"
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "status": "found",
+      "values": [
+        "Priya Raman"
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "status": "found",
+      "values": [
+        "Victor Nakamura"
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "status": "found",
+      "values": [
+        "home_test_unspecified_type"
+      ]
+    },
+    {
+      "field_id": "sleep_test_channels",
+      "status": "not_found"
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "status": "found",
+      "values": [
+        11.9
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "status": "found",
+      "values": [
+        "AHI"
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "status": "found",
+      "values": [
+        7.0
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "status": "found",
+      "values": [
+        83
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "status": "found",
+      "values": [
+        30.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "status": "found",
+      "values": [
+        10.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "status": "found",
+      "values": [
+        4.0
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "status": "found",
+      "values": [
+        "impaired cognition|present"
+      ]
+    },
+    {
+      "field_id": "comorbid_conditions",
+      "status": "not_found"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Summit Sleep Laboratory
+Patient: Mathew Cummerata
+DOB: 1978-02-04
+Study date: 2026-07-04
+Referring physician: Dr. Marcus Oyelaran
+Study type: Attended in-laboratory polysomnography (PSG)
+Setting: Summit Sleep Laboratory
+Interpreting and supervising physician: Dr. Samuel Brightwater, MD (board certified, sleep medicine)
+
+RESULTS
+Total sleep time: 5.5 hours
+Total apneas + hypopneas: 45
+AHI: 8.2 events/hour
+Oxygen saturation nadir: 80%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: Obstructive sleep apnea, mild (G47.33).
+Electronically signed: Dr. Samuel Brightwater, MD

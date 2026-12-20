@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Lakeshore Sleep Disorders Center
+Patient: Orlando Nolan
+DOB: 1969-01-10
+Study date: 2026-10-07
+Referring physician: Dr. Rahul Mehra
+Study type: Unattended home sleep apnea test, Type IV device recording 3 channels (airflow, SpO2, heart rate)
+Setting: patient home
+Interpreting and supervising physician: Dr. Samuel Brightwater, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 5.7 hours
+Total apneas + hypopneas: 92
+AHI: 16.1 events/hour
+Oxygen saturation nadir: 87%
+Scoring: events were scored according to the current AASM Scoring Manual.
+
+Impression: Obstructive sleep apnea, moderate (G47.33).
+Electronically signed: Dr. Samuel Brightwater, MD

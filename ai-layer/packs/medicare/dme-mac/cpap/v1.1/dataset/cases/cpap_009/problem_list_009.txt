@@ -1,0 +1,5 @@
+PROBLEM LIST
+Patient: Nigel Christiansen
+- Anemia (onset 2019)
+- Hyperlipidemia (onset 2016)
+- Obstructive sleep apnea (G47.33), added 2026-05-14

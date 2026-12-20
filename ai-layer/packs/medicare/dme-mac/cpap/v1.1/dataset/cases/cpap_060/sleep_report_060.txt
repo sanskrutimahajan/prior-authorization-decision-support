@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Summit Sleep Laboratory
+Patient: Jeffery Conn
+DOB: 1984-03-09
+Study date: 2026-06-15
+Referring physician: Dr. Dana Whitfield
+Study type: Attended in-laboratory polysomnography (PSG)
+Setting: Summit Sleep Laboratory
+Interpreting and supervising physician: Dr. Victor Nakamura, MD (board certified, sleep medicine)
+
+RESULTS
+Total sleep time: 5.0 hours
+Total apneas + hypopneas: 61
+RDI: 12.2 events/hour
+Oxygen saturation nadir: 87%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: Obstructive sleep apnea, mild (G47.33).
+Electronically signed: Dr. Victor Nakamura, MD

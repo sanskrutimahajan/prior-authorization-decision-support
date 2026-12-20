@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility:  Summit Sleep Laboratory
+Patient : Andrew Lebsack
+DOB: 10/07/1970
+Study date: 08/06/2026
+REFERRING PHYSICIAN:DR. TOMAS HERRERA
+STUDY: attended PSG, sleep lab
+Setting:Summit Sleep Laboratory
+Interpreting and supervising physician: Dr. Helen Okafor, MD (board certified, sleep medicine)
+
+RESULTS
+Total sleep time: 6.8 hours
+Total apneas + hypopneas: 75
+AHI= 11.1 ev/hr
+Oxygen saturation nadir : 85%
+hypopneas scored w/ >=30% airflow drop >=10s + >=4% desat
+
+Impression: Obstructive sleep apnea, mild (G47.33).
+Electronically signed: Dr. Helen Okafor, MD

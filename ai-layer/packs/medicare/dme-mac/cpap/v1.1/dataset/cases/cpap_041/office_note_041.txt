@@ -1,0 +1,14 @@
+OFFICE VISIT NOTE
+Clinic:  Northgate Primary Care
+Patient:Aaron Mann
+Date of service: 02/05/2026
+Provider: Dr. Dana Whitfield, MD
+Visit type : in-person office visit
+
+History of present illness:
+pt seen in clinic today for eval of suspected OSA. Bed partner reports loud snoring and witnessed pauses in breathing. 
+
+Past medical history : Cerebral palsy, Chronic intractable migraine without aura, Dependent drug abuse, Dystonia.
+Family history: noncontributory.
+Exam: BMI 35.0, neck circumference 18 in, Mallampati III.
+Assessment and plan: Suspected obstructive sleep apnea. Sleep study ordered.

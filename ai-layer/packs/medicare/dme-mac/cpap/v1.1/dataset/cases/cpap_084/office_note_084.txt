@@ -1,0 +1,14 @@
+OFFICE VISIT NOTE
+Clinic: Harbor View Internal Medicine
+Patient: Jeni Satterfield
+Date of service: 2026-03-27
+Provider: Dr. Dana Whitfield, MD
+Visit type: in-person office visit
+
+History of present illness:
+Patient seen in person today for evaluation of suspected obstructive sleep apnea. Bed partner reports loud snoring and witnessed pauses in breathing. 
+
+Past medical history: Anemia, Hyperlipidemia, Loss of teeth.
+Family history: noncontributory.
+Exam: BMI 29.8, neck circumference 17 in, Mallampati III.
+Assessment and plan: Suspected obstructive sleep apnea. Sleep study ordered.

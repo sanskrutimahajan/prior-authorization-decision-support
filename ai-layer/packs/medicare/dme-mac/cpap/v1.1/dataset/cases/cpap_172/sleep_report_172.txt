@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility:Summit Sleep Laboratory
+PATIENT : ERNEST KEMMER
+DOB: 12/06/1956
+Study date: 01/08/2026
+Referring physician:Dr. Tomas Herrera
+home sleep test
+Setting:patient home
+Interpreting and supervising physician: Dr. Victor Nakamura, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 5.4 hours
+Total apneas + hypopneas: 185
+AHI= 34.2 ev/hr
+OXYGEN SATURATION NADIR:  90%
+hypopneas scored w/ >=30% airflow drop >=10s + >=4% desat
+
+Impression: Obstructive sleep apnea, severe (G47.33).
+Electronically signed: Dr. Victor Nakamura, MD

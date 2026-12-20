@@ -1,0 +1,600 @@
+{
+  "case_id": "cpap_106",
+  "checklist_version": "cpap-v1.2",
+  "generator_version": "gen-2.0",
+  "seed": 20261119106,
+  "profile": "p03_unspecified",
+  "expected_result": "documentation_incomplete",
+  "criteria": [
+    {
+      "criterion_id": "CPAP-00",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_106",
+          "start": 52,
+          "end": 62,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_106",
+          "start": 1143,
+          "end": 1172,
+          "page": 1
+        },
+        {
+          "doc_id": "problem_list_106",
+          "start": 263,
+          "end": 295,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-01",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_106",
+          "start": 112,
+          "end": 122,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_106",
+          "start": 120,
+          "end": 130,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_106",
+          "start": 229,
+          "end": 293,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-02",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "order_106",
+          "start": 239,
+          "end": 258,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_106",
+          "start": 245,
+          "end": 296,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-03",
+      "expected": "unclear",
+      "planting": "ambiguous",
+      "spans": [
+        {
+          "doc_id": "sleep_report_106",
+          "start": 176,
+          "end": 191,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-04",
+      "expected": "missing",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_106",
+          "start": 412,
+          "end": 462,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-05",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_106",
+          "start": 412,
+          "end": 462,
+          "page": 1
+        },
+        {
+          "doc_id": "problem_list_106",
+          "start": 229,
+          "end": 260,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-06",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_106",
+          "start": 317,
+          "end": 347,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-07",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_106",
+          "start": 501,
+          "end": 645,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "sleep_report_106",
+      "doc_type": "sleep_report",
+      "rendering": "text_layer",
+      "pages": [
+        "Summit Sleep Laboratory\nName: CROOKS, Romaine | DOB 1977-12-11 | MRN 1993692\nSLEEP STUDY REPORT\nRecording date: 2026-02-22\nReferring physician: Dr. Owen Castellano\nStudy type: Home sleep test\nSetting: patient home\nInterpreted and supervised by: Samuel Brightwater, MD, Diplomate in Sleep Medicine\n\nSummary of results\nTotal recording time was 7.3 h, during which 101 apneas and hypopneas were recorded, giving an\napnea-hypopnea index (AHI) of 13.9 events per hour. The oxygen saturation nadir was 78%.\nScoring: hypopneas were scored for a >=30% reduction in airflow or thoracoabdominal movement lasting\n>=10 seconds with >=4% oxygen desaturation.\n\nRecording montage\n- nasal pressure\n- oronasal thermistor\n- thoracic effort belt\n- abdominal effort belt\n- pulse oximetry (SpO2)\n- heart rate\n\nPositional analysis\nPosition   Time (min)   Events/h\nSupine   108   18.0\nNon-supine   139   9.8\n\nTechnician notes\nBrief nasal cannula displacement corrected by the patient; remainder of the recording technically adequate.\nHeart rate ranged from 57 to 102 beats per minute; no sustained arrhythmia. Periodic limb movement index\n4.8 per hour.\n\nImpression: Mild obstructive sleep apnea.\nElectronically signed: Dr. Samuel Brightwater, MD\nPage 1 of 1"
+      ]
+    },
+    {
+      "doc_id": "office_note_106",
+      "doc_type": "office_note",
+      "rendering": "text_layer",
+      "pages": [
+        "Riverside Family Medicine\nName: CROOKS, Romaine | DOB 1977-12-11 | MRN 1993692\nOutpatient Clinic Visit\nDate of service: 2026-02-01\nProvider: Dr. Owen Castellano, MD\nVisit type: in-person office visit\n\nHistory of present illness:\nFace-to-face visit to evaluate possible obstructive sleep apnea. Bed partner reports loud\nsnoring and witnessed pauses in breathing. \nMedications: omeprazole 20 mg daily; atorvastatin 20 mg daily; levothyroxine 75 mcg daily;\nmetformin 500 mg twice daily; fluticasone nasal spray daily.\nPast medical history: Anemia, Asthma, Epilepsy, Metabolic syndrome X.\nFamily history: noncontributory.\nSocial history: occasional alcohol, no tobacco; works as a teacher.\nReview of systems: negative for chest pain, palpitations, fever, weight loss, dysphagia and\nleg swelling, except as noted in the history of present illness.\n\nExam:\nBP 119/78, HR 83, SpO2 95% on room air. BMI 40.7, neck circumference 18 in,\nMallampati III.\nLungs clear bilaterally. Heart regular rate and rhythm. No peripheral edema.\n\nAssessment and plan:\nSuspected obstructive sleep apnea. Sleep study ordered.\nElectronically signed by Dr. Owen Castellano, MD\n-- Page 1 --"
+      ]
+    },
+    {
+      "doc_id": "problem_list_106",
+      "doc_type": "problem_list",
+      "rendering": "text_layer",
+      "pages": [
+        "Riverside Family Medicine\nCrooks, Romaine  (DOB 12/11/1977)  Acct# 1993692\nActive Problems\n- Anemia (onset 2011)\n- Asthma (onset 2024)\n- Epilepsy (onset 2014)\n- Metabolic syndrome X (onset 2016)\n- Seizure disorder (onset 2022)\n- Ischemic heart disease (I25.10)\n- Obstructive sleep apnea (G47.33), added 02/22/2026\n1/1"
+      ]
+    },
+    {
+      "doc_id": "order_106",
+      "doc_type": "order",
+      "rendering": "scanned",
+      "pages": [
+        "FAX FROM: Riverside Family Medicine   TEL (555) 0187   03/31/2026 08:40   P.1/1\nRiverside Family Medicine\nPatient: Romaine Crooks   DOB: December 11, 1977   MRN: 1993692\nOrder: Sleep Testing\nOrder date: February 2, 2026\nOrdering provider: Dr. Owen Castellano, MD (treating physician)\nIndication: suspected obstructive sleep apnea (G47.30)\nTest requested: home sleep apnea test or in-lab polysomnography per sleep medicine\nPriority: routine\n1/1"
+      ]
+    }
+  ],
+  "field_mentions": [
+    {
+      "field_id": "birth_date",
+      "doc_id": "sleep_report_106",
+      "value": "1977-12-11",
+      "assertion": null,
+      "raw": "1977-12-11",
+      "locations": [
+        {
+          "page": 1,
+          "start": 52,
+          "end": 62,
+          "quote": "1977-12-11"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "doc_id": "sleep_report_106",
+      "value": "2026-02-22",
+      "assertion": null,
+      "raw": "2026-02-22",
+      "locations": [
+        {
+          "page": 1,
+          "start": 112,
+          "end": 122,
+          "quote": "2026-02-22"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "doc_id": "sleep_report_106",
+      "value": "home_test_unspecified_type",
+      "assertion": null,
+      "raw": "Home sleep test",
+      "locations": [
+        {
+          "page": 1,
+          "start": 176,
+          "end": 191,
+          "quote": "Home sleep test"
+        }
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "doc_id": "sleep_report_106",
+      "value": "Samuel Brightwater",
+      "assertion": null,
+      "raw": "Samuel Brightwater",
+      "locations": [
+        {
+          "page": 1,
+          "start": 245,
+          "end": 263,
+          "quote": "Samuel Brightwater"
+        },
+        {
+          "page": 1,
+          "start": 1196,
+          "end": 1218,
+          "quote": "Dr. Samuel Brightwater"
+        }
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "doc_id": "sleep_report_106",
+      "value": 7.3,
+      "assertion": null,
+      "raw": "Total recording time was 7.3 h",
+      "locations": [
+        {
+          "page": 1,
+          "start": 317,
+          "end": 347,
+          "quote": "Total recording time was 7.3 h"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "doc_id": "sleep_report_106",
+      "value": 101,
+      "assertion": null,
+      "raw": "101 apneas and hypopneas",
+      "locations": [
+        {
+          "page": 1,
+          "start": 362,
+          "end": 386,
+          "quote": "101 apneas and hypopneas"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "doc_id": "sleep_report_106",
+      "value": 13.9,
+      "assertion": null,
+      "raw": "13.9 events per hour",
+      "locations": [
+        {
+          "page": 1,
+          "start": 442,
+          "end": 462,
+          "quote": "13.9 events per hour"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "doc_id": "sleep_report_106",
+      "value": "AHI",
+      "assertion": null,
+      "raw": "apnea-hypopnea index (AHI)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 412,
+          "end": 438,
+          "quote": "apnea-hypopnea index (AHI)"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "doc_id": "sleep_report_106",
+      "value": 30.0,
+      "assertion": null,
+      "raw": ">=30% reduction",
+      "locations": [
+        {
+          "page": 1,
+          "start": 538,
+          "end": 553,
+          "quote": ">=30% reduction"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "doc_id": "sleep_report_106",
+      "value": 10.0,
+      "assertion": null,
+      "raw": ">=10 seconds",
+      "locations": [
+        {
+          "page": 1,
+          "start": 602,
+          "end": 614,
+          "quote": ">=10 seconds"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "doc_id": "sleep_report_106",
+      "value": 4.0,
+      "assertion": null,
+      "raw": ">=4% oxygen desaturation",
+      "locations": [
+        {
+          "page": 1,
+          "start": 620,
+          "end": 644,
+          "quote": ">=4% oxygen desaturation"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "sleep_report_106",
+      "value": "present",
+      "assertion": null,
+      "raw": "obstructive sleep apnea",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1148,
+          "end": 1171,
+          "quote": "obstructive sleep apnea"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "office_note_106",
+      "value": "1977-12-11",
+      "assertion": null,
+      "raw": "1977-12-11",
+      "locations": [
+        {
+          "page": 1,
+          "start": 54,
+          "end": 64,
+          "quote": "1977-12-11"
+        }
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "doc_id": "office_note_106",
+      "value": "2026-02-01",
+      "assertion": null,
+      "raw": "2026-02-01",
+      "locations": [
+        {
+          "page": 1,
+          "start": 120,
+          "end": 130,
+          "quote": "2026-02-01"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "problem_list_106",
+      "value": "1977-12-11",
+      "assertion": null,
+      "raw": "12/11/1977",
+      "locations": [
+        {
+          "page": 1,
+          "start": 48,
+          "end": 58,
+          "quote": "12/11/1977"
+        }
+      ]
+    },
+    {
+      "field_id": "comorbid_conditions",
+      "doc_id": "problem_list_106",
+      "value": "ischemic heart disease",
+      "assertion": "present",
+      "raw": "Ischemic heart disease (I25.10)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 229,
+          "end": 260,
+          "quote": "Ischemic heart disease (I25.10)"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "problem_list_106",
+      "value": "present",
+      "assertion": null,
+      "raw": "Obstructive sleep apnea (G47.33)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 263,
+          "end": 295,
+          "quote": "Obstructive sleep apnea (G47.33)"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "order_106",
+      "value": "1977-12-11",
+      "assertion": null,
+      "raw": "December 11, 1977",
+      "locations": [
+        {
+          "page": 1,
+          "start": 137,
+          "end": 154,
+          "quote": "December 11, 1977"
+        }
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "doc_id": "order_106",
+      "value": "Owen Castellano",
+      "assertion": null,
+      "raw": "Dr. Owen Castellano",
+      "locations": [
+        {
+          "page": 1,
+          "start": 239,
+          "end": 258,
+          "quote": "Dr. Owen Castellano"
+        }
+      ]
+    }
+  ],
+  "field_answers": [
+    {
+      "field_id": "birth_date",
+      "status": "found",
+      "values": [
+        "1977-12-11"
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "status": "found",
+      "values": [
+        "present"
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "status": "found",
+      "values": [
+        "2026-02-01"
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "status": "found",
+      "values": [
+        "2026-02-22"
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "status": "found",
+      "values": [
+        "Owen Castellano"
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "status": "found",
+      "values": [
+        "Samuel Brightwater"
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "status": "found",
+      "values": [
+        "home_test_unspecified_type"
+      ]
+    },
+    {
+      "field_id": "sleep_test_channels",
+      "status": "not_found"
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "status": "found",
+      "values": [
+        13.9
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "status": "found",
+      "values": [
+        "AHI"
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "status": "found",
+      "values": [
+        7.3
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "status": "found",
+      "values": [
+        101
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "status": "found",
+      "values": [
+        30.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "status": "found",
+      "values": [
+        10.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "status": "found",
+      "values": [
+        4.0
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "status": "not_found"
+    },
+    {
+      "field_id": "comorbid_conditions",
+      "status": "found",
+      "values": [
+        "ischemic heart disease|present"
+      ]
+    }
+  ]
+}

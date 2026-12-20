@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility : Summit Sleep Laboratory
+Patient : Tammara Marks
+DOB: 05/18/1968
+Study date: 06/30/2026
+REFERRING PHYSICIAN:DR. MARCUS OYELARAN
+HSAT type IV - 3 channels (airflow, SpO2, HR)
+SETTING:PATIENT HOME
+Interpreting and supervising physician: Dr. Victor Nakamura, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 6.0 hours
+Total apneas + hypopneas: 62
+AHI= 10.4 ev/hr
+Oxygen saturation nadir : 90%
+hypopneas scored w/ >=30% airflow drop >=10s + >=4% desat
+
+Impression: Obstructive sleep apnea, mild (G47.33).
+Electronically signed: Dr. Victor Nakamura, MD

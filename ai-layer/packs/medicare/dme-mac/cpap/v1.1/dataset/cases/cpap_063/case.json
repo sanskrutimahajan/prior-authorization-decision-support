@@ -1,0 +1,12 @@
+{
+  "case_id": "cpap_063",
+  "dataset_version": "cpap-ds-v2",
+  "patient_id": "e97e5f2c-5121-5f2f-6a37-26f89c5a2d38",
+  "requested_service": "CPAP device for obstructive sleep apnea (E0601), initial",
+  "documents": [
+    "office_note_063",
+    "order_063",
+    "problem_list_063",
+    "sleep_report_063"
+  ]
+}

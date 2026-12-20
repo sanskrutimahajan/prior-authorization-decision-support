@@ -1,0 +1,6 @@
+PROBLEM LIST
+Patient : Theo Brown
+- Anemia (onset 2015)
+- Hyperlipidemia (onset 2014)
+- HTN - essential (I10)
+- Obstructive sleep apnea (G47.33), added 05/26/2026

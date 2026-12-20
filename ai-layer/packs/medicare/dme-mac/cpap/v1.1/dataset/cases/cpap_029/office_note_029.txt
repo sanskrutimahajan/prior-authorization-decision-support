@@ -1,0 +1,15 @@
+OFFICE VISIT NOTE
+Clinic: Harbor View Internal Medicine
+Patient: Melinda Cole
+Date of service: 2026-07-17
+Provider: Dr. Elena Petrova, MD
+Visit type: in-person office visit
+
+History of present illness:
+Patient seen in person today for evaluation of suspected obstructive sleep apnea. Bed partner reports loud snoring and witnessed pauses in breathing. 
+
+Past medical history: Anemia, Dependent drug abuse, Hyperlipidemia, Impacted molars.
+Family history: noncontributory.
+Exam: BMI 29.5, neck circumference 19 in, Mallampati III.
+Assessment and plan: Suspected obstructive sleep apnea. Sleep study ordered.
+Addendum (2026-08-11): reviewed this patient's sleep study; AHI 13.5 events/hour.

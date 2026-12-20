@@ -1,0 +1,14 @@
+OFFICE VISIT NOTE
+Clinic: Riverside Family Medicine
+Patient: Jeffery Conn
+Date of service: 2026-05-16
+Provider: Dr. Dana Whitfield, MD
+Visit type: in-person office visit
+
+History of present illness:
+Patient seen in person today for evaluation of suspected obstructive sleep apnea. Bed partner reports loud snoring and witnessed pauses in breathing. Denies excessive daytime sleepiness, insomnia, memory or concentration problems, or mood changes. 
+
+Past medical history: Chronic sinusitis.
+Family history: noncontributory.
+Exam: BMI 38.5, neck circumference 19 in, Mallampati III.
+Assessment and plan: Suspected obstructive sleep apnea. Sleep study ordered.

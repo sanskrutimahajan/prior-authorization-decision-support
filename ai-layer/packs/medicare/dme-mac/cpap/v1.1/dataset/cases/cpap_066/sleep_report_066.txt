@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Summit Sleep Laboratory
+Patient: Britni Nienow
+DOB: 1955-11-23
+Study date: 2026-10-11
+Referring physician: Dr. Elena Petrova
+Study type: Unattended home sleep apnea test, Type IV device recording 3 channels (airflow, SpO2, heart rate)
+Setting: patient home
+Interpreting and supervising physician: Dr. Victor Nakamura, MD (board certified, sleep medicine)
+
+RESULTS
+Total recording time: 7.4 hours
+Total apneas + hypopneas: 187
+AHI: 25.3 events/hour
+Oxygen saturation nadir: 80%
+Scoring: events were scored according to the current AASM Scoring Manual.
+
+Impression: Obstructive sleep apnea, moderate (G47.33).
+Electronically signed: Dr. Victor Nakamura, MD

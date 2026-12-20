@@ -1,0 +1,14 @@
+OFFICE VISIT NOTE
+Clinic: Northgate Primary Care
+Patient: Oleta Kihn
+Date of service: 2026-07-02
+Provider: Dr. Grace Lindqvist, MD
+Visit type: in-person office visit
+
+History of present illness:
+Follow-up visit for routine health. Medications reviewed and refilled. 
+
+Past medical history: none significant.
+Family history: noncontributory.
+Exam: BMI 30.2, neck circumference 19 in, Mallampati III.
+Assessment and plan: Stable. Continue current medications.

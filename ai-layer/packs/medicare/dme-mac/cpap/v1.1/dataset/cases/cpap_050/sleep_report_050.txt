@@ -1,0 +1,19 @@
+SLEEP STUDY REPORT
+Facility: Summit Sleep Laboratory
+Patient: Ursula Prohaska
+DOB: 1985-11-11
+Study date: 2026-05-13
+Referring physician: Dr. Owen Castellano
+Study type: Attended in-laboratory polysomnography (PSG)
+Setting: Summit Sleep Laboratory
+Interpreting and supervising physician: Dr. Samuel Brightwater, MD (board certified, sleep medicine)
+
+RESULTS
+Total sleep time: 5.1 hours
+Total apneas + hypopneas: 256
+RDI: 50.1 events/hour
+Oxygen saturation nadir: 87%
+Scoring: hypopneas were scored for a ≥30% reduction in airflow or thoracoabdominal movement lasting ≥10 seconds with ≥4% oxygen desaturation.
+
+Impression: Results forwarded to the ordering physician for interpretation.
+Electronically signed: Dr. Samuel Brightwater, MD

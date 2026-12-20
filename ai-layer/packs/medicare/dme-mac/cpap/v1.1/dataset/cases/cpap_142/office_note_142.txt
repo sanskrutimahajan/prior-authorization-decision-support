@@ -1,0 +1,15 @@
+OFFICE VISIT NOTE
+Clinic: Riverside Family Medicine
+Patient: Melvin Shields
+Date of service: 2026-03-12
+Provider: Dr. Tomas Herrera, MD
+Visit type: in-person office visit
+
+History of present illness:
+Patient seen in person today for evaluation of suspected obstructive sleep apnea. Bed partner reports loud snoring and witnessed pauses in breathing. 
+
+Past medical history: Anemia.
+Family history: noncontributory.
+Exam: BMI 30.7, neck circumference 18 in, Mallampati III.
+Assessment and plan: Suspected obstructive sleep apnea. Sleep study ordered.
+Addendum (2026-04-24): reviewed this patient's sleep study; AHI 10.0 events/hour.

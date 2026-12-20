@@ -1,0 +1,8 @@
+PROBLEM LIST
+Patient: Miguel Lynch
+- Anemia (onset 2014)
+- Chronic intractable migraine without aura (onset 2016)
+- Chronic kidney disease stage 1 (onset 2025)
+- Chronic kidney disease stage 2 (onset 2024)
+- Chronic sinusitis (onset 2023)
+- Obstructive sleep apnea (G47.33), added 2026-05-24

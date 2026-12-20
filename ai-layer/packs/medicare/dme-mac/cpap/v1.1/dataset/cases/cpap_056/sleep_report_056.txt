@@ -1,0 +1,18 @@
+SLEEP STUDY REPORT
+Facility: Lakeshore Sleep Disorders Center
+Patient: Lona Glover
+DOB: 1960-07-09
+Study date: 2026-03-14
+Referring physician: Dr. Dana Whitfield
+Study type: Attended in-laboratory polysomnography (PSG)
+Setting: Lakeshore Sleep Disorders Center
+Interpreting and supervising physician: Dr. Victor Nakamura, MD (board certified, sleep medicine)
+
+RESULTS
+Total sleep time: 6.3 hours
+Total apneas + hypopneas: 72
+AHI: 11.4 events/hour
+Oxygen saturation nadir: 84%
+
+Impression: Obstructive sleep apnea, mild (G47.33).
+Electronically signed: Dr. Victor Nakamura, MD

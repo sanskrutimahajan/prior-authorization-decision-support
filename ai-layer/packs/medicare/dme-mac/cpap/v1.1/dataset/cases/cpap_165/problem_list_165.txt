@@ -1,0 +1,6 @@
+PROBLEM LIST
+Patient:Manuel Pineda
+- Anemia (onset 2021)
+- Fibromyalgia (onset 2010)
+- Localized, primary osteoarthritis of the hand (onset 2022)
+- Obstructive sleep apnea (G47.33), added 10/08/2026

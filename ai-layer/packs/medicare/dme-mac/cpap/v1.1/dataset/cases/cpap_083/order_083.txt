@@ -1,0 +1,6 @@
+SLEEP STUDY ORDER
+Order date: 2026-07-04
+Patient: Oleta Kihn
+Ordered by: Dr. Grace Lindqvist, MD (treating physician)
+Indication: suspected obstructive sleep apnea (G47.30)
+Test requested: diagnostic sleep study

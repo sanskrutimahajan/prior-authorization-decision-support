@@ -1,0 +1,746 @@
+{
+  "case_id": "cpap_114",
+  "checklist_version": "cpap-v1.2",
+  "generator_version": "gen-2.0",
+  "seed": 20261119114,
+  "profile": "complete_symptom",
+  "expected_result": "documentation_complete",
+  "criteria": [
+    {
+      "criterion_id": "CPAP-00",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_114",
+          "start": 63,
+          "end": 73,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_114",
+          "start": 1166,
+          "end": 1205,
+          "page": 1
+        },
+        {
+          "doc_id": "problem_list_114",
+          "start": 144,
+          "end": 176,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_114",
+          "start": 291,
+          "end": 314,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-01",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_114",
+          "start": 124,
+          "end": 134,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_114",
+          "start": 110,
+          "end": 120,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_114",
+          "start": 198,
+          "end": 262,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_114",
+          "start": 189,
+          "end": 205,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-02",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "order_114",
+          "start": 140,
+          "end": 158,
+          "page": 1
+        },
+        {
+          "doc_id": "sleep_report_114",
+          "start": 347,
+          "end": 392,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-03",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_114",
+          "start": 187,
+          "end": 284,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-04",
+      "expected": "missing",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_114",
+          "start": 978,
+          "end": 1013,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_114",
+          "start": 207,
+          "end": 227,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-05",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_114",
+          "start": 978,
+          "end": 1013,
+          "page": 1
+        },
+        {
+          "doc_id": "office_note_114",
+          "start": 331,
+          "end": 421,
+          "page": 1
+        },
+        {
+          "doc_id": "followup_note_114",
+          "start": 207,
+          "end": 227,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-06",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_114",
+          "start": 948,
+          "end": 953,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    },
+    {
+      "criterion_id": "CPAP-07",
+      "expected": "met",
+      "planting": "planted",
+      "spans": [
+        {
+          "doc_id": "sleep_report_114",
+          "start": 1031,
+          "end": 1152,
+          "page": 1
+        }
+      ],
+      "hard_cases": []
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "sleep_report_114",
+      "doc_type": "sleep_report",
+      "rendering": "text_layer",
+      "pages": [
+        "Lakeshore Sleep Disorders Center\nPatient: Delana Turner   DOB: 1991-05-20   MRN: 4115073\nSLEEP STUDY REPORT\nRecording date: 2026-01-10\nReferring physician: Dr. Dana Whitfield\nStudy type: Unattended home sleep apnea test, Type IV device recording 3 channels (airflow, SpO2, heart\nrate)\nSetting: patient home\nInterpreting and supervising physician: Helen Okafor, MD, Diplomate in Sleep Medicine\n\nRecording montage\n- nasal pressure\n- oronasal thermistor\n- thoracic effort belt\n- abdominal effort belt\n- pulse oximetry (SpO2)\n- heart rate\n\nPositional analysis\nPosition   Time (min)   Events/h\nSupine   157   14.6\nNon-supine   216   6.1\n\nTechnician notes\nStudy started and ended without interruption. Signal quality adequate on all channels. Patient reported a\ntypical night of sleep.\nHeart rate ranged from 55 to 97 beats per minute; no sustained arrhythmia. Periodic limb movement index\n4.8 per hour.\n\nRESULTS\nParameter   Value\nTotal recording time   7.3 h\nApneas + hypopneas   74\napnea-hypopnea index (AHI)   10.2/h\nSpO2 nadir   86%\nHypopnea rule: at least 30% drop in airflow or effort for at least 10 seconds, with an oxygen desaturation of\n4% or more.\n\nImpression: Obstructive sleep apnea, mild (G47.33).\nElectronically signed: Dr. Helen Okafor, MD\nPage 1 of 1"
+      ]
+    },
+    {
+      "doc_id": "office_note_114",
+      "doc_type": "office_note",
+      "rendering": "text_layer",
+      "pages": [
+        "Riverside Family Medicine\nTurner, Delana  (DOB 1991-05-20)  Acct# 4115073\nOutpatient Clinic Visit\nVisit date: 2025-12-16\nProvider: Dr. Dana Whitfield, MD\nEncounter: face-to-face, clinic\n\nSUBJECTIVE\nFace-to-face visit to evaluate possible obstructive sleep apnea. Bed partner reports\nloud snoring and witnessed pauses in breathing. Notes falling asleep while reading\nand watching TV (excessive daytime sleepiness), ESS 14. \nMedications: metformin 500 mg twice daily; levothyroxine 75 mcg daily; omeprazole 20\nmg daily.\nPast medical history: Transformed migraine.\nFamily history: noncontributory.\nSocial history: occasional alcohol, no tobacco; works as a nurse.\n\nReview of systems\nConstitutional: no fever, chills or unintended weight change.\nEyes: no vision changes.\nENT: nasal congestion at night; no sore throat.\nCardiovascular: no chest pain, palpitations or leg swelling.\nRespiratory: no cough or wheezing; snoring as above.\nGastrointestinal: occasional heartburn; no abdominal pain.\nGenitourinary: nocturia once or twice nightly.\nMusculoskeletal: mild low back stiffness.\nSkin: no rashes.\nNeurological: morning headaches some days; no weakness.\nEndocrine: no heat or cold intolerance.\n\nMedication reconciliation\nMedication   Dose   Status\nLevothyroxine   75 mcg daily   reviewed\nMetformin   500 mg twice daily   reviewed\nFluticasone   nasal spray daily   continue\nVitamin   D3 2000 IU daily   reviewed\nCetirizine   10 mg daily   continue\nCounseled on weight management, positional therapy and avoiding alcohol and sedatives\nnear bedtime. Drowsy-driving precautions reviewed. Questions answered.\n\nOBJECTIVE\nBP 119/82, HR 67, SpO2 99% on room air. BMI 31.0, neck circumference 19 in,\nMallampati III.\nLungs clear bilaterally. Heart regular rate and rhythm. No peripheral edema.\n\nASSESSMENT AND PLAN\nSuspected obstructive sleep apnea. Sleep study ordered.\nElectronically signed by Dr. Dana Whitfield, MD\n1/1"
+      ]
+    },
+    {
+      "doc_id": "problem_list_114",
+      "doc_type": "problem_list",
+      "rendering": "text_layer",
+      "pages": [
+        "Riverside Family Medicine\nName: TURNER, Delana | DOB May 20, 1991 | MRN 4115073\nProblem List (EHR export)\n- Transformed migraine (onset 2010)\n- Obstructive sleep apnea (G47.33), added January 10, 2026\n-- Page 1 --"
+      ]
+    },
+    {
+      "doc_id": "order_114",
+      "doc_type": "order",
+      "rendering": "text_layer",
+      "pages": [
+        "Riverside Family Medicine\nPatient: Delana Turner   DOB: 20-May-1991   MRN: 4115073\nOrder: Sleep Testing\nOrder date: 18-Dec-2025\nOrdered by: Dr. Dana Whitfield, MD (treating physician)\nIndication: suspected obstructive sleep apnea (G47.30)\nTest requested: diagnostic sleep study\nPriority: routine\nSignature: /s/ Dr. Dana Whitfield, MD\nPage 1 of 1"
+      ]
+    },
+    {
+      "doc_id": "followup_note_114",
+      "doc_type": "followup_note",
+      "rendering": "text_layer",
+      "pages": [
+        "Riverside Family Medicine\nTurner, Delana  (DOB May 20, 1991)  Acct# 4115073\nSleep Medicine Follow-up\nDate: February 8, 2026\nClinician: Dr. Dana Whitfield\n\nReviewed the home sleep test from January 10, 2026: AHI 10.2 events/hour.\nContinues to report excessive daytime sleepiness.\nAssessment: obstructive sleep apnea.\nPlan: discussed positive airway pressure therapy; patient agrees to proceed.\nEquipment referral to follow.\n-- Page 1 --"
+      ]
+    }
+  ],
+  "field_mentions": [
+    {
+      "field_id": "birth_date",
+      "doc_id": "sleep_report_114",
+      "value": "1991-05-20",
+      "assertion": null,
+      "raw": "1991-05-20",
+      "locations": [
+        {
+          "page": 1,
+          "start": 63,
+          "end": 73,
+          "quote": "1991-05-20"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "doc_id": "sleep_report_114",
+      "value": "2026-01-10",
+      "assertion": null,
+      "raw": "2026-01-10",
+      "locations": [
+        {
+          "page": 1,
+          "start": 124,
+          "end": 134,
+          "quote": "2026-01-10"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "doc_id": "sleep_report_114",
+      "value": "hst_type_iv",
+      "assertion": null,
+      "raw": "Unattended home sleep apnea test, Type IV device recording 3 channels (airflow, SpO2, heart\nrate)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 187,
+          "end": 284,
+          "quote": "Unattended home sleep apnea test, Type IV device recording 3 channels (airflow, SpO2, heart\nrate)"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_channels",
+      "doc_id": "sleep_report_114",
+      "value": 3,
+      "assertion": null,
+      "raw": "3 channels",
+      "locations": [
+        {
+          "page": 1,
+          "start": 246,
+          "end": 256,
+          "quote": "3 channels"
+        }
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "doc_id": "sleep_report_114",
+      "value": "Helen Okafor",
+      "assertion": null,
+      "raw": "Helen Okafor",
+      "locations": [
+        {
+          "page": 1,
+          "start": 347,
+          "end": 359,
+          "quote": "Helen Okafor"
+        },
+        {
+          "page": 1,
+          "start": 1229,
+          "end": 1245,
+          "quote": "Dr. Helen Okafor"
+        }
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "doc_id": "sleep_report_114",
+      "value": 7.3,
+      "assertion": null,
+      "raw": "7.3 h",
+      "locations": [
+        {
+          "page": 1,
+          "start": 948,
+          "end": 953,
+          "quote": "7.3 h"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "doc_id": "sleep_report_114",
+      "value": 74,
+      "assertion": null,
+      "raw": "74",
+      "locations": [
+        {
+          "page": 1,
+          "start": 975,
+          "end": 977,
+          "quote": "74"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "doc_id": "sleep_report_114",
+      "value": 10.2,
+      "assertion": null,
+      "raw": "10.2/h",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1007,
+          "end": 1013,
+          "quote": "10.2/h"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "doc_id": "sleep_report_114",
+      "value": "AHI",
+      "assertion": null,
+      "raw": "apnea-hypopnea index (AHI)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 978,
+          "end": 1004,
+          "quote": "apnea-hypopnea index (AHI)"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "doc_id": "sleep_report_114",
+      "value": 30.0,
+      "assertion": null,
+      "raw": "at least 30% drop",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1046,
+          "end": 1063,
+          "quote": "at least 30% drop"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "doc_id": "sleep_report_114",
+      "value": 10.0,
+      "assertion": null,
+      "raw": "at least 10 seconds",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1089,
+          "end": 1108,
+          "quote": "at least 10 seconds"
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "doc_id": "sleep_report_114",
+      "value": 4.0,
+      "assertion": null,
+      "raw": "desaturation of\n4% or more",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1125,
+          "end": 1151,
+          "quote": "desaturation of\n4% or more"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "sleep_report_114",
+      "value": "present",
+      "assertion": null,
+      "raw": "Obstructive sleep apnea",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1166,
+          "end": 1189,
+          "quote": "Obstructive sleep apnea"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "office_note_114",
+      "value": "1991-05-20",
+      "assertion": null,
+      "raw": "1991-05-20",
+      "locations": [
+        {
+          "page": 1,
+          "start": 47,
+          "end": 57,
+          "quote": "1991-05-20"
+        }
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "doc_id": "office_note_114",
+      "value": "2025-12-16",
+      "assertion": null,
+      "raw": "2025-12-16",
+      "locations": [
+        {
+          "page": 1,
+          "start": 110,
+          "end": 120,
+          "quote": "2025-12-16"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "doc_id": "office_note_114",
+      "value": "excessive daytime sleepiness",
+      "assertion": "present",
+      "raw": "Notes falling asleep while reading\nand watching TV (excessive daytime sleepiness), ESS 14.",
+      "locations": [
+        {
+          "page": 1,
+          "start": 331,
+          "end": 421,
+          "quote": "Notes falling asleep while reading\nand watching TV (excessive daytime sleepiness), ESS 14."
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "problem_list_114",
+      "value": "1991-05-20",
+      "assertion": null,
+      "raw": "May 20, 1991",
+      "locations": [
+        {
+          "page": 1,
+          "start": 53,
+          "end": 65,
+          "quote": "May 20, 1991"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "problem_list_114",
+      "value": "present",
+      "assertion": null,
+      "raw": "Obstructive sleep apnea (G47.33)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 144,
+          "end": 176,
+          "quote": "Obstructive sleep apnea (G47.33)"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "order_114",
+      "value": "1991-05-20",
+      "assertion": null,
+      "raw": "20-May-1991",
+      "locations": [
+        {
+          "page": 1,
+          "start": 56,
+          "end": 67,
+          "quote": "20-May-1991"
+        }
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "doc_id": "order_114",
+      "value": "Dana Whitfield",
+      "assertion": null,
+      "raw": "Dr. Dana Whitfield",
+      "locations": [
+        {
+          "page": 1,
+          "start": 140,
+          "end": 158,
+          "quote": "Dr. Dana Whitfield"
+        },
+        {
+          "page": 1,
+          "start": 311,
+          "end": 329,
+          "quote": "Dr. Dana Whitfield"
+        }
+      ]
+    },
+    {
+      "field_id": "birth_date",
+      "doc_id": "followup_note_114",
+      "value": "1991-05-20",
+      "assertion": null,
+      "raw": "May 20, 1991",
+      "locations": [
+        {
+          "page": 1,
+          "start": 47,
+          "end": 59,
+          "quote": "May 20, 1991"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "doc_id": "followup_note_114",
+      "value": "2026-01-10",
+      "assertion": null,
+      "raw": "January 10, 2026",
+      "locations": [
+        {
+          "page": 1,
+          "start": 189,
+          "end": 205,
+          "quote": "January 10, 2026"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "doc_id": "followup_note_114",
+      "value": 10.2,
+      "assertion": null,
+      "raw": "10.2 events/hour",
+      "locations": [
+        {
+          "page": 1,
+          "start": 211,
+          "end": 227,
+          "quote": "10.2 events/hour"
+        }
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "doc_id": "followup_note_114",
+      "value": "AHI",
+      "assertion": null,
+      "raw": "AHI",
+      "locations": [
+        {
+          "page": 1,
+          "start": 207,
+          "end": 210,
+          "quote": "AHI"
+        }
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "doc_id": "followup_note_114",
+      "value": "excessive daytime sleepiness",
+      "assertion": "present",
+      "raw": "excessive daytime sleepiness",
+      "locations": [
+        {
+          "page": 1,
+          "start": 249,
+          "end": 277,
+          "quote": "excessive daytime sleepiness"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "followup_note_114",
+      "value": "present",
+      "assertion": null,
+      "raw": "obstructive sleep apnea",
+      "locations": [
+        {
+          "page": 1,
+          "start": 291,
+          "end": 314,
+          "quote": "obstructive sleep apnea"
+        }
+      ]
+    }
+  ],
+  "field_answers": [
+    {
+      "field_id": "birth_date",
+      "status": "found",
+      "values": [
+        "1991-05-20"
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "status": "found",
+      "values": [
+        "present"
+      ]
+    },
+    {
+      "field_id": "evaluation_visit_date",
+      "status": "found",
+      "values": [
+        "2025-12-16"
+      ]
+    },
+    {
+      "field_id": "sleep_test_date",
+      "status": "found",
+      "values": [
+        "2026-01-10"
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "status": "found",
+      "values": [
+        "Dana Whitfield"
+      ]
+    },
+    {
+      "field_id": "test_supervising_physician",
+      "status": "found",
+      "values": [
+        "Helen Okafor"
+      ]
+    },
+    {
+      "field_id": "sleep_test_type",
+      "status": "found",
+      "values": [
+        "hst_type_iv"
+      ]
+    },
+    {
+      "field_id": "sleep_test_channels",
+      "status": "found",
+      "values": [
+        3
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index",
+      "status": "found",
+      "values": [
+        10.2
+      ]
+    },
+    {
+      "field_id": "respiratory_event_index_type",
+      "status": "found",
+      "values": [
+        "AHI"
+      ]
+    },
+    {
+      "field_id": "recording_hours",
+      "status": "found",
+      "values": [
+        7.3
+      ]
+    },
+    {
+      "field_id": "respiratory_event_count",
+      "status": "found",
+      "values": [
+        74
+      ]
+    },
+    {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "status": "found",
+      "values": [
+        30.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "status": "found",
+      "values": [
+        10.0
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "status": "found",
+      "values": [
+        4.0
+      ]
+    },
+    {
+      "field_id": "sleep_symptoms",
+      "status": "found",
+      "values": [
+        "excessive daytime sleepiness|present"
+      ]
+    },
+    {
+      "field_id": "comorbid_conditions",
+      "status": "not_found"
+    }
+  ]
+}

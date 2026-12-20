@@ -1,0 +1,14 @@
+OFFICE VISIT NOTE
+Clinic: Riverside Family Medicine
+Patient: Augustus Trantow
+Date of service: 2026-01-09
+Provider: Dr. Grace Lindqvist, MD
+Visit type: in-person office visit
+
+History of present illness:
+Patient seen in person today for evaluation of suspected obstructive sleep apnea. Bed partner reports loud snoring and witnessed pauses in breathing. Reports excessive daytime sleepiness; Epworth Sleepiness Scale score 14. 
+
+Past medical history: Atrial fibrillation, Osteoarthritis of hip.
+Family history: noncontributory.
+Exam: BMI 28.3, neck circumference 18 in, Mallampati III.
+Assessment and plan: Suspected obstructive sleep apnea. Sleep study ordered.
