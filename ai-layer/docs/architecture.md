@@ -1,8 +1,8 @@
 # Architecture
 
-Status: agreed design, 2026-11-19, following the spec ("Build Handoff", generality revision). Nothing below
-is built yet except the pieces marked **built**. Decisions are in [docs/adr/](adr/README.md); the case
-workflow is in [workflow.md](workflow.md).
+Status: agreed design, updated 2026-12-20 for hospital deployment (ADRs 029, 030; design steps 1 and 2
+in [docs/deployment/](deployment/)). Nothing below is built yet except the pieces marked **built**.
+Decisions are in [docs/adr/](adr/README.md); the case workflow is in [workflow.md](workflow.md).
 
 Every component had to pass one test: *what breaks or becomes unrealistic without it?* Four proposals
 failed it and were removed: runtime policy retrieval (ADR 022), re-checking only the affected criteria, a
@@ -13,50 +13,60 @@ considered and rejected (ADRs 025, 026).
 
 ```mermaid
 flowchart LR
-  subgraph cloud["Microsoft cloud"]
-    PA["Power Apps<br/>work-queue app (existing)"]
-    CC["Custom connector"]
-    PA --> CC
+  subgraph ehr["EHR (in this project: HAPI FHIR + SMART launcher, synthetic data)"]
+    ORD["Order entry"]
+    WQ["Work queue"]
+    FS[("FHIR R4 data")]
   end
-  subgraph local["Local machine (simulated provider network)"]
-    GW["On-premises<br/>data gateway"]
-    API["API service (FastAPI)<br/>authorize · audit · cases"]
+  subgraph local["Hospital network"]
+    CDS["Order-entry check<br/>CDS Hooks service<br/>(lookup only, no LLM)"]
+    APP["Case app<br/>(SMART launch)"]
+    API["API (FastAPI)<br/>authorize · audit · cases"]
     W["Worker<br/>readiness check"]
-    PG[("PostgreSQL + pgvector<br/>cases · verdicts · evidence · versions<br/>audit log · job table · LLM cache<br/>embeddings · full-text")]
-    FHIR[("HAPI FHIR server<br/>synthetic EHR")]
-    OL["Ollama<br/>Qwen 2.5 7B + embeddings"]
+    PG[("PostgreSQL + pgvector<br/>cases · verdicts · evidence · versions<br/>audit log · job table · LLM cache")]
+    OL["Ollama<br/>Qwen 2.5 7B"]
     PX["Phoenix<br/>traces"]
-    PACKS["Versioned repo files<br/>policy packs · prompts · config"]
+    PK["Versioned repo files<br/>policy packs · prompts · config"]
   end
-  CC -- "HTTPS + user's Entra token" --> GW --> API
+  subgraph cloud["Microsoft cloud"]
+    PA["Power Apps<br/>queue + KPI dashboard"]
+  end
+  ORD -- "order-sign" --> CDS
+  CDS --> PK
+  FS -- "new order" --> API
+  WQ -- "launch" --> APP --> API
   API --> PG
   W -- "claim jobs, save results" --> PG
-  W -- "FHIR reads" --> FHIR
+  W -- "FHIR reads + write-back" --> FS
   W --> OL
   W -- "OpenTelemetry spans" --> PX
-  PACKS --> W
+  PK --> W
+  PA -- "connector + gateway (read-only)" --> API
 ```
 
 | Component | Purpose | Why it's needed | Decision |
 |---|---|---|---|
-| Power Apps work-queue app (existing) | Where specialists and clinicians work cases | Users need a UI; it already exists | ADR 015 |
-| Custom connector + on-premises data gateway | Lets the cloud app reach the local API | A cloud app cannot otherwise reach a machine inside the network | ADR 015 |
-| API service (FastAPI) | Cases, actions, authorization, audit writes | One entry point, so every access (including views) is authorized and logged | ADR 021, 013 |
-| Worker | Runs readiness checks in the background | Local LLM extraction is slow; users must not wait on a blocking request | ADR 021 |
-| [HAPI FHIR](https://hapifhir.io/) server | Holds synthetic patient data, served over the FHIR API | Stands in for the hospital EHR's FHIR API, so the read code carries over. Fallback if memory is tight: FHIR files behind the same interface | ADR 021 |
-| PostgreSQL + [pgvector](https://github.com/pgvector/pgvector) | Cases, verdicts, evidence, versions, audit log, job table, LLM cache, chunk embeddings, full-text index | One durable store; audit and versioning need transactions | ADR 021, 023 |
-| Ollama | Local LLM and local embedding model | Inference stays local | ADR 001 |
+| Order-entry check (CDS Hooks service) | Answers "prior authorization / documentation only / not required" when an order is signed | It is the first decision authorization staff make; a rules lookup is fast enough for the signing moment | ADR 029, 030 |
+| Case app (SMART EHR launch) | Where specialists, UR nurses and clinicians work a case, in the patient's and order's context | Staff work in the EHR; a separate login is the usual adoption failure | ADR 029, 030 |
+| API service (FastAPI) | Cases, actions, authorization, audit writes; serves the case app; receives new-order notifications | One entry point, so every access (including views) is authorized and logged | ADR 021, 013, 030 |
+| Worker | Runs readiness checks in the background; writes results back to the EHR | Local LLM extraction takes about two minutes per case; users must not wait | ADR 021, 030 |
+| [HAPI FHIR](https://hapifhir.io/) server + SMART launcher | Stand in for the hospital EHR's FHIR API and app launch | So the read, write-back and launch code carries over. Fallback if memory is tight: FHIR files behind the same interface | ADR 021, 030 |
+| PostgreSQL + [pgvector](https://github.com/pgvector/pgvector) | Cases, verdicts, evidence, versions, audit log, job table, LLM cache; the single record of each case | One durable store; audit and versioning need transactions | ADR 021, 023, 030 |
+| Ollama | Local LLM | Inference stays local | ADR 001 |
 | Phoenix | Traces for every check | Traceability requirement | ADR 006 |
+| Power Apps (existing app) + connector + on-premises gateway | The authorization team's queue and KPI dashboard, read-only over the API | Team leads need queue and turnaround views; the app exists | ADR 015, 029 |
 | Versioned repo files | Policy packs, prompts, config | Reproducibility; every run records the versions used | ADR 017, 008 |
 
 Offline tools, not part of the running system: the case generator (`priorauth_datagen`) and the eval
 harness (`priorauth_evals`). The eval harness calls the readiness pipeline directly with a pack and FHIR
 data; no API, database or Power Apps is involved.
 
-**Identity.** Users sign in to Power Apps with Microsoft Entra ID. The custom connector passes their token;
-the API validates it and reads the user's unique ID and role (prior-auth specialist or clinician) from
-Entra app roles (ADR 024). Local development uses test tokens. Whether a gateway connection carries the
-user's token to the API is unverified and must be tested before Phase 5 (ADR 015, 024).
+**Identity.** Two entry paths reach the API: the case app through the EHR launch (SMART; the user is the
+`fhirUser` in the ID token), and the Power Apps dashboard with a Microsoft Entra ID token through the
+custom connector (ADR 024). An internal user directory links both identities to one user and one role;
+the API authorizes and audits by that user (ADR 033). The worker reaches the EHR through SMART Backend
+Services with narrowly limited system scopes. Local development uses test tokens. Whether a gateway connection carries
+the user's token to the API is unverified (ADR 015, 024).
 
 **Background jobs.** The API inserts a job row when a case is created or a re-check is requested; the
 worker claims it from the PostgreSQL job table, so two workers never take the same job, and records
@@ -153,13 +163,25 @@ Each endpoint maps to a user action (spec). Every call is authorized by role and
 | `POST /cases/{id}/request-info`, `/recheck`, `/submit-for-attestation`, `/attest` | Status transitions |
 | `GET /cases/{id}/questionnaire-response` | Export the attested result |
 | `GET /cases/{id}/audit` | Access history, restricted by role |
+| `POST /cases/{id}/submission` | Record that the package was sent outside the system (date, channel, payer reference) |
+| `POST /cases/{id}/payer-response` | Record approved (authorization number, units, validity dates), pended (with the payer's request) or denied |
+| New-order notification endpoint | Receives the FHIR Subscription notification (or the polling result) and creates or updates the case for the order |
+| CDS Hooks discovery and service endpoints | The order-entry check ([CDS Hooks specification](https://cds-hooks.org/specification/current/)) |
+
+Endpoint names for the new rows are placeholders until the case API is built (Stage B); the actions are
+fixed by ADR 030.
 
 ## Open items
 
-- Service code for CPAP used in pack selection: needs a primary source (LCD L33718 or its policy article);
-  the CMS compliance-tips page does not name one.
+- ~~Service code for CPAP~~ Settled 2026-12-20 (ADR 031): HCPCS E0601, sourced from the CMS Master List
+  and the coding table of LCD L33718.
+- Items to verify before their part is built (ADR 030): order context through SMART `fhirContext`, HAPI
+  FHIR subscription delivery, launcher support for `fhirContext`, EHR behaviour when the order-entry check
+  fails, EHR write-back permissions, CMS-0057-F extension conditions; and (ADR 031) the value set
+  Coverage.type binds to, the LOINC codes for a home sleep apnea test report and the other document
+  types, the ICD-10-CM source citation, the FHIR Validator's download, licence and run time.
 - Database table design (cases, answers, evidence, origin, hashes, versions, audit, jobs) is not specified yet.
 - Gateway token pass-through, the Power Apps plan (custom connectors and gateway) and the Entra tenant are
   unverified (ADR 015, 024).
-- Which DTR and US Core versions to target.
+- Which DTR version to target (US Core settled: 6.1.0, ADR 031).
 - The MAC covering Massachusetts and its facet joint LCD (ADR 020).

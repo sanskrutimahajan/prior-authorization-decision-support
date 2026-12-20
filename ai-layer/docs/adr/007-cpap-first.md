@@ -18,3 +18,17 @@ Home oxygen was the planned second service; facet joint interventions replaced i
 
 **Consequences.** Narrow scope until service 2. Continued coverage after 12 weeks, patient education and
 CED are excluded and listed in the checklist's `exclusions`.
+
+## Amendment (2026-12-20, deployment design step 1)
+
+**What changed.** Original Medicare does not require prior authorization for CPAP: HCPCS E0601 is not on
+the [DMEPOS Required Prior Authorization List](https://www.cms.gov/research-statistics-data-and-systems/monitoring-programs/medicare-ffs-compliance-programs/dmepos/downloads/dmepos_pa_required-prior-authorization-list.pdf)
+(updated 2026-07-29, 82 codes; checked 2026-12-20). Medicare Advantage plans must follow Traditional
+Medicare's national and local coverage determinations when deciding medical necessity, using internal
+criteria only where those are not fully established
+([CMS-4201-F fact sheet](https://www.cms.gov/newsroom/fact-sheets/2024-medicare-advantage-and-part-d-final-rule-cms-4201-f)).
+
+**Amended framing.** For Original Medicare the CPAP pack checks documentation against the coverage
+criteria (no prior authorization step); for a Medicare Advantage plan that requires prior authorization
+it checks the same NCD/LCD criteria before the request. The v1 pilot uses both, with the Medicare
+Advantage plan synthetic (no real plan is named). The pack's criteria do not change.

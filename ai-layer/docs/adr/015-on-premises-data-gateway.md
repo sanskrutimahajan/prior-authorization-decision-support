@@ -22,3 +22,9 @@ connector is built from the API's OpenAPI spec; traffic uses TLS (ADR 013).
 
 **Consequences.** Requires a Premium-capable plan and gateway admin rights, both still to verify for the
 owner's environment. Case data passes through Microsoft's cloud (ADR 001 amendment).
+
+## Amendment (2026-12-20; see ADR 029)
+
+Staff now work cases in an app launched from the EHR. Power Apps remains, as the authorization team's
+queue and KPI dashboard, and still reaches the local API through a custom connector and the on-premises
+data gateway as decided above. The open verification items above still apply to that use.

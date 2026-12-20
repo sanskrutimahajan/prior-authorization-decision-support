@@ -30,3 +30,12 @@ API that every request passes through.
 **Consequences.** Extra infrastructure for a synthetic-data project. Implementing these controls does not
 make a deployment compliant; a real site would still need its own risk analysis, policies and agreements.
 This is design guidance, not legal advice.
+
+## Amendment (2026-12-20, deployment design step 5; see ADR 033)
+
+- **Audit controls** also cover the worker's FHIR reads and writes and every order-entry lookup, logged
+  with IDs under a system identity, so every access to patient data is audited.
+- **Access control** adds the roles of ADR 033 (UR nurse, team lead, privacy / audit officer, policy
+  owner) and patient-scoped or system-scoped FHIR access per component.
+- **Integrity and confidentiality of derived data:** caches holding document text and the local traces
+  get the same protection as the case store in a deployment.

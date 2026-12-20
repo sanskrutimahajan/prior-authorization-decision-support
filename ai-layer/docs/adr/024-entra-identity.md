@@ -22,3 +22,11 @@ Local development uses test tokens.
   gateway, but no Microsoft page found states that the signed-in user's Entra token is passed through a
   gateway connection. This must be tested early in Phase 5 preparation; if it fails, ADRs 015 and 024 are
   revisited.
+
+## Amendment (2026-12-20, deployment design step 5; see ADR 033)
+
+Entra ID is now one of two entry paths. Staff working cases arrive through the EHR launch (SMART, user
+identified by the `fhirUser` claim); the Power Apps dashboard uses Entra ID as decided above. An internal
+user directory links both identities to one user and one role, and the API authorizes and audits by that
+user. Roles still come from the hospital's identity provider (for example Entra app roles), synchronised
+into the directory.

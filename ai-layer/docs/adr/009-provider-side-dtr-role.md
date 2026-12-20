@@ -24,3 +24,16 @@ Whether a particular deployment fits that exclusion is a regulatory judgment thi
 **Consequences.** The payer review side is not modelled. Case results say "documentation complete /
 incomplete", never approve/deny. CRD (CDS Hooks), PAS submission and X12 278 are out of scope.
 Open: which DTR version to target (CMS recommends STU 2.0.0; the current publication is 2.2.0).
+
+## Amendment (2026-12-20, deployment design step 1; see ADR 029)
+
+**What changed.** The owner chose to model how a hospital runs prior authorization end to end on the
+provider side. Two things come into scope that the consequences above excluded:
+- **A requirement check at order entry** (CDS Hooks) answering whether prior authorization,
+  documentation only, or nothing is required, from the hospital's own versioned policy packs. This is
+  not a payer's CRD service.
+- **A draft submission package** assembled for a person to review and approve.
+
+**Unchanged.** The system makes no coverage or clinical decisions, sends nothing to a payer on its own
+(no automatic X12 278 or PAS submission), and does not model payer review. Its intended use remains
+administrative support, stated in [`docs/deployment/01-intended-use.md`](../deployment/01-intended-use.md).

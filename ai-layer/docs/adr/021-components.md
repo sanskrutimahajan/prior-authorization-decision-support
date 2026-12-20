@@ -22,3 +22,10 @@ The existing Power Apps work-queue app is the UI and reaches the API through the
 **Consequences.** HAPI FHIR adds memory load beside a local 7B model; the fallback if memory is tight is
 FHIR files behind the same interface. Compared with ADR 006, which rejected Langfuse partly for its extra
 services, these components each pass the test above; Langfuse's extra services did not.
+
+## Amendment (2026-12-20; see ADR 029)
+
+Two components are added: an EHR-launched app for working cases (SMART App Launch) and a CDS Hooks
+endpoint for the requirement check at order entry. Power Apps becomes the queue and KPI dashboard. In
+this project the EHR is the HAPI FHIR server with a SMART launch simulator. Details are decided in
+deployment design step 2.

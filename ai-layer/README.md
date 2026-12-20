@@ -1,20 +1,24 @@
 # Prior-auth AI layer: documentation readiness
 
-A provider-side tool that checks a patient's chart against a payer's written coverage criteria *before* a
-prior-authorization request is submitted, and shows the prior-auth specialist, criterion by criterion,
-what the documentation supports, what is missing and what is unclear, each with an exact quote and its
-location. It never approves, denies or submits anything; a clinician attests the final answers.
+A provider-side decision-support tool for hospital authorization staff. For an outpatient order it reports
+whether the payer requires prior authorization or only documentation, checks the chart (including scanned
+outside records) against the payer's written coverage criteria, and shows, criterion by criterion, what
+the documentation supports, what is missing and what is unclear, each with an exact quote and its
+location. It never approves, denies or submits anything: a person reviews and approves every output, and a
+clinician attests the final answers. Intended use, users and scope:
+[docs/deployment/01-intended-use.md](docs/deployment/01-intended-use.md).
 
 It is a general engine for medical-benefit services (equipment, procedures, imaging): each service and
 payer is a versioned **policy pack**, and the engine holds no service-specific code. The first pack is
-Medicare CPAP for obstructive sleep apnea (NCD 240.4); the second is Medicare facet joint interventions,
-waiting until its LCD text is traced.
+CPAP for obstructive sleep apnea against Medicare's coverage criteria (NCD 240.4); the second is Medicare
+facet joint interventions, waiting until its LCD text is traced.
 
-> **Status (Nov 2026):** the design is done (26 ADRs, architecture, workflow) and Phase 1 is built: the
-> CPAP pack's policy-traced checklist, a 192-case synthetic dataset with a planted answer key, a frozen
-> dev/test split, the evaluation metrics and a regex baseline. The pack layout and the CI check that keeps
-> service terms out of the engine are in place. **The LLM pipeline is not built yet** (Phase 2). All data is
-> synthetic.
+> **Status (Dec 2026):** built and tested: the CPAP pack's policy-traced checklist; synthetic cases with a
+> planted answer key (192 cases, frozen dev/test split), rendered as 875 PDFs including scanned faxes;
+> ingestion with OCR; local-LLM extraction in which every value carries a grounded quote; a field-level
+> evaluator and regex baselines. **In progress:** the dev evaluation of the LLM, then the rule checks, gap
+> list and one test-split run. **Being designed:** how it runs inside a hospital (EHR-launched app, check at
+> order entry; [docs/deployment/](docs/deployment/)). All data is synthetic.
 
 ## The problem
 
@@ -24,6 +28,15 @@ waiting until its LCD text is traced.
 - For positive airway pressure devices, insufficient documentation accounted for 71.2% of improper payments
   in the 2024 reporting period
   ([CMS compliance tips](https://www.cms.gov/training-education/medicare-learning-networkr-mln/compliance/medicare-provider-compliance-tips/cpap-devices-accessories)).
+- Whether a request needs prior authorization depends on the payer. Original Medicare does not require it
+  for CPAP (E0601 is not on the
+  [DMEPOS Required Prior Authorization List](https://www.cms.gov/research-statistics-data-and-systems/monitoring-programs/medicare-ffs-compliance-programs/dmepos/downloads/dmepos_pa_required-prior-authorization-list.pdf),
+  updated 2026-07-29), but the documentation must still meet the coverage criteria; Medicare Advantage plans
+  must follow the same national and local coverage determinations, using internal criteria only where
+  these are not fully established ([CMS-4201-F](https://www.cms.gov/newsroom/fact-sheets/2024-medicare-advantage-and-part-d-final-rule-cms-4201-f));
+  facet joint interventions need prior authorization in Original Medicare hospital outpatient departments
+  since 2023-07-01
+  ([CMS](https://www.cms.gov/data-research/monitoring-programs/medicare-fee-service-compliance-programs/prior-authorization-and-pre-claim-review-initiatives/prior-authorization-certain-hospital-outpatient-department-opd-services)).
 
 Documentation gaps are found late, by the payer. This tool finds them early, on the provider side, in the
 role the [Da Vinci DTR](https://hl7.org/fhir/us/davinci-dtr/) guide describes, adding LLM extraction for
@@ -33,43 +46,67 @@ evidence that sits in narrative notes rather than coded data.
 
 | User | What they get |
 |---|---|
-| Prior-auth specialist (primary) | Per-criterion met / missing / unclear with exact evidence, and a list of what to request from the clinician |
+| Authorization specialist (primary, usually non-clinical) | Whether auth is needed; per-criterion met / missing / unclear with exact evidence; what to request; a draft package to approve |
+| Utilization review nurse | The same view, focused on clinical gaps, requests for more information and denials |
 | Ordering clinician | A short list of what is missing and why it matters for coverage; attests the final answers |
-| Revenue-cycle / UR lead | Queue status, "unclear" and override rates, turnaround |
+| Authorization team lead | Queue status and KPIs (Power Apps dashboard) |
 | AI governance committee | Model card, validation report, monitoring plan (planned, ADR 014) |
+
+## Where it fits in the hospital's prior-authorization process
+
+| Step in the hospital | This project |
+|---|---|
+| 1. Is prior authorization required? (at order entry) | **In scope:** a check at order entry from versioned, sourced payer rules (design, ADR 029) |
+| 2. Eligibility (X12 270/271) | Out of scope; coverage is read from the EHR |
+| 3. Gather documentation, check it against criteria | **The core:** extraction with citations (built), rule checks and gap list (in progress) |
+| 4. Submission (X12 278, PAS, portal, fax) | A draft package for a person to approve; the tool never sends anything (ADR 009) |
+| 5. Payer review and decision | Out of scope: provider-side tool |
+| 6. Tracking, requests for more information | Case status, deadlines and re-check after new documents (design) |
+| 7. Denials and appeals | Out of scope for v1 (appeal drafting only with an evaluation plan) |
+| Inpatient admissions, concurrent review | Out of scope for v1 |
 
 Not users: payers, insurer reviewers, patients. No coverage determinations, no clinical advice.
 
 ## Architecture
 
+How it runs in a hospital (design: [docs/deployment/](docs/deployment/), ADRs 029, 030). In this project the
+EHR is a HAPI FHIR server with a SMART launch simulator and synthetic patients.
+
 ```mermaid
 flowchart LR
-  subgraph cloud["Microsoft cloud"]
-    PA["Power Apps<br/>work queue"]
+  subgraph ehr["EHR (simulated)"]
+    ORD["Order entry"]
+    WQ["Work queue"]
+    FS[("FHIR R4 data")]
   end
-  subgraph local["Local machine (simulated provider network)"]
-    GW["On-premises<br/>data gateway"]
+  subgraph local["Hospital network"]
+    CDS["Order-entry check<br/>(lookup, no LLM)"]
+    APP["Case app<br/>(SMART launch)"]
     API["API (FastAPI)<br/>authorize · audit"]
-    PG[("Postgres + pgvector<br/>cases · audit · jobs<br/>cache · embeddings")]
     W["Worker<br/>readiness check"]
-    FHIR[("HAPI FHIR<br/>synthetic EHR")]
+    PG[("Postgres<br/>cases · audit · jobs")]
     OL["Ollama<br/>Qwen 2.5 7B"]
-    PX["Phoenix<br/>traces"]
-    PK["Policy packs<br/>(versioned files)"]
+    PK["Policy packs"]
   end
-  PA -- "custom connector<br/>Entra token" --> GW --> API
-  API --> PG
-  W -- "job table" --> PG
-  W --> FHIR
+  PA["Power Apps<br/>queue + KPI dashboard"]
+  ORD -- "order-sign" --> CDS --> PK
+  FS -- "new order" --> API
+  WQ -- "launch" --> APP --> API --> PG
+  W --> PG
+  W -- "reads + write-back" --> FS
   W --> OL
-  W --> PX
   PK --> W
+  PA -- "connector + gateway<br/>(read-only)" --> API
 ```
 
 - **Local inference only.** No third-party LLM provider ever receives patient data (ADR 001).
-- **One entry point.** Power Apps reaches the local FastAPI service through a custom connector and the
-  on-premises data gateway (ADR 015). The API validates each user's Entra ID token, checks the role
-  (specialist or clinician) and logs every view, edit and attestation (ADR 013, 024).
+- **Order entry:** when an order is signed, a fast rules lookup answers "prior authorization / documentation
+  only / not required" with its source; it never blocks signing (ADR 029, 030).
+- **Background check, one case per order:** the documentation check runs when the order is saved, so results
+  are ready when the specialist opens the case; results are written back to the EHR (ADR 030).
+- **One entry point.** The case app and the Power Apps dashboard both go through the API, which checks the
+  user's role and logs every view, edit and attestation (ADR 013); Power Apps reads through a custom
+  connector and the on-premises gateway (ADR 015).
 - **Background checks.** The API queues checks in a PostgreSQL job table; the worker runs them, since local
   extraction is slow (ADR 021, 023).
 - **Policy packs.** Each pack (`packs/<payer>/<jurisdiction>/<service>/<version>/`) holds the criteria, policy
@@ -153,14 +190,15 @@ No LLM results exist yet.
 
 ## Roadmap
 
-| Phase | Scope | Status |
+| Stage | Scope | Status |
 |---|---|---|
-| 1 | Checklist, synthetic dataset and answer key, frozen split, regex baseline | Built (LCD check and hand spot-check open) |
-| 2 | Pack layout and selection, check types, FHIR layer, structured path, retrieval, LLM extraction, grounding, eval harness, Phoenix, facet joint pack | In progress (pack layout and CI check done) |
-| 3 | Questionnaire / QuestionnaireResponse, answer origin, attestation, roles, audit | Planned |
-| 4 | Docker Compose, Terraform for Azure (validate/plan only), CI evals, governance docs, demo | Planned |
-| 5 | Power Apps integration: custom connector, on-premises gateway, Entra app roles, screens | Planned |
-| 6 | Optional LangGraph + MCP agent, kept only if an ablation justifies it (ADR 016) | Optional |
+| Policy and data | CPAP checklist traced to NCD 240.4, synthetic cases with planted answer key, 875 PDFs (some scanned), frozen dev/test split | Built (LCD L33718 check and hand spot-check open) |
+| Extraction (Stage A) | OCR ingestion, local-LLM extraction with grounded quotes, field evaluator, regex baselines | Built |
+| | Dev evaluation, prompt tuning, rule checks, gap list, metric targets, one test-split run | In progress |
+| Hospital deployment design | Intended use, workflow and integration, data contracts, safety and governance, security, pilot and rollout ([docs/deployment/](docs/deployment/), ADRs 029-034) | Done (design) |
+| Hospital deployment build (Stage B) | Requirement lookup, FHIR data in the simulated EHR, case API and worker, write-back, EHR-launched case app, order-entry check, statuses and deadlines, Power Apps dashboard, structured data and Questionnaire, packaging and governance documents, end-to-end demonstration, rollout playbook | Planned ([plan](docs/plan-extraction-stage.md)) |
+| Second pack | Facet joint interventions (Original Medicare hospital outpatient prior authorization) | Waiting for its LCD text to be traced |
+| Optional | LangGraph + MCP agent, only if an ablation justifies it (ADR 016) | Optional |
 
 ## Repository layout
 
@@ -185,7 +223,8 @@ src/priorauth_evals/        metrics (bootstrap CIs) and the regex baseline (harn
 data/generated/             raw Synthea output (gitignored), shared by packs
 tests/unit, tests/contract  correctness of code and committed data
 evals/                      quality measurement, per pack (separate from tests)
-docs/adr/                   ADRs 001-026 (index in docs/adr/README.md)
+docs/adr/                   ADRs 001-034 (index in docs/adr/README.md)
+docs/deployment/            hospital-deployment design, steps 1-6 (intended use to pilot and rollout)
 docs/architecture.md        components, readiness check, diagrams
 docs/workflow.md            case statuses, roles, rules
 docs/phase-plan.md          older Phases 2-5 plan (predates the current spec)

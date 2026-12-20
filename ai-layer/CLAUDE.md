@@ -48,7 +48,8 @@ regex baseline scored on dev, ADRs 001-024 and the ADR 001 amendment written (02
 alternatives).
 Open Phase 1 tasks: confirm CPAP-01 against LCD L33718 (labels change → cpap-ds-v3 with a changelog line);
 save the LCD snapshot; owner hand spot-check (~10 cases, weighted to hard cases) of
-packs/medicare/dme-mac/cpap/v1.1/dataset/spotcheck-v2.md; set metric targets.
+packs/medicare/dme-mac/cpap/v1.1/dataset/spotcheck-v2.md; set metric targets (timing decided: extraction plan
+step 8b, after prompt-v2 dev results, before the freeze; ADR 032).
 Owner-ordered steps 1-4 done (2026-11-19): CLAUDE.md synced, ADRs 017-024 written, audit approved, pack
 restructure done. Pack layout (owner-approved): `packs/medicare/dme-mac/cpap/v1.1/` holds `checklist.json`
 (snapshot paths relative to the pack), `policies/` (NCD snapshot + manifest) and `dataset/` (cases,
@@ -105,12 +106,48 @@ regex baseline and the prompt, and dev and test share the same templates, so tes
 not new formats; (2) while verifying gen-2.0 in Phase 1, field gold for three test cases (cpap_007,
 cpap_009, cpap_020) was printed; nothing was tuned on them; (3) "committed" result files are files in
 the repo's results folders; nothing is committed to git until the owner says so.
+Plan for the remaining work, APPROVED 2026-12-20 with all eight recommended decisions:
+docs/plan-extraction-stage.md (Stage A steps 1-11 with decision, reason, alternatives, checks).
+Decisions: (1) third field status "mentioned without a usable value" (ADR 027; answer keys -> cpap-ds-v3.1,
+PDFs and split unchanged); (2) model runs only on mains power; (3) evaluation on the same day as the
+test -> unclear and (4) AHI/RDI strictly between 14 and 15 -> unclear (ADR 028); (5) check declarations
+in a new pack v1.2 file `checks.yaml`, field outcome -> verdict mapping per ADR 028/005; (6) owner
+reviews the Phase 1 labelling rules and spotcheck-v3.md before the test run; (7) prompt tuning at most
+4 rounds on a 23-case one-per-profile dev subset; (8) test split: one run plus a 10-case determinism
+check (ADR 008 amendment). Next: step 1 (resume dev-extract-v1 on mains power).
+Hospital-deployment direction (owner 2026-12-20: "I want it the way a hospital executes; okay with changes").
+Decisions: (a) cases are worked in an EHR-launched SMART on FHIR app plus CDS Hooks at order entry;
+Power Apps stays as the auth team's queue/KPI dashboard; (b) pilot CPAP now (Original Medicare: no prior
+auth, documentation check; a synthetic Medicare Advantage plan: prior auth, same NCD/LCD criteria per
+CMS-4201-F), facet joint next (Original Medicare OPD prior auth since 2023-07-01) once its LCD is
+traced; (c) Stage A continues while the six-step deployment design is written (docs/deployment/).
+Verified 2026-12-20 on cms.gov: E0601 is not on the DMEPOS Required Prior Authorization List
+(updated 2026-07-29, 82 codes). Step 1 APPROVED 2026-12-20: docs/deployment/01-intended-use.md; ADR 029
+and amendments to ADRs 007, 009, 015, 021; both READMEs reframed (scope table added). Step 2 APPROVED 2026-12-20 (decisions: server-rendered case app in the Python API; background check on
+order save via subscription, polling fallback; auth number and dates in the case store, Power Apps
+read-only): ADR 030; architecture.md, workflow.md, README diagram and plan Stage B (new order, 12 items)
+updated. Step 3 APPROVED 2026-12-20 (ADR 031): US Core 6.1.0 (answers the open question); E0601 sourced
+(CMS Master List, LCD L33718 coding table); `pack.yaml` lookup contract; synthetic data loaded into HAPI
+as transaction bundles with 50/50 Original Medicare / synthetic MA payers (cpap-ds-v3.2), validated
+against US Core 6.1.0; CPT as codes only with the AMA notice. Step 4 APPROVED 2026-12-20
+(ADR 032, ADR 014 amended): hazard controls (OCR page image beside quotes, launch-context match, sourced
+order-entry answers), metric targets set after prompt-v2 dev results and before the freeze (new plan step
+8b), change control with regression on the frozen dev set, shadow then assisted at a site, error
+reporting on every finding. Step 5 APPROVED
+2026-12-20 (ADR 033; ADRs 013, 024 amended): one internal user directory linking the EHR user (fhirUser)
+and the Entra user to one role; SMART Backend Services for the worker; audit includes worker access and
+order-entry lookups; summary author is a FHIR Device. The file caches under .cache/ (LLM, ingest) hold
+document text and are allowed ONLY with synthetic data; in a deployment they live in PostgreSQL.
+Step 6 APPROVED 2026-12-20 (ADR 034): pilot phases with exit criteria, roles,
+policy upkeep, baseline, switching off; this project delivers a runnable end-to-end demo on the simulator
+and a rollout playbook (Stage B items 13-14). THE SIX-STEP DEPLOYMENT DESIGN IS COMPLETE (ADRs 029-034).
+Next: back to building, Stage A step 1 (dev run) then step 2 (score v1).
 Unseen-format test set (owner 2026-11-22: "if needed then only add"): add it only if the final dev
 results leave the LLM-vs-regex comparison uninformative (regex F1 within the LLM's 95% CI or above
 it). If added: freeze extraction first (hash manifest), then write new templates for the 96 test
 cases only, in a separate folder; scored once with the test run.
-Still awaiting owner confirmation: the Phase 1 field labelling decisions (dataset README), the hand
-spot-check of spotcheck-v3.md, same-day evaluation and test (validation reports not_evaluable).
+Still awaiting the owner (plan decision 6, before the test run): review of the Phase 1 field labelling
+decisions (dataset README) and the hand spot-check of spotcheck-v3.md.
 Docs synced to the spec architecture (2026-11-19): docs/architecture.md, docs/workflow.md, README.md,
 ../README.md (AI section only), ADR 001 amendment.
 
@@ -141,7 +178,7 @@ Where the spec's wording differs from these, follow these (sources in the cited 
 - The 71.2% insufficient-documentation figure applies to positive airway pressure devices (ADR 007).
 - NCD 240.4 sections are B.5.a / B.5.b (the spec says B.5.1 / B.5.2); CPAP-07 wording follows the NCD
   ("thoracoabdominal movement or airflow").
-Still open (ask, don't decide): DTR version to target (2.0.0 vs 2.2.0); US Core version; Entra tenant
+Still open (ask, don't decide): DTR version to target (2.0.0 vs 2.2.0); Entra tenant
 for app roles; whether the Power Apps plan includes custom connectors and the gateway (still unverified
 for this environment); whether Entra tokens pass through a gateway connection (unverified); the MAC
 covering Massachusetts and its facet joint LCD.

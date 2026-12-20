@@ -20,3 +20,11 @@ and validating them regularly, and its definition of health AI includes prior au
 
 **Consequences.** Documentation effort each milestone. Results by age band and sex describe the synthetic
 data only and say nothing about real-population bias.
+
+## Amendment (2026-12-20, deployment design step 4; see ADR 032)
+
+Two documents join the governance set in `docs/governance/`: the intended-use statement (from
+[`docs/deployment/01-intended-use.md`](../deployment/01-intended-use.md)) and the change log (every change
+that can alter outputs, with its regression results and approval, per ADR 032). The monitoring plan adds
+the audited false-"met" rate (weekly random sample of "met" findings), the "cannot determine" rate of the
+order-entry check, OCR share and confidence, and staff error reports.
