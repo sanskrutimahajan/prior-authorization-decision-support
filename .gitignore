@@ -9,3 +9,10 @@ private-exports/
 *.msapp
 *.pbix
 *.pqt
+
+# ai-service (Python); .env files are ignored at every level by the rules above
+ai-service/.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
