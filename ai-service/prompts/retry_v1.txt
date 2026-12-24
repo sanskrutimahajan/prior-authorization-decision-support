@@ -1,0 +1,2 @@
+Your previous answer could not be used: {error}
+Answer again for the same document. Return only JSON with exactly the keys and value types the instructions require.

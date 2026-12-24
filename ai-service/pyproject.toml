@@ -1,0 +1,43 @@
+[project]
+name = "priorauth-ai-service"
+version = "0.1.0"
+description = "AI service for the prior-authorization decision support app (see ../PLAN.md)"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.168.4",
+    "httpx2>=2.18.2",
+    "openai>=3.76.1",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+    "uvicorn>=0.58.0",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.5.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra --strict-markers -m 'not integration'"
+markers = ["integration: calls a real external service (deselected by default)"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["app", "evals", "tests"]
+plugins = ["pydantic.mypy"]

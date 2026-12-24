@@ -1,0 +1,204 @@
+"""The prompt's rules, enforced in code, on the recorded AI Builder outputs and targeted cases."""
+
+from __future__ import annotations
+
+import copy
+import json
+import logging
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from app.extraction.scope import LUMBAR_ESI
+from app.extraction.validators import EvidenceSchemaError, locate, validate_evidence
+
+AI = Path(__file__).parents[2] / "ai"
+EVAL = AI / "evaluation"
+
+
+def _json(name: str) -> dict[str, Any]:
+    data: dict[str, Any] = json.loads((EVAL / name).read_text(encoding="utf-8"))
+    return data
+
+
+def _text(name: str) -> str:
+    return (EVAL / name).read_text(encoding="utf-8")
+
+
+def _codes(result: Any) -> list[tuple[str, str]]:
+    return [(i.code, i.field) for i in result.issues]
+
+
+def test_scope_matches_the_prompt_definition() -> None:
+    definition = json.loads((AI / "prompt-definition.json").read_text(encoding="utf-8"))
+    assert LUMBAR_ESI.model_dump() == definition["scope"]
+
+
+def test_complete_case_passes_unchanged() -> None:
+    result = validate_evidence(_json("complete.actual.json"), _text("complete.txt"), LUMBAR_ESI)
+    assert result.issues == []
+    assert result.evidence.model_dump(mode="json") == _json("complete.actual.json")
+
+
+def test_both_known_bugs_are_caught_and_fixed() -> None:
+    # PLAN.md section 1, from ai/evaluation/conflict.actual.json
+    result = validate_evidence(_json("conflict.actual.json"), _text("conflict.txt"), LUMBAR_ESI)
+    ev = result.evidence
+    assert _codes(result) == [
+        ("scope_match_malformed", "scopeMatch"),  # bug 1: scopeMatch was null
+        ("quote_without_value", "physicalTherapyWeeks"),  # bug 2
+        ("quote_without_value", "symptomsDurationMonths"),  # same bug, second field
+    ]
+    assert ev.scopeMatch.value is True
+    assert ev.scopeMatch.quote == (
+        "Diagnosis: Lumbar Radiculopathy.\nRequested treatment: Lumbar Epidural Steroid Injection."
+    )
+    assert (ev.physicalTherapyWeeks.value, ev.physicalTherapyWeeks.quote) == (None, "")
+    assert (ev.symptomsDurationMonths.value, ev.symptomsDurationMonths.quote) == (None, "")
+    assert "Note A: Completed physical therapy for 6 weeks." in result.issues[1].detail
+    assert ev.warnings == _json("conflict.actual.json")["warnings"]  # model warnings kept
+
+
+def test_revised_missing_negated_case_has_bug_2_too() -> None:
+    # The revised prompt fixed the planned-therapy value but kept its quote; the prompt says
+    # "return physicalTherapyWeeks.value=null and quote=''". Only that field changes.
+    raw = _json("missing-negated.revised.actual.json")
+    result = validate_evidence(raw, _text("missing-negated.txt"), LUMBAR_ESI)
+    assert _codes(result) == [("quote_without_value", "physicalTherapyWeeks")]
+    expected = copy.deepcopy(raw)
+    expected["physicalTherapyWeeks"]["quote"] = ""
+    assert result.evidence.model_dump(mode="json") == expected
+
+
+def test_planned_therapy_is_a_meaning_error_these_rules_do_not_catch() -> None:
+    # The first prompt version reported 6 weeks for "planned for 6 weeks but has not started".
+    # The quote is verbatim and states 6 weeks, so a format rule cannot catch it; the Phase 1
+    # evaluation's "planned vs. completed" category measures it instead.
+    raw = _json("missing-negated.actual.json")
+    result = validate_evidence(raw, _text("missing-negated.txt"), LUMBAR_ESI)
+    assert result.issues == [] and result.evidence.physicalTherapyWeeks.value == 6
+
+
+SOURCE = _text("complete.txt")
+
+
+def _complete_with(field: str, value: Any, quote: str) -> dict[str, Any]:
+    data = copy.deepcopy(_json("complete.actual.json"))
+    data[field] = {"value": value, "quote": quote}
+    return data
+
+
+@pytest.mark.parametrize(
+    ("field", "value", "quote", "code"),
+    [
+        ("imagingAvailable", True, "", "value_without_quote"),
+        ("imagingAvailable", True, "MRI was normal.", "quote_not_in_source"),
+        ("imagingAvailable", True, "lumbar mri imaging is available", "quote_not_in_source"),
+        ("diagnosis", "Sciatica", "Diagnosis: Lumbar Radiculopathy.", "value_not_in_quote"),
+        (
+            "symptomsDurationMonths",
+            9,
+            "Symptoms have persisted for 3 months.",
+            "number_not_supported_by_quote",
+        ),
+        (
+            "physicalTherapyWeeks",
+            6,
+            "Symptoms have persisted for 3 months.",
+            "number_not_supported_by_quote",
+        ),
+    ],
+)
+def test_each_rule_removes_an_unsupported_value(
+    field: str, value: Any, quote: str, code: str
+) -> None:
+    result = validate_evidence(_complete_with(field, value, quote), SOURCE, LUMBAR_ESI)
+    assert (code, field) in _codes(result)
+    ev = getattr(result.evidence, field)
+    assert (ev.value, ev.quote) == (None, "")
+
+
+def test_unit_conversion_is_rejected() -> None:
+    # conflict.txt says "12 weeks"; reporting 3 months would be a conversion.
+    raw = _json("conflict.actual.json") | {
+        "symptomsDurationMonths": {"value": 3, "quote": "Symptoms have persisted for 12 weeks."}
+    }
+    result = validate_evidence(raw, _text("conflict.txt"), LUMBAR_ESI)
+    assert ("number_not_supported_by_quote", "symptomsDurationMonths") in _codes(result)
+    assert result.evidence.symptomsDurationMonths.value is None
+
+
+def test_whitespace_differences_in_quotes_are_allowed() -> None:
+    source = "Completed physical\ntherapy for   6\tweeks."
+    raw = _complete_with("physicalTherapyWeeks", 6, "Completed physical therapy for 6 weeks.")
+    result = validate_evidence(raw, SOURCE + "\n" + source, LUMBAR_ESI)
+    assert ("quote_not_in_source", "physicalTherapyWeeks") not in _codes(result)
+    assert locate("a  b", "x a\nb y") == (2, 5)
+    assert locate("   ", "anything") is None
+
+
+def test_decimal_and_hyphenated_numbers_are_read() -> None:
+    source = SOURCE + "\nCompleted a 4.5-week course of physical therapy."
+    raw = _complete_with(
+        "physicalTherapyWeeks", 4.5, "Completed a 4.5-week course of physical therapy."
+    )
+    result = validate_evidence(raw, source, LUMBAR_ESI)
+    assert result.evidence.physicalTherapyWeeks.value == 4.5 and result.issues == []
+
+
+def _out_of_scope() -> tuple[dict[str, Any], str]:
+    raw = {
+        "scopeMatch": {"value": True, "quote": "Diagnosis: Breast Cancer."},
+        "diagnosis": {"value": "Breast Cancer", "quote": "Diagnosis: Breast Cancer."},
+        "treatment": {"value": "Chemo Therapy", "quote": "Requested treatment: Chemo Therapy."},
+        **{
+            k: {"value": None, "quote": ""}
+            for k in (
+                "imagingAvailable",
+                "medicationTrial",
+                "specialistEvaluation",
+                "functionalLimitation",
+                "conservativeTreatmentFailed",
+                "physicalTherapyWeeks",
+                "symptomsDurationMonths",
+            )
+        },
+        "warnings": [],
+    }
+    return raw, _text("unsupported-scope.txt")
+
+
+def test_out_of_scope_case_is_recomputed_false_and_the_correction_logged(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    raw, source = _out_of_scope()
+    with caplog.at_level(logging.WARNING, logger="app.extraction.validators"):
+        result = validate_evidence(raw, source, LUMBAR_ESI)
+    assert _codes(result) == [("scope_match_corrected", "scopeMatch")]
+    assert result.evidence.scopeMatch.value is False
+    assert result.evidence.scopeMatch.quote == (
+        "Diagnosis: Breast Cancer.\nRequested treatment: Chemo Therapy."
+    )
+    assert caplog.messages == ["evidence validation: scope_match_corrected on scopeMatch"]
+    assert "Breast" not in caplog.text  # logs carry codes and field names, not document text
+
+
+def test_scope_is_unknown_when_treatment_is_unknown() -> None:
+    raw = _complete_with("treatment", None, "")
+    result = validate_evidence(raw, SOURCE, LUMBAR_ESI)
+    assert (result.evidence.scopeMatch.value, result.evidence.scopeMatch.quote) == (None, "")
+    assert _codes(result) == [("scope_match_corrected", "scopeMatch")]
+
+
+@pytest.mark.parametrize(
+    "raw",
+    [
+        ["not", "an", "object"],
+        _complete_with("physicalTherapyWeeks", -2, "Completed physical therapy for 6 weeks."),
+        {k: v for k, v in _json("complete.actual.json").items() if k != "diagnosis"},
+    ],
+)
+def test_shape_errors_go_to_the_retry_rule(raw: Any) -> None:
+    with pytest.raises(EvidenceSchemaError):
+        validate_evidence(raw, SOURCE, LUMBAR_ESI)
