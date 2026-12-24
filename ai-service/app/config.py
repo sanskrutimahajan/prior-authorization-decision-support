@@ -1,14 +1,19 @@
 """Settings read from the environment (a local `.env` file is read too; it is git-ignored).
 
-Nothing here has a secret default. The model is not configured until AZURE_OPENAI_BASE_URL,
-AZURE_OPENAI_API_KEY and AZURE_OPENAI_DEPLOYMENT are set; /extract answers 503 until then.
-Prices are optional: without them cost is reported as null, never guessed.
+Nothing here has a secret default. LLM_PROVIDER picks the model:
+- `azure` (default, the deployed service): configured once AZURE_OPENAI_BASE_URL,
+  AZURE_OPENAI_API_KEY and AZURE_OPENAI_DEPLOYMENT are set.
+- `local`: an OpenAI-compatible server on this machine (Ollama), for day-to-day eval work at no
+  token cost. Configured once LOCAL_LLM_MODEL is set. Synthetic data only, like everything here.
+/extract answers 503 until the chosen provider is configured. Prices are optional and apply to
+Azure only: without them cost is reported as null, never guessed.
 """
 
 from __future__ import annotations
 
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 
 from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -20,15 +25,20 @@ class Settings(BaseSettings):
     # empty values (as in a freshly copied .env.example) count as unset
     model_config = SettingsConfigDict(env_file=".env", extra="ignore", env_ignore_empty=True)
 
+    llm_provider: Literal["azure", "local"] = "azure"
+
     # Azure OpenAI, v1 API: https://<resource>.openai.azure.com/openai/v1/
     azure_openai_base_url: str | None = None
     azure_openai_api_key: SecretStr | None = None
     azure_openai_deployment: str | None = None
+    # Local OpenAI-compatible server; Ollama documents this base URL
+    local_llm_base_url: str = "http://localhost:11434/v1/"
+    local_llm_model: str | None = None  # e.g. qwen2.5:7b-instruct
     llm_temperature: float = Field(default=0.0, ge=0.0, le=2.0)
     llm_seed: int | None = 42
-    llm_timeout_s: float = Field(default=60.0, gt=0)
+    llm_timeout_s: float = Field(default=60.0, gt=0)  # local CPU/GPU runs may need 300
     llm_transport_retries: int = Field(default=2, ge=0)  # connection errors, 429, 5xx (SDK)
-    # USD per 1 million tokens, from the Azure price list for the deployed model
+    # USD per 1 million tokens, from the Azure price list for the deployed model (Azure only)
     price_input_per_mtok: float | None = Field(default=None, ge=0)
     price_output_per_mtok: float | None = Field(default=None, ge=0)
 
@@ -38,6 +48,8 @@ class Settings(BaseSettings):
 
     @property
     def model_configured(self) -> bool:
+        if self.llm_provider == "local":
+            return bool(self.local_llm_base_url and self.local_llm_model)
         return bool(
             self.azure_openai_base_url
             and self.azure_openai_api_key

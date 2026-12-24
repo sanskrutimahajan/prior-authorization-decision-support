@@ -29,6 +29,8 @@ _ERROR_CHARS = 1500
 
 
 def _cost(settings: Settings, prompt_tokens: int, completion_tokens: int) -> float | None:
+    if settings.llm_provider != "azure":
+        return None  # the prices are Azure's; a local model has no token price
     if settings.price_input_per_mtok is None or settings.price_output_per_mtok is None:
         return None
     usd = (
@@ -81,6 +83,7 @@ def extract_evidence(
     prompt_tokens = sum(r.prompt_tokens for r in replies)
     completion_tokens = sum(r.completion_tokens for r in replies)
     run = RunInfo(
+        provider=settings.llm_provider,
         prompt_version=prompt.version,
         prompt_sha256=prompt.sha256,
         model=replies[-1].model,
@@ -100,9 +103,10 @@ def extract_evidence(
     )
     # one line per call; document text never goes to the logs
     log.info(
-        "extract status=%s prompt=%s model=%s deployment=%s attempts=%d tokens=%d+%d "
+        "extract status=%s provider=%s prompt=%s model=%s deployment=%s attempts=%d tokens=%d+%d "
         "latency_ms=%.1f cost_usd=%s issues=%s",
         out.status,
+        run.provider,
         run.prompt_version,
         run.model,
         run.deployment,
