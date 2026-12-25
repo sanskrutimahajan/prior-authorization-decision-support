@@ -137,10 +137,14 @@ Coverage (a note may have more than one category):
 
 ### hw-012: out of scope (cervical)
 
-- **Style:** short request note.
+- **Style:** short request note. Every evidence line names the neck or cervical spine explicitly
+  (no bare "PT completed" lines).
 - **Labels:** diagnosis cervical radiculopathy; treatment cervical epidural steroid injection;
-  scopeMatch **false**; imaging true (cervical MRI); physical therapy 6 weeks; symptoms 3 months.
-- **Warnings:** UNSUPPORTED_SCOPE (scopeMatch).
+  scopeMatch **false**.
+- **Null by rule 5 (only lumbar evidence counts):** imaging (cervical MRI), physical therapy (neck
+  physical therapy, 6 weeks), symptoms (neck pain for 3 months). No warning on these fields.
+- **Distractors:** `other_body_part`.
+- **Warnings:** UNSUPPORTED_SCOPE (scopeMatch) only.
 
 ### hw-013: out of scope (facet injection)
 
