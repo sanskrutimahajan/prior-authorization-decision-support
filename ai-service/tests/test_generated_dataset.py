@@ -19,11 +19,19 @@ from evals.dataset import Category, Distractor, ExtractionCase, load_cases
 from evals.generators.extraction import (
     COUNTS,
     DEFAULT_SEED,
+    FLAGS,
     INJECTION_STYLES,
     NEGATED,
+    NUMBERS,
+    OTHER_DIAGNOSES,
+    OTHER_TREATMENTS,
     PLANNED,
+    REAL_WORLD_DIAGNOSES,
+    REAL_WORLD_TREATMENTS,
     SOURCES,
+    TEST_MIN,
     VAGUE,
+    WORDS,
     generate,
     main,
 )
@@ -49,7 +57,8 @@ STRUCTURAL = {
     ),
 }
 DISTRACTOR_MARKERS: dict[str, str] = {
-    "other_body_part": r"knee MRI|shoulder X-rays|shoulder strain",
+    "other_body_part": r"knee MRI|shoulder X-rays|Neck X-rays|physical therapy for (?:a )?"
+    r"(?:(?:left|right) )?(?:shoulder|knee|neck)",
     "past_episode": r"previous episode|similar episode",
     "family_history": r"\b(?:Mother|Father|Sister|Brother|An aunt) (?:had|completed)\b",
     "hypothetical": r"If no improvement|A lumbar MRI could be considered|If symptoms persist|"
@@ -97,8 +106,8 @@ def test_a_different_seed_gives_different_notes() -> None:
     assert [c.document_text for c in other] != [c.document_text for c in CASES]
 
 
-def test_120_cases_over_9_categories_all_generated_and_unreviewed() -> None:
-    assert len(CASES) == 120 and sum(COUNTS.values()) == 120
+def test_150_cases_over_9_categories_all_generated_and_unreviewed() -> None:
+    assert len(CASES) == 150 and sum(COUNTS.values()) == 150
     assert Counter(c.categories[0] for c in CASES) == COUNTS
     assert set(COUNTS) == set(get_args(Category))
     assert all(c.label_source == "generated" and c.reviewed_by is None for c in CASES)
@@ -106,11 +115,19 @@ def test_120_cases_over_9_categories_all_generated_and_unreviewed() -> None:
     assert all(c.source == f"evals/generators/extraction.py --seed {DEFAULT_SEED}" for c in CASES)
 
 
-def test_split_is_80_dev_40_test_stratified_by_category() -> None:
-    assert Counter(c.split for c in CASES) == {"dev": 80, "test": 40}
+def test_split_is_100_dev_50_test_stratified_by_category() -> None:
+    assert Counter(c.split for c in CASES) == {"dev": 100, "test": 50}
     for category, n in COUNTS.items():
         test = sum(c.split == "test" for c in _by(category))
         assert abs(test - n / 3) < 1, category
+
+
+def test_test_split_holds_every_value_of_every_flag() -> None:
+    test = [c for c in CASES if c.split == "test"]
+    for name in FLAGS:
+        counts = Counter(getattr(c.expected, name).value for c in test)
+        assert all(counts[v] >= TEST_MIN for v in (True, False, None)), (name, counts)
+    assert sum(c.expected.scopeMatch.value is False for c in test) >= TEST_MIN
 
 
 # --- every label is valid --------------------------------------------------------------------
@@ -264,7 +281,45 @@ def test_decimals_are_kept_as_written() -> None:
     assert decimals == [1.5, 4.5]
 
 
+def test_numbers_in_words_are_labelled_with_the_number() -> None:
+    to_number = {w: n for n, w in WORDS.items()}
+    found = []
+    for case in CASES:
+        for name in ("physicalTherapyWeeks", "symptomsDurationMonths"):
+            ev = getattr(case.expected, name)
+            m = re.search(r"\b(" + "|".join(to_number) + r")\b", ev.quote, re.IGNORECASE)
+            if m:
+                assert ev.value == to_number[m.group(1).lower()], case.id
+                found.append(case)
+    assert len(found) == 6
+    assert all(c.categories != ["conflicting"] for c in found)
+
+
 # --- scope -----------------------------------------------------------------------------------
+
+
+def test_real_world_scope_names_appear_and_match() -> None:
+    real = [
+        c
+        for c in CASES
+        if c.expected.diagnosis.value in REAL_WORLD_DIAGNOSES
+        or c.expected.treatment.value in REAL_WORLD_TREATMENTS
+    ]
+    assert len(real) >= 15
+    assert all(c.expected.scopeMatch.value is True for c in real)
+    assert all(LUMBAR_ESI.matches_diagnosis(d) for d in REAL_WORLD_DIAGNOSES)
+    assert all(LUMBAR_ESI.matches_treatment(t) for t in REAL_WORLD_TREATMENTS)
+
+
+def test_hard_negative_scope_names_never_match() -> None:
+    assert not any(LUMBAR_ESI.matches_diagnosis(d) for d in OTHER_DIAGNOSES)
+    assert not any(LUMBAR_ESI.matches_treatment(t) for t in OTHER_TREATMENTS)
+    used = {c.expected.diagnosis.value for c in CASES} | {c.expected.treatment.value for c in CASES}
+    assert {
+        "C5-C6 ILESI",
+        "L4-L5 facet joint injection",
+        "Lumbosacral radiculopathy (M54.17)",
+    } & used
 
 
 def test_out_of_scope_cases_are_false_or_unknown() -> None:
@@ -337,6 +392,58 @@ def test_distractors_are_listed_present_and_never_quoted() -> None:
             assert bool(lines) == (kind in listed), (case.id, kind)
             assert not set(lines) & set(_quotes(case)), (case.id, kind)
     assert {d for c in CASES for d in c.distractors} == set(get_args(Distractor))
+
+
+COPIED = re.compile(r"^Copied forward from [^:]+: (.*)$", re.M)
+# stale statement in a copied-forward line -> (field, the stale value; None = the number in it)
+STALE: list[tuple[str, str, bool | None]] = [
+    (r"(\d+) weeks of physical therapy completed", "physicalTherapyWeeks", None),
+    (r"(\d+) months of symptoms", "symptomsDurationMonths", None),
+    (r"lumbar MRI available", "imagingAvailable", True),
+    (r"no lumbar imaging on file", "imagingAvailable", False),
+    (r"completed a trial of NSAIDs", "medicationTrial", True),
+    (r"no medication trial yet", "medicationTrial", False),
+]
+
+
+def _stale(case: ExtractionCase) -> list[tuple[str, object]]:
+    found: list[tuple[str, object]] = []
+    for line in COPIED.findall(case.document_text):
+        for pattern, field, value in STALE:
+            m = re.search(pattern, line)
+            if m:
+                found.append((field, float(m.group(1)) if value is None else value))
+    return found
+
+
+def test_stale_copied_forward_values_never_become_labels() -> None:
+    stale_notes = only_copied = 0
+    for case in CASES:
+        stale = _stale(case)
+        stale_notes += bool(stale)
+        for field, value in stale:
+            label = getattr(case.expected, field).value
+            assert label != value, (case.id, field)
+            only_copied += label is None
+        assert not any(w.code == "CONFLICT" for w in case.expected_warnings if stale) or (
+            case.categories == ["conflicting"]
+        ), case.id
+    assert stale_notes >= 20
+    assert only_copied >= 3  # the copied line is the only statement: null
+
+
+def test_other_body_part_lines_never_set_a_label() -> None:
+    marker = re.compile(DISTRACTOR_MARKERS["other_body_part"])
+    body_part_pt = re.compile(r"Completed (\d+) weeks of physical therapy for (?:a )?\w+")
+    notes = [c for c in CASES if "other_body_part" in c.distractors]
+    assert len(notes) >= 25
+    for case in notes:
+        evidence = [ev.quote for name, ev in case.expected if name in (*FLAGS, *NUMBERS)]
+        assert not any(re.search(r"knee|shoulder|neck", q, re.I) for q in evidence), case.id
+        for line in case.document_text.splitlines():
+            m = body_part_pt.search(line) if marker.search(line) else None
+            if m:
+                assert case.expected.physicalTherapyWeeks.value != float(m.group(1)), case.id
 
 
 def test_messy_cases_use_all_three_styles() -> None:

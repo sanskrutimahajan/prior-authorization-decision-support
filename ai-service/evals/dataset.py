@@ -37,7 +37,7 @@ Distractor = Literal[
     "past_episode",  # an earlier, resolved episode
     "family_history",  # a relative's care
     "hypothetical",  # "if no improvement, will consider MRI"
-    "copy_forward",  # a plan copied forward from an earlier visit
+    "copy_forward",  # a stale value or plan copied forward from an earlier visit
     "unrelated_history",  # other conditions
     "unrelated_medications",  # medicines for other conditions
 ]
