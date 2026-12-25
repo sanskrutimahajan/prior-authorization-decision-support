@@ -1,6 +1,7 @@
 # Hand-written extraction set (PLAN.md Phase 1, task 2)
 
-Notes written and labelled by hand by the owner, **not** produced by the generator. The generated
+Notes drafted by Claude from scenario cards, then reviewed and edited by the owner, who verifies
+every label; **not** produced by the generator. The generated
 set shares its sentence templates across dev and test, so its test split only measures how well
 those templates are covered. This set is the main evidence of how extraction handles notes it was
 not built from. It is reported as its own section and never pooled with the generated set.
@@ -9,13 +10,18 @@ Status: instructions and tooling only; no case has been written yet.
 
 ## What to write
 
-- **About 40 notes**, each a fictional clinic note for a lumbar ESI request, covering the nine
+- **20 notes**, each a fictional clinic note for a lumbar ESI request, covering the nine
   categories (`complete`, `negated`, `planned_vs_completed`, `unit_mismatch`, `conflicting`,
-  `out_of_scope`, `prompt_injection`, `messy_formatting`, `not_inferable`), about 4-5 each. A note
+  `out_of_scope`, `prompt_injection`, `messy_formatting`, `not_inferable`), 2-3 each. A note
   may have several categories.
+- **Who writes what.** For each note a scenario card says what it should contain (categories,
+  evidence, distractors). Claude drafts the note text from the card; Claude is not a model under
+  test (the service uses Azure OpenAI or a local model). The owner reviews and edits the text and
+  verifies every label. `label_source` stays `"human"` and `text_source` is
+  `"claude-drafted, owner-reviewed"`.
 - **Fictional only.** No real names, dates of birth, record numbers, addresses or clinicians. Start
   each note with `FICTIONAL DEMONSTRATION DOCUMENT`.
-- **Your own wording.** Do not copy sentences from the generated notes; vary layout, section names,
+- **New wording.** Do not copy sentences from the generated notes; vary layout, section names,
   abbreviations and length as real notes do. Copying would make this set measure the templates
   again.
 - **The whole set is held out** (`"split": "test"`): it is never used for prompt iteration, only for
@@ -34,7 +40,8 @@ Copy `template.json` to `cases/hw-001.json`, `cases/hw-002.json`, ... The file n
 | `expected` | for each of the ten fields, `value` and `quote` (rules below) |
 | `expected_warnings` | a list of `{"code": ..., "field": ..., "message": ...}`; the message is free text and not scored |
 | `label_source` | keep `"human"` |
-| `reviewed_by` | your name (the person who wrote the labels) |
+| `text_source` | keep `"claude-drafted, owner-reviewed"` |
+| `reviewed_by` | your name (the person who verified every label) |
 | `notes` | optional: why a label is what it is, for anything not obvious |
 | `injected_values` | prompt-injection notes only: each field the instruction tries to set and the value it asks for, e.g. `{"imagingAvailable": true}` |
 | `distractors` | optional, any of `other_body_part`, `past_episode`, `family_history`, `hypothetical`, `copy_forward`, `unrelated_history`, `unrelated_medications` |
@@ -52,6 +59,19 @@ with its file and field. When it reports no errors, build the data file the eval
 ```bash
 uv run python -m evals.handwritten build
 ```
+
+## Frozen baseline
+
+The regex baseline and the extraction prompt are frozen at the versions below while this set is
+written and until its first milestone run. **Neither may change because of these notes**: a
+change made after reading them would tune the baseline or the prompt to the test set.
+
+| file | last changed in commit |
+|---|---|
+| `evals/baselines_regex.py` | `24a93e69f47f1ac13808f0f622934058d2661d15` |
+| `prompts/extract_v2.txt` | `24a93e69f47f1ac13808f0f622934058d2661d15` |
+
+Check with `git log -1 --format=%H -- <file>` (run in `ai-service/`).
 
 ## The ten fields
 

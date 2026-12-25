@@ -25,8 +25,9 @@ was frozen on 2026-12-25 (`evals/splits.py`: manifest with per-split label hashe
 needs `--force`, a test-split run needs `--milestone`; checked by a contract test). The
 field-level evaluator (`evals/metrics.py`) scores raw and post-validation answers separately, with
 counts and bootstrap intervals for every rate; a majority baseline and a rules-and-regex baseline
-are scored on dev (`evals/results/README.md`). A hand-written set (notes written and labelled by
-the owner, reported on its own) has instructions and a checker in
+are scored on dev (`evals/results/README.md`). A hand-written set (20 notes drafted by Claude from
+scenario cards and reviewed by the owner, who verifies every label; reported on its own) has
+instructions and a checker in
 `evals/datasets/extraction/handwritten/`; no case has been written yet. No model has been run on
 this data yet.
 
