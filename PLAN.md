@@ -18,7 +18,7 @@ Owner: Sanskruti Mahajan (designed by her, built with Claude Code)
 
 ## 1. Current state (what exists today)
 
-- **Power Apps canvas app** (`src/canvas`, `src/power-fx`): case intake with dependent payer/treatment/diagnosis dropdowns, requirement matching, readiness %, reviewer decisions with reason, notes, UTC timestamps and decision history.
+- **Power Apps canvas app** (`src/canvas`; admin seed and migration scripts in `src/power-fx`): case intake with dependent payer/treatment/diagnosis dropdowns, requirement matching, readiness %, reviewer decisions with reason, notes, UTC timestamps and decision history.
 - **Dataverse** tables: Cases, Requirements, Decisions (`data/dataverse-schema.json`). Decision saves are tracked as Pending, Applied or Failed.
 - **Power Fx** matches active rules by payer/treatment/diagnosis and marks each requirement Met or Missing. Readiness = % Met. Editing evidence clears the previous analysis.
 - **AI Builder prompt** (`ai/prompt.txt`, GPT-4.1 mini observed): extracts 7 evidence values plus verbatim quotes from pasted text for one scenario (Lumbar Epidural Steroid Injection for Lumbar Radiculopathy). Reviewer must confirm before saving.

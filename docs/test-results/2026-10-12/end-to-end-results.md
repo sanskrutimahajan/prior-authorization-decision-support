@@ -27,7 +27,17 @@ Test case: `DEMO-E2E-1012`, fictional patient `Demo Workflow Test`, reviewer `re
 
 This verifies the primary application workflow, including the AI-assisted evidence path, using the unpublished draft and Dataverse demonstration records. It is not production clinical validation, a concurrency/load test, or an exhaustive accessibility/security assessment. The optional Power Automate notification remains an unpublished draft and was not run. Power BI refresh was not part of this application test.
 
-The test record is retained for review. Screenshots and textual observations are stored alongside this document. Readiness percentages are displayed as whole numbers (7/8 = 87.5%, displayed as 88%).
+The test record is retained for review. Text captures of the app screen (accessibility tree from Studio preview) are stored alongside this document:
+
+- [incomplete-evidence.txt](incomplete-evidence.txt): 6/8 Met, 75% readiness
+- [in-review-history.txt](in-review-history.txt): Pending → In Review entry in history
+- [complete-evidence.txt](complete-evidence.txt): 8/8 Met, 100% readiness
+- [edit-invalidates-readiness.txt](edit-invalidates-readiness.txt): PT edited to 5, prior result cleared, Approved disabled
+- [approved-history.txt](approved-history.txt): both transitions in history
+- [dashboard-final.txt](dashboard-final.txt): final dashboard totals
+- [reopened-approved.txt](reopened-approved.txt): approved case after refresh
+
+Readiness percentages are displayed as whole numbers (7/8 = 87.5%, displayed as 88%).
 
 ## Subsequent release
 
