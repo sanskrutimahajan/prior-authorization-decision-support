@@ -37,7 +37,7 @@ The test record is retained for review. Text captures of the app screen (accessi
 - [dashboard-final.txt](dashboard-final.txt): final dashboard totals
 - [reopened-approved.txt](reopened-approved.txt): approved case after refresh
 
- Readiness percentages are displayed as whole numbers (7/8 = 87.5%, displayed as 88%).
+Readiness percentages are displayed as whole numbers (7/8 = 87.5%, displayed as 88%).
 
 ## Subsequent release
 
