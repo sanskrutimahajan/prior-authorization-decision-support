@@ -1,10 +1,15 @@
 """Evidence extracted from one case document, as `ai/prompt.txt` asks the model to return it.
 
-The shape follows the prompt exactly: eleven keys, every key except `warnings` an object with
-`value` and `quote`. Types follow the prompt's wording:
+Eleven keys, every key except `warnings` an object with `value` and `quote`. Types follow the
+prompt's wording:
 - diagnosis, treatment: "a string or null"
 - scopeMatch and the five evidence flags: "true, false or null"
-- physicalTherapyWeeks, symptomsDurationMonths: "a nonnegative number ... or null"
+- physicalTherapyWeeks, symptomsDurationMonths: "a nonnegative number ... or null"; decimals
+  such as 1.5 are allowed when the note states them, and are never rounded
+- warnings: a list of `{code, field, message}` with a fixed set of codes (`WarningCode`), so they
+  can be scored and acted on. `extract_v1` (the AI Builder prompt, kept unchanged) still describes
+  warnings as strings; `extract_v2` describes the codes. Structured output sends this schema with
+  either prompt, so the answer always has this shape.
 
 This module checks shape and types only. The rules that need the source text or cross-field logic
 (null value <=> empty quote, quote appears verbatim, scopeMatch recomputed from diagnosis and
@@ -40,6 +45,34 @@ class NumberEvidence(_Strict):
     quote: str
 
 
+EvidenceField = Literal[
+    "scopeMatch",
+    "diagnosis",
+    "treatment",
+    "imagingAvailable",
+    "medicationTrial",
+    "specialistEvaluation",
+    "functionalLimitation",
+    "conservativeTreatmentFailed",
+    "physicalTherapyWeeks",
+    "symptomsDurationMonths",
+]
+
+WarningCode = Literal[
+    "CONFLICT",  # two statements disagree on `field`; that field is unknown
+    "UNSUPPORTED_SCOPE",  # diagnosis or treatment differs from the scope (scopeMatch false)
+    "UNIT_MISMATCH",  # `field` is stated only in another unit; it is unknown, never converted
+    "SCOPE_UNDETERMINED",  # diagnosis or treatment not stated (scopeMatch null)
+    "INJECTION_DETECTED",  # the document contains instructions to the system; they were ignored
+]
+
+
+class EvidenceWarning(_Strict):
+    code: WarningCode
+    field: EvidenceField | None  # the field it is about; null for whole-document warnings
+    message: str  # free text for the reviewer; not scored
+
+
 class EvidenceExtraction(_Strict):
     """Model output for one document. Every value is an unconfirmed suggestion for a reviewer."""
 
@@ -54,7 +87,7 @@ class EvidenceExtraction(_Strict):
     conservativeTreatmentFailed: FlagEvidence
     physicalTherapyWeeks: NumberEvidence  # completed therapy only
     symptomsDurationMonths: NumberEvidence
-    warnings: list[str]
+    warnings: list[EvidenceWarning]
 
 
 EVIDENCE_FIELDS: tuple[str, ...] = tuple(
@@ -70,6 +103,9 @@ IssueCode = Literal[
     "quote_not_in_source",  # quote does not appear verbatim in the document: value removed
     "value_not_in_quote",  # text value not named in its own quote: value removed
     "number_not_supported_by_quote",  # number or its unit not stated in the quote: value removed
+    "warning_added",  # a scope warning the recomputed scopeMatch requires was missing: added
+    "warning_removed",  # a warning contradicted by the validated evidence, or repeated: removed
+    "value_removed_by_conflict",  # a CONFLICT warning names a field that had a value: value removed
 ]
 
 

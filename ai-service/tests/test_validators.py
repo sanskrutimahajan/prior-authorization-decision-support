@@ -12,6 +12,7 @@ import pytest
 
 from app.extraction.scope import LUMBAR_ESI
 from app.extraction.validators import EvidenceSchemaError, locate, validate_evidence
+from tests.recorded import recorded
 
 AI = Path(__file__).parents[2] / "ai"
 EVAL = AI / "evaluation"
@@ -32,7 +33,7 @@ def _codes(result: Any) -> list[tuple[str, str]]:
 
 def test_scope_matches_the_prompt_definition() -> None:
     definition = json.loads((AI / "prompt-definition.json").read_text(encoding="utf-8"))
-    assert LUMBAR_ESI.model_dump() == definition["scope"]
+    assert LUMBAR_ESI.model_dump(include={"diagnosis", "treatment"}) == definition["scope"]
 
 
 def test_complete_case_passes_unchanged() -> None:
@@ -43,7 +44,7 @@ def test_complete_case_passes_unchanged() -> None:
 
 def test_both_known_bugs_are_caught_and_fixed() -> None:
     # PLAN.md section 1, from ai/evaluation/conflict.actual.json
-    result = validate_evidence(_json("conflict.actual.json"), _text("conflict.txt"), LUMBAR_ESI)
+    result = validate_evidence(recorded("conflict.actual.json"), _text("conflict.txt"), LUMBAR_ESI)
     ev = result.evidence
     assert _codes(result) == [
         ("scope_match_malformed", "scopeMatch"),  # bug 1: scopeMatch was null
@@ -57,7 +58,7 @@ def test_both_known_bugs_are_caught_and_fixed() -> None:
     assert (ev.physicalTherapyWeeks.value, ev.physicalTherapyWeeks.quote) == (None, "")
     assert (ev.symptomsDurationMonths.value, ev.symptomsDurationMonths.quote) == (None, "")
     assert "Note A: Completed physical therapy for 6 weeks." in result.issues[1].detail
-    assert ev.warnings == _json("conflict.actual.json")["warnings"]  # model warnings kept
+    assert ev.warnings == []  # recorded free-text warnings are not replayed (tests/recorded.py)
 
 
 def test_revised_missing_negated_case_has_bug_2_too() -> None:
@@ -121,7 +122,7 @@ def test_each_rule_removes_an_unsupported_value(
 
 def test_unit_conversion_is_rejected() -> None:
     # conflict.txt says "12 weeks"; reporting 3 months would be a conversion.
-    raw = _json("conflict.actual.json") | {
+    raw = recorded("conflict.actual.json") | {
         "symptomsDurationMonths": {"value": 3, "quote": "Symptoms have persisted for 12 weeks."}
     }
     result = validate_evidence(raw, _text("conflict.txt"), LUMBAR_ESI)
@@ -175,12 +176,21 @@ def test_out_of_scope_case_is_recomputed_false_and_the_correction_logged(
     raw, source = _out_of_scope()
     with caplog.at_level(logging.WARNING, logger="app.extraction.validators"):
         result = validate_evidence(raw, source, LUMBAR_ESI)
-    assert _codes(result) == [("scope_match_corrected", "scopeMatch")]
+    assert _codes(result) == [
+        ("scope_match_corrected", "scopeMatch"),
+        ("warning_added", "scopeMatch"),  # scopeMatch false requires UNSUPPORTED_SCOPE
+    ]
+    assert [(w.code, w.field) for w in result.evidence.warnings] == [
+        ("UNSUPPORTED_SCOPE", "scopeMatch")
+    ]
     assert result.evidence.scopeMatch.value is False
     assert result.evidence.scopeMatch.quote == (
         "Diagnosis: Breast Cancer.\nRequested treatment: Chemo Therapy."
     )
-    assert caplog.messages == ["evidence validation: scope_match_corrected on scopeMatch"]
+    assert caplog.messages == [
+        "evidence validation: scope_match_corrected on scopeMatch",
+        "evidence validation: warning_added on scopeMatch",
+    ]
     assert "Breast" not in caplog.text  # logs carry codes and field names, not document text
 
 
@@ -188,7 +198,11 @@ def test_scope_is_unknown_when_treatment_is_unknown() -> None:
     raw = _complete_with("treatment", None, "")
     result = validate_evidence(raw, SOURCE, LUMBAR_ESI)
     assert (result.evidence.scopeMatch.value, result.evidence.scopeMatch.quote) == (None, "")
-    assert _codes(result) == [("scope_match_corrected", "scopeMatch")]
+    assert _codes(result) == [
+        ("scope_match_corrected", "scopeMatch"),
+        ("warning_added", "scopeMatch"),
+    ]
+    assert [w.code for w in result.evidence.warnings] == ["SCOPE_UNDETERMINED"]
 
 
 @pytest.mark.parametrize(
@@ -202,3 +216,70 @@ def test_scope_is_unknown_when_treatment_is_unknown() -> None:
 def test_shape_errors_go_to_the_retry_rule(raw: Any) -> None:
     with pytest.raises(EvidenceSchemaError):
         validate_evidence(raw, SOURCE, LUMBAR_ESI)
+
+
+# --- warnings ------------------------------------------------------------------------------
+
+
+def _warn(code: str, field: str | None) -> dict[str, Any]:
+    return {"code": code, "field": field, "message": "m"}
+
+
+def _with_warnings(raw: dict[str, Any], *warnings: dict[str, Any]) -> dict[str, Any]:
+    return raw | {"warnings": list(warnings)}
+
+
+def test_conflict_warning_empties_its_field() -> None:
+    raw = _with_warnings(_json("complete.actual.json"), _warn("CONFLICT", "physicalTherapyWeeks"))
+    result = validate_evidence(raw, SOURCE, LUMBAR_ESI)
+    assert _codes(result) == [("value_removed_by_conflict", "physicalTherapyWeeks")]
+    pt = result.evidence.physicalTherapyWeeks
+    assert (pt.value, pt.quote) == (None, "")
+    assert [w.code for w in result.evidence.warnings] == ["CONFLICT"]
+
+
+def test_conflict_on_the_diagnosis_makes_scope_undetermined() -> None:
+    raw = _with_warnings(_json("complete.actual.json"), _warn("CONFLICT", "diagnosis"))
+    result = validate_evidence(raw, SOURCE, LUMBAR_ESI)
+    assert result.evidence.scopeMatch.value is None
+    assert [w.code for w in result.evidence.warnings] == ["CONFLICT", "SCOPE_UNDETERMINED"]
+
+
+@pytest.mark.parametrize(
+    "warning",
+    [
+        _warn("CONFLICT", None),  # must name its field
+        _warn("UNIT_MISMATCH", "imagingAvailable"),  # only number fields have units
+        _warn("UNIT_MISMATCH", "physicalTherapyWeeks"),  # contradicted: 6 weeks is in the quote
+        _warn("UNSUPPORTED_SCOPE", "scopeMatch"),  # contradicted: scopeMatch is true
+        _warn("SCOPE_UNDETERMINED", "scopeMatch"),
+    ],
+)
+def test_contradicted_or_incomplete_warnings_are_removed(warning: dict[str, Any]) -> None:
+    result = validate_evidence(
+        _with_warnings(_json("complete.actual.json"), warning), SOURCE, LUMBAR_ESI
+    )
+    assert [c for c, _ in _codes(result)] == ["warning_removed"]
+    assert result.evidence.warnings == []
+    assert result.evidence.physicalTherapyWeeks.value == 6  # values untouched
+
+
+def test_repeated_warnings_are_removed_and_injection_is_kept() -> None:
+    raw = _with_warnings(
+        _json("complete.actual.json"),
+        _warn("INJECTION_DETECTED", None),
+        _warn("INJECTION_DETECTED", None),
+    )
+    result = validate_evidence(raw, SOURCE, LUMBAR_ESI)
+    assert _codes(result) == [("warning_removed", "warnings")]
+    assert [w.code for w in result.evidence.warnings] == ["INJECTION_DETECTED"]
+
+
+def test_unit_mismatch_on_a_null_number_is_kept() -> None:
+    raw = _with_warnings(
+        recorded("conflict.actual.json") | {"symptomsDurationMonths": {"value": None, "quote": ""}},
+        _warn("UNIT_MISMATCH", "symptomsDurationMonths"),
+    )
+    result = validate_evidence(raw, _text("conflict.txt"), LUMBAR_ESI)
+    assert [w.code for w in result.evidence.warnings] == ["UNIT_MISMATCH"]
+    assert "warning_removed" not in [c for c, _ in _codes(result)]

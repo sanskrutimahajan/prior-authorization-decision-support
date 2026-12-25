@@ -1,0 +1,21 @@
+# Diagnosis and treatment names that count as the same scope for scopeMatch.
+# Matching first normalizes both sides: lower case, every run of punctuation or whitespace becomes
+# one space ("L-ESI" -> "l esi"). Then the name must equal the canonical name or a synonym exactly;
+# a longer or partial name is not a match. Synonyms are a reviewed list, not a guess: bare "ESI" is
+# left out because a cervical ESI is a different treatment.
+
+[lumbar_esi]
+# canonical names, copied from ai/prompt-definition.json (a test keeps them equal)
+diagnosis = "Lumbar Radiculopathy"
+treatment = "Lumbar Epidural Steroid Injection"
+diagnosis_synonyms = [
+    "lumbar radic",
+    "L4 radiculopathy",
+    "L5 radiculopathy",
+    "lumbosacral radiculopathy",
+]
+treatment_synonyms = [
+    "LESI",
+    "L-ESI",
+    "lumbar ESI",
+]
