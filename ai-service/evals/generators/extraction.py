@@ -9,7 +9,7 @@ itself (verbatim). Fields with no fact are unknown (value null, quote ""). Label
 - clinical statements count: "symptoms persist despite conservative management" is true and
   "conservative care is providing adequate relief" is false for conservativeTreatmentFailed;
   "walks and works without difficulty" is false for functionalLimitation
-- vague mentions ("Discussed PT.") are unknown (category not_inferable)
+- vague mentions ("Discussed PT.") are unknown with MENTIONED_NO_VALUE (category not_inferable)
 - conflicting statements are unknown with a CONFLICT warning; two statements that agree in
   different words are not a conflict
 - numbers only in the field's own unit, decimals kept; other units are unknown with UNIT_MISMATCH
@@ -1047,7 +1047,8 @@ def _not_inferable(note: _Note, i: int) -> None:
     vague = rng.sample(sorted(set(VAGUE) - note.spoken), rng.randint(2, 4))
     for name in vague:
         note.fact(HPI, name, None, rng.choice(VAGUE[name]))
-    note.notes.append(f"Vague mentions -> null: {', '.join(vague)}.")
+        note.warn("MENTIONED_NO_VALUE", name, "mentioned without a value")
+    note.notes.append(f"Vague mentions -> null with MENTIONED_NO_VALUE: {', '.join(vague)}.")
     _some_evidence(note)
     _context(note, ("family_history", "past_episode"))
 

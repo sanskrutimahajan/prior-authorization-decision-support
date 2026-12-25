@@ -198,7 +198,22 @@ def test_every_warning_code_matches_a_condition_in_the_note() -> None:
         for field, pattern in RANGES.items():
             if re.search(pattern, case.document_text):
                 expected.add(("RANGE_STATED", field))
+        for field, options in VAGUE.items():
+            if any(sentence in case.document_text for sentence in options):
+                expected.add(("MENTIONED_NO_VALUE", field))
         assert _codes(case) == expected, case.id
+
+
+def test_mentioned_no_value_never_shares_a_field_with_a_more_specific_code() -> None:
+    specific = {"CONFLICT", "UNIT_MISMATCH", "RANGE_STATED"}
+    seen = 0
+    for case in CASES:
+        mentioned = {w.field for w in case.expected_warnings if w.code == "MENTIONED_NO_VALUE"}
+        others = {w.field for w in case.expected_warnings if w.code in specific}
+        assert not mentioned & others, case.id
+        assert all(getattr(case.expected, f).value is None for f in mentioned if f), case.id
+        seen += len(mentioned)
+    assert seen > 0
 
 
 def test_conflicting_fields_are_null_and_agreements_are_not_conflicts() -> None:

@@ -14,8 +14,8 @@ Phase 1 so far (task 1): a seeded generator (`evals/generators/extraction.py`) w
 synthetic clinic notes (about 1,000-1,700 characters, 9 categories including prompt injections,
 distractors, stale copied-forward lines and vague mentions) with labels known by construction to
 `evals/datasets/extraction/generated.jsonl`, split 100 dev / 50 test. Warnings are codes
-(`CONFLICT`, `UNIT_MISMATCH`, `RANGE_STATED`, `UNSUPPORTED_SCOPE`, `SCOPE_UNDETERMINED`,
-`INJECTION_DETECTED`) that
+(`CONFLICT`, `UNIT_MISMATCH`, `RANGE_STATED`, `MENTIONED_NO_VALUE`, `UNSUPPORTED_SCOPE`,
+`SCOPE_UNDETERMINED`, `INJECTION_DETECTED`) that
 the validators keep consistent with the values. `prompts/extract_v2.txt` is the default prompt
 (`extract_v1`, the AI Builder prompt, is kept for the AI Builder replay tests). scopeMatch compares
 names after dropping side, spinal level, ICD-10 code, approach, clinical qualifiers and guidance,

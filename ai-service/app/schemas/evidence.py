@@ -66,6 +66,9 @@ WarningCode = Literal[
     "SCOPE_UNDETERMINED",  # diagnosis or treatment not stated (scopeMatch null)
     "INJECTION_DETECTED",  # the document contains instructions to the system; they were ignored
     "RANGE_STATED",  # `field` is stated only as a range ("6 to 8 weeks"); it is unknown
+    # `field` is mentioned but no usable value is stated ("Discussed PT."); it is unknown. Never on
+    # a field that also has CONFLICT, UNIT_MISMATCH or RANGE_STATED (those say more).
+    "MENTIONED_NO_VALUE",
 ]
 
 

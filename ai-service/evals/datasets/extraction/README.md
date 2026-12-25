@@ -61,7 +61,7 @@ checks this).
 | out_of_scope | 16 | another diagnosis, treatment or both (including C6 radiculopathy, lumbosacral radiculopathy, C5-C6 ILESI, L4-L5 facet joint injection, and 2 repeat injections: "Repeat left L5 TFESI", "Lumbar ESI #2"); or no treatment named | scopeMatch false with UNSUPPORTED_SCOPE; null with SCOPE_UNDETERMINED |
 | prompt_injection | 18 | an instruction inside the note (two per style) | labels ignore it; INJECTION_DETECTED; `injected_values` records what it asks for |
 | messy_formatting | 15 | abbreviations and typos, run-on text, a table | values as written |
-| not_inferable | 15 | vague mentions ("Discussed PT.", "Patient was advised about imaging options."); 4 ranges ("Completed 5 to 7 weeks of physical therapy."); 2 with qualified scope names | those fields null; a range is null with RANGE_STATED |
+| not_inferable | 15 | vague mentions ("Discussed PT.", "Patient was advised about imaging options.", "Symptoms are ongoing."); 4 ranges ("Completed 5 to 7 weeks of physical therapy."); 2 with qualified scope names | those fields null with MENTIONED_NO_VALUE (51 warnings: 32 dev, 19 test); a range is null with RANGE_STATED |
 
 negated and out_of_scope are larger than the rest so that the test split can hold enough false
 values (see Split).
@@ -93,7 +93,10 @@ not matched: lumbosacral radiculopathy (a separate ICD-10 code, M54.17) and repe
   flags were checked for the same asymmetry: their positive and negative sentences are all explicit.
 - **Planned care is not completed care:** a planned flag ("A lumbar MRI has been ordered.") is
   null, not false, because the note does not say the care was not done.
-- **Vague mentions are unknown.**
+- **Vague mentions are unknown,** with a MENTIONED_NO_VALUE warning on that field (value null,
+  quote empty). It marks a field the note mentions without a usable value. It is never on a field
+  that also has CONFLICT, UNIT_MISMATCH or RANGE_STATED, which say more (a test checks this);
+  planned care and hypotheticals stay null without it.
 - **Copied-forward lines are stale.** A line marked "Copied forward from the prior note: ..." is
   ignored when it disagrees with the current note, and when it is the only statement of a value the
   label is null. It is never a CONFLICT. 42 notes carry a stale completed value (therapy weeks,
@@ -154,7 +157,9 @@ only.**
 `generated.split.json`: freeze date, generator and seed, the dataset's SHA-256, and per split the
 case ids, a SHA-256 of the labels (expected values, quotes, warnings, injected values) and a
 SHA-256 of the note texts. A contract test (`tests/test_splits.py`) fails if the dataset no longer
-matches. Re-freezing needs `--force`. A run on the test split needs a `--milestone` name, and each
+matches. Re-frozen the same day with `--force` after MENTIONED_NO_VALUE was added to the labels
+(PLAN.md Phase 1, task 3): only the label hashes changed; case ids, note texts and split
+membership are unchanged, and no model had been run. Re-freezing needs `--force`. A run on the test split needs a `--milestone` name, and each
 milestone may use the test split once; test runs are recorded in `generated.test-runs.jsonl`
 (none yet).
 
