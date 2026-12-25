@@ -1,8 +1,10 @@
 name: ai-service CI
 
+# Runs on every pull request so the "checks" job always reports (it can be a
+# required check). The first step decides whether ai-service changed; if not, the
+# heavy steps are skipped and the job succeeds quickly under the same name.
 on:
   pull_request:
-    paths: ["ai-service/**", ".github/workflows/ai-service-ci.yml"]
   push:
     branches: [main]
     paths: ["ai-service/**", ".github/workflows/ai-service-ci.yml"]
@@ -22,18 +24,45 @@ jobs:
       run:
         working-directory: ai-service
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 2  # the PR merge commit and its first parent (the base branch tip)
+      - name: Detect ai-service changes
+        id: changes
+        working-directory: .
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" != "pull_request" ]; then
+            changed=true  # push to main is already path-filtered at the trigger
+          elif git diff --name-only HEAD^1 HEAD \
+              | grep -qE '^(ai-service/|\.github/workflows/ai-service-ci\.yml$)'; then
+            changed=true
+          else
+            changed=false
+          fi
+          echo "ai-service changed: $changed"
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+      - name: Skip (no ai-service changes)
+        if: steps.changes.outputs.changed != 'true'
+        working-directory: .
+        run: echo "No files under ai-service/ changed; nothing to check."
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2 (no major tag is published)
+        if: steps.changes.outputs.changed == 'true'
         with:
           working-directory: ai-service
           enable-cache: true
           cache-dependency-glob: ai-service/uv.lock
       - name: Install locked dependencies (Python version from .python-version)
+        if: steps.changes.outputs.changed == 'true'
         run: uv sync --locked
-      - run: uv run ruff check .
-      - run: uv run ruff format --check .
-      - run: uv run mypy
+      - if: steps.changes.outputs.changed == 'true'
+        run: uv run ruff check .
+      - if: steps.changes.outputs.changed == 'true'
+        run: uv run ruff format --check .
+      - if: steps.changes.outputs.changed == 'true'
+        run: uv run mypy
       - name: Unit tests (no model calls; integration tests are deselected and need no secrets)
+        if: steps.changes.outputs.changed == 'true'
         run: uv run pytest -W error
