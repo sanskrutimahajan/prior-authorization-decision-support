@@ -1,7 +1,7 @@
 {
   "manifest_version": 1,
   "dataset": "generated.jsonl",
-  "dataset_sha256": "cc58365e0bd5f8fb8a7d957f8482dee327b101b3100d7c97f957ca87997cf2e2",
+  "dataset_sha256": "46f9848dba7d8c56246a4db0398c237ed9d967c072cbca4b833d375b7b4eecc8",
   "frozen_on": "2026-12-25",
   "generator": "evals/generators/extraction.py",
   "seed": 42,
@@ -110,7 +110,7 @@
         "gen-unit_mismatch-13",
         "gen-unit_mismatch-14"
       ],
-      "labels_sha256": "6147d734c4ad583e1e67a05752ad1dff4cc4e53d5fd00f0a9ec71f3699b29bc9",
+      "labels_sha256": "3a2ae8e72b3125820aa0f761e7c0533f129f8cb7b516427617bfe4778d3ed253",
       "documents_sha256": "56bf9a1a7f645a7abd8d65378007e77790fcf6d7e48ce2c0e418ab2e9a86e461"
     },
     "test": {
@@ -167,8 +167,32 @@
         "gen-unit_mismatch-11",
         "gen-unit_mismatch-15"
       ],
-      "labels_sha256": "ac6b13f27b024bb68ccb41bbcb37cfd0c9d5934c16985197f078931465af22af",
+      "labels_sha256": "e4bbfbbcf569718cee0611bfa9271215234d7f5e5d2caca9870a2b1684abb1b8",
       "documents_sha256": "b4d5003beda9e372101c03fd63a4fc50d80c2c3c75b7a5bcf7f6c96f34fe699e"
     }
-  }
+  },
+  "history": [
+    {
+      "frozen_on": "2026-12-25",
+      "reason": "initial freeze, before any model run",
+      "previous": null
+    },
+    {
+      "frozen_on": "2026-12-25",
+      "reason": "MENTIONED_NO_VALUE added to the labels (proposal P-R2, PLAN.md Phase 1 task 3): labels only; case ids, note texts and split membership unchanged; no model run yet",
+      "previous": {
+        "dataset_sha256": "cc58365e0bd5f8fb8a7d957f8482dee327b101b3100d7c97f957ca87997cf2e2",
+        "splits": {
+          "dev": {
+            "labels_sha256": "6147d734c4ad583e1e67a05752ad1dff4cc4e53d5fd00f0a9ec71f3699b29bc9",
+            "documents_sha256": "56bf9a1a7f645a7abd8d65378007e77790fcf6d7e48ce2c0e418ab2e9a86e461"
+          },
+          "test": {
+            "labels_sha256": "ac6b13f27b024bb68ccb41bbcb37cfd0c9d5934c16985197f078931465af22af",
+            "documents_sha256": "b4d5003beda9e372101c03fd63a4fc50d80c2c3c75b7a5bcf7f6c96f34fe699e"
+          }
+        }
+      }
+    }
+  ]
 }

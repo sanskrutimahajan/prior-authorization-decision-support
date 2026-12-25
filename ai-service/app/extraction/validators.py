@@ -16,6 +16,9 @@ Then warnings are checked against the values (codes in `app/schemas/evidence.py`
    RANGE_STATED only a number field). A CONFLICT means the field is unknown, so a value on that
    field is removed. A UNIT_MISMATCH or RANGE_STATED on a field whose value survived rule 4 is
    contradicted (a single number is stated in the field's unit) and is removed.
+7. MENTIONED_NO_VALUE must name an evidence field other than scopeMatch, and that field must be
+   unknown: on a field with a value it is contradicted and removed. On a field that also has
+   CONFLICT, UNIT_MISMATCH or RANGE_STATED it is removed, because the other code says more.
 Then scopeMatch is recomputed from the validated diagnosis and treatment, as the prompt defines it:
 true if both match the scope (names normalized, synonyms from `config/scopes.toml`), false if
 either differs, null if either is unknown. A missing or
@@ -195,7 +198,9 @@ def validate_evidence(raw: Any, source: str, scope: Scope) -> ValidatedEvidence:
 
 
 _Issue = Callable[[IssueCode, str, str], None]  # the `issue` callback of validate_evidence
-FIELD_WARNINGS = {"CONFLICT", "UNIT_MISMATCH", "RANGE_STATED"}
+FIELD_WARNINGS = {"CONFLICT", "UNIT_MISMATCH", "RANGE_STATED", "MENTIONED_NO_VALUE"}
+# a field with one of these is not reported as MENTIONED_NO_VALUE as well
+SPECIFIC_WARNINGS = {"CONFLICT", "UNIT_MISMATCH", "RANGE_STATED"}
 NUMBER_WARNINGS = {"UNIT_MISMATCH", "RANGE_STATED"}  # only on a number field
 SCOPE_WARNINGS: dict[bool | None, WarningCode] = {
     False: "UNSUPPORTED_SCOPE",
@@ -233,6 +238,10 @@ def _check_field_warnings(
                 issue("warning_removed", w.field, f"{w.code} contradicts the validated value")
                 continue
         kept.append(w)
+    specific = {w.field for w in kept if w.code in SPECIFIC_WARNINGS}
+    for w in [w for w in kept if w.code == "MENTIONED_NO_VALUE" and w.field in specific]:
+        issue("warning_removed", w.field or "warnings", "MENTIONED_NO_VALUE overlaps a field code")
+        kept.remove(w)
     return kept
 
 

@@ -351,3 +351,40 @@ def test_range_warning_is_kept_on_a_null_number_and_removed_otherwise() -> None:
         out = validate_evidence(six | {"warnings": [_range_warning(field)]}, source6, LUMBAR_ESI)
         assert out.evidence.warnings == [], field
         assert ("warning_removed", field or "warnings") in _codes(out)
+
+
+def _mentioned(field: str | None) -> dict[str, object]:
+    return {"code": "MENTIONED_NO_VALUE", "field": field, "message": "mentioned without a value"}
+
+
+def test_mentioned_no_value_is_kept_only_on_an_unknown_evidence_field() -> None:
+    source = SOURCE + "\nDiscussed PT."
+    empty = _complete_with("physicalTherapyWeeks", None, "")
+    kept = validate_evidence(
+        empty | {"warnings": [_mentioned("physicalTherapyWeeks")]}, source, LUMBAR_ESI
+    )
+    assert [(w.code, w.field) for w in kept.evidence.warnings] == [
+        ("MENTIONED_NO_VALUE", "physicalTherapyWeeks")
+    ]
+    assert kept.issues == []
+    # contradicted (the field has a value), on scopeMatch, or naming no field: removed
+    six = _json("complete.actual.json")
+    for field in ("physicalTherapyWeeks", "scopeMatch", None):
+        out = validate_evidence(six | {"warnings": [_mentioned(field)]}, SOURCE, LUMBAR_ESI)
+        assert out.evidence.warnings == [], field
+        assert ("warning_removed", field or "warnings") in _codes(out)
+
+
+@pytest.mark.parametrize("code", ["CONFLICT", "UNIT_MISMATCH", "RANGE_STATED"])
+def test_mentioned_no_value_never_shares_a_field_with_a_more_specific_code(code: str) -> None:
+    empty = _complete_with("physicalTherapyWeeks", None, "")
+    for order in ((code, "MENTIONED_NO_VALUE"), ("MENTIONED_NO_VALUE", code)):
+        warnings = [
+            _mentioned("physicalTherapyWeeks")
+            if c == "MENTIONED_NO_VALUE"
+            else _warn(c, "physicalTherapyWeeks")
+            for c in order
+        ]
+        out = validate_evidence(empty | {"warnings": warnings}, SOURCE, LUMBAR_ESI)
+        assert [w.code for w in out.evidence.warnings] == [code], order
+        assert ("warning_removed", "physicalTherapyWeeks") in _codes(out)

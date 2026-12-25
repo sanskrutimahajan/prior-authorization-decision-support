@@ -9,7 +9,15 @@ from pathlib import Path
 
 import pytest
 
-from evals.splits import SplitError, freeze, ledger_path, manifest_path, open_test_run, verify
+from evals.splits import (
+    SplitError,
+    freeze,
+    ledger_path,
+    manifest_path,
+    model_results,
+    open_test_run,
+    verify,
+)
 
 ROOT = Path(__file__).parents[1]
 DATA = ROOT / "evals" / "datasets" / "extraction" / "generated.jsonl"
@@ -34,12 +42,62 @@ def test_no_test_run_has_been_recorded_yet() -> None:
     assert not ledger_path(DATA).exists()
 
 
-def test_freeze_refuses_to_overwrite_without_force(tmp_path: Path) -> None:
+GEN = "evals/generators/extraction.py"
+
+
+def test_committed_history_records_both_freezes() -> None:
+    manifest = verify(DATA)
+    first, refreeze = manifest["history"]
+    assert first == {
+        "frozen_on": "2026-12-25",
+        "reason": "initial freeze, before any model run",
+        "previous": None,
+    }
+    assert "MENTIONED_NO_VALUE" in refreeze["reason"]
+    for split in ("dev", "test"):
+        before, now = refreeze["previous"]["splits"][split], manifest["splits"][split]
+        assert before["labels_sha256"] != now["labels_sha256"]  # labels changed
+        assert before["documents_sha256"] == now["documents_sha256"]  # notes did not
+
+
+def test_freeze_refuses_to_overwrite_without_force_and_reason(tmp_path: Path) -> None:
     data = _copy(tmp_path)
+    before = verify(data)
     with pytest.raises(SplitError, match="--force"):
-        freeze(data, 42, date(2027, 1, 1), "evals/generators/extraction.py")
-    replaced = freeze(data, 42, date(2027, 1, 1), "evals/generators/extraction.py", force=True)
+        freeze(data, 42, date(2027, 1, 1), GEN)
+    with pytest.raises(SplitError, match="--reason"):
+        freeze(data, 42, date(2027, 1, 1), GEN, force=True, results=tmp_path)
+    replaced = freeze(data, 42, date(2027, 1, 1), GEN, force=True, reason="test", results=tmp_path)
     assert replaced["frozen_on"] == "2027-01-01"
+    assert replaced["history"][:-1] == before["history"]
+    assert replaced["history"][-1]["reason"] == "test"
+    assert replaced["history"][-1]["previous"]["dataset_sha256"] == before["dataset_sha256"]
+
+
+def _result(path: Path, dataset: str, run: object) -> None:
+    path.write_text(json.dumps({"dataset": {"file": dataset}, "run": run}), encoding="utf-8")
+
+
+def test_model_results_are_runs_with_a_model_call_on_this_dataset(tmp_path: Path) -> None:
+    _result(tmp_path / "baseline.json", DATA.name, None)  # baselines make no model call
+    _result(tmp_path / "other.json", "handwritten.jsonl", {"cache_hits": 0})
+    _result(tmp_path / "run.json", DATA.name, {"cache_hits": 0})
+    (tmp_path / "notes.json").write_text("not json", encoding="utf-8")
+    assert model_results(DATA, tmp_path) == [tmp_path / "run.json"]
+    # the committed results are baselines only, so no model has been scored on this dataset
+    assert model_results(DATA) == []
+
+
+def test_refreeze_after_a_model_result_needs_force_and_a_reason(tmp_path: Path) -> None:
+    data = _copy(tmp_path)
+    results = tmp_path / "results"
+    results.mkdir()
+    _result(results / "2027-01-02_extract_v2_gpt.json", data.name, {"cache_hits": 0})
+    for kwargs in ({}, {"force": True}, {"reason": "why"}):
+        with pytest.raises(SplitError, match=r"model results exist.*2027-01-02_extract_v2_gpt"):
+            freeze(data, 42, date(2027, 1, 3), GEN, results=results, **kwargs)
+    m = freeze(data, 42, date(2027, 1, 3), GEN, force=True, reason="label fix", results=results)
+    assert m["history"][-1]["model_results_existed"] == ["2027-01-02_extract_v2_gpt.json"]
 
 
 def test_an_edited_label_fails_verification(tmp_path: Path) -> None:

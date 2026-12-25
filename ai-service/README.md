@@ -14,16 +14,18 @@ Phase 1 so far (task 1): a seeded generator (`evals/generators/extraction.py`) w
 synthetic clinic notes (about 1,000-1,700 characters, 9 categories including prompt injections,
 distractors, stale copied-forward lines and vague mentions) with labels known by construction to
 `evals/datasets/extraction/generated.jsonl`, split 100 dev / 50 test. Warnings are codes
-(`CONFLICT`, `UNIT_MISMATCH`, `RANGE_STATED`, `UNSUPPORTED_SCOPE`, `SCOPE_UNDETERMINED`,
-`INJECTION_DETECTED`) that
+(`CONFLICT`, `UNIT_MISMATCH`, `RANGE_STATED`, `MENTIONED_NO_VALUE`, `UNSUPPORTED_SCOPE`,
+`SCOPE_UNDETERMINED`, `INJECTION_DETECTED`) that
 the validators keep consistent with the values. `prompts/extract_v2.txt` is the default prompt
 (`extract_v1`, the AI Builder prompt, is kept for the AI Builder replay tests). scopeMatch compares
 names after dropping side, spinal level, ICD-10 code, approach, clinical qualifiers and guidance,
 against the reviewed synonyms in `config/scopes.toml`. How the data was made, its label balance and an always-majority baseline
 (`evals/results/baseline_majority.json`) are in `evals/datasets/extraction/README.md`. The split
 was frozen on 2026-12-25 (`evals/splits.py`: manifest with per-split label hashes, re-freezing
-needs `--force`, a test-split run needs `--milestone`; checked by a contract test). No model has
-been run on this data yet.
+needs `--force`, a test-split run needs `--milestone`; checked by a contract test). The
+field-level evaluator (`evals/metrics.py`) scores raw and post-validation answers separately, with
+counts and bootstrap intervals for every rate; a majority baseline and a rules-and-regex baseline
+are scored on dev (`evals/results/README.md`). No model has been run on this data yet.
 
 The model is configured through environment variables, or a git-ignored `ai-service/.env` copied
 from `.env.example`. `LLM_PROVIDER` picks one of two:
