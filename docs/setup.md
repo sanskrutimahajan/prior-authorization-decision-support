@@ -10,7 +10,7 @@ Requirements use the columns shown in the schema, including Requirement Name, pa
 
 ## Reconstruct the canvas app
 
-Use the four screen definitions and App definition in `src/canvas` as the Studio authoring reference. Create the Dataverse tables first, add all three table connections, and recreate/bind the AI Builder prompt using `ai/prompt.txt`. The source does not provision these dependencies. Match logical names and choice values; update references if a different publisher prefix is used. Run App checker and the demo checks before publishing. See [export status](export-status.md) for package availability.
+Use the four screen definitions and App definition in `power-apps/canvas` as the Studio authoring reference. Create the Dataverse tables first, add all three table connections, and recreate/bind the AI Builder prompt using `ai-builder/prompt.txt`. The source does not provision these dependencies. Match logical names and choice values; update references if a different publisher prefix is used. Run App checker and the demo checks before publishing. See [export status](export-status.md) for package availability.
 
 ## Demo rules
 
@@ -37,7 +37,7 @@ Create records through the app using `Demo Patient` names, invented IDs and `rev
 
 ## Export maintenance
 
-After changing the app in Studio, save and download a fresh `.msapp`, then refresh the extracted `src/canvas` files and selected formulas. Power Apps’ generated YAML cautions that it is intended for review and minor preview edits; use Studio for app authoring. A local extraction is not an independent compilation or clean-environment deployment test.
+After changing the app in Studio, save and download a fresh `.msapp`, then refresh the extracted `power-apps/canvas` files and selected formulas. Power Apps’ generated YAML cautions that it is intended for review and minor preview edits; use Studio for app authoring. A local extraction is not an independent compilation or clean-environment deployment test.
 
 ## Decision records and migration
 
@@ -45,7 +45,7 @@ Create `Authorization Decisions` (`cr36f_authorizationdecision`) using the expor
 
 Each decision is created with Outcome Pending before the case is updated. A completed save changes Outcome to Applied; a rejected case update changes it to Failed. If finalization fails after the case changes, the app explicitly reports that reconciliation is needed. An administrator should compare the case and its decision records before repairing an incomplete save. Do not automatically resubmit a pending decision. These are separate writes, not an atomic Dataverse transaction. Organization-level auditing is a separate configuration and is not claimed as enabled.
 
-Keep the optional legacy `Decision History` multiline case column (100000 characters) for the existing backup and migration. New status changes do not append to it. `src/power-fx/migrate-decision-history.fx` is an administrative setup aid for the earlier known text format, not a production migration engine. It links each imported record to its case and preserves its original UTC time, reviewer, reason and notes. It checks a deterministic name before inserting, allowing sequential reruns without reimporting the same entry. It does not reconstruct decisions that were never recorded. Run only on known demo data using a temporary setup control, verify the rows, then restore/remove the control before saving the final app. The published app has no migration action wired in. Original text is retained.
+Keep the optional legacy `Decision History` multiline case column (100000 characters) for the existing backup and migration. New status changes do not append to it. `power-apps/power-fx/migrate-decision-history.fx` is an administrative setup aid for the earlier known text format, not a production migration engine. It links each imported record to its case and preserves its original UTC time, reviewer, reason and notes. It checks a deterministic name before inserting, allowing sequential reruns without reimporting the same entry. It does not reconstruct decisions that were never recorded. Run only on known demo data using a temporary setup control, verify the rows, then restore/remove the control before saving the final app. The published app has no migration action wired in. Original text is retained.
 
 A status change requires a reviewer address and reason; notes are optional. Repeating the current status does not create a new history entry. The app checks the latest saved status before creating a decision. The history view queries linked decision rows newest first and displays UTC times and outcomes. Reviewer identity is entered text; authenticated identity, enforced append-only security, atomic writes and full concurrency guarantees remain future work.
 

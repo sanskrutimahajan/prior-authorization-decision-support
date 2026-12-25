@@ -1,4 +1,4 @@
-"""Evidence extracted from one case document, as `ai/prompt.txt` asks the model to return it.
+"""Evidence extracted from one case document, as `ai-builder/prompt.txt` asks the model for it.
 
 Eleven keys, every key except `warnings` an object with `value` and `quote`. Types follow the
 prompt's wording:

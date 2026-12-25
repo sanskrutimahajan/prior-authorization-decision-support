@@ -2,11 +2,11 @@
   "captured": "2026-10-12",
   "origin": "fresh Power Apps native download after publication",
   "sha256": {
-    "src/canvas/Screen1.pa.yaml": "1cfe7726b667c91cb90eadd6d7da5a29e48512ba17e68abf954ff100de9ac4e3",
-    "src/canvas/scrNewCase.pa.yaml": "d7d420772cfd14cddc6f9b87a80130399de05b7d3d0a0fa4ea0a6bfe68bdd8bd",
-    "src/canvas/scrAIEvidence.pa.yaml": "009658710f1f600d8f4f9277a9c5363243ea1b9eb5baa3b343a286389e6151d4",
-    "src/canvas/App.pa.yaml": "4daa2e26e59666973b8353895ce8cef667f73fa115905240f154175f8a453ed5",
-    "src/canvas/scrCaseDetails.pa.yaml": "1434806dcbf16b3e355175028fbb9a477f8c874367b00f3ae7b37e1befc4dbac"
+    "power-apps/canvas/Screen1.pa.yaml": "1cfe7726b667c91cb90eadd6d7da5a29e48512ba17e68abf954ff100de9ac4e3",
+    "power-apps/canvas/scrNewCase.pa.yaml": "d7d420772cfd14cddc6f9b87a80130399de05b7d3d0a0fa4ea0a6bfe68bdd8bd",
+    "power-apps/canvas/scrAIEvidence.pa.yaml": "009658710f1f600d8f4f9277a9c5363243ea1b9eb5baa3b343a286389e6151d4",
+    "power-apps/canvas/App.pa.yaml": "4daa2e26e59666973b8353895ce8cef667f73fa115905240f154175f8a453ed5",
+    "power-apps/canvas/scrCaseDetails.pa.yaml": "1434806dcbf16b3e355175028fbb9a477f8c874367b00f3ae7b37e1befc4dbac"
   },
   "reportOrigin": "fresh 2026-10-12 Power BI native download; data snapshot 2026-10-09",
   "reportSha256": {

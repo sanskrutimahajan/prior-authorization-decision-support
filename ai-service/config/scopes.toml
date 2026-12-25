@@ -8,7 +8,7 @@
 # different treatment, and an S1 level alone does not make a name lumbar.
 
 [lumbar_esi]
-# canonical names, copied from ai/prompt-definition.json (a test keeps them equal)
+# canonical names, copied from ai-builder/prompt-definition.json (a test keeps them equal)
 diagnosis = "Lumbar Radiculopathy"
 treatment = "Lumbar Epidural Steroid Injection"
 diagnosis_synonyms = [

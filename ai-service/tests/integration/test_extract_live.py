@@ -17,7 +17,7 @@ from app.config import Settings
 from app.extraction.service import extract_evidence
 from app.llm import make_model
 
-EVAL = Path(__file__).parents[3] / "ai" / "evaluation"
+EVAL = Path(__file__).parents[3] / "ai-builder" / "evaluation"
 SETTINGS = Settings()
 
 pytestmark = [

@@ -1,4 +1,4 @@
-"""EvidenceExtraction matches the shape and types ai/prompt.txt asks for."""
+"""EvidenceExtraction matches the shape and types ai-builder/prompt.txt asks for."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from pydantic import ValidationError
 
 from app.schemas.evidence import EVIDENCE_FIELDS, EvidenceExtraction
 
-RECORDED = sorted((Path(__file__).parents[2] / "ai" / "evaluation").glob("*.actual.json"))
+RECORDED = sorted((Path(__file__).parents[2] / "ai-builder" / "evaluation").glob("*.actual.json"))
 
 
 def _load(path: Path) -> dict[str, Any]:

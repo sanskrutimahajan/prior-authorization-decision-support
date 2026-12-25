@@ -6,7 +6,7 @@ the AI Builder prompt's output, validators that enforce the prompt's rules in co
 (`app/extraction/validators.py`), and `POST /extract`: the extraction prompt (in Phase 0 the AI
 Builder prompt, unchanged, in `prompts/extract_v1.txt`) sent to the configured model (Azure OpenAI,
 or a local model) with strict structured output, then validated; one
-retry with the error if the answer is unusable, else `needs_manual_entry`. The four `ai/evaluation` cases
+retry with the error if the answer is unusable, else `needs_manual_entry`. The four `ai-builder/evaluation` cases
 are ported with expected outputs to `evals/datasets/extraction/seed.jsonl` (labels not yet reviewed
 by the owner).
 
