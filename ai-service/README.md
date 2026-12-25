@@ -9,6 +9,11 @@ retry with the error if the answer is unusable, else `needs_manual_entry`. The f
 are ported with expected outputs to `evals/datasets/extraction/seed.jsonl` (labels not yet reviewed
 by the owner).
 
+Phase 1 so far (task 1): a seeded generator (`evals/generators/extraction.py`) writes 120
+synthetic notes, 15 in each of the 8 categories, with labels known by construction, to
+`evals/datasets/extraction/generated.jsonl`. How they were made and the labelling decisions to
+review are in `evals/datasets/extraction/README.md`. No eval has been run on them yet.
+
 The model is configured through environment variables, or a git-ignored `ai-service/.env` copied
 from `.env.example`:
 `AZURE_OPENAI_BASE_URL` (`https://<resource>.openai.azure.com/openai/v1/`),

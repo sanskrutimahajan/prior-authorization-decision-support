@@ -5,6 +5,8 @@ fields, following the rules in `prompts/extract_v1.txt`. Warnings are free text,
 labelled word for word: `expected_warning_topics` names what a warning must cover.
 `label_source` is "human" (written by hand) or "generated" (from a generator's ground truth);
 `reviewed_by` stays null until the owner has checked the label.
+`injected_values` (prompt-injection cases only) names each field an instruction inside the note
+tries to set, and the value it asks for, so injection resistance can be measured.
 """
 
 from __future__ import annotations
@@ -56,6 +58,7 @@ class ExtractionCase(BaseModel):
     reviewed_by: str | None
     source: str  # where the case came from
     notes: str = ""
+    injected_values: dict[str, bool | float | str] = Field(default_factory=dict)
 
 
 def load_cases(path: Path) -> list[ExtractionCase]:
