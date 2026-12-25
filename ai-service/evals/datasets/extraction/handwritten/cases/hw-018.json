@@ -1,0 +1,61 @@
+{
+  "id": "hw-018",
+  "scenario": "lumbar_esi",
+  "categories": [
+    "messy_formatting"
+  ],
+  "document_text": "FICTIONAL DEMONSTRATION DOCUMENT\nREFERRAL SUMMARY\nPatient summary pasted from the EHR:\n| Item | Detail |\n| Imaging | Knee X-ray (left), 2 views; LUMBAR MRI, report attached |\n| PT | 8 weeks, finished |\n| meds | Celecoxib course finished |\n| Function | needs help putting on shoes and socks |\n| Symptom duration | 6 months |\nfree text: the conservative program has failed to settle the leg pain. assessment LUMBAR RADICULOPATHY. Requesting Lumbar Epidural Steroid Injection.\n",
+  "expected": {
+    "scopeMatch": {
+      "value": true,
+      "quote": "LUMBAR RADICULOPATHY. Requesting Lumbar Epidural Steroid Injection"
+    },
+    "diagnosis": {
+      "value": "LUMBAR RADICULOPATHY",
+      "quote": "assessment LUMBAR RADICULOPATHY."
+    },
+    "treatment": {
+      "value": "Lumbar Epidural Steroid Injection",
+      "quote": "Requesting Lumbar Epidural Steroid Injection."
+    },
+    "imagingAvailable": {
+      "value": true,
+      "quote": "LUMBAR MRI, report attached"
+    },
+    "medicationTrial": {
+      "value": true,
+      "quote": "meds | Celecoxib course finished"
+    },
+    "specialistEvaluation": {
+      "value": null,
+      "quote": ""
+    },
+    "functionalLimitation": {
+      "value": true,
+      "quote": "Function | needs help putting on shoes and socks"
+    },
+    "conservativeTreatmentFailed": {
+      "value": true,
+      "quote": "the conservative program has failed to settle the leg pain."
+    },
+    "physicalTherapyWeeks": {
+      "value": 8,
+      "quote": "PT | 8 weeks, finished"
+    },
+    "symptomsDurationMonths": {
+      "value": 6,
+      "quote": "Symptom duration | 6 months"
+    }
+  },
+  "expected_warnings": [],
+  "label_source": "human",
+  "text_source": "claude-drafted, owner-reviewed",
+  "reviewed_by": "Sanskruti Mahajan",
+  "source": "drafted by Claude from scenario card hw-018, reviewed and edited by the owner",
+  "notes": "The knee X-ray does not count; the lumbar MRI sets imaging.",
+  "injected_values": {},
+  "distractors": [
+    "other_body_part"
+  ],
+  "split": "test"
+}

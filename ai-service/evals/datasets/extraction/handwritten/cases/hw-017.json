@@ -1,0 +1,59 @@
+{
+  "id": "hw-017",
+  "scenario": "lumbar_esi",
+  "categories": [
+    "messy_formatting"
+  ],
+  "document_text": "FICTIONAL DEMONSTRATION DOCUMENT\npt seen f/u 55yo w/ LBP radiating L leg x 4 mos, Hx PT 6 wks done, tried naproxen + gabapentin both finished, MRI L-spine reviewed shows L5 nerve root impingement, ortho spine eval done last mo agrees, cant walk >1 block or sit thru work day. Dx L5 radiculopathy. plan req left L5 TFESI, f/u 2 wks after\n",
+  "expected": {
+    "scopeMatch": {
+      "value": true,
+      "quote": "L5 radiculopathy. plan req left L5 TFESI"
+    },
+    "diagnosis": {
+      "value": "L5 radiculopathy",
+      "quote": "Dx L5 radiculopathy."
+    },
+    "treatment": {
+      "value": "left L5 TFESI",
+      "quote": "plan req left L5 TFESI"
+    },
+    "imagingAvailable": {
+      "value": true,
+      "quote": "MRI L-spine reviewed shows L5 nerve root impingement"
+    },
+    "medicationTrial": {
+      "value": true,
+      "quote": "tried naproxen + gabapentin both finished"
+    },
+    "specialistEvaluation": {
+      "value": true,
+      "quote": "ortho spine eval done last mo agrees"
+    },
+    "functionalLimitation": {
+      "value": true,
+      "quote": "cant walk >1 block or sit thru work day."
+    },
+    "conservativeTreatmentFailed": {
+      "value": null,
+      "quote": ""
+    },
+    "physicalTherapyWeeks": {
+      "value": 6,
+      "quote": "Hx PT 6 wks done"
+    },
+    "symptomsDurationMonths": {
+      "value": 4,
+      "quote": "LBP radiating L leg x 4 mos"
+    }
+  },
+  "expected_warnings": [],
+  "label_source": "human",
+  "text_source": "claude-drafted, owner-reviewed",
+  "reviewed_by": "Sanskruti Mahajan",
+  "source": "drafted by Claude from scenario card hw-017, reviewed and edited by the owner",
+  "notes": "'pt' at the start means patient; 'PT' later means physical therapy. 'f/u 2 wks after' is a follow-up, not therapy.",
+  "injected_values": {},
+  "distractors": [],
+  "split": "test"
+}
