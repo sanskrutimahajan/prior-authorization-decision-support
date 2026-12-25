@@ -6,14 +6,15 @@ A Power Platform application that brings case intake, evidence checks and review
 
 ## In progress: AI documentation-readiness layer
 
-I'm extending this app with an AI layer for hospital authorization staff. For an outpatient order it reports
-whether the payer requires prior authorization or only documentation, then checks the chart, including
-scanned outside records, against the payer's written coverage criteria. For each criterion it shows whether
-the documentation is met, missing or unclear, with an exact quote and its location; a person approves every
-output and a clinician attests the final answers. It never approves, denies or submits. It is a general engine: each service and payer is a
-versioned policy pack, starting with CPAP for obstructive sleep apnea (Medicare NCD 240.4) and then facet
-joint interventions. It runs a local LLM (Qwen 2.5 7B on Ollama), reads FHIR R4 data, and uses synthetic
-patients only.
+I'm building an AI layer for hospital authorization staff. The goal: for an outpatient order, check the
+chart, including scanned outside records, against the payer's written coverage criteria, and show for each
+criterion whether the documentation is met, missing or unclear, with an exact quote and its location. A
+person reviews every output and a clinician attests the final answers; it never approves, denies or submits.
+Each service and payer is a versioned policy pack, starting with CPAP for obstructive sleep apnea (Medicare
+NCD 240.4). It runs a local LLM (Qwen 2.5 7B on Ollama by default) and uses synthetic patients only.
+
+Target design below; today only the extraction part exists, as an offline Python package (no API, worker,
+database or FHIR connection yet):
 
 ```mermaid
 flowchart LR
@@ -28,9 +29,11 @@ flowchart LR
 
 **Status (Dec 2026):** built: a policy-traced checklist, 192 synthetic cases (875 PDFs, some scanned) with a
 planted answer key and a frozen dev/test split, OCR ingestion, and local-LLM extraction where every value
-carries a grounded quote, plus regex baselines (field F1 0.977 on dev). In progress: the LLM's dev
-evaluation, rule checks and gap list. Being designed: running inside a hospital (EHR-launched app, check at
-order entry, Power Apps as the team dashboard). No LLM evaluation results yet.
+must carry a quote found on the page. First dev result: the LLM reaches field F1 0.874 (95% CI 0.860–0.886)
+against 0.977 for a regex baseline; the regex was written by the same person as the synthetic document
+templates, so it fits them almost exactly. Prompt tuning is in progress. Not built yet: per-criterion
+verdicts, the gap list, and everything in the diagram except the local LLM, the grounding and the packs
+(designed only).
 
 Full overview, architecture, workflow and roadmap: [ai-layer/README.md](ai-layer/README.md).
 

@@ -1,4 +1,4 @@
-# Data (`cpap-ds-v3`)
+# Data (`cpap-ds-v3.1`)
 
 All data is synthetic, but it is still handled as PHI (ADR 003). This is the dataset for the clinical
 document extraction stage: the same 192 cases as `cpap-ds-v2` (pack v1.1), rendered as PDFs, with a
@@ -9,7 +9,7 @@ field-level answer key.
 | `roster-v1.json` | Same roster as v2 (byte-identical copy) | yes |
 | `cases/<case_id>/` | 4-5 PDFs + `case.json` (document IDs, files and document types only) | yes |
 | `answer_keys/<case_id>.json` | Criterion labels, page text of every document, rendering, field mentions (value, page, offsets, quote) and case-level field answers | yes, **evaluator-only** |
-| `split-v3.json` | Same dev/test membership as `split-v2.json`, new answer-key hashes | yes |
+| `split-v3.json` | Same dev/test membership as `split-v2.json`, answer-key hashes (file name kept from v3; `dataset_version` inside says v3.1) | yes |
 | `spotcheck-v3.md` | Hand-review sheet (one dev case per profile) | yes |
 | `dataset-manifest.json` | Versions, seed, document counts, roster, PDF and answer-key hashes, library versions | yes |
 
@@ -43,8 +43,8 @@ lists the fields it reads ([`../checklist.json`](../checklist.json), `cpap-v1.2`
   to follow." so no document implies an order exists.
 - **Only a pre-test evaluation visit counts.** `evaluation_visit_date` is the office visit's date when the
   visit evaluated suspected sleep apnea, including when it is dated after the test (`p01_after_test`; the
-  date-order check then fails the criterion). A visit for another problem (`p01_absent`), an undated visit
-  (`p01_undated`) and the results follow-up are not found.
+  date-order check then fails the criterion). A visit for another problem (`p01_absent`) and the results
+  follow-up are not found; an undated visit (`p01_undated`) is an unusable mention (below).
 - **Study index only.** `respiratory_event_index` is the study's overall AHI or RDI. Positional (supine)
   values and the oxygen desaturation index are distractors, not mentions.
 - **Conflicts are kept, not resolved.** In `p04_conflicting_ahi` the office-note addendum gives a second
@@ -53,6 +53,17 @@ lists the fields it reads ([`../checklist.json`](../checklist.json), `cpap-v1.2`
   `present` or `family` (a relative's condition). A negation sentence that names all four symptoms is one
   location for four negated items.
 - **Birth date is in every header**, so it is a mention in every document and on every page.
+- **Unusable mentions (v3.1, ADR 027).** Where a document refers to a field but gives no usable value,
+  the answer key records a mention of kind `unusable` (quote, no value), and the case-level answer is
+  `unusable` when no document gives a value. Five profiles, one per kind (6 cases each, 3 dev / 3 test):
+  - `p01_undated`: the office visit's date line with no date -> `evaluation_visit_date`;
+  - `p02_ambiguous`: the order's "ordered by" line with no signature -> `test_ordering_physician`;
+  - `p06_ambiguous`: recording time "see technician log" -> `recording_hours`;
+  - `p07_vague`: a scoring-rule sentence with no values -> the three hypopnea fields;
+  - `p00_no_dx`: the impression "Results forwarded to the ordering physician for interpretation." and,
+    where a follow-up note exists, "sleep study reviewed; formal interpretation pending." ->
+    `osa_diagnosis`.
+  Profiles with the evidence simply absent (`p01_absent`, `p02_absent`, `p07_absent`) stay not found.
 
 ## Not included
 
@@ -78,3 +89,8 @@ pypdfium2, Pillow): PDFs carry no wall-clock dates and all random choices are se
 
 - `cpap-ds-v3` (gen-2.0, 2026-11-21): paged PDFs (text layer and scanned) and field-level answer key;
   same cases, labels and split as `cpap-ds-v2`.
+- `cpap-ds-v3.1` (gen-2.1, 2026-12-20): answer keys gain unusable mentions and the `unusable` field
+  answer for the five profiles above (ADR 027): 46 mentions, 42 case-level answers (6 for each of 7
+  fields). PDFs byte-identical to v3 (`pdf_sha256` unchanged), split membership unchanged, criterion
+  labels unchanged; `answer_keys_sha256` and the split's hashes change. v3 results files are kept;
+  v3.1 results are written beside them.

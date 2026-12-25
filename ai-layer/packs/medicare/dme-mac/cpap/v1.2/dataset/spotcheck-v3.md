@@ -1,4 +1,4 @@
-# Spot-check sheet: cpap-ds-v3 (dev split only)
+# Spot-check sheet: cpap-ds-v3.1 (dev split only)
 
 One dev case per profile. For each case, check that every field value and status matches
 the page text, and that the criterion labels follow from it. Mark disagreements in
@@ -1009,7 +1009,7 @@ Plan: no positive airway pressure therapy indicated; sleep hygiene reviewed.
 | Field | Status | Values | Label OK? |
 |---|---|---|---|
 | birth_date | found | 1985-11-11 | |
-| osa_diagnosis | not_found |  | |
+| osa_diagnosis | unusable |  | |
 | evaluation_visit_date | found | 2026-04-25 | |
 | sleep_test_date | found | 2026-05-13 | |
 | test_ordering_physician | found | Owen Castellano | |
@@ -1038,11 +1038,13 @@ Plan: no positive airway pressure therapy indicated; sleep hygiene reviewed.
 | hypopnea_airflow_reduction_pct | sleep_report_050 | 30.0 | 1 | `at least 30% drop` |
 | hypopnea_min_duration_seconds | sleep_report_050 | 10.0 | 1 | `at least 10 seconds` |
 | hypopnea_desaturation_pct | sleep_report_050 | 4.0 | 1 | `desaturation of 4% or more` |
+| osa_diagnosis | sleep_report_050 | (mentioned, no usable value) | 1 | `Results forwarded to the ordering physician for interpretation.` |
 | evaluation_visit_date | office_note_050 | 2026-04-25 | 1 | `04/25/2026` |
 | test_ordering_physician | order_050 | Owen Castellano | 1 | `Dr. Owen Castellano` |
 | sleep_test_date | followup_note_050 | 2026-05-13 | 1 | `May 13, 2026` |
 | respiratory_event_index | followup_note_050 | 50.1 | 1 | `50.1 events/hour` |
 | respiratory_event_index_type | followup_note_050 | RDI | 1 | `RDI` |
+| osa_diagnosis | followup_note_050 | (mentioned, no usable value) | 1 | `sleep study reviewed; formal interpretation pending.` |
 
 ### sleep_report_050 (sleep_report, text_layer, 1 page(s))
 
@@ -1608,7 +1610,7 @@ Equipment referral to follow.
 |---|---|---|---|
 | birth_date | found | 1953-01-21 | |
 | osa_diagnosis | found | present | |
-| evaluation_visit_date | not_found |  | |
+| evaluation_visit_date | unusable |  | |
 | sleep_test_date | found | 2026-07-27 | |
 | test_ordering_physician | found | Grace Lindqvist | |
 | test_supervising_physician | found | Ruth Abernathy | |
@@ -1637,6 +1639,7 @@ Equipment referral to follow.
 | hypopnea_min_duration_seconds | sleep_report_102 | 10.0 | 1 | `>=10 seconds` |
 | hypopnea_desaturation_pct | sleep_report_102 | 4.0 | 1 | `>=4% oxygen desaturation` |
 | osa_diagnosis | sleep_report_102 | present | 1 | `obstructive sleep apnea` |
+| evaluation_visit_date | office_note_102 | (mentioned, no usable value) | 1 | `Visit date: __________` |
 | sleep_symptoms | office_note_102 | excessive daytime sleepiness (present) | 1 | `Notes falling asleep while reading and watching TV (excessive daytime sleepiness), ESS 12.` |
 | osa_diagnosis | problem_list_102 | present | 1 | `Obstructive sleep apnea (G47.33)` |
 | test_ordering_physician | order_102 | Grace Lindqvist | 1 | `Dr. Grace Lindqvist` |
@@ -1964,7 +1967,7 @@ Obstructive sleep apnea (G47.33)   20-Jun-2026   Active
 | osa_diagnosis | found | present | |
 | evaluation_visit_date | found | 2026-05-07 | |
 | sleep_test_date | found | 2026-06-01 | |
-| test_ordering_physician | not_found |  | |
+| test_ordering_physician | unusable |  | |
 | test_supervising_physician | found | Samuel Brightwater | |
 | sleep_test_type | found | hst_type_iii | |
 | sleep_test_channels | found | 4 | |
@@ -1994,6 +1997,7 @@ Obstructive sleep apnea (G47.33)   20-Jun-2026   Active
 | osa_diagnosis | sleep_report_019 | present | 1 | `OSA` |
 | evaluation_visit_date | office_note_019 | 2026-05-07 | 1 | `05/07/2026` |
 | osa_diagnosis | problem_list_019 | present | 1 | `Obstructive sleep apnea (G47.33)` |
+| test_ordering_physician | order_019 | (mentioned, no usable value) | 1 | `Ordering provider: ________ (signature missing; requested via sleep clinic)` |
 
 ### sleep_report_019 (sleep_report, scanned, 1 page(s))
 
@@ -3492,7 +3496,7 @@ Priority: routine; schedule within 30 days
 | sleep_test_channels | found | 4 | |
 | respiratory_event_index | found | 46.1 | |
 | respiratory_event_index_type | found | AHI | |
-| recording_hours | not_found |  | |
+| recording_hours | unusable |  | |
 | respiratory_event_count | found | 254 | |
 | hypopnea_airflow_reduction_pct | found | 30.0 | |
 | hypopnea_min_duration_seconds | found | 10.0 | |
@@ -3506,6 +3510,7 @@ Priority: routine; schedule within 30 days
 | sleep_test_type | sleep_report_017 | hst_type_iii | 1 | `Unattended home sleep apnea test, Type III device (4 channels: nasal airflow, respiratory effort, heart rate, SpO2)` |
 | sleep_test_channels | sleep_report_017 | 4 | 1 | `4 channels` |
 | test_supervising_physician | sleep_report_017 | Helen Okafor | 1 | `Helen Okafor` |
+| recording_hours | sleep_report_017 | (mentioned, no usable value) | 1 | `Total recording time is documented in the technician log (not in this summary).` |
 | respiratory_event_count | sleep_report_017 | 254 | 1 | `254 apneas and hypopneas` |
 | respiratory_event_index | sleep_report_017 | 46.1 | 1 | `46.1 /hr` |
 | respiratory_event_index_type | sleep_report_017 | AHI | 1 | `apnea-hypopnea index (AHI)` |
@@ -4251,9 +4256,9 @@ Priority: routine; schedule within 30 days
 | respiratory_event_index_type | found | AHI | |
 | recording_hours | found | 7.4 | |
 | respiratory_event_count | found | 187 | |
-| hypopnea_airflow_reduction_pct | not_found |  | |
-| hypopnea_min_duration_seconds | not_found |  | |
-| hypopnea_desaturation_pct | not_found |  | |
+| hypopnea_airflow_reduction_pct | unusable |  | |
+| hypopnea_min_duration_seconds | unusable |  | |
+| hypopnea_desaturation_pct | unusable |  | |
 | sleep_symptoms | not_found |  | |
 | comorbid_conditions | not_found |  | |
 
@@ -4267,6 +4272,9 @@ Priority: routine; schedule within 30 days
 | respiratory_event_count | sleep_report_066 | 187 | 1 | `Total apneas + hypopneas: 187` |
 | respiratory_event_index | sleep_report_066 | 25.3 | 1 | `25.3/h` |
 | respiratory_event_index_type | sleep_report_066 | AHI | 1 | `AHI` |
+| hypopnea_airflow_reduction_pct | sleep_report_066 | (mentioned, no usable value) | 1 | `Scoring: events were scored according to the current AASM Scoring Manual.` |
+| hypopnea_min_duration_seconds | sleep_report_066 | (mentioned, no usable value) | 1 | `Scoring: events were scored according to the current AASM Scoring Manual.` |
+| hypopnea_desaturation_pct | sleep_report_066 | (mentioned, no usable value) | 1 | `Scoring: events were scored according to the current AASM Scoring Manual.` |
 | osa_diagnosis | sleep_report_066 | present | 1 | `Obstructive sleep apnea` |
 | evaluation_visit_date | office_note_066 | 2026-09-08 | 1 | `08-Sep-2026` |
 | osa_diagnosis | problem_list_066 | present | 1 | `Obstructive sleep apnea (G47.33)` |

@@ -1,6 +1,6 @@
 {
-  "dataset_version": "cpap-ds-v3",
-  "frozen": "2026-11-21",
+  "dataset_version": "cpap-ds-v3.1",
+  "frozen": "2026-12-20",
   "split_version": "split-v3",
   "membership_from": "medicare/dme-mac/cpap/v1.1/dataset/split-v2.json",
   "dev": [
@@ -200,7 +200,7 @@
     "cpap_192"
   ],
   "answer_key_sha256": {
-    "dev": "43ac39d9f6bfae5237f9cf062b46f513b024c59224ffdd3df90cae079c3d426e",
-    "test": "e32170a35aed03e954a51d2dccf22f676ea3c6550fe059fb9895c3ebc1ab137b"
+    "dev": "e86dab0ee341a3e8c7a72f320017beca37d132b877717de5972005c0ed12a540",
+    "test": "ecf520ac9f480a83f6e59d3efecd81199fbd5f516cda22f3e5b52c208c87f40a"
   }
 }

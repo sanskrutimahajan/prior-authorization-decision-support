@@ -205,7 +205,11 @@ def answer(doc: IngestedDocument, fields: list[FieldDef]) -> BaseModel:
 
 
 def run_case(
-    case_id: str, docs: list[IngestedDocument], fieldset: FieldSet, pivot: int
+    case_id: str,
+    docs: list[IngestedDocument],
+    fieldset: FieldSet,
+    pivot: int,
+    ocr_max_error_rate: float = 0.0,
 ) -> CaseExtraction:
     extracted = []
     for d in docs:
@@ -215,7 +219,11 @@ def run_case(
                 doc_id=d.doc_id,
                 doc_type=d.doc_type,
                 fields_requested=[f.id for f in fields],
-                values=validate_output(d, fields, answer(d, fields), pivot) if fields else [],
+                values=(
+                    validate_output(d, fields, answer(d, fields), pivot, ocr_max_error_rate)
+                    if fields
+                    else []
+                ),
                 model_output_valid=True,
                 attempts=0,
             )
@@ -251,15 +259,21 @@ def main() -> None:
     run_id = args.run_id or f"{args.split}-{SYSTEM}"
     out_dir = PROJECT_ROOT / settings.paths.runs_dir / run_id
     out_dir.mkdir(parents=True, exist_ok=True)
+    unreadable: dict[str, str] = {}
     for cid in split[args.split]:
-        docs = ingest_case(
+        ingested = ingest_case(
             data / "cases" / cid,
             settings.ingest,
             ocr,
             PROJECT_ROOT / settings.paths.ingest_cache_dir,
         )
+        unreadable |= ingested.unreadable
         result = run_case(
-            cid, list(docs.values()), fieldset, settings.extraction.two_digit_year_pivot
+            cid,
+            list(ingested.documents.values()),
+            fieldset,
+            settings.extraction.two_digit_year_pivot,
+            settings.extraction.ocr_quote_max_error_rate,
         )
         (out_dir / f"{cid}.json").write_text(result.model_dump_json(indent=2), encoding="utf-8")
     meta = {
@@ -273,8 +287,10 @@ def main() -> None:
         "model": SYSTEM,
         "model_digest": "n/a",
         "prompt_version": "n/a",
+        "ocr_quote_max_error_rate": settings.extraction.ocr_quote_max_error_rate,
         "fieldset_version": fieldset.fieldset_version,
         "ocr_engine": ocr.name,
+        "documents_unreadable": unreadable,
     }
     (out_dir / "run.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
     print(f"wrote {out_dir.relative_to(PROJECT_ROOT)}")

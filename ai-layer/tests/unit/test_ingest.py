@@ -6,6 +6,7 @@ import hashlib
 import io
 import random
 import shutil
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -16,6 +17,7 @@ from reportlab.pdfgen import canvas
 
 from priorauth.config import IngestSettings, load_settings
 from priorauth.ingest.pdf import (
+    IngestError,
     OcrResult,
     has_text_layer,
     ingest_pdf,
@@ -144,10 +146,84 @@ def test_ingest_case_uses_cache(tmp_path: Path) -> None:
     )
     cache = tmp_path / "cache"
     ocr = FakeOcr()
-    first = ingest_case(case, SETTINGS, ocr, cache)
-    second = ingest_case(case, SETTINGS, ocr, cache)
+    first = ingest_case(case, SETTINGS, ocr, cache).documents
+    second = ingest_case(case, SETTINGS, ocr, cache).documents
     assert first == second and ocr.calls == 1
     other = SETTINGS.model_copy(update={"ocr_dpi": 200})
     ingest_case(case, other, ocr, cache)
     assert ocr.calls == 2  # different settings, different cache entry
     assert len(list(cache.iterdir())) == 2
+
+
+def test_identical_pdfs_keep_their_own_ids(tmp_path: Path) -> None:
+    case = tmp_path / "case_002"
+    case.mkdir()
+    data, _ = _pdf_bytes(tmp_path, scanned=True)
+    (case / "a.pdf").write_bytes(data)
+    (case / "b.pdf").write_bytes(data)
+    (case / "case.json").write_text(
+        '{"documents": [{"doc_id": "note_a", "file": "a.pdf", "type": "office_note"},'
+        ' {"doc_id": "fax_b", "file": "b.pdf", "type": "sleep_report"}]}'
+    )
+    cache = tmp_path / "cache"
+    ocr = FakeOcr()
+    docs = ingest_case(case, SETTINGS, ocr, cache).documents
+    assert ocr.calls == 1  # same bytes, one cache entry
+    assert (docs["fax_b"].doc_id, docs["fax_b"].doc_type) == ("fax_b", "sleep_report")
+    assert docs["fax_b"].pages == docs["note_a"].pages
+    assert [p.suffix for p in cache.iterdir()] == [".json"]  # no temp file left behind
+
+
+class CrashingOcr(FakeOcr):
+    def recognize(self, image: Image.Image) -> OcrResult:
+        raise IngestError("tesseract exited with code 1: boom")
+
+
+def test_unreadable_document_is_recorded_and_the_case_goes_on(tmp_path: Path) -> None:
+    case = tmp_path / "case_003"
+    case.mkdir()
+    good, _ = _pdf_bytes(tmp_path, scanned=False)
+    scanned, _ = _pdf_bytes(tmp_path, scanned=True)
+    (case / "good.pdf").write_bytes(good)
+    (case / "scan.pdf").write_bytes(scanned)
+    (case / "broken.pdf").write_bytes(b"%PDF-1.4 not really a pdf")
+    (case / "case.json").write_text(
+        '{"documents": [{"doc_id": "good_1", "file": "good.pdf", "type": "office_note"},'
+        ' {"doc_id": "scan_1", "file": "scan.pdf", "type": "sleep_report"},'
+        ' {"doc_id": "broken_1", "file": "broken.pdf", "type": "order"}]}'
+    )
+    cache = tmp_path / "cache"
+    out = ingest_case(case, SETTINGS, CrashingOcr(), cache)
+    assert list(out.documents) == ["good_1"]  # text layer only, no OCR needed
+    assert out.unreadable["broken_1"].startswith("cannot open PDF")
+    assert out.unreadable["scan_1"] == "tesseract exited with code 1: boom"
+    assert len(list(cache.iterdir())) == 1  # failures are not cached: a re-run tries again
+    again = ingest_case(case, SETTINGS, FakeOcr(), cache)
+    assert sorted(again.documents) == ["good_1", "scan_1"] and list(again.unreadable) == [
+        "broken_1"
+    ]
+
+
+def test_tesseract_page_failures_raise_ingest_error(monkeypatch: pytest.MonkeyPatch) -> None:
+    ocr = TesseractOcr(SETTINGS)
+    monkeypatch.setattr(TesseractOcr, "name", "tesseract 5 (test)")
+    image = Image.new("L", (10, 10), 255)
+
+    def crash(*a: object, **k: object) -> None:
+        raise subprocess.CalledProcessError(1, "tesseract", stderr=b"Error in pixReadStream")
+
+    def slow(*a: object, **k: object) -> None:
+        raise subprocess.TimeoutExpired("tesseract", SETTINGS.ocr_timeout_s)
+
+    monkeypatch.setattr(subprocess, "run", crash)
+    with pytest.raises(IngestError, match="exited with code 1: Error in pixReadStream"):
+        ocr.recognize(image)
+    monkeypatch.setattr(subprocess, "run", slow)
+    with pytest.raises(IngestError, match="timed out"):
+        ocr.recognize(image)
+
+
+def test_missing_tesseract_program_stops_the_run() -> None:
+    missing = SETTINGS.model_copy(update={"tesseract_cmd": "/nonexistent/tesseract"})
+    with pytest.raises(FileNotFoundError):
+        TesseractOcr(missing).recognize(Image.new("L", (10, 10), 255))

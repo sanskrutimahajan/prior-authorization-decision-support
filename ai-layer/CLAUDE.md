@@ -141,7 +141,28 @@ document text and are allowed ONLY with synthetic data; in a deployment they liv
 Step 6 APPROVED 2026-12-20 (ADR 034): pilot phases with exit criteria, roles,
 policy upkeep, baseline, switching off; this project delivers a runnable end-to-end demo on the simulator
 and a rollout playbook (Stage B items 13-14). THE SIX-STEP DEPLOYMENT DESIGN IS COMPLETE (ADRs 029-034).
-Next: back to building, Stage A step 1 (dev run) then step 2 (score v1).
+Stage A step 1 DONE 2026-12-20 (dev-extract-v1: 96 cases, no failed calls, 25.0 s/call). Step 2 DONE:
+LLM v1 field F1 0.874 (P 0.972, R 0.795) vs regex 0.977; LLM better on correct "not found" (0.996) and
+quote correctness (0.997); notes evals/notes/medicare-dme-mac-cpap-v1.2/phase4-v1-dev.md. Pending owner
+decision: approximate quote grounding on OCR pages (before step 4). Step 3 DONE and APPROVED 2026-12-20 (ADR 027):
+answer keys cpap-ds-v3.1 (gen-2.1; 46 unusable mentions, 42 case-level `unusable` answers; PDFs and split
+unchanged); `extraction.output_schema_version` (1 default = found/not found; 2 = status found |
+mentioned_without_value | not_found); `unusable` in ExtractedValue/FieldResult, validator, merge;
+field_eval scores unusable detection apart from values and records the answer-key version from
+dataset-manifest.json. v1 and regex re-scored on v3.1: value scores unchanged, unusable detected 0 of
+21 for both; notes step3-unusable-status.md. OCR quote grounding DECIDED 2026-12-20 (owner: allow on
+OCR pages; ADR 036): exact first, then approximate on OCR-read pages only within
+`extraction.ocr_quote_max_error_rate` 0.10, unique best match, page text stored, flag `approximate_quote`;
+search in `priorauth.grounding.approx` (textmatch re-exports it). v1 replay: ungrounded 30 -> 8,
+21 values recovered, all correct; F1 0.874 -> 0.881; notes ocr-approximate-grounding-dev.md. Next:
+step 4 (prompt extract-v2, output schema version 2), compared with the approximate-grounding v1 numbers.
+Model independence (owner-approved 2026-12-20, ADR 035; ADR 001 amended): `priorauth.llm.factory.make_provider`
+picks `ollama` or `openai_compatible` from `llm.provider`; settings split into general + per-provider blocks
+(Ollama options and cache keys unchanged); OpenAI-style adapter with structured_output json_schema /
+json_object / prompt_only and a required `model_version`; factory refuses non-local model servers unless
+listed in `llm.allowed_hosts`; tests/unit/test_llm_isolation.py fails if code outside priorauth/llm/ (and
+config.py) imports an adapter or names a model server; `run_extraction --settings <file>` runs any config.
+Default model unchanged (binding rule 6).
 Unseen-format test set (owner 2026-11-22: "if needed then only add"): add it only if the final dev
 results leave the LLM-vs-regex comparison uninformative (regex F1 within the LLM's 95% CI or above
 it). If added: freeze extraction first (hash manifest), then write new templates for the 96 test
@@ -155,7 +176,7 @@ Phases (spec): 1 data and answer key; 2 FHIR layer, pack layout and selection, c
 LLM extraction, grounding, retrieval, eval harness, Phoenix, facet joint pack; 3 reviewer workflow and
 safeguards; 4 packaging and governance (Compose, Terraform for Azure validate/plan only, never apply);
 5 Power Apps integration; 6 optional agent ablation.
-Note: docs/phase-plan.md predates the spec and uses different ADR numbers; the spec wins.
+Note: the older docs/phase-plan.md (pre-spec, different ADR numbers) was deleted 2026-12-24 (owner-approved); the spec wins.
 
 ## Architecture decision (owner, 2026-11-19): the spec wins
 The spec's architecture applies: FastAPI API (single entry point; authorizes and audits every access,

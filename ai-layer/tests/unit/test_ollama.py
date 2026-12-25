@@ -9,9 +9,10 @@ import httpx
 import pytest
 
 from priorauth.config import load_settings
+from priorauth.llm.base import post_with_retries
 from priorauth.llm.ollama import OllamaError, OllamaProvider
 
-SETTINGS = load_settings().llm
+SETTINGS = load_settings().llm.model_copy(update={"retry_backoff_s": 0.0})  # no waits
 
 
 def _client(handler: Any) -> httpx.Client:
@@ -37,7 +38,7 @@ def test_digest_options_and_request_body() -> None:
     assert body["options"] == {
         "temperature": SETTINGS.temperature,
         "seed": SETTINGS.seed,
-        "num_ctx": SETTINGS.num_ctx,
+        "num_ctx": SETTINGS.ollama.num_ctx,
     }
 
 
@@ -57,6 +58,43 @@ def test_missing_model_and_retries() -> None:
     always_down = OllamaProvider(SETTINGS, _client(lambda r: httpx.Response(500)))
     with pytest.raises(OllamaError, match="failed after"):
         always_down.complete_json("x", schema={})
+
+
+def test_client_errors_are_not_retried_and_digest_errors_are_llm_errors() -> None:
+    calls = {"n": 0}
+
+    def not_found(request: httpx.Request) -> httpx.Response:
+        calls["n"] += 1
+        return httpx.Response(404, json={"error": "model not found"})
+
+    p = OllamaProvider(SETTINGS, _client(not_found))
+    with pytest.raises(OllamaError, match="HTTP 404"):
+        p.complete_json("x", schema={})
+    assert calls["n"] == 1
+    with pytest.raises(OllamaError, match="cannot read the model list"):
+        p.model_digest()
+
+    def down(request: httpx.Request) -> httpx.Response:
+        raise httpx.ConnectError("down")
+
+    with pytest.raises(OllamaError, match="cannot read the model list"):
+        OllamaProvider(SETTINGS, _client(down)).model_digest()
+
+
+def test_retry_waits_grow_exponentially() -> None:
+    waits: list[float] = []
+    client = _client(lambda r: httpx.Response(503))
+    with pytest.raises(OllamaError, match="failed after 4 attempts"):
+        post_with_retries(
+            client,
+            "/api/chat",
+            {},
+            attempts=4,
+            backoff_s=0.5,
+            error=OllamaError,
+            sleep=waits.append,
+        )
+    assert waits == [0.5, 1.0, 2.0]
 
 
 @pytest.mark.integration

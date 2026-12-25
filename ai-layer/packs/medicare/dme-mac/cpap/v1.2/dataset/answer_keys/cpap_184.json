@@ -1,7 +1,7 @@
 {
   "case_id": "cpap_184",
   "checklist_version": "cpap-v1.2",
-  "generator_version": "gen-2.0",
+  "generator_version": "gen-2.1",
   "seed": 20261119184,
   "profile": "complete_short_ok",
   "expected_result": "documentation_complete",
@@ -193,6 +193,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "sleep_report_184",
+      "kind": "value",
       "value": "1981-05-31",
       "assertion": null,
       "raw": "May 31, 1981",
@@ -208,6 +209,7 @@
     {
       "field_id": "sleep_test_date",
       "doc_id": "sleep_report_184",
+      "kind": "value",
       "value": "2026-09-23",
       "assertion": null,
       "raw": "September 23, 2026",
@@ -223,6 +225,7 @@
     {
       "field_id": "sleep_test_type",
       "doc_id": "sleep_report_184",
+      "kind": "value",
       "value": "hst_type_iv",
       "assertion": null,
       "raw": "Unattended home sleep apnea test, Type IV device recording 3 channels (airflow, SpO2, heart\nrate)",
@@ -238,6 +241,7 @@
     {
       "field_id": "sleep_test_channels",
       "doc_id": "sleep_report_184",
+      "kind": "value",
       "value": 3,
       "assertion": null,
       "raw": "3 channels",
@@ -253,6 +257,7 @@
     {
       "field_id": "test_supervising_physician",
       "doc_id": "sleep_report_184",
+      "kind": "value",
       "value": "Ruth Abernathy",
       "assertion": null,
       "raw": "Dr. Ruth Abernathy",
@@ -274,6 +279,7 @@
     {
       "field_id": "recording_hours",
       "doc_id": "sleep_report_184",
+      "kind": "value",
       "value": 1.7,
       "assertion": null,
       "raw": "Total recording time: 1.7 h",
@@ -289,6 +295,7 @@
     {
       "field_id": "respiratory_event_count",
       "doc_id": "sleep_report_184",
+      "kind": "value",
       "value": 57,
       "assertion": null,
       "raw": "Total apneas + hypopneas: 57",
@@ -304,6 +311,7 @@
     {
       "field_id": "respiratory_event_index",
       "doc_id": "sleep_report_184",
+      "kind": "value",
       "value": 33.5,
       "assertion": null,
       "raw": "33.5 /hr",
@@ -319,6 +327,7 @@
     {
       "field_id": "respiratory_event_index_type",
       "doc_id": "sleep_report_184",
+      "kind": "value",
       "value": "AHI",
       "assertion": null,
       "raw": "AHI",
@@ -334,6 +343,7 @@
     {
       "field_id": "hypopnea_airflow_reduction_pct",
       "doc_id": "sleep_report_184",
+      "kind": "value",
       "value": 30.0,
       "assertion": null,
       "raw": "at least 30% drop",
@@ -349,6 +359,7 @@
     {
       "field_id": "hypopnea_min_duration_seconds",
       "doc_id": "sleep_report_184",
+      "kind": "value",
       "value": 10.0,
       "assertion": null,
       "raw": "at least 10 seconds",
@@ -364,6 +375,7 @@
     {
       "field_id": "hypopnea_desaturation_pct",
       "doc_id": "sleep_report_184",
+      "kind": "value",
       "value": 4.0,
       "assertion": null,
       "raw": "desaturation\nof 4% or more",
@@ -379,6 +391,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "sleep_report_184",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "Obstructive sleep apnea",
@@ -394,6 +407,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "office_note_184",
+      "kind": "value",
       "value": "1981-05-31",
       "assertion": null,
       "raw": "31-May-1981",
@@ -409,6 +423,7 @@
     {
       "field_id": "evaluation_visit_date",
       "doc_id": "office_note_184",
+      "kind": "value",
       "value": "2026-09-06",
       "assertion": null,
       "raw": "06-Sep-2026",
@@ -424,6 +439,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "problem_list_184",
+      "kind": "value",
       "value": "1981-05-31",
       "assertion": null,
       "raw": "31-May-1981",
@@ -439,6 +455,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "problem_list_184",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "Obstructive sleep apnea (G47.33)",
@@ -454,6 +471,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "order_184",
+      "kind": "value",
       "value": "1981-05-31",
       "assertion": null,
       "raw": "05/31/1981",
@@ -469,6 +487,7 @@
     {
       "field_id": "test_ordering_physician",
       "doc_id": "order_184",
+      "kind": "value",
       "value": "Tomas Herrera",
       "assertion": null,
       "raw": "Dr. Tomas Herrera",

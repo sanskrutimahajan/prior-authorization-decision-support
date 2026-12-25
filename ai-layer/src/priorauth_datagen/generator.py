@@ -3,6 +3,9 @@
 Each case starts from a fully documented ("complete") design; a profile then changes one criterion
 (evidence absent, contradicting, or ambiguous). Single perturbations keep error attribution clean.
 Expected criterion verdicts are set here; the expected case result comes from the real rules engine.
+
+Why it is kept next to generator2 (gen-2.x): it regenerates the committed v1.1 dataset (cpap-ds-v2),
+and generator2 reuses its case plan, designs and facts, so the two datasets describe the same cases.
 """
 
 from __future__ import annotations

@@ -32,3 +32,11 @@ local machine (traces stay local, ADR 006).
 **Consequences.** Case content does pass through Microsoft's cloud via Power Apps and the gateway. A real
 deployment would need that covered by the organization's agreements with Microsoft and by the safeguards
 in ADR 013; this project only states that requirement and does not claim it is met.
+
+## Amendment (2026-12-20; see ADR 035)
+
+The provider interface now has a factory and a second adapter (local servers with an OpenAI-style chat
+completions API), so the model and server are chosen in configuration. The default is unchanged (Qwen 2.5
+7B on Ollama). The factory refuses any model server address that is not loopback or private unless the
+host is explicitly listed, which enforces this ADR's rule that no third-party LLM provider receives patient
+data. Each run records the provider, the model and its exact identity.

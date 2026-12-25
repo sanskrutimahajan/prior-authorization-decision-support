@@ -1,7 +1,7 @@
 {
   "case_id": "cpap_172",
   "checklist_version": "cpap-v1.2",
-  "generator_version": "gen-2.0",
+  "generator_version": "gen-2.1",
   "seed": 20261119172,
   "profile": "p03_unspecified",
   "expected_result": "documentation_incomplete",
@@ -235,6 +235,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "sleep_report_172",
+      "kind": "value",
       "value": "1956-12-06",
       "assertion": null,
       "raw": "12/06/1956",
@@ -250,6 +251,7 @@
     {
       "field_id": "sleep_test_date",
       "doc_id": "sleep_report_172",
+      "kind": "value",
       "value": "2026-01-08",
       "assertion": null,
       "raw": "01/08/2026",
@@ -265,6 +267,7 @@
     {
       "field_id": "sleep_test_type",
       "doc_id": "sleep_report_172",
+      "kind": "value",
       "value": "home_test_unspecified_type",
       "assertion": null,
       "raw": "home sleep test",
@@ -280,6 +283,7 @@
     {
       "field_id": "test_supervising_physician",
       "doc_id": "sleep_report_172",
+      "kind": "value",
       "value": "Victor Nakamura",
       "assertion": null,
       "raw": "Dr. Victor Nakamura",
@@ -301,6 +305,7 @@
     {
       "field_id": "recording_hours",
       "doc_id": "sleep_report_172",
+      "kind": "value",
       "value": 5.4,
       "assertion": null,
       "raw": "Total recording time was 5.4 hrs",
@@ -316,6 +321,7 @@
     {
       "field_id": "respiratory_event_count",
       "doc_id": "sleep_report_172",
+      "kind": "value",
       "value": 185,
       "assertion": null,
       "raw": "185 apneas and hypopneas",
@@ -331,6 +337,7 @@
     {
       "field_id": "respiratory_event_index",
       "doc_id": "sleep_report_172",
+      "kind": "value",
       "value": 34.2,
       "assertion": null,
       "raw": "34.2/h",
@@ -346,6 +353,7 @@
     {
       "field_id": "respiratory_event_index_type",
       "doc_id": "sleep_report_172",
+      "kind": "value",
       "value": "AHI",
       "assertion": null,
       "raw": "apnea-hypopnea index (AHI)",
@@ -361,6 +369,7 @@
     {
       "field_id": "hypopnea_airflow_reduction_pct",
       "doc_id": "sleep_report_172",
+      "kind": "value",
       "value": 30.0,
       "assertion": null,
       "raw": ">=30% airflow drop",
@@ -376,6 +385,7 @@
     {
       "field_id": "hypopnea_min_duration_seconds",
       "doc_id": "sleep_report_172",
+      "kind": "value",
       "value": 10.0,
       "assertion": null,
       "raw": ">=10s",
@@ -391,6 +401,7 @@
     {
       "field_id": "hypopnea_desaturation_pct",
       "doc_id": "sleep_report_172",
+      "kind": "value",
       "value": 4.0,
       "assertion": null,
       "raw": ">=4% desat",
@@ -406,6 +417,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "sleep_report_172",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "OSA",
@@ -421,6 +433,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "office_note_172",
+      "kind": "value",
       "value": "1956-12-06",
       "assertion": null,
       "raw": "12/06/1956",
@@ -436,6 +449,7 @@
     {
       "field_id": "evaluation_visit_date",
       "doc_id": "office_note_172",
+      "kind": "value",
       "value": "2025-12-27",
       "assertion": null,
       "raw": "12/27/2025",
@@ -451,6 +465,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "problem_list_172",
+      "kind": "value",
       "value": "1956-12-06",
       "assertion": null,
       "raw": "12/06/1956",
@@ -466,6 +481,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "problem_list_172",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "Obstructive sleep apnea (G47.33)",
@@ -481,6 +497,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "order_172",
+      "kind": "value",
       "value": "1956-12-06",
       "assertion": null,
       "raw": "12/6/56",
@@ -496,6 +513,7 @@
     {
       "field_id": "test_ordering_physician",
       "doc_id": "order_172",
+      "kind": "value",
       "value": "Tomas Herrera",
       "assertion": null,
       "raw": "Dr. Tomas Herrera",
@@ -517,6 +535,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "followup_note_172",
+      "kind": "value",
       "value": "1956-12-06",
       "assertion": null,
       "raw": "12/6/56",
@@ -532,6 +551,7 @@
     {
       "field_id": "sleep_test_date",
       "doc_id": "followup_note_172",
+      "kind": "value",
       "value": "2026-01-08",
       "assertion": null,
       "raw": "1/8/26",
@@ -547,6 +567,7 @@
     {
       "field_id": "respiratory_event_index",
       "doc_id": "followup_note_172",
+      "kind": "value",
       "value": 34.2,
       "assertion": null,
       "raw": "34.2 events per hour",
@@ -562,6 +583,7 @@
     {
       "field_id": "respiratory_event_index_type",
       "doc_id": "followup_note_172",
+      "kind": "value",
       "value": "AHI",
       "assertion": null,
       "raw": "AHI",
@@ -577,6 +599,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "followup_note_172",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "obstructive sleep apnea",

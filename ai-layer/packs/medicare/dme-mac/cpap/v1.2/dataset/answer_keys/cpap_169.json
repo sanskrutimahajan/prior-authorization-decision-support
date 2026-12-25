@@ -1,7 +1,7 @@
 {
   "case_id": "cpap_169",
   "checklist_version": "cpap-v1.2",
-  "generator_version": "gen-2.0",
+  "generator_version": "gen-2.1",
   "seed": 20261119169,
   "profile": "complete_condition",
   "expected_result": "documentation_complete",
@@ -193,6 +193,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "sleep_report_169",
+      "kind": "value",
       "value": "1990-04-21",
       "assertion": null,
       "raw": "April 21, 1990",
@@ -208,6 +209,7 @@
     {
       "field_id": "sleep_test_date",
       "doc_id": "sleep_report_169",
+      "kind": "value",
       "value": "2026-04-05",
       "assertion": null,
       "raw": "April 5, 2026",
@@ -223,6 +225,7 @@
     {
       "field_id": "sleep_test_type",
       "doc_id": "sleep_report_169",
+      "kind": "value",
       "value": "hst_type_iv",
       "assertion": null,
       "raw": "Unattended home sleep apnea test, Type IV device recording 3 channels (airflow, SpO2, heart\nrate)",
@@ -238,6 +241,7 @@
     {
       "field_id": "sleep_test_channels",
       "doc_id": "sleep_report_169",
+      "kind": "value",
       "value": 3,
       "assertion": null,
       "raw": "3 channels",
@@ -253,6 +257,7 @@
     {
       "field_id": "test_supervising_physician",
       "doc_id": "sleep_report_169",
+      "kind": "value",
       "value": "Ruth Abernathy",
       "assertion": null,
       "raw": "Ruth Abernathy",
@@ -274,6 +279,7 @@
     {
       "field_id": "recording_hours",
       "doc_id": "sleep_report_169",
+      "kind": "value",
       "value": 5.0,
       "assertion": null,
       "raw": "5.0 h",
@@ -289,6 +295,7 @@
     {
       "field_id": "respiratory_event_count",
       "doc_id": "sleep_report_169",
+      "kind": "value",
       "value": 45,
       "assertion": null,
       "raw": "45",
@@ -304,6 +311,7 @@
     {
       "field_id": "respiratory_event_index",
       "doc_id": "sleep_report_169",
+      "kind": "value",
       "value": 9.0,
       "assertion": null,
       "raw": "9.0 /h",
@@ -319,6 +327,7 @@
     {
       "field_id": "respiratory_event_index_type",
       "doc_id": "sleep_report_169",
+      "kind": "value",
       "value": "AHI",
       "assertion": null,
       "raw": "apnea-hypopnea index (AHI)",
@@ -334,6 +343,7 @@
     {
       "field_id": "hypopnea_airflow_reduction_pct",
       "doc_id": "sleep_report_169",
+      "kind": "value",
       "value": 30.0,
       "assertion": null,
       "raw": "at least 30% drop",
@@ -349,6 +359,7 @@
     {
       "field_id": "hypopnea_min_duration_seconds",
       "doc_id": "sleep_report_169",
+      "kind": "value",
       "value": 10.0,
       "assertion": null,
       "raw": "at least 10 seconds",
@@ -364,6 +375,7 @@
     {
       "field_id": "hypopnea_desaturation_pct",
       "doc_id": "sleep_report_169",
+      "kind": "value",
       "value": 4.0,
       "assertion": null,
       "raw": "desaturation of\n4% or more",
@@ -379,6 +391,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "sleep_report_169",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "obstructive sleep apnea",
@@ -394,6 +407,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "office_note_169",
+      "kind": "value",
       "value": "1990-04-21",
       "assertion": null,
       "raw": "April 21, 1990",
@@ -409,6 +423,7 @@
     {
       "field_id": "evaluation_visit_date",
       "doc_id": "office_note_169",
+      "kind": "value",
       "value": "2026-03-17",
       "assertion": null,
       "raw": "March 17, 2026",
@@ -424,6 +439,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "problem_list_169",
+      "kind": "value",
       "value": "1990-04-21",
       "assertion": null,
       "raw": "04/21/1990",
@@ -439,6 +455,7 @@
     {
       "field_id": "comorbid_conditions",
       "doc_id": "problem_list_169",
+      "kind": "value",
       "value": "ischemic heart disease",
       "assertion": "present",
       "raw": "Ischemic heart disease (I25.10)",
@@ -454,6 +471,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "problem_list_169",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "Obstructive sleep apnea (G47.33)",
@@ -469,6 +487,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "order_169",
+      "kind": "value",
       "value": "1990-04-21",
       "assertion": null,
       "raw": "21-Apr-1990",
@@ -484,6 +503,7 @@
     {
       "field_id": "test_ordering_physician",
       "doc_id": "order_169",
+      "kind": "value",
       "value": "Priya Raman",
       "assertion": null,
       "raw": "Dr. Priya Raman",

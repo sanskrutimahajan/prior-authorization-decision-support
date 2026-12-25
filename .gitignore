@@ -22,3 +22,6 @@ __pycache__/
 .ruff_cache/
 .coverage
 coverage.xml
+
+# ai-service (Python); .env files are ignored at every level by the rules at the top
+ai-service/.venv/

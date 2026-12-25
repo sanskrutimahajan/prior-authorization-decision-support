@@ -40,7 +40,9 @@ from priorauth_datagen.generator import (
 from priorauth_datagen.paged import GEOMETRIES, Anchor, Ev, LaidOut, PagedDoc
 from priorauth_datagen.roster import RosterPatient
 
-GENERATOR_VERSION = "gen-2.0"
+GENERATOR_VERSION = (
+    "gen-2.1"  # 2.1: records "mentioned without a usable value" as field gold (ADR 027)
+)
 CHECKLIST_VERSION = "cpap-v1.2"
 FOLLOWUP_SHARE = 0.6
 Value = str | int | float
@@ -97,9 +99,10 @@ def sub_anchor(a: Anchor, text: str, part: str) -> Anchor:
 class _Mention:
     doc_id: str
     field_id: str
-    value: Value
+    value: Value | None
     anchors: list[Anchor]
     assertion: Assertion | None = None
+    kind: str = "value"  # "value" or "unusable" (mentioned without a usable value, ADR 027)
 
 
 @dataclass
@@ -109,6 +112,10 @@ class Recorder:
 
     def mark(self, criterion: str, doc: PagedDoc, anchor: Anchor) -> None:
         self.marks[criterion].append((doc.doc_id, anchor))
+
+    def unusable(self, doc: PagedDoc, field_id: str, *anchors: Anchor) -> None:
+        """The document refers to the field but gives no usable value (blank, deferred, vague)."""
+        self.mentions.append(_Mention(doc.doc_id, field_id, None, list(anchors), None, "unusable"))
 
     def mention(
         self,
@@ -380,12 +387,14 @@ def _sleep_report(ctx: Ctx) -> tuple[PagedDoc, list[Anchor]]:
             doc.row("Oxygen desaturation index (ODI)", f"{odi} /h")
         if d.p06 == "ambiguous":
             rec.mark("CPAP-06", doc, amb)
+            rec.unusable(doc, "recording_hours", amb)
     elif layout == "narrative":
         if d.p06 == "ambiguous":
             (amb,) = doc.add(
                 Ev(f"{time_label} is documented in the technician log (not in this summary).")
             )
             rec.mark("CPAP-06", doc, amb)
+            rec.unusable(doc, "recording_hours", amb)
             parts: list[str | Ev] = [
                 "A total of ",
                 Ev(f"{events} apneas and hypopneas"),
@@ -415,6 +424,7 @@ def _sleep_report(ctx: Ctx) -> tuple[PagedDoc, list[Anchor]]:
         if d.p06 == "ambiguous":
             (amb,) = doc.add(Ev(f"{time_label}: see technician log (not in this summary)"))
             rec.mark("CPAP-06", doc, amb)
+            rec.unusable(doc, "recording_hours", amb)
         else:
             (time_anchor,) = doc.add(Ev(f"{time_label}: {hours}"))
         (ev_a,) = doc.add(Ev(f"Total apneas + hypopneas: {events}"))
@@ -447,6 +457,13 @@ def _sleep_report(ctx: Ctx) -> tuple[PagedDoc, list[Anchor]]:
             rec.mention(doc, "hypopnea_airflow_reduction_pct", 30.0, sub_anchor(sc, text, red))
             rec.mention(doc, "hypopnea_min_duration_seconds", 10.0, sub_anchor(sc, text, dur))
             rec.mention(doc, "hypopnea_desaturation_pct", DESAT[d.p07], sub_anchor(sc, text, desat))
+        else:  # a scoring rule is named but states no values (p07_vague)
+            for fid in (
+                "hypopnea_airflow_reduction_pct",
+                "hypopnea_min_duration_seconds",
+                "hypopnea_desaturation_pct",
+            ):
+                rec.unusable(doc, fid, sc)
     if details and not details_first:
         _sleep_report_details(doc, ctx, hst)
     doc.blank()
@@ -464,6 +481,7 @@ def _sleep_report(ctx: Ctx) -> tuple[PagedDoc, list[Anchor]]:
             "Impression: ", Ev("Results forwarded to the ordering physician for interpretation.")
         )
         rec.mark("CPAP-00", doc, imp)
+        rec.unusable(doc, "osa_diagnosis", imp)
         rec.mark("CPAP-00", doc, idx_line)
     else:
         sev = _severity(f.ahi)
@@ -664,6 +682,7 @@ def _office_note(ctx: Ctx) -> PagedDoc:
     label = rng.choice(("Date of service: ", "Visit date: ", "DOS: "))
     if d.p01 == "undated":
         (date_a,) = doc.add(label, Ev(rng.choice(("[not recorded]", "__________"))))
+        rec.unusable(doc, "evaluation_visit_date", Anchor(date_a.line, 0, date_a.end))
     else:
         (date_a,) = doc.add(label, Ev(fmt_date(f.eval_date, ds)))
         if d.p01 != "absent":
@@ -855,6 +874,7 @@ def _order(ctx: Ctx) -> tuple[PagedDoc, Anchor]:
             rng.choice(("Ordered by: ", "Ordering provider: ")),
             Ev("________ (signature missing; requested via sleep clinic)"),
         )
+        rec.unusable(doc, "test_ordering_physician", Anchor(by.line, 0, by.end))
     else:
         name_text = f"Dr. {f.treating}"
         (by,) = doc.add(
@@ -936,7 +956,10 @@ def _followup_note(ctx: Ctx) -> PagedDoc:
         rec.mark("CPAP-00", doc, a)
         doc.add("Plan: no positive airway pressure therapy indicated; sleep hygiene reviewed.")
     elif d.p00 == "no_dx":
-        doc.add("Assessment: sleep study reviewed; formal interpretation pending.")
+        (pend,) = doc.add(
+            "Assessment: ", Ev("sleep study reviewed; formal interpretation pending.")
+        )
+        rec.unusable(doc, "osa_diagnosis", pend)
         doc.add("Plan: follow up after the interpreting physician's report.")
     else:
         (a,) = doc.add("Assessment: ", Ev("obstructive sleep apnea"), ".")
@@ -989,9 +1012,14 @@ def draft_case(
 
 def _answers(mentions: list[FieldMention]) -> list[FieldAnswer]:
     by_field: dict[str, set[Value]] = defaultdict(set)
+    unusable = {m.field_id for m in mentions if m.kind == "unusable"}
     for m in mentions:
-        by_field[m.field_id].add(f"{m.value}|{m.assertion}" if m.assertion else m.value)
-    out = []
+        if m.kind == "value" and m.value is not None:
+            by_field[m.field_id].add(f"{m.value}|{m.assertion}" if m.assertion else m.value)
+    out = [
+        FieldAnswer(field_id=fid, status="unusable")
+        for fid in sorted(unusable - set(by_field))  # referred to, but no usable value anywhere
+    ]
     for fid in sorted(by_field):
         values = sorted(by_field[fid], key=str)
         status = (
@@ -1025,6 +1053,7 @@ def finish_case(
             FieldMention(
                 field_id=m.field_id,
                 doc_id=m.doc_id,
+                kind=m.kind,
                 value=m.value,
                 assertion=m.assertion,
                 raw=locs[0].quote,

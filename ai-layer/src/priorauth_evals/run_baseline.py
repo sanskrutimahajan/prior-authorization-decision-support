@@ -11,6 +11,7 @@ import datetime as dt
 import json
 import subprocess
 from collections import Counter
+from pathlib import Path
 
 from priorauth.config import PROJECT_ROOT
 from priorauth.policy.checklist import load_checklist
@@ -34,6 +35,12 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--split", choices=["dev", "test"], default="dev")
     ap.add_argument("--milestone", help="required to score the test split")
+    ap.add_argument(
+        "--out",
+        type=Path,
+        help="write the summary here instead of the committed evals/results file (e.g. to "
+        "re-check the committed numbers without changing them)",
+    )
     args = ap.parse_args()
     if args.split == "test" and not args.milestone:
         raise SystemExit("test split is scored once per milestone: pass --milestone")
@@ -67,14 +74,14 @@ def main() -> None:
         "prediction_counts": dict(Counter(v.value for p in preds.values() for v in p.values())),
         "notes": "Deterministic, so one run (no variance). Evidence metrics n/a (no quotes).",
     }
-    EVAL_RESULTS.mkdir(parents=True, exist_ok=True)
-    out = EVAL_RESULTS / f"baseline-regex-{args.split}-{info['dataset_version']}.json"
+    out = args.out or EVAL_RESULTS / f"baseline-regex-{args.split}-{info['dataset_version']}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     h, ci = summary["headline"], summary["ci95"]
     for name in ("false_met_rate", "recall_missing", "macro_f1", "case_accuracy"):
         lo, hi = ci[name]  # type: ignore[index]
         print(f"{name:22s} {h[name]:.3f}  [{lo:.3f}, {hi:.3f}]")  # type: ignore[index]
-    print(f"wrote {out.relative_to(PROJECT_ROOT)}")
+    print(f"wrote {out}")
 
 
 if __name__ == "__main__":

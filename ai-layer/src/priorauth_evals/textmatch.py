@@ -1,81 +1,14 @@
-"""Edit distance and approximate quote search for scoring OCR and evidence quotes.
+"""Error rates and quote search for scoring OCR and evidence quotes.
 
-Both use a bit-parallel edit-distance algorithm with Python integers as bit vectors, so a
-page-length comparison takes milliseconds instead of seconds. Tests check both against plain
-dynamic programming on random strings.
+The edit-distance functions live in the engine (`priorauth.grounding.approx`, ADR 036), so grounding
+and scoring use one implementation; they are re-exported here for the harness.
 """
 
 from __future__ import annotations
 
-
-def normalize(text: str) -> str:
-    """Collapse all whitespace to single spaces (line breaks and spacing differ between sources)."""
-    return " ".join(text.split())
-
-
-def _peq(pattern: str) -> dict[str, int]:
-    peq: dict[str, int] = {}
-    for i, ch in enumerate(pattern):
-        peq[ch] = peq.get(ch, 0) | (1 << i)
-    return peq
-
-
-def levenshtein(a: str, b: str) -> int:
-    """Edit distance (insertions, deletions, substitutions) between a and b."""
-    if not a:
-        return len(b)
-    if not b:
-        return len(a)
-    m = len(a)
-    full = (1 << m) - 1
-    top = 1 << (m - 1)
-    peq = _peq(a)
-    pv, mv, score = full, 0, m
-    for ch in b:
-        eq = peq.get(ch, 0)
-        xv = eq | mv
-        xh = (((eq & pv) + pv) ^ pv) | eq
-        ph = mv | (~(xh | pv) & full)
-        mh = pv & xh
-        if ph & top:
-            score += 1
-        elif mh & top:
-            score -= 1
-        ph = ((ph << 1) | 1) & full
-        mh = (mh << 1) & full
-        pv = mh | (~(xv | ph) & full)
-        mv = ph & xv
-    return score
-
-
-def best_substring_distance(pattern: str, text: str) -> int:
-    """Smallest edit distance between `pattern` and any substring of `text`."""
-    if not pattern:
-        return 0
-    m = len(pattern)
-    if not text:
-        return m
-    full = (1 << m) - 1
-    top = 1 << (m - 1)
-    peq = _peq(pattern)
-    pv, mv, score = full, 0, m
-    best = m
-    for ch in text:
-        eq = peq.get(ch, 0)
-        xv = eq | mv
-        xh = (((eq & pv) + pv) ^ pv) | eq
-        ph = mv | (~(xh | pv) & full)
-        mh = pv & xh
-        if ph & top:
-            score += 1
-        elif mh & top:
-            score -= 1
-        ph = (ph << 1) & full  # no carry-in: a match may start anywhere in the text
-        mh = (mh << 1) & full
-        pv = mh | (~(xv | ph) & full)
-        mv = ph & xv
-        best = min(best, score)
-    return best
+from priorauth.grounding.approx import best_substring_distance as best_substring_distance
+from priorauth.grounding.approx import levenshtein as levenshtein
+from priorauth.grounding.approx import normalize as normalize
 
 
 def cer(hypothesis: str, reference: str) -> float:

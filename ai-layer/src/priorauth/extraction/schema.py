@@ -5,11 +5,16 @@ Scalar fields come back as {found, value, page, quote}; findings fields as a lis
 {item, assertion, page, quote}. Category values and finding items are constrained to the pack's
 canonical names by the JSON schema itself. Empty strings and page 0 mean "not found" (the schema
 avoids nullable types, which keeps the constrained-decoding grammar simple).
+
+Output schema version 2 (ADR 027) replaces the scalar `found` flag with
+`status: found | mentioned_without_value | not_found`. `mentioned_without_value` means the document
+refers to the field but gives no usable value (an undated visit, an unsigned order); it needs a
+quote of that mention and no value. Findings fields are the same in both versions.
 """
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, create_model
 
@@ -25,6 +30,17 @@ class ScalarOut(_Out):
     value: str  # exactly as written in the document ("" when not found)
     page: int = Field(ge=0)  # 0 when not found
     quote: str  # exact text copied from the document ("" when not found)
+
+
+class ScalarOutV2(_Out):
+    status: Literal["found", "mentioned_without_value", "not_found"]
+    value: str  # "" unless found
+    page: int = Field(ge=0)  # 0 when not found
+    quote: str  # the value's line, or the unusable mention ("" when not found)
+
+
+SCALAR_STATUSES = ["found", "mentioned_without_value", "not_found"]
+OUTPUT_SCHEMA_VERSIONS = (1, 2)
 
 
 class FindingItemOut(_Out):
@@ -44,19 +60,24 @@ def fields_for(fieldset: FieldSet, doc_type: str) -> list[FieldDef]:
     return [f for f in fieldset.fields if doc_type in f.doc_types]
 
 
-def _scalar_schema(f: FieldDef) -> dict[str, Any]:
+def _scalar_schema(f: FieldDef, version: int = 1) -> dict[str, Any]:
     value: dict[str, Any] = {"type": "string"}
     if f.type is FieldType.CATEGORY:
         value = {"type": "string", "enum": ["", *f.categories]}
+    flag: tuple[str, dict[str, Any]] = (
+        ("found", {"type": "boolean"})
+        if version == 1
+        else ("status", {"type": "string", "enum": SCALAR_STATUSES})
+    )
     return {
         "type": "object",
         "properties": {
-            "found": {"type": "boolean"},
+            flag[0]: flag[1],
             "value": value,
             "page": {"type": "integer"},
             "quote": {"type": "string"},
         },
-        "required": ["found", "value", "page", "quote"],
+        "required": [flag[0], "value", "page", "quote"],
     }
 
 
@@ -78,18 +99,26 @@ def _findings_schema(f: FieldDef) -> dict[str, Any]:
     }
 
 
-def output_schema(fields: list[FieldDef]) -> dict[str, Any]:
+def _check_version(version: int) -> None:
+    if version not in OUTPUT_SCHEMA_VERSIONS:
+        raise ValueError(f"unknown output schema version {version}")
+
+
+def output_schema(fields: list[FieldDef], version: int = 1) -> dict[str, Any]:
+    _check_version(version)
     props = {
-        f.id: _findings_schema(f) if f.type is FieldType.FINDINGS else _scalar_schema(f)
+        f.id: _findings_schema(f) if f.type is FieldType.FINDINGS else _scalar_schema(f, version)
         for f in fields
     }
     return {"type": "object", "properties": props, "required": [f.id for f in fields]}
 
 
-def output_model(fields: list[FieldDef]) -> type[BaseModel]:
+def output_model(fields: list[FieldDef], version: int = 1) -> type[BaseModel]:
     """Pydantic model that validates the model's JSON for exactly these fields."""
+    _check_version(version)
+    scalar = ScalarOut if version == 1 else ScalarOutV2
     spec: dict[str, Any] = {
-        f.id: (FindingsOut if f.type is FieldType.FINDINGS else ScalarOut, ...) for f in fields
+        f.id: (FindingsOut if f.type is FieldType.FINDINGS else scalar, ...) for f in fields
     }
     return create_model("DocumentOut", __config__=ConfigDict(extra="forbid", frozen=True), **spec)
 

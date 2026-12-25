@@ -1,7 +1,7 @@
 {
   "case_id": "cpap_102",
   "checklist_version": "cpap-v1.2",
-  "generator_version": "gen-2.0",
+  "generator_version": "gen-2.1",
   "seed": 20261119102,
   "profile": "p01_undated",
   "expected_result": "documentation_incomplete",
@@ -226,6 +226,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "sleep_report_102",
+      "kind": "value",
       "value": "1953-01-21",
       "assertion": null,
       "raw": "January 21, 1953",
@@ -241,6 +242,7 @@
     {
       "field_id": "sleep_test_date",
       "doc_id": "sleep_report_102",
+      "kind": "value",
       "value": "2026-07-27",
       "assertion": null,
       "raw": "July 27, 2026",
@@ -256,6 +258,7 @@
     {
       "field_id": "sleep_test_type",
       "doc_id": "sleep_report_102",
+      "kind": "value",
       "value": "attended_psg_lab",
       "assertion": null,
       "raw": "Attended in-laboratory polysomnography (PSG)",
@@ -271,6 +274,7 @@
     {
       "field_id": "test_supervising_physician",
       "doc_id": "sleep_report_102",
+      "kind": "value",
       "value": "Ruth Abernathy",
       "assertion": null,
       "raw": "Dr. Ruth Abernathy",
@@ -292,6 +296,7 @@
     {
       "field_id": "recording_hours",
       "doc_id": "sleep_report_102",
+      "kind": "value",
       "value": 6.3,
       "assertion": null,
       "raw": "Total sleep time: 378 minutes",
@@ -307,6 +312,7 @@
     {
       "field_id": "respiratory_event_count",
       "doc_id": "sleep_report_102",
+      "kind": "value",
       "value": 39,
       "assertion": null,
       "raw": "Total apneas + hypopneas: 39",
@@ -322,6 +328,7 @@
     {
       "field_id": "respiratory_event_index",
       "doc_id": "sleep_report_102",
+      "kind": "value",
       "value": 6.2,
       "assertion": null,
       "raw": "6.2/h",
@@ -337,6 +344,7 @@
     {
       "field_id": "respiratory_event_index_type",
       "doc_id": "sleep_report_102",
+      "kind": "value",
       "value": "RDI",
       "assertion": null,
       "raw": "RDI",
@@ -352,6 +360,7 @@
     {
       "field_id": "hypopnea_airflow_reduction_pct",
       "doc_id": "sleep_report_102",
+      "kind": "value",
       "value": 30.0,
       "assertion": null,
       "raw": ">=30% reduction",
@@ -367,6 +376,7 @@
     {
       "field_id": "hypopnea_min_duration_seconds",
       "doc_id": "sleep_report_102",
+      "kind": "value",
       "value": 10.0,
       "assertion": null,
       "raw": ">=10 seconds",
@@ -382,6 +392,7 @@
     {
       "field_id": "hypopnea_desaturation_pct",
       "doc_id": "sleep_report_102",
+      "kind": "value",
       "value": 4.0,
       "assertion": null,
       "raw": ">=4% oxygen desaturation",
@@ -397,6 +408,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "sleep_report_102",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "obstructive sleep apnea",
@@ -412,6 +424,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "office_note_102",
+      "kind": "value",
       "value": "1953-01-21",
       "assertion": null,
       "raw": "January 21, 1953",
@@ -431,8 +444,25 @@
       ]
     },
     {
+      "field_id": "evaluation_visit_date",
+      "doc_id": "office_note_102",
+      "kind": "unusable",
+      "value": null,
+      "assertion": null,
+      "raw": "Visit date: __________",
+      "locations": [
+        {
+          "page": 1,
+          "start": 173,
+          "end": 195,
+          "quote": "Visit date: __________"
+        }
+      ]
+    },
+    {
       "field_id": "sleep_symptoms",
       "doc_id": "office_note_102",
+      "kind": "value",
       "value": "excessive daytime sleepiness",
       "assertion": "present",
       "raw": "Notes falling asleep while reading and\nwatching TV (excessive daytime sleepiness), ESS 12.",
@@ -448,6 +478,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "problem_list_102",
+      "kind": "value",
       "value": "1953-01-21",
       "assertion": null,
       "raw": "January 21, 1953",
@@ -463,6 +494,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "problem_list_102",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "Obstructive sleep apnea (G47.33)",
@@ -478,6 +510,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "order_102",
+      "kind": "value",
       "value": "1953-01-21",
       "assertion": null,
       "raw": "1953-01-21",
@@ -493,6 +526,7 @@
     {
       "field_id": "test_ordering_physician",
       "doc_id": "order_102",
+      "kind": "value",
       "value": "Grace Lindqvist",
       "assertion": null,
       "raw": "Dr. Grace Lindqvist",
@@ -508,6 +542,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "followup_note_102",
+      "kind": "value",
       "value": "1953-01-21",
       "assertion": null,
       "raw": "21-Jan-1953",
@@ -523,6 +558,7 @@
     {
       "field_id": "sleep_test_date",
       "doc_id": "followup_note_102",
+      "kind": "value",
       "value": "2026-07-27",
       "assertion": null,
       "raw": "27-Jul-2026",
@@ -538,6 +574,7 @@
     {
       "field_id": "respiratory_event_index",
       "doc_id": "followup_note_102",
+      "kind": "value",
       "value": 6.2,
       "assertion": null,
       "raw": "6.2/h",
@@ -553,6 +590,7 @@
     {
       "field_id": "respiratory_event_index_type",
       "doc_id": "followup_note_102",
+      "kind": "value",
       "value": "RDI",
       "assertion": null,
       "raw": "RDI",
@@ -568,6 +606,7 @@
     {
       "field_id": "sleep_symptoms",
       "doc_id": "followup_note_102",
+      "kind": "value",
       "value": "excessive daytime sleepiness",
       "assertion": "present",
       "raw": "excessive daytime sleepiness",
@@ -583,6 +622,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "followup_note_102",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "obstructive sleep apnea",
@@ -613,7 +653,7 @@
     },
     {
       "field_id": "evaluation_visit_date",
-      "status": "not_found"
+      "status": "unusable"
     },
     {
       "field_id": "sleep_test_date",

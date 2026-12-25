@@ -287,6 +287,9 @@ def test_merge_and_validations() -> None:
     assert res(["2026-03-10"], ["2026-03-09"]) == "fail"
     assert res(["2026-03-09"], ["2026-03-09"]) == "not_evaluable"
     assert res([], ["2026-03-09"]) == "not_evaluable"
+    # dates compare as dates: as strings "2026-12-01" < "2026-3-09" would wrongly pass
+    assert res(["2026-12-01"], ["2026-3-09"]) == "not_evaluable"
+    assert res(["03/01/2026"], ["2026-03-09"]) == "not_evaluable"
 
 
 def test_extract_case_and_cache(tmp_path: Path) -> None:
@@ -307,6 +310,15 @@ def test_extract_case_and_cache(tmp_path: Path) -> None:
     assert again == case and (cached.hits, cached.misses) == (2, 2)
 
 
+def test_disabled_cache_always_calls_the_model(tmp_path: Path) -> None:
+    inner = FakeLLM([_note_reply(), _note_reply()])
+    off = CachedProvider(inner, tmp_path, "extract-test", enabled=False)
+    first = extract_case("c1", [NOTE], off, _cfg())
+    second = extract_case("c1", [NOTE], off, _cfg())  # both replies consumed: no cache read
+    assert first == second and (off.hits, off.misses) == (0, 2)
+    assert list(tmp_path.iterdir()) == []  # and nothing written
+
+
 def test_ground_prefers_stated_page() -> None:
     doc = _doc("d", "note", "same text", "same text")
     ev, flags = ground("same text", 2, doc)
@@ -325,3 +337,128 @@ def test_failed_model_call_flags_the_document() -> None:
     assert d.model_output_valid is False and d.attempts == 0
     assert {v.field_id for v in d.values} == {"test_date", "score", "kind"}
     assert all(v.status == "not_found" and v.flags == ["model_call_failed"] for v in d.values)
+
+
+# Output schema version 2: "mentioned without a usable value" (ADR 027)
+
+UNDATED = _doc("note_2", "note", "Visit date: (not recorded)\nHas a cough.", "Test on 03/09/2026.")
+
+
+def _v2(
+    status: str = "not_found", value: str = "", page: int = 0, quote: str = ""
+) -> dict[str, Any]:
+    return {"status": status, "value": value, "page": page, "quote": quote}
+
+
+def _v2_cfg() -> ExtractionConfig:
+    return ExtractionConfig(FIELDSET, TEMPLATE, "extract-test", 1, 30, output_schema_version=2)
+
+
+def test_v2_schema_has_a_status_enum_and_v1_is_unchanged() -> None:
+    fields = fields_for(FIELDSET, "report")
+    v1 = output_schema(fields)["properties"]["test_date"]
+    v2 = output_schema(fields, 2)["properties"]["test_date"]
+    assert v1["required"] == ["found", "value", "page", "quote"]
+    assert v2["required"] == ["status", "value", "page", "quote"]
+    assert v2["properties"]["status"]["enum"] == ["found", "mentioned_without_value", "not_found"]
+    assert output_schema(fields, 2)["properties"]["kind"]["properties"]["value"]["enum"][0] == ""
+    with pytest.raises(ValueError, match="unknown output schema version"):
+        output_schema(fields, 3)
+    with pytest.raises(ValueError):
+        output_model(fields, 2).model_validate_json(
+            json.dumps({"test_date": _s(), "score": _s(), "kind": _s()})
+        )
+
+
+@pytest.mark.parametrize(
+    ("reply", "status", "flags"),
+    [
+        (_v2("mentioned_without_value", "", 1, "Visit date: (not recorded)"), "unusable", []),
+        (
+            _v2("mentioned_without_value", "", 2, "Visit date: (not recorded)"),
+            "unusable",
+            ["page_corrected"],
+        ),
+        (
+            _v2("mentioned_without_value", "03/01/2026", 1, "Visit date: (not recorded)"),
+            "not_found",
+            ["unusable_with_value"],
+        ),
+        (_v2("mentioned_without_value", "", 1, ""), "not_found", ["unusable_without_quote"]),
+        (
+            _v2("mentioned_without_value", "", 1, "Visit was on Monday"),
+            "not_found",
+            ["unusable_ungrounded"],
+        ),
+        (_v2("not_found"), "not_found", []),
+    ],
+)
+def test_v2_unusable_needs_a_grounded_quote_and_no_value(
+    reply: dict[str, Any], status: str, flags: list[str]
+) -> None:
+    body = {
+        "visit_date": reply,
+        "test_date": _v2("found", "03/09/2026", 2, "Test on 03/09/2026."),
+        "signs": {"items": []},
+    }
+    llm = FakeLLM([json.dumps(body)])
+    d = extract_document(UNDATED, llm, _v2_cfg())
+    assert "status" in llm.schemas[0]["properties"]["visit_date"]["properties"]
+    visit = next(v for v in d.values if v.field_id == "visit_date")
+    assert (visit.status, visit.flags, visit.value) == (status, flags, None)
+    if status == "unusable":
+        assert visit.evidence and visit.evidence.quote == "Visit date: (not recorded)"
+    test = next(v for v in d.values if v.field_id == "test_date")
+    assert (test.status, test.value) == ("found", "2026-03-09")
+
+
+def test_unusable_schema_rules() -> None:
+    ev = {"doc_id": "d", "page": 1, "start": 0, "end": 1, "quote": "x"}
+    ExtractedValue(field_id="visit_date", doc_id="d", status="unusable", evidence=ev)
+    with pytest.raises(ValueError, match="unusable needs evidence"):
+        ExtractedValue(field_id="visit_date", doc_id="d", status="unusable")
+    with pytest.raises(ValueError, match="unusable needs evidence"):
+        ExtractedValue(field_id="visit_date", doc_id="d", status="unusable", value="x", evidence=ev)
+    with pytest.raises(ValueError, match="carries no values"):
+        FieldResult(field_id="visit_date", status="unusable", values=["x"], evidence=[ev])
+    with pytest.raises(ValueError, match="unusable needs evidence"):
+        FieldResult(field_id="visit_date", status="unusable")
+
+
+def test_merge_prefers_a_value_over_an_unusable_mention() -> None:
+    def doc(doc_id: str, *values: ExtractedValue) -> DocumentExtraction:
+        return DocumentExtraction(
+            doc_id=doc_id,
+            doc_type="note",
+            fields_requested=["visit_date"],
+            values=list(values),
+            model_output_valid=True,
+            attempts=1,
+        )
+
+    ev = {"doc_id": "a", "page": 1, "start": 0, "end": 5, "quote": "Visit"}
+    unusable = ExtractedValue(field_id="visit_date", doc_id="a", status="unusable", evidence=ev)
+    found = ExtractedValue(
+        field_id="visit_date",
+        doc_id="b",
+        status="found",
+        value="2026-03-01",
+        evidence={**ev, "doc_id": "b"},
+    )
+    only = {r.field_id: r for r in merge(FIELDSET, [doc("a", unusable)])}["visit_date"]
+    assert only.status == "unusable" and only.values == [] and only.evidence[0].doc_id == "a"
+    both = {r.field_id: r for r in merge(FIELDSET, [doc("a", unusable), doc("b", found)])}
+    assert both["visit_date"].status == "found"
+    assert [e.doc_id for e in both["visit_date"].evidence] == ["b"]
+    checks = run_validations(FIELDSET, merge(FIELDSET, [doc("a", unusable)]))
+    assert checks[0].status == "not_evaluable" and "visit_date: unusable" in checks[0].detail
+
+
+def test_extract_case_records_the_output_schema_version() -> None:
+    body = {
+        "visit_date": _v2("mentioned_without_value", "", 1, "Visit date: (not recorded)"),
+        "test_date": _v2(),
+        "signs": {"items": []},
+    }
+    case = extract_case("c", [UNDATED], FakeLLM([json.dumps(body)]), _v2_cfg())
+    assert case.output_schema_version == 2 and case.field("visit_date").status == "unusable"

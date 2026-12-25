@@ -1,7 +1,7 @@
 {
   "case_id": "cpap_110",
   "checklist_version": "cpap-v1.2",
-  "generator_version": "gen-2.0",
+  "generator_version": "gen-2.1",
   "seed": 20261119110,
   "profile": "p07_3pct",
   "expected_result": "documentation_incomplete",
@@ -189,6 +189,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "sleep_report_110",
+      "kind": "value",
       "value": "1991-09-03",
       "assertion": null,
       "raw": "03-Sep-1991",
@@ -204,6 +205,7 @@
     {
       "field_id": "sleep_test_date",
       "doc_id": "sleep_report_110",
+      "kind": "value",
       "value": "2026-05-31",
       "assertion": null,
       "raw": "31-May-2026",
@@ -219,6 +221,7 @@
     {
       "field_id": "sleep_test_type",
       "doc_id": "sleep_report_110",
+      "kind": "value",
       "value": "hst_type_iii",
       "assertion": null,
       "raw": "Unattended home sleep apnea test, Type III device (4 channels: nasal airflow, respiratory\neffort, heart rate, SpO2)",
@@ -234,6 +237,7 @@
     {
       "field_id": "sleep_test_channels",
       "doc_id": "sleep_report_110",
+      "kind": "value",
       "value": 4,
       "assertion": null,
       "raw": "4 channels",
@@ -249,6 +253,7 @@
     {
       "field_id": "test_supervising_physician",
       "doc_id": "sleep_report_110",
+      "kind": "value",
       "value": "Helen Okafor",
       "assertion": null,
       "raw": "Helen Okafor",
@@ -270,6 +275,7 @@
     {
       "field_id": "recording_hours",
       "doc_id": "sleep_report_110",
+      "kind": "value",
       "value": 7.3,
       "assertion": null,
       "raw": "Total recording time was 7.3 hours",
@@ -285,6 +291,7 @@
     {
       "field_id": "respiratory_event_count",
       "doc_id": "sleep_report_110",
+      "kind": "value",
       "value": 183,
       "assertion": null,
       "raw": "183 apneas and hypopneas",
@@ -300,6 +307,7 @@
     {
       "field_id": "respiratory_event_index",
       "doc_id": "sleep_report_110",
+      "kind": "value",
       "value": 25.1,
       "assertion": null,
       "raw": "25.1 /hr",
@@ -315,6 +323,7 @@
     {
       "field_id": "respiratory_event_index_type",
       "doc_id": "sleep_report_110",
+      "kind": "value",
       "value": "AHI",
       "assertion": null,
       "raw": "apnea-hypopnea index (AHI)",
@@ -330,6 +339,7 @@
     {
       "field_id": "hypopnea_airflow_reduction_pct",
       "doc_id": "sleep_report_110",
+      "kind": "value",
       "value": 30.0,
       "assertion": null,
       "raw": "30% or greater airflow reduction",
@@ -345,6 +355,7 @@
     {
       "field_id": "hypopnea_min_duration_seconds",
       "doc_id": "sleep_report_110",
+      "kind": "value",
       "value": 10.0,
       "assertion": null,
       "raw": "10 seconds or longer",
@@ -360,6 +371,7 @@
     {
       "field_id": "hypopnea_desaturation_pct",
       "doc_id": "sleep_report_110",
+      "kind": "value",
       "value": 3.0,
       "assertion": null,
       "raw": "3%\ndesaturation",
@@ -375,6 +387,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "sleep_report_110",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "Obstructive sleep apnea",
@@ -390,6 +403,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "office_note_110",
+      "kind": "value",
       "value": "1991-09-03",
       "assertion": null,
       "raw": "03-Sep-1991",
@@ -405,6 +419,7 @@
     {
       "field_id": "evaluation_visit_date",
       "doc_id": "office_note_110",
+      "kind": "value",
       "value": "2026-05-21",
       "assertion": null,
       "raw": "21-May-2026",
@@ -420,6 +435,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "problem_list_110",
+      "kind": "value",
       "value": "1991-09-03",
       "assertion": null,
       "raw": "09/03/1991",
@@ -435,6 +451,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "problem_list_110",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "Obstructive sleep apnea (G47.33)",
@@ -450,6 +467,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "order_110",
+      "kind": "value",
       "value": "1991-09-03",
       "assertion": null,
       "raw": "09/03/1991",
@@ -465,6 +483,7 @@
     {
       "field_id": "test_ordering_physician",
       "doc_id": "order_110",
+      "kind": "value",
       "value": "Marcus Oyelaran",
       "assertion": null,
       "raw": "Dr. Marcus Oyelaran",

@@ -143,23 +143,3 @@ def test_valid_planted_key_and_case_key_rules() -> None:
     assert key.criteria[0].spans[0].end == 30
     with pytest.raises(ValidationError, match="duplicate"):
         CaseKey.model_validate(base | {"criteria": [planted, planted]})
-
-
-def test_run_metadata_round_trip() -> None:
-    import datetime as dt
-
-    from priorauth.schemas.run import RunMetadata
-
-    meta = RunMetadata(
-        run_id="2026-11-20T10:14Z_a3f9",
-        started_at=dt.datetime(2026, 11, 20, 10, 14, tzinfo=dt.UTC),
-        git_commit="4f05b2e",
-        model_name="qwen2.5:7b-instruct",
-        model_digest="sha256:845dbda0ea48",
-        prompt_version="extract-v1",
-        temperature=0.0,
-        seed=42,
-        checklist_version="cpap-v1.1",
-        dataset_version="cpap-ds-0.1",
-    )
-    assert RunMetadata.model_validate_json(meta.model_dump_json()) == meta

@@ -1,7 +1,7 @@
 {
   "case_id": "cpap_019",
   "checklist_version": "cpap-v1.2",
-  "generator_version": "gen-2.0",
+  "generator_version": "gen-2.1",
   "seed": 20261119019,
   "profile": "p02_ambiguous",
   "expected_result": "documentation_incomplete",
@@ -203,6 +203,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "sleep_report_019",
+      "kind": "value",
       "value": "1984-12-27",
       "assertion": null,
       "raw": "12/27/1984",
@@ -218,6 +219,7 @@
     {
       "field_id": "sleep_test_date",
       "doc_id": "sleep_report_019",
+      "kind": "value",
       "value": "2026-06-01",
       "assertion": null,
       "raw": "06/01/2026",
@@ -233,6 +235,7 @@
     {
       "field_id": "sleep_test_type",
       "doc_id": "sleep_report_019",
+      "kind": "value",
       "value": "hst_type_iii",
       "assertion": null,
       "raw": "HSAT type III (4 ch: airflow/effort/HR/SpO2)",
@@ -248,6 +251,7 @@
     {
       "field_id": "sleep_test_channels",
       "doc_id": "sleep_report_019",
+      "kind": "value",
       "value": 4,
       "assertion": null,
       "raw": "4 ch",
@@ -263,6 +267,7 @@
     {
       "field_id": "test_supervising_physician",
       "doc_id": "sleep_report_019",
+      "kind": "value",
       "value": "Samuel Brightwater",
       "assertion": null,
       "raw": "Samuel Brightwater",
@@ -284,6 +289,7 @@
     {
       "field_id": "recording_hours",
       "doc_id": "sleep_report_019",
+      "kind": "value",
       "value": 5.5,
       "assertion": null,
       "raw": "5.5 hrs",
@@ -299,6 +305,7 @@
     {
       "field_id": "respiratory_event_count",
       "doc_id": "sleep_report_019",
+      "kind": "value",
       "value": 153,
       "assertion": null,
       "raw": "153",
@@ -314,6 +321,7 @@
     {
       "field_id": "respiratory_event_index",
       "doc_id": "sleep_report_019",
+      "kind": "value",
       "value": 27.9,
       "assertion": null,
       "raw": "27.9 ev/hr",
@@ -329,6 +337,7 @@
     {
       "field_id": "respiratory_event_index_type",
       "doc_id": "sleep_report_019",
+      "kind": "value",
       "value": "AHI",
       "assertion": null,
       "raw": "apnea-hypopnea index (AHI)",
@@ -344,6 +353,7 @@
     {
       "field_id": "hypopnea_airflow_reduction_pct",
       "doc_id": "sleep_report_019",
+      "kind": "value",
       "value": 30.0,
       "assertion": null,
       "raw": ">=30% airflow drop",
@@ -359,6 +369,7 @@
     {
       "field_id": "hypopnea_min_duration_seconds",
       "doc_id": "sleep_report_019",
+      "kind": "value",
       "value": 10.0,
       "assertion": null,
       "raw": ">=10s",
@@ -374,6 +385,7 @@
     {
       "field_id": "hypopnea_desaturation_pct",
       "doc_id": "sleep_report_019",
+      "kind": "value",
       "value": 4.0,
       "assertion": null,
       "raw": ">=4% desat",
@@ -389,6 +401,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "sleep_report_019",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "OSA",
@@ -404,6 +417,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "office_note_019",
+      "kind": "value",
       "value": "1984-12-27",
       "assertion": null,
       "raw": "12/27/1984",
@@ -419,6 +433,7 @@
     {
       "field_id": "evaluation_visit_date",
       "doc_id": "office_note_019",
+      "kind": "value",
       "value": "2026-05-07",
       "assertion": null,
       "raw": "05/07/2026",
@@ -434,6 +449,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "problem_list_019",
+      "kind": "value",
       "value": "1984-12-27",
       "assertion": null,
       "raw": "12/27/1984",
@@ -449,6 +465,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "problem_list_019",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "Obstructive sleep apnea (G47.33)",
@@ -464,6 +481,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "order_019",
+      "kind": "value",
       "value": "1984-12-27",
       "assertion": null,
       "raw": "12/27/1984",
@@ -473,6 +491,22 @@
           "start": 47,
           "end": 57,
           "quote": "12/27/1984"
+        }
+      ]
+    },
+    {
+      "field_id": "test_ordering_physician",
+      "doc_id": "order_019",
+      "kind": "unusable",
+      "value": null,
+      "assertion": null,
+      "raw": "Ordering provider: ________ (signature missing; requested via sleep clinic)",
+      "locations": [
+        {
+          "page": 1,
+          "start": 118,
+          "end": 193,
+          "quote": "Ordering provider: ________ (signature missing; requested via sleep clinic)"
         }
       ]
     }
@@ -508,7 +542,7 @@
     },
     {
       "field_id": "test_ordering_physician",
-      "status": "not_found"
+      "status": "unusable"
     },
     {
       "field_id": "test_supervising_physician",

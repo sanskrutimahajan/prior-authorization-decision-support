@@ -1,7 +1,7 @@
 {
   "case_id": "cpap_041",
   "checklist_version": "cpap-v1.2",
-  "generator_version": "gen-2.0",
+  "generator_version": "gen-2.1",
   "seed": 20261119041,
   "profile": "p07_3pct",
   "expected_result": "documentation_incomplete",
@@ -204,6 +204,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "sleep_report_041",
+      "kind": "value",
       "value": "1979-03-11",
       "assertion": null,
       "raw": "03/11/1979",
@@ -219,6 +220,7 @@
     {
       "field_id": "sleep_test_date",
       "doc_id": "sleep_report_041",
+      "kind": "value",
       "value": "2026-03-06",
       "assertion": null,
       "raw": "03/06/2026",
@@ -234,6 +236,7 @@
     {
       "field_id": "sleep_test_type",
       "doc_id": "sleep_report_041",
+      "kind": "value",
       "value": "hst_type_ii",
       "assertion": null,
       "raw": "HSAT - type II device, 7 ch",
@@ -249,6 +252,7 @@
     {
       "field_id": "sleep_test_channels",
       "doc_id": "sleep_report_041",
+      "kind": "value",
       "value": 7,
       "assertion": null,
       "raw": "7 ch",
@@ -264,6 +268,7 @@
     {
       "field_id": "test_supervising_physician",
       "doc_id": "sleep_report_041",
+      "kind": "value",
       "value": "Ruth Abernathy",
       "assertion": null,
       "raw": "Ruth Abernathy",
@@ -285,6 +290,7 @@
     {
       "field_id": "recording_hours",
       "doc_id": "sleep_report_041",
+      "kind": "value",
       "value": 5.2,
       "assertion": null,
       "raw": "Total recording time was 5.2 hrs",
@@ -300,6 +306,7 @@
     {
       "field_id": "respiratory_event_count",
       "doc_id": "sleep_report_041",
+      "kind": "value",
       "value": 126,
       "assertion": null,
       "raw": "126 apneas and hypopneas",
@@ -315,6 +322,7 @@
     {
       "field_id": "respiratory_event_index",
       "doc_id": "sleep_report_041",
+      "kind": "value",
       "value": 24.3,
       "assertion": null,
       "raw": "24.3/h",
@@ -330,6 +338,7 @@
     {
       "field_id": "respiratory_event_index_type",
       "doc_id": "sleep_report_041",
+      "kind": "value",
       "value": "AHI",
       "assertion": null,
       "raw": "apnea-hypopnea index (AHI)",
@@ -345,6 +354,7 @@
     {
       "field_id": "hypopnea_airflow_reduction_pct",
       "doc_id": "sleep_report_041",
+      "kind": "value",
       "value": 30.0,
       "assertion": null,
       "raw": ">=30% airflow drop",
@@ -360,6 +370,7 @@
     {
       "field_id": "hypopnea_min_duration_seconds",
       "doc_id": "sleep_report_041",
+      "kind": "value",
       "value": 10.0,
       "assertion": null,
       "raw": ">=10s",
@@ -375,6 +386,7 @@
     {
       "field_id": "hypopnea_desaturation_pct",
       "doc_id": "sleep_report_041",
+      "kind": "value",
       "value": 3.0,
       "assertion": null,
       "raw": ">=3% desat",
@@ -390,6 +402,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "sleep_report_041",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "OSA",
@@ -405,6 +418,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "office_note_041",
+      "kind": "value",
       "value": "1979-03-11",
       "assertion": null,
       "raw": "03/11/1979",
@@ -420,6 +434,7 @@
     {
       "field_id": "evaluation_visit_date",
       "doc_id": "office_note_041",
+      "kind": "value",
       "value": "2026-02-05",
       "assertion": null,
       "raw": "02/05/2026",
@@ -435,6 +450,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "problem_list_041",
+      "kind": "value",
       "value": "1979-03-11",
       "assertion": null,
       "raw": "03/11/1979",
@@ -450,6 +466,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "problem_list_041",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "Obstructive sleep apnea (G47.33)",
@@ -465,6 +482,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "order_041",
+      "kind": "value",
       "value": "1979-03-11",
       "assertion": null,
       "raw": "03/11/1979",
@@ -480,6 +498,7 @@
     {
       "field_id": "test_ordering_physician",
       "doc_id": "order_041",
+      "kind": "value",
       "value": "Dana Whitfield",
       "assertion": null,
       "raw": "Dr. Dana Whitfield",

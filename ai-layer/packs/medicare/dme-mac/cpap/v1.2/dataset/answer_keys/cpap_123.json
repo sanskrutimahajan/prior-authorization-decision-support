@@ -1,7 +1,7 @@
 {
   "case_id": "cpap_123",
   "checklist_version": "cpap-v1.2",
-  "generator_version": "gen-2.0",
+  "generator_version": "gen-2.1",
   "seed": 20261119123,
   "profile": "complete_condition",
   "expected_result": "documentation_complete",
@@ -209,6 +209,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "sleep_report_123",
+      "kind": "value",
       "value": "1968-05-18",
       "assertion": null,
       "raw": "5/18/68",
@@ -224,6 +225,7 @@
     {
       "field_id": "sleep_test_date",
       "doc_id": "sleep_report_123",
+      "kind": "value",
       "value": "2026-06-30",
       "assertion": null,
       "raw": "6/30/26",
@@ -239,6 +241,7 @@
     {
       "field_id": "sleep_test_type",
       "doc_id": "sleep_report_123",
+      "kind": "value",
       "value": "hst_type_iv",
       "assertion": null,
       "raw": "HSAT type IV - 3 channels (airflow, SpO2, HR)",
@@ -254,6 +257,7 @@
     {
       "field_id": "sleep_test_channels",
       "doc_id": "sleep_report_123",
+      "kind": "value",
       "value": 3,
       "assertion": null,
       "raw": "3 channels",
@@ -269,6 +273,7 @@
     {
       "field_id": "test_supervising_physician",
       "doc_id": "sleep_report_123",
+      "kind": "value",
       "value": "Victor Nakamura",
       "assertion": null,
       "raw": "Dr. Victor Nakamura",
@@ -290,6 +295,7 @@
     {
       "field_id": "recording_hours",
       "doc_id": "sleep_report_123",
+      "kind": "value",
       "value": 6.0,
       "assertion": null,
       "raw": "Total recording time was 360 min",
@@ -305,6 +311,7 @@
     {
       "field_id": "respiratory_event_count",
       "doc_id": "sleep_report_123",
+      "kind": "value",
       "value": 62,
       "assertion": null,
       "raw": "62 apneas and hypopneas",
@@ -320,6 +327,7 @@
     {
       "field_id": "respiratory_event_index",
       "doc_id": "sleep_report_123",
+      "kind": "value",
       "value": 10.4,
       "assertion": null,
       "raw": "10.4/h",
@@ -335,6 +343,7 @@
     {
       "field_id": "respiratory_event_index_type",
       "doc_id": "sleep_report_123",
+      "kind": "value",
       "value": "AHI",
       "assertion": null,
       "raw": "apnea-hypopnea index (AHI)",
@@ -350,6 +359,7 @@
     {
       "field_id": "hypopnea_airflow_reduction_pct",
       "doc_id": "sleep_report_123",
+      "kind": "value",
       "value": 30.0,
       "assertion": null,
       "raw": ">=30% airflow drop",
@@ -365,6 +375,7 @@
     {
       "field_id": "hypopnea_min_duration_seconds",
       "doc_id": "sleep_report_123",
+      "kind": "value",
       "value": 10.0,
       "assertion": null,
       "raw": ">=10s",
@@ -380,6 +391,7 @@
     {
       "field_id": "hypopnea_desaturation_pct",
       "doc_id": "sleep_report_123",
+      "kind": "value",
       "value": 4.0,
       "assertion": null,
       "raw": ">=4% desat",
@@ -395,6 +407,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "sleep_report_123",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "OSA",
@@ -410,6 +423,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "office_note_123",
+      "kind": "value",
       "value": "1968-05-18",
       "assertion": null,
       "raw": "5/18/68",
@@ -425,6 +439,7 @@
     {
       "field_id": "evaluation_visit_date",
       "doc_id": "office_note_123",
+      "kind": "value",
       "value": "2026-06-10",
       "assertion": null,
       "raw": "6/10/26",
@@ -440,6 +455,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "problem_list_123",
+      "kind": "value",
       "value": "1968-05-18",
       "assertion": null,
       "raw": "05/18/1968",
@@ -455,6 +471,7 @@
     {
       "field_id": "comorbid_conditions",
       "doc_id": "problem_list_123",
+      "kind": "value",
       "value": "hypertension",
       "assertion": "present",
       "raw": "HTN - essential (I10)",
@@ -470,6 +487,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "problem_list_123",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "Obstructive sleep apnea (G47.33)",
@@ -485,6 +503,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "order_123",
+      "kind": "value",
       "value": "1968-05-18",
       "assertion": null,
       "raw": "05/18/1968",
@@ -500,6 +519,7 @@
     {
       "field_id": "test_ordering_physician",
       "doc_id": "order_123",
+      "kind": "value",
       "value": "Marcus Oyelaran",
       "assertion": null,
       "raw": "Dr. Marcus Oyelaran",

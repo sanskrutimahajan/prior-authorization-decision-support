@@ -1,7 +1,7 @@
 {
   "case_id": "cpap_051",
   "checklist_version": "cpap-v1.2",
-  "generator_version": "gen-2.0",
+  "generator_version": "gen-2.1",
   "seed": 20261119051,
   "profile": "p03_unspecified",
   "expected_result": "documentation_incomplete",
@@ -226,6 +226,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "sleep_report_051",
+      "kind": "value",
       "value": "1980-10-01",
       "assertion": null,
       "raw": "1980-10-01",
@@ -241,6 +242,7 @@
     {
       "field_id": "sleep_test_date",
       "doc_id": "sleep_report_051",
+      "kind": "value",
       "value": "2026-06-02",
       "assertion": null,
       "raw": "2026-06-02",
@@ -256,6 +258,7 @@
     {
       "field_id": "sleep_test_type",
       "doc_id": "sleep_report_051",
+      "kind": "value",
       "value": "home_test_unspecified_type",
       "assertion": null,
       "raw": "Home sleep test",
@@ -271,6 +274,7 @@
     {
       "field_id": "test_supervising_physician",
       "doc_id": "sleep_report_051",
+      "kind": "value",
       "value": "Victor Nakamura",
       "assertion": null,
       "raw": "Victor Nakamura",
@@ -292,6 +296,7 @@
     {
       "field_id": "recording_hours",
       "doc_id": "sleep_report_051",
+      "kind": "value",
       "value": 7.0,
       "assertion": null,
       "raw": "Total recording time: 7.0 h",
@@ -307,6 +312,7 @@
     {
       "field_id": "respiratory_event_count",
       "doc_id": "sleep_report_051",
+      "kind": "value",
       "value": 83,
       "assertion": null,
       "raw": "Total apneas + hypopneas: 83",
@@ -322,6 +328,7 @@
     {
       "field_id": "respiratory_event_index",
       "doc_id": "sleep_report_051",
+      "kind": "value",
       "value": 11.9,
       "assertion": null,
       "raw": "11.9 events per hour",
@@ -337,6 +344,7 @@
     {
       "field_id": "respiratory_event_index_type",
       "doc_id": "sleep_report_051",
+      "kind": "value",
       "value": "AHI",
       "assertion": null,
       "raw": "AHI",
@@ -352,6 +360,7 @@
     {
       "field_id": "hypopnea_airflow_reduction_pct",
       "doc_id": "sleep_report_051",
+      "kind": "value",
       "value": 30.0,
       "assertion": null,
       "raw": "at least 30% drop",
@@ -367,6 +376,7 @@
     {
       "field_id": "hypopnea_min_duration_seconds",
       "doc_id": "sleep_report_051",
+      "kind": "value",
       "value": 10.0,
       "assertion": null,
       "raw": "at least 10 seconds",
@@ -382,6 +392,7 @@
     {
       "field_id": "hypopnea_desaturation_pct",
       "doc_id": "sleep_report_051",
+      "kind": "value",
       "value": 4.0,
       "assertion": null,
       "raw": "desaturation of 4% or more",
@@ -397,6 +408,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "sleep_report_051",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "obstructive sleep apnea",
@@ -412,6 +424,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "office_note_051",
+      "kind": "value",
       "value": "1980-10-01",
       "assertion": null,
       "raw": "01-Oct-1980",
@@ -433,6 +446,7 @@
     {
       "field_id": "evaluation_visit_date",
       "doc_id": "office_note_051",
+      "kind": "value",
       "value": "2026-05-18",
       "assertion": null,
       "raw": "18-May-2026",
@@ -448,6 +462,7 @@
     {
       "field_id": "sleep_symptoms",
       "doc_id": "office_note_051",
+      "kind": "value",
       "value": "impaired cognition",
       "assertion": "present",
       "raw": "Reports impaired cognition with difficulty concentrating and\nmemory lapses at work.",
@@ -463,6 +478,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "problem_list_051",
+      "kind": "value",
       "value": "1980-10-01",
       "assertion": null,
       "raw": "1980-10-01",
@@ -478,6 +494,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "problem_list_051",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "Obstructive sleep apnea (G47.33)",
@@ -493,6 +510,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "order_051",
+      "kind": "value",
       "value": "1980-10-01",
       "assertion": null,
       "raw": "1980-10-01",
@@ -508,6 +526,7 @@
     {
       "field_id": "test_ordering_physician",
       "doc_id": "order_051",
+      "kind": "value",
       "value": "Priya Raman",
       "assertion": null,
       "raw": "Dr. Priya Raman",
@@ -523,6 +542,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "followup_note_051",
+      "kind": "value",
       "value": "1980-10-01",
       "assertion": null,
       "raw": "October 1, 1980",
@@ -538,6 +558,7 @@
     {
       "field_id": "sleep_test_date",
       "doc_id": "followup_note_051",
+      "kind": "value",
       "value": "2026-06-02",
       "assertion": null,
       "raw": "June 2, 2026",
@@ -553,6 +574,7 @@
     {
       "field_id": "respiratory_event_index",
       "doc_id": "followup_note_051",
+      "kind": "value",
       "value": 11.9,
       "assertion": null,
       "raw": "11.9/h",
@@ -568,6 +590,7 @@
     {
       "field_id": "respiratory_event_index_type",
       "doc_id": "followup_note_051",
+      "kind": "value",
       "value": "AHI",
       "assertion": null,
       "raw": "AHI",
@@ -583,6 +606,7 @@
     {
       "field_id": "sleep_symptoms",
       "doc_id": "followup_note_051",
+      "kind": "value",
       "value": "impaired cognition",
       "assertion": "present",
       "raw": "impaired cognition",
@@ -598,6 +622,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "followup_note_051",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "obstructive sleep apnea",

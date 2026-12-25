@@ -2,6 +2,9 @@
 
 Thresholds come from the checklist params. It is deliberately naive about negation, family history,
 dates and device channels; the gap to the full system shows what those components add.
+
+Why it is kept next to regex_fields: this one predicts criterion verdicts on the v1.1 pack
+(run_baseline and its committed results); regex_fields predicts field values on v1.2 (field_eval).
 """
 
 from __future__ import annotations

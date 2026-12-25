@@ -1,0 +1,1339 @@
+{
+  "run": {
+    "system": "tune-r2-extract-v2.1",
+    "run_id": "tune-r2-extract-v2.1",
+    "evaluated": "2026-12-21",
+    "pack": "medicare/dme-mac/cpap/v1.2",
+    "dataset_version": "cpap-ds-v3.1",
+    "run_dataset_version": "cpap-ds-v3.1",
+    "answer_keys_sha256": "d533f43383cd5f0ebd7a512233906ffa776b0c8535e04c1cac80400a38f69c60",
+    "split": "dev",
+    "milestone": null,
+    "cases": 23,
+    "model": "qwen2.5:7b-instruct",
+    "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "prompt_version": "extract-v2.1",
+    "fieldset_version": "cpap-fields-v1",
+    "ocr_engine": "tesseract 5.5.1 (psm 4, lang eng)",
+    "output_schema_version": 2
+  },
+  "definitions": "- Unit: a (document, field) pair the extractor was asked about. Gold = the values the document\n  states (answer-key mentions); predicted = values the extractor reported as found (after\n  grounding).\n- Normalized match: canonical values equal (numbers to 2 decimals, text case-insensitive; findings\n  compare item and assertion). Precision, recall and F1 are micro-averaged over values.\n- Exact match (dates, numbers, integers, text): the normalized value matches AND the extractor's raw\n  value appears character for character inside a gold location's quote.\n- Evidence quote correct: for a normalized match, the predicted quote is on a gold location's page\n  and one quote contains the other within a 10% character error rate (whitespace-normalized).\n- Exact P/R/F1 (same field types): a value counts only if it is an exact match.\n- Correct \"not found\": a case-level field the answer key marks not_found and the run also reports\n  not_found. \"Missing evidence\" restricts this to fields that a blocking criterion reads (a\n  criterion whose expected verdict keeps the case incomplete, from the checklist's case logic) and\n  that no document states: the evidence the case needs is missing.\n- Unusable mentions (answer key cpap-ds-v3.1 on, ADR 027): a document refers to a field without a\n  usable value. They are not values, so they are left out of value P/R/F1 and scored on their own:\n  per (document, field) pair, a detection is a pair where the extractor reported \"unusable\";\n  precision, recall and F1 over pairs, and the share of correct detections whose quote is correct\n  (same rule as above, against the unusable mention's locations). Case level: \"unusable detected\" is\n  the share of fields the answer key marks unusable that the run also reports unusable. Correct \"not\n  found\" and missing evidence count only fields the answer key marks not_found, as before.\n- Rendering: text_layer documents are read from their text layer and scanned documents by OCR (on\n  dev, ingestion chose the method matching the rendering for every page; see ingest-quality).\n- Answer-key version: the dataset version in the pack's dataset-manifest.json at scoring time\n  (`dataset_version`); `run_dataset_version` is the dataset the run read its documents from. The\n  documents are byte-identical across cpap-ds-v3 and v3.1, so a v3 run can be scored on v3.1 keys.\n- Bootstrap: 95% intervals from 1000 resamples of cases (seed 20261122).",
+  "headline": {
+    "tp": 445,
+    "fp": 5,
+    "fn": 47,
+    "precision": 0.9889,
+    "recall": 0.9045,
+    "f1": 0.9448,
+    "exact_match_share_of_normalized_matches": 0.7846,
+    "exact": {
+      "tp": 255,
+      "fp": 71,
+      "fn": 111,
+      "precision": 0.7822,
+      "recall": 0.6967,
+      "f1": 0.737
+    },
+    "evidence_quote_correct_share": 0.9843,
+    "unusable_detection": {
+      "tp": 1,
+      "fp": 24,
+      "fn": 7,
+      "precision": 0.04,
+      "recall": 0.125,
+      "f1": 0.0606,
+      "quote_correct_share": 1.0
+    },
+    "pairs": 645,
+    "pairs_gold_empty_and_pred_empty": 157,
+    "case_field_correct": {
+      "n": 391,
+      "rate": 0.8875
+    },
+    "not_found_correct": {
+      "n": 47,
+      "rate": 1.0
+    },
+    "missing_evidence_not_found_correct": {
+      "n": 15,
+      "rate": 1.0
+    },
+    "conflict_detected": {
+      "n": 1,
+      "rate": 0.0
+    },
+    "unusable_detected": {
+      "n": 7,
+      "rate": 0.2857
+    }
+  },
+  "ci95": {
+    "evidence_quote_correct_share": [
+      0.9704,
+      0.9956
+    ],
+    "f1": [
+      0.9275,
+      0.9614
+    ],
+    "field_correct": [
+      0.8517,
+      0.9207
+    ],
+    "missing_evidence_not_found_correct": [
+      1.0,
+      1.0
+    ],
+    "not_found_correct": [
+      1.0,
+      1.0
+    ],
+    "precision": [
+      0.9793,
+      0.9977
+    ],
+    "recall": [
+      0.8777,
+      0.9306
+    ],
+    "unusable_detection_recall": [
+      0.0,
+      0.5
+    ]
+  },
+  "by_field": {
+    "birth_date": {
+      "tp": 98,
+      "fp": 0,
+      "fn": 5,
+      "precision": 1.0,
+      "recall": 0.9515,
+      "f1": 0.9751,
+      "exact_match_share_of_normalized_matches": 0.7041,
+      "exact": {
+        "tp": 69,
+        "fp": 29,
+        "fn": 34,
+        "precision": 0.7041,
+        "recall": 0.6699,
+        "f1": 0.6866
+      },
+      "evidence_quote_correct_share": 1.0,
+      "unusable_detection": {
+        "tp": 0,
+        "fp": 3,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "quote_correct_share": null
+      },
+      "pairs": 103,
+      "pairs_gold_empty_and_pred_empty": 0
+    },
+    "comorbid_conditions": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_match_share_of_normalized_matches": null,
+      "exact": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "evidence_quote_correct_share": 1.0,
+      "unusable_detection": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "quote_correct_share": null
+      },
+      "pairs": 46,
+      "pairs_gold_empty_and_pred_empty": 42
+    },
+    "evaluation_visit_date": {
+      "tp": 21,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_match_share_of_normalized_matches": 0.7619,
+      "exact": {
+        "tp": 16,
+        "fp": 5,
+        "fn": 5,
+        "precision": 0.7619,
+        "recall": 0.7619,
+        "f1": 0.7619
+      },
+      "evidence_quote_correct_share": 1.0,
+      "unusable_detection": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "quote_correct_share": null
+      },
+      "pairs": 23,
+      "pairs_gold_empty_and_pred_empty": 2
+    },
+    "hypopnea_airflow_reduction_pct": {
+      "tp": 18,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.8571,
+      "f1": 0.9231,
+      "exact_match_share_of_normalized_matches": 1.0,
+      "exact": {
+        "tp": 18,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.8571,
+        "f1": 0.9231
+      },
+      "evidence_quote_correct_share": 1.0,
+      "unusable_detection": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "quote_correct_share": null
+      },
+      "pairs": 23,
+      "pairs_gold_empty_and_pred_empty": 2
+    },
+    "hypopnea_desaturation_pct": {
+      "tp": 15,
+      "fp": 0,
+      "fn": 6,
+      "precision": 1.0,
+      "recall": 0.7143,
+      "f1": 0.8333,
+      "exact_match_share_of_normalized_matches": 1.0,
+      "exact": {
+        "tp": 15,
+        "fp": 0,
+        "fn": 6,
+        "precision": 1.0,
+        "recall": 0.7143,
+        "f1": 0.8333
+      },
+      "evidence_quote_correct_share": 1.0,
+      "unusable_detection": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "quote_correct_share": null
+      },
+      "pairs": 23,
+      "pairs_gold_empty_and_pred_empty": 2
+    },
+    "hypopnea_min_duration_seconds": {
+      "tp": 18,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.8571,
+      "f1": 0.9231,
+      "exact_match_share_of_normalized_matches": 1.0,
+      "exact": {
+        "tp": 18,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.8571,
+        "f1": 0.9231
+      },
+      "evidence_quote_correct_share": 1.0,
+      "unusable_detection": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "quote_correct_share": null
+      },
+      "pairs": 23,
+      "pairs_gold_empty_and_pred_empty": 2
+    },
+    "osa_diagnosis": {
+      "tp": 54,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_match_share_of_normalized_matches": null,
+      "exact": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "evidence_quote_correct_share": 1.0,
+      "unusable_detection": {
+        "tp": 0,
+        "fp": 3,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "quote_correct_share": null
+      },
+      "pairs": 81,
+      "pairs_gold_empty_and_pred_empty": 27
+    },
+    "recording_hours": {
+      "tp": 20,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.9091,
+      "f1": 0.9524,
+      "exact_match_share_of_normalized_matches": 0.95,
+      "exact": {
+        "tp": 19,
+        "fp": 1,
+        "fn": 3,
+        "precision": 0.95,
+        "recall": 0.8636,
+        "f1": 0.9048
+      },
+      "evidence_quote_correct_share": 0.95,
+      "unusable_detection": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "quote_correct_share": null
+      },
+      "pairs": 23,
+      "pairs_gold_empty_and_pred_empty": 1
+    },
+    "respiratory_event_count": {
+      "tp": 23,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_match_share_of_normalized_matches": 1.0,
+      "exact": {
+        "tp": 23,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence_quote_correct_share": 0.9565,
+      "unusable_detection": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "quote_correct_share": null
+      },
+      "pairs": 23,
+      "pairs_gold_empty_and_pred_empty": 0
+    },
+    "respiratory_event_index": {
+      "tp": 34,
+      "fp": 1,
+      "fn": 2,
+      "precision": 0.9714,
+      "recall": 0.9444,
+      "f1": 0.9577,
+      "exact_match_share_of_normalized_matches": 0.9706,
+      "exact": {
+        "tp": 33,
+        "fp": 2,
+        "fn": 3,
+        "precision": 0.9429,
+        "recall": 0.9167,
+        "f1": 0.9296
+      },
+      "evidence_quote_correct_share": 1.0,
+      "unusable_detection": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "quote_correct_share": null
+      },
+      "pairs": 58,
+      "pairs_gold_empty_and_pred_empty": 22
+    },
+    "respiratory_event_index_type": {
+      "tp": 35,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9722,
+      "f1": 0.9859,
+      "exact_match_share_of_normalized_matches": null,
+      "exact": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "evidence_quote_correct_share": 1.0,
+      "unusable_detection": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "quote_correct_share": null
+      },
+      "pairs": 58,
+      "pairs_gold_empty_and_pred_empty": 22
+    },
+    "sleep_symptoms": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1": 0.9333,
+      "exact_match_share_of_normalized_matches": null,
+      "exact": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "evidence_quote_correct_share": 1.0,
+      "unusable_detection": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "quote_correct_share": null
+      },
+      "pairs": 35,
+      "pairs_gold_empty_and_pred_empty": 30
+    },
+    "sleep_test_channels": {
+      "tp": 19,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_match_share_of_normalized_matches": 1.0,
+      "exact": {
+        "tp": 19,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence_quote_correct_share": 1.0,
+      "unusable_detection": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "quote_correct_share": null
+      },
+      "pairs": 23,
+      "pairs_gold_empty_and_pred_empty": 4
+    },
+    "sleep_test_date": {
+      "tp": 30,
+      "fp": 0,
+      "fn": 5,
+      "precision": 1.0,
+      "recall": 0.8571,
+      "f1": 0.9231,
+      "exact_match_share_of_normalized_matches": 0.8333,
+      "exact": {
+        "tp": 25,
+        "fp": 5,
+        "fn": 10,
+        "precision": 0.8333,
+        "recall": 0.7143,
+        "f1": 0.7692
+      },
+      "evidence_quote_correct_share": 1.0,
+      "unusable_detection": {
+        "tp": 0,
+        "fp": 3,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "quote_correct_share": null
+      },
+      "pairs": 35,
+      "pairs_gold_empty_and_pred_empty": 0
+    },
+    "sleep_test_type": {
+      "tp": 19,
+      "fp": 4,
+      "fn": 4,
+      "precision": 0.8261,
+      "recall": 0.8261,
+      "f1": 0.8261,
+      "exact_match_share_of_normalized_matches": null,
+      "exact": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "evidence_quote_correct_share": 0.7368,
+      "unusable_detection": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "quote_correct_share": null
+      },
+      "pairs": 23,
+      "pairs_gold_empty_and_pred_empty": 0
+    },
+    "test_ordering_physician": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 15,
+      "precision": 1.0,
+      "recall": 0.2857,
+      "f1": 0.4444,
+      "exact_match_share_of_normalized_matches": 0.0,
+      "exact": {
+        "tp": 0,
+        "fp": 6,
+        "fn": 21,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "evidence_quote_correct_share": 1.0,
+      "unusable_detection": {
+        "tp": 1,
+        "fp": 15,
+        "fn": 0,
+        "precision": 0.0625,
+        "recall": 1.0,
+        "f1": 0.1176,
+        "quote_correct_share": 1.0
+      },
+      "pairs": 22,
+      "pairs_gold_empty_and_pred_empty": 1
+    },
+    "test_supervising_physician": {
+      "tp": 23,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_match_share_of_normalized_matches": 0.0,
+      "exact": {
+        "tp": 0,
+        "fp": 23,
+        "fn": 23,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "evidence_quote_correct_share": 1.0,
+      "unusable_detection": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "quote_correct_share": null
+      },
+      "pairs": 23,
+      "pairs_gold_empty_and_pred_empty": 0
+    }
+  },
+  "by_doc_type": {
+    "followup_note": {
+      "tp": 59,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9833,
+      "f1": 0.9916,
+      "exact_match_share_of_normalized_matches": 0.8286,
+      "exact": {
+        "tp": 29,
+        "fp": 6,
+        "fn": 7,
+        "precision": 0.8286,
+        "recall": 0.8056,
+        "f1": 0.8169
+      },
+      "evidence_quote_correct_share": 1.0,
+      "unusable_detection": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "quote_correct_share": null
+      },
+      "pairs": 72,
+      "pairs_gold_empty_and_pred_empty": 12
+    },
+    "office_note": {
+      "tp": 50,
+      "fp": 0,
+      "fn": 5,
+      "precision": 1.0,
+      "recall": 0.9091,
+      "f1": 0.9524,
+      "exact_match_share_of_normalized_matches": 0.7619,
+      "exact": {
+        "tp": 32,
+        "fp": 10,
+        "fn": 13,
+        "precision": 0.7619,
+        "recall": 0.7111,
+        "f1": 0.7356
+      },
+      "evidence_quote_correct_share": 1.0,
+      "unusable_detection": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "quote_correct_share": null
+      },
+      "pairs": 161,
+      "pairs_gold_empty_and_pred_empty": 110
+    },
+    "order": {
+      "tp": 27,
+      "fp": 0,
+      "fn": 16,
+      "precision": 1.0,
+      "recall": 0.6279,
+      "f1": 0.7714,
+      "exact_match_share_of_normalized_matches": 0.4815,
+      "exact": {
+        "tp": 13,
+        "fp": 14,
+        "fn": 30,
+        "precision": 0.4815,
+        "recall": 0.3023,
+        "f1": 0.3714
+      },
+      "evidence_quote_correct_share": 1.0,
+      "unusable_detection": {
+        "tp": 1,
+        "fp": 15,
+        "fn": 0,
+        "precision": 0.0625,
+        "recall": 1.0,
+        "f1": 0.1176,
+        "quote_correct_share": 1.0
+      },
+      "pairs": 44,
+      "pairs_gold_empty_and_pred_empty": 1
+    },
+    "problem_list": {
+      "tp": 46,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9787,
+      "f1": 0.9892,
+      "exact_match_share_of_normalized_matches": 0.6364,
+      "exact": {
+        "tp": 14,
+        "fp": 8,
+        "fn": 9,
+        "precision": 0.6364,
+        "recall": 0.6087,
+        "f1": 0.6222
+      },
+      "evidence_quote_correct_share": 1.0,
+      "unusable_detection": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "quote_correct_share": null
+      },
+      "pairs": 69,
+      "pairs_gold_empty_and_pred_empty": 22
+    },
+    "sleep_report": {
+      "tp": 263,
+      "fp": 5,
+      "fn": 24,
+      "precision": 0.9813,
+      "recall": 0.9164,
+      "f1": 0.9477,
+      "exact_match_share_of_normalized_matches": 0.8392,
+      "exact": {
+        "tp": 167,
+        "fp": 33,
+        "fn": 52,
+        "precision": 0.835,
+        "recall": 0.7626,
+        "f1": 0.7971
+      },
+      "evidence_quote_correct_share": 0.9734,
+      "unusable_detection": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "quote_correct_share": null
+      },
+      "pairs": 299,
+      "pairs_gold_empty_and_pred_empty": 12
+    }
+  },
+  "by_rendering": {
+    "scanned": {
+      "tp": 153,
+      "fp": 1,
+      "fn": 23,
+      "precision": 0.9935,
+      "recall": 0.8693,
+      "f1": 0.9273,
+      "exact_match_share_of_normalized_matches": 0.7736,
+      "exact": {
+        "tp": 82,
+        "fp": 25,
+        "fn": 46,
+        "precision": 0.7664,
+        "recall": 0.6406,
+        "f1": 0.6979
+      },
+      "evidence_quote_correct_share": 0.9608,
+      "unusable_detection": {
+        "tp": 0,
+        "fp": 9,
+        "fn": 5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "quote_correct_share": null
+      },
+      "pairs": 226,
+      "pairs_gold_empty_and_pred_empty": 50
+    },
+    "text_layer": {
+      "tp": 292,
+      "fp": 4,
+      "fn": 24,
+      "precision": 0.9865,
+      "recall": 0.9241,
+      "f1": 0.9542,
+      "exact_match_share_of_normalized_matches": 0.79,
+      "exact": {
+        "tp": 173,
+        "fp": 46,
+        "fn": 65,
+        "precision": 0.79,
+        "recall": 0.7269,
+        "f1": 0.7571
+      },
+      "evidence_quote_correct_share": 0.9966,
+      "unusable_detection": {
+        "tp": 1,
+        "fp": 15,
+        "fn": 2,
+        "precision": 0.0625,
+        "recall": 0.3333,
+        "f1": 0.1053,
+        "quote_correct_share": 1.0
+      },
+      "pairs": 419,
+      "pairs_gold_empty_and_pred_empty": 107
+    }
+  },
+  "missing_evidence_not_found_by_field": {
+    "comorbid_conditions": {
+      "n": 4,
+      "rate": 1.0
+    },
+    "evaluation_visit_date": {
+      "n": 1,
+      "rate": 1.0
+    },
+    "hypopnea_airflow_reduction_pct": {
+      "n": 1,
+      "rate": 1.0
+    },
+    "hypopnea_desaturation_pct": {
+      "n": 1,
+      "rate": 1.0
+    },
+    "hypopnea_min_duration_seconds": {
+      "n": 1,
+      "rate": 1.0
+    },
+    "sleep_symptoms": {
+      "n": 4,
+      "rate": 1.0
+    },
+    "sleep_test_channels": {
+      "n": 2,
+      "rate": 1.0
+    },
+    "test_ordering_physician": {
+      "n": 1,
+      "rate": 1.0
+    }
+  },
+  "error_categories": {
+    "missed_not_reported": 34,
+    "unusable_spurious": 24,
+    "missed_rejected:value_not_in_quote": 7,
+    "unusable_missed": 7,
+    "wrong_value": 5,
+    "missed_rejected:item_not_in_quote": 1
+  },
+  "error_categories_by_rendering": {
+    "scanned": {
+      "missed_not_reported": 15,
+      "unusable_spurious": 9,
+      "missed_rejected:value_not_in_quote": 6,
+      "unusable_missed": 5,
+      "wrong_value": 1,
+      "missed_rejected:item_not_in_quote": 1
+    },
+    "text_layer": {
+      "missed_not_reported": 19,
+      "unusable_spurious": 15,
+      "wrong_value": 4,
+      "unusable_missed": 2,
+      "missed_rejected:value_not_in_quote": 1
+    }
+  },
+  "error_examples": {
+    "missed_rejected:value_not_in_quote": [
+      {
+        "case": "cpap_001",
+        "doc": "sleep_report_001",
+        "rendering": "scanned",
+        "field": "hypopnea_desaturation_pct",
+        "gold": [
+          "4.00"
+        ],
+        "pred": [],
+        "pred_raw": [
+          "4%"
+        ],
+        "pred_quotes": [],
+        "gold_unusable_quotes": [],
+        "pred_unusable_quotes": [],
+        "flags": [
+          "value_not_in_quote"
+        ]
+      },
+      {
+        "case": "cpap_017",
+        "doc": "sleep_report_017",
+        "rendering": "scanned",
+        "field": "sleep_test_date",
+        "gold": [
+          "2026-10-08"
+        ],
+        "pred": [],
+        "pred_raw": [
+          "08/10/2026"
+        ],
+        "pred_quotes": [],
+        "gold_unusable_quotes": [],
+        "pred_unusable_quotes": [],
+        "flags": [
+          "value_not_in_quote"
+        ]
+      },
+      {
+        "case": "cpap_023",
+        "doc": "sleep_report_023",
+        "rendering": "text_layer",
+        "field": "recording_hours",
+        "gold": [
+          "5.30"
+        ],
+        "pred": [],
+        "pred_raw": [
+          "5.3 hours"
+        ],
+        "pred_quotes": [],
+        "gold_unusable_quotes": [],
+        "pred_unusable_quotes": [],
+        "flags": [
+          "value_not_in_quote"
+        ]
+      },
+      {
+        "case": "cpap_037",
+        "doc": "sleep_report_037",
+        "rendering": "scanned",
+        "field": "hypopnea_desaturation_pct",
+        "gold": [
+          "4.00"
+        ],
+        "pred": [],
+        "pred_raw": [
+          "4%"
+        ],
+        "pred_quotes": [],
+        "gold_unusable_quotes": [],
+        "pred_unusable_quotes": [],
+        "flags": [
+          "value_not_in_quote"
+        ]
+      },
+      {
+        "case": "cpap_050",
+        "doc": "order_050",
+        "rendering": "scanned",
+        "field": "birth_date",
+        "gold": [
+          "1985-11-11"
+        ],
+        "pred": [],
+        "pred_raw": [
+          "1985-01-01"
+        ],
+        "pred_quotes": [],
+        "gold_unusable_quotes": [],
+        "pred_unusable_quotes": [],
+        "flags": [
+          "value_not_in_quote"
+        ]
+      }
+    ],
+    "missed_not_reported": [
+      {
+        "case": "cpap_001",
+        "doc": "order_001",
+        "rendering": "scanned",
+        "field": "test_ordering_physician",
+        "gold": [
+          "tomas herrera"
+        ],
+        "pred": [],
+        "pred_raw": [],
+        "pred_quotes": [],
+        "gold_unusable_quotes": [],
+        "pred_unusable_quotes": [
+          "Ordering provider: Dr. Tomas Herrera, \u2018MD (treating physician)"
+        ],
+        "flags": []
+      },
+      {
+        "case": "cpap_002",
+        "doc": "sleep_report_002",
+        "rendering": "scanned",
+        "field": "hypopnea_airflow_reduction_pct",
+        "gold": [
+          "30.00"
+        ],
+        "pred": [],
+        "pred_raw": [],
+        "pred_quotes": [],
+        "gold_unusable_quotes": [],
+        "pred_unusable_quotes": [],
+        "flags": []
+      },
+      {
+        "case": "cpap_002",
+        "doc": "sleep_report_002",
+        "rendering": "scanned",
+        "field": "hypopnea_min_duration_seconds",
+        "gold": [
+          "10.00"
+        ],
+        "pred": [],
+        "pred_raw": [],
+        "pred_quotes": [],
+        "gold_unusable_quotes": [],
+        "pred_unusable_quotes": [],
+        "flags": []
+      },
+      {
+        "case": "cpap_002",
+        "doc": "sleep_report_002",
+        "rendering": "scanned",
+        "field": "hypopnea_desaturation_pct",
+        "gold": [
+          "4.00"
+        ],
+        "pred": [],
+        "pred_raw": [],
+        "pred_quotes": [],
+        "gold_unusable_quotes": [],
+        "pred_unusable_quotes": [],
+        "flags": []
+      },
+      {
+        "case": "cpap_002",
+        "doc": "order_002",
+        "rendering": "text_layer",
+        "field": "test_ordering_physician",
+        "gold": [
+          "rahul mehra"
+        ],
+        "pred": [],
+        "pred_raw": [],
+        "pred_quotes": [],
+        "gold_unusable_quotes": [],
+        "pred_unusable_quotes": [
+          "Ordered by: Dr. Rahul Mehra, MD (treating physician)"
+        ],
+        "flags": []
+      }
+    ],
+    "unusable_spurious": [
+      {
+        "case": "cpap_001",
+        "doc": "order_001",
+        "rendering": "scanned",
+        "field": "test_ordering_physician",
+        "gold": [
+          "tomas herrera"
+        ],
+        "pred": [],
+        "pred_raw": [],
+        "pred_quotes": [],
+        "gold_unusable_quotes": [],
+        "pred_unusable_quotes": [
+          "Ordering provider: Dr. Tomas Herrera, \u2018MD (treating physician)"
+        ],
+        "flags": []
+      },
+      {
+        "case": "cpap_002",
+        "doc": "order_002",
+        "rendering": "text_layer",
+        "field": "test_ordering_physician",
+        "gold": [
+          "rahul mehra"
+        ],
+        "pred": [],
+        "pred_raw": [],
+        "pred_quotes": [],
+        "gold_unusable_quotes": [],
+        "pred_unusable_quotes": [
+          "Ordered by: Dr. Rahul Mehra, MD (treating physician)"
+        ],
+        "flags": []
+      },
+      {
+        "case": "cpap_006",
+        "doc": "sleep_report_006",
+        "rendering": "text_layer",
+        "field": "sleep_test_date",
+        "gold": [
+          "2026-04-30"
+        ],
+        "pred": [],
+        "pred_raw": [],
+        "pred_quotes": [],
+        "gold_unusable_quotes": [],
+        "pred_unusable_quotes": [
+          "Recording date: 04/30/2026"
+        ],
+        "flags": []
+      },
+      {
+        "case": "cpap_006",
+        "doc": "order_006",
+        "rendering": "text_layer",
+        "field": "test_ordering_physician",
+        "gold": [
+          "owen castellano"
+        ],
+        "pred": [],
+        "pred_raw": [],
+        "pred_quotes": [],
+        "gold_unusable_quotes": [],
+        "pred_unusable_quotes": [
+          "Ordered by: Dr. Owen Castellano, MD (treating physician)"
+        ],
+        "flags": []
+      },
+      {
+        "case": "cpap_012",
+        "doc": "order_012",
+        "rendering": "text_layer",
+        "field": "test_ordering_physician",
+        "gold": [
+          "grace lindqvist"
+        ],
+        "pred": [],
+        "pred_raw": [],
+        "pred_quotes": [],
+        "gold_unusable_quotes": [],
+        "pred_unusable_quotes": [
+          "Ordered by: Dr. Grace Lindqvist, MD (treating physician)"
+        ],
+        "flags": []
+      }
+    ],
+    "unusable_missed": [
+      {
+        "case": "cpap_017",
+        "doc": "sleep_report_017",
+        "rendering": "scanned",
+        "field": "recording_hours",
+        "gold": [],
+        "pred": [],
+        "pred_raw": [],
+        "pred_quotes": [],
+        "gold_unusable_quotes": [
+          "Total recording time is documented in the technician log (not in this summary)."
+        ],
+        "pred_unusable_quotes": [],
+        "flags": []
+      },
+      {
+        "case": "cpap_050",
+        "doc": "sleep_report_050",
+        "rendering": "text_layer",
+        "field": "osa_diagnosis",
+        "gold": [],
+        "pred": [],
+        "pred_raw": [],
+        "pred_quotes": [],
+        "gold_unusable_quotes": [
+          "Results forwarded to the ordering physician for interpretation."
+        ],
+        "pred_unusable_quotes": [],
+        "flags": []
+      },
+      {
+        "case": "cpap_050",
+        "doc": "followup_note_050",
+        "rendering": "text_layer",
+        "field": "osa_diagnosis",
+        "gold": [],
+        "pred": [],
+        "pred_raw": [],
+        "pred_quotes": [],
+        "gold_unusable_quotes": [
+          "sleep study reviewed; formal interpretation pending."
+        ],
+        "pred_unusable_quotes": [],
+        "flags": []
+      },
+      {
+        "case": "cpap_066",
+        "doc": "sleep_report_066",
+        "rendering": "scanned",
+        "field": "hypopnea_airflow_reduction_pct",
+        "gold": [],
+        "pred": [],
+        "pred_raw": [],
+        "pred_quotes": [],
+        "gold_unusable_quotes": [
+          "Scoring: events were scored according to the current AASM Scoring Manual."
+        ],
+        "pred_unusable_quotes": [],
+        "flags": []
+      },
+      {
+        "case": "cpap_066",
+        "doc": "sleep_report_066",
+        "rendering": "scanned",
+        "field": "hypopnea_min_duration_seconds",
+        "gold": [],
+        "pred": [],
+        "pred_raw": [],
+        "pred_quotes": [],
+        "gold_unusable_quotes": [
+          "Scoring: events were scored according to the current AASM Scoring Manual."
+        ],
+        "pred_unusable_quotes": [],
+        "flags": []
+      }
+    ],
+    "wrong_value": [
+      {
+        "case": "cpap_021",
+        "doc": "sleep_report_021",
+        "rendering": "scanned",
+        "field": "respiratory_event_index",
+        "gold": [
+          "43.30"
+        ],
+        "pred": [
+          "79.00"
+        ],
+        "pred_raw": [
+          "79%"
+        ],
+        "pred_quotes": [
+          "giving an apnea-hypopnea index (AHI)\nwas 79%,"
+        ],
+        "gold_unusable_quotes": [],
+        "pred_unusable_quotes": [],
+        "flags": [
+          "unit_assumed"
+        ]
+      },
+      {
+        "case": "cpap_022",
+        "doc": "sleep_report_022",
+        "rendering": "text_layer",
+        "field": "sleep_test_type",
+        "gold": [
+          "hst_type_iv"
+        ],
+        "pred": [
+          "home_test_unspecified_type"
+        ],
+        "pred_raw": [
+          "home_test_unspecified_type"
+        ],
+        "pred_quotes": [
+          "Procedure: Unattended home sleep apnea test, Type IV device recording 3 channels (airflow, SpO2, heart\nrate)"
+        ],
+        "gold_unusable_quotes": [],
+        "pred_unusable_quotes": [],
+        "flags": []
+      },
+      {
+        "case": "cpap_024",
+        "doc": "sleep_report_024",
+        "rendering": "text_layer",
+        "field": "sleep_test_type",
+        "gold": [
+          "hst_type_iv"
+        ],
+        "pred": [
+          "home_test_unspecified_type"
+        ],
+        "pred_raw": [
+          "home_test_unspecified_type"
+        ],
+        "pred_quotes": [
+          "Procedure: Unattended home sleep apnea test, Type IV device recording 3 channels"
+        ],
+        "gold_unusable_quotes": [],
+        "pred_unusable_quotes": [],
+        "flags": []
+      },
+      {
+        "case": "cpap_049",
+        "doc": "sleep_report_049",
+        "rendering": "text_layer",
+        "field": "sleep_test_type",
+        "gold": [
+          "hst_type_iv"
+        ],
+        "pred": [
+          "home_test_unspecified_type"
+        ],
+        "pred_raw": [
+          "home_test_unspecified_type"
+        ],
+        "pred_quotes": [
+          "Procedure: Unattended home sleep apnea test, Type IV device recording 2 channels"
+        ],
+        "gold_unusable_quotes": [],
+        "pred_unusable_quotes": [],
+        "flags": []
+      },
+      {
+        "case": "cpap_100",
+        "doc": "sleep_report_100",
+        "rendering": "text_layer",
+        "field": "sleep_test_type",
+        "gold": [
+          "home_test_unspecified_type"
+        ],
+        "pred": [
+          "home_pulse_oximetry"
+        ],
+        "pred_raw": [
+          "home_pulse_oximetry"
+        ],
+        "pred_quotes": [
+          "Study type: Home sleep test"
+        ],
+        "gold_unusable_quotes": [],
+        "pred_unusable_quotes": [],
+        "flags": []
+      }
+    ],
+    "missed_rejected:item_not_in_quote": [
+      {
+        "case": "cpap_024",
+        "doc": "office_note_024",
+        "rendering": "scanned",
+        "field": "sleep_symptoms",
+        "gold": [
+          "excessive daytime sleepiness|present"
+        ],
+        "pred": [],
+        "pred_raw": [
+          "excessive daytime sleepiness"
+        ],
+        "pred_quotes": [],
+        "gold_unusable_quotes": [],
+        "pred_unusable_quotes": [],
+        "flags": [
+          "item_not_in_quote"
+        ]
+      }
+    ]
+  }
+}

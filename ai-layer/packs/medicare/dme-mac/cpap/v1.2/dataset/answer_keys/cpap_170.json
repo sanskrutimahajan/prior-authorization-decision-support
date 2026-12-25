@@ -1,7 +1,7 @@
 {
   "case_id": "cpap_170",
   "checklist_version": "cpap-v1.2",
-  "generator_version": "gen-2.0",
+  "generator_version": "gen-2.1",
   "seed": 20261119170,
   "profile": "p00_no_dx",
   "expected_result": "documentation_incomplete",
@@ -194,6 +194,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "sleep_report_170",
+      "kind": "value",
       "value": "1954-05-18",
       "assertion": null,
       "raw": "May 18, 1954",
@@ -209,6 +210,7 @@
     {
       "field_id": "sleep_test_date",
       "doc_id": "sleep_report_170",
+      "kind": "value",
       "value": "2026-04-20",
       "assertion": null,
       "raw": "April 20, 2026",
@@ -224,6 +226,7 @@
     {
       "field_id": "sleep_test_type",
       "doc_id": "sleep_report_170",
+      "kind": "value",
       "value": "hst_type_iv",
       "assertion": null,
       "raw": "Unattended home sleep apnea test, Type IV device recording 3 channels (airflow, SpO2, heart\nrate)",
@@ -239,6 +242,7 @@
     {
       "field_id": "sleep_test_channels",
       "doc_id": "sleep_report_170",
+      "kind": "value",
       "value": 3,
       "assertion": null,
       "raw": "3 channels",
@@ -254,6 +258,7 @@
     {
       "field_id": "test_supervising_physician",
       "doc_id": "sleep_report_170",
+      "kind": "value",
       "value": "Samuel Brightwater",
       "assertion": null,
       "raw": "Dr. Samuel Brightwater",
@@ -275,6 +280,7 @@
     {
       "field_id": "recording_hours",
       "doc_id": "sleep_report_170",
+      "kind": "value",
       "value": 4.8,
       "assertion": null,
       "raw": "Total recording time: 4.8 hours",
@@ -290,6 +296,7 @@
     {
       "field_id": "respiratory_event_count",
       "doc_id": "sleep_report_170",
+      "kind": "value",
       "value": 82,
       "assertion": null,
       "raw": "Total apneas + hypopneas: 82",
@@ -305,6 +312,7 @@
     {
       "field_id": "respiratory_event_index",
       "doc_id": "sleep_report_170",
+      "kind": "value",
       "value": 17.1,
       "assertion": null,
       "raw": "17.1 events per hour",
@@ -320,6 +328,7 @@
     {
       "field_id": "respiratory_event_index_type",
       "doc_id": "sleep_report_170",
+      "kind": "value",
       "value": "AHI",
       "assertion": null,
       "raw": "AHI",
@@ -335,6 +344,7 @@
     {
       "field_id": "hypopnea_airflow_reduction_pct",
       "doc_id": "sleep_report_170",
+      "kind": "value",
       "value": 30.0,
       "assertion": null,
       "raw": ">=30% reduction",
@@ -350,6 +360,7 @@
     {
       "field_id": "hypopnea_min_duration_seconds",
       "doc_id": "sleep_report_170",
+      "kind": "value",
       "value": 10.0,
       "assertion": null,
       "raw": ">=10 seconds",
@@ -365,6 +376,7 @@
     {
       "field_id": "hypopnea_desaturation_pct",
       "doc_id": "sleep_report_170",
+      "kind": "value",
       "value": 4.0,
       "assertion": null,
       "raw": ">=4% oxygen desaturation",
@@ -378,8 +390,25 @@
       ]
     },
     {
+      "field_id": "osa_diagnosis",
+      "doc_id": "sleep_report_170",
+      "kind": "unusable",
+      "value": null,
+      "assertion": null,
+      "raw": "Results forwarded to the ordering physician for interpretation.",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1155,
+          "end": 1218,
+          "quote": "Results forwarded to the ordering physician for interpretation."
+        }
+      ]
+    },
+    {
       "field_id": "birth_date",
       "doc_id": "office_note_170",
+      "kind": "value",
       "value": "1954-05-18",
       "assertion": null,
       "raw": "05/18/1954",
@@ -401,6 +430,7 @@
     {
       "field_id": "evaluation_visit_date",
       "doc_id": "office_note_170",
+      "kind": "value",
       "value": "2026-03-13",
       "assertion": null,
       "raw": "03/13/2026",
@@ -416,6 +446,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "problem_list_170",
+      "kind": "value",
       "value": "1954-05-18",
       "assertion": null,
       "raw": "May 18, 1954",
@@ -431,6 +462,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "order_170",
+      "kind": "value",
       "value": "1954-05-18",
       "assertion": null,
       "raw": "May 18, 1954",
@@ -446,6 +478,7 @@
     {
       "field_id": "test_ordering_physician",
       "doc_id": "order_170",
+      "kind": "value",
       "value": "Grace Lindqvist",
       "assertion": null,
       "raw": "Dr. Grace Lindqvist",
@@ -475,7 +508,7 @@
     },
     {
       "field_id": "osa_diagnosis",
-      "status": "not_found"
+      "status": "unusable"
     },
     {
       "field_id": "evaluation_visit_date",

@@ -1,7 +1,7 @@
 {
   "case_id": "cpap_108",
   "checklist_version": "cpap-v1.2",
-  "generator_version": "gen-2.0",
+  "generator_version": "gen-2.1",
   "seed": 20261119108,
   "profile": "p07_vague",
   "expected_result": "documentation_incomplete",
@@ -219,6 +219,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "sleep_report_108",
+      "kind": "value",
       "value": "1966-07-02",
       "assertion": null,
       "raw": "1966-07-02",
@@ -234,6 +235,7 @@
     {
       "field_id": "sleep_test_date",
       "doc_id": "sleep_report_108",
+      "kind": "value",
       "value": "2026-03-27",
       "assertion": null,
       "raw": "2026-03-27",
@@ -249,6 +251,7 @@
     {
       "field_id": "sleep_test_type",
       "doc_id": "sleep_report_108",
+      "kind": "value",
       "value": "hst_type_iv",
       "assertion": null,
       "raw": "Unattended home sleep apnea test, Type IV device recording 3 channels (airflow, SpO2, heart\nrate)",
@@ -264,6 +267,7 @@
     {
       "field_id": "sleep_test_channels",
       "doc_id": "sleep_report_108",
+      "kind": "value",
       "value": 3,
       "assertion": null,
       "raw": "3 channels",
@@ -279,6 +283,7 @@
     {
       "field_id": "test_supervising_physician",
       "doc_id": "sleep_report_108",
+      "kind": "value",
       "value": "Victor Nakamura",
       "assertion": null,
       "raw": "Victor Nakamura",
@@ -300,6 +305,7 @@
     {
       "field_id": "recording_hours",
       "doc_id": "sleep_report_108",
+      "kind": "value",
       "value": 6.6,
       "assertion": null,
       "raw": "Total recording time was 396 minutes",
@@ -315,6 +321,7 @@
     {
       "field_id": "respiratory_event_count",
       "doc_id": "sleep_report_108",
+      "kind": "value",
       "value": 302,
       "assertion": null,
       "raw": "302 apneas and hypopneas",
@@ -330,6 +337,7 @@
     {
       "field_id": "respiratory_event_index",
       "doc_id": "sleep_report_108",
+      "kind": "value",
       "value": 45.7,
       "assertion": null,
       "raw": "45.7 events/hour",
@@ -345,6 +353,7 @@
     {
       "field_id": "respiratory_event_index_type",
       "doc_id": "sleep_report_108",
+      "kind": "value",
       "value": "AHI",
       "assertion": null,
       "raw": "apnea-hypopnea index (AHI)",
@@ -358,8 +367,57 @@
       ]
     },
     {
+      "field_id": "hypopnea_airflow_reduction_pct",
+      "doc_id": "sleep_report_108",
+      "kind": "unusable",
+      "value": null,
+      "assertion": null,
+      "raw": "Scoring: events were scored according to the current AASM Scoring Manual.",
+      "locations": [
+        {
+          "page": 1,
+          "start": 661,
+          "end": 734,
+          "quote": "Scoring: events were scored according to the current AASM Scoring Manual."
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_min_duration_seconds",
+      "doc_id": "sleep_report_108",
+      "kind": "unusable",
+      "value": null,
+      "assertion": null,
+      "raw": "Scoring: events were scored according to the current AASM Scoring Manual.",
+      "locations": [
+        {
+          "page": 1,
+          "start": 661,
+          "end": 734,
+          "quote": "Scoring: events were scored according to the current AASM Scoring Manual."
+        }
+      ]
+    },
+    {
+      "field_id": "hypopnea_desaturation_pct",
+      "doc_id": "sleep_report_108",
+      "kind": "unusable",
+      "value": null,
+      "assertion": null,
+      "raw": "Scoring: events were scored according to the current AASM Scoring Manual.",
+      "locations": [
+        {
+          "page": 1,
+          "start": 661,
+          "end": 734,
+          "quote": "Scoring: events were scored according to the current AASM Scoring Manual."
+        }
+      ]
+    },
+    {
       "field_id": "osa_diagnosis",
       "doc_id": "sleep_report_108",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "Obstructive sleep apnea",
@@ -375,6 +433,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "office_note_108",
+      "kind": "value",
       "value": "1966-07-02",
       "assertion": null,
       "raw": "1966-07-02",
@@ -390,6 +449,7 @@
     {
       "field_id": "evaluation_visit_date",
       "doc_id": "office_note_108",
+      "kind": "value",
       "value": "2026-03-11",
       "assertion": null,
       "raw": "2026-03-11",
@@ -405,6 +465,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "problem_list_108",
+      "kind": "value",
       "value": "1966-07-02",
       "assertion": null,
       "raw": "07/02/1966",
@@ -420,6 +481,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "problem_list_108",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "Obstructive sleep apnea (G47.33)",
@@ -435,6 +497,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "order_108",
+      "kind": "value",
       "value": "1966-07-02",
       "assertion": null,
       "raw": "02-Jul-1966",
@@ -450,6 +513,7 @@
     {
       "field_id": "test_ordering_physician",
       "doc_id": "order_108",
+      "kind": "value",
       "value": "Dana Whitfield",
       "assertion": null,
       "raw": "Dr. Dana Whitfield",
@@ -471,6 +535,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "followup_note_108",
+      "kind": "value",
       "value": "1966-07-02",
       "assertion": null,
       "raw": "02-Jul-1966",
@@ -486,6 +551,7 @@
     {
       "field_id": "sleep_test_date",
       "doc_id": "followup_note_108",
+      "kind": "value",
       "value": "2026-03-27",
       "assertion": null,
       "raw": "27-Mar-2026",
@@ -501,6 +567,7 @@
     {
       "field_id": "respiratory_event_index",
       "doc_id": "followup_note_108",
+      "kind": "value",
       "value": 45.7,
       "assertion": null,
       "raw": "45.7 events per hour",
@@ -516,6 +583,7 @@
     {
       "field_id": "respiratory_event_index_type",
       "doc_id": "followup_note_108",
+      "kind": "value",
       "value": "AHI",
       "assertion": null,
       "raw": "AHI",
@@ -531,6 +599,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "followup_note_108",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "obstructive sleep apnea",
@@ -631,15 +700,15 @@
     },
     {
       "field_id": "hypopnea_airflow_reduction_pct",
-      "status": "not_found"
+      "status": "unusable"
     },
     {
       "field_id": "hypopnea_min_duration_seconds",
-      "status": "not_found"
+      "status": "unusable"
     },
     {
       "field_id": "hypopnea_desaturation_pct",
-      "status": "not_found"
+      "status": "unusable"
     },
     {
       "field_id": "sleep_symptoms",

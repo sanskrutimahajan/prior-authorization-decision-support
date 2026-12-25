@@ -1,7 +1,7 @@
 {
   "case_id": "cpap_036",
   "checklist_version": "cpap-v1.2",
-  "generator_version": "gen-2.0",
+  "generator_version": "gen-2.1",
   "seed": 20261119036,
   "profile": "complete_ahi15",
   "expected_result": "documentation_complete",
@@ -188,6 +188,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "sleep_report_036",
+      "kind": "value",
       "value": "1962-01-06",
       "assertion": null,
       "raw": "01/06/1962",
@@ -209,6 +210,7 @@
     {
       "field_id": "sleep_test_date",
       "doc_id": "sleep_report_036",
+      "kind": "value",
       "value": "2026-07-11",
       "assertion": null,
       "raw": "07/11/2026",
@@ -224,6 +226,7 @@
     {
       "field_id": "sleep_test_type",
       "doc_id": "sleep_report_036",
+      "kind": "value",
       "value": "attended_psg_lab",
       "assertion": null,
       "raw": "Attended in-laboratory polysomnography (PSG)",
@@ -239,6 +242,7 @@
     {
       "field_id": "test_supervising_physician",
       "doc_id": "sleep_report_036",
+      "kind": "value",
       "value": "Victor Nakamura",
       "assertion": null,
       "raw": "Victor Nakamura",
@@ -260,6 +264,7 @@
     {
       "field_id": "recording_hours",
       "doc_id": "sleep_report_036",
+      "kind": "value",
       "value": 7.1,
       "assertion": null,
       "raw": "7.1 h",
@@ -275,6 +280,7 @@
     {
       "field_id": "respiratory_event_count",
       "doc_id": "sleep_report_036",
+      "kind": "value",
       "value": 306,
       "assertion": null,
       "raw": "306",
@@ -290,6 +296,7 @@
     {
       "field_id": "respiratory_event_index",
       "doc_id": "sleep_report_036",
+      "kind": "value",
       "value": 43.1,
       "assertion": null,
       "raw": "43.1 /hr",
@@ -305,6 +312,7 @@
     {
       "field_id": "respiratory_event_index_type",
       "doc_id": "sleep_report_036",
+      "kind": "value",
       "value": "AHI",
       "assertion": null,
       "raw": "apnea-hypopnea index (AHI)",
@@ -320,6 +328,7 @@
     {
       "field_id": "hypopnea_airflow_reduction_pct",
       "doc_id": "sleep_report_036",
+      "kind": "value",
       "value": 30.0,
       "assertion": null,
       "raw": ">=30% reduction",
@@ -335,6 +344,7 @@
     {
       "field_id": "hypopnea_min_duration_seconds",
       "doc_id": "sleep_report_036",
+      "kind": "value",
       "value": 10.0,
       "assertion": null,
       "raw": ">=10 seconds",
@@ -350,6 +360,7 @@
     {
       "field_id": "hypopnea_desaturation_pct",
       "doc_id": "sleep_report_036",
+      "kind": "value",
       "value": 4.0,
       "assertion": null,
       "raw": ">=4% oxygen desaturation",
@@ -365,6 +376,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "sleep_report_036",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "obstructive sleep apnea",
@@ -380,6 +392,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "office_note_036",
+      "kind": "value",
       "value": "1962-01-06",
       "assertion": null,
       "raw": "1962-01-06",
@@ -395,6 +408,7 @@
     {
       "field_id": "evaluation_visit_date",
       "doc_id": "office_note_036",
+      "kind": "value",
       "value": "2026-05-30",
       "assertion": null,
       "raw": "2026-05-30",
@@ -410,6 +424,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "problem_list_036",
+      "kind": "value",
       "value": "1962-01-06",
       "assertion": null,
       "raw": "01/06/1962",
@@ -425,6 +440,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "problem_list_036",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "Obstructive sleep apnea (G47.33)",
@@ -440,6 +456,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "order_036",
+      "kind": "value",
       "value": "1962-01-06",
       "assertion": null,
       "raw": "01/06/1962",
@@ -455,6 +472,7 @@
     {
       "field_id": "test_ordering_physician",
       "doc_id": "order_036",
+      "kind": "value",
       "value": "Owen Castellano",
       "assertion": null,
       "raw": "Dr. Owen Castellano",

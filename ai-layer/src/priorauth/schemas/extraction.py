@@ -34,7 +34,8 @@ class Evidence(_Strict):
 class ExtractedValue(_Strict):
     field_id: str = Field(pattern=FIELD_ID)
     doc_id: str = Field(min_length=1)
-    status: Literal["found", "not_found"]
+    # unusable: the document mentions the field without a usable value (ADR 027); quote, no value
+    status: Literal["found", "unusable", "not_found"]
     raw: str | None = None  # the value as the model wrote it
     value: Value | None = None  # normalized
     assertion: Assertion | None = None  # findings only
@@ -49,15 +50,28 @@ class ExtractedValue(_Strict):
             )
         if self.status == "not_found" and (self.value is not None or self.evidence is not None):
             raise ValueError(f"{self.field_id}: not_found carries no value or evidence")
+        if self.status == "unusable" and (self.value is not None or self.evidence is None):
+            raise ValueError(f"{self.field_id}: unusable needs evidence and carries no value")
         return self
 
 
 class FieldResult(_Strict):
+    """Merged across documents. A value anywhere wins over an unusable mention elsewhere; unusable
+    means only unusable mentions were found (their quotes are the evidence)."""
+
     field_id: str = Field(pattern=FIELD_ID)
-    status: Literal["found", "not_found", "conflicting"]
+    status: Literal["found", "unusable", "not_found", "conflicting"]
     values: list[Value] = Field(default_factory=list)  # findings: "item|assertion"
     evidence: list[Evidence] = Field(default_factory=list)
     flags: list[str] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def _status_matches_values(self) -> FieldResult:
+        if self.status in ("unusable", "not_found") and self.values:
+            raise ValueError(f"{self.field_id}: {self.status} carries no values")
+        if self.status == "unusable" and not self.evidence:
+            raise ValueError(f"{self.field_id}: unusable needs evidence")
+        return self
 
 
 class ValidationResult(_Strict):
@@ -82,6 +96,7 @@ class CaseExtraction(_Strict):
     model_digest: str
     prompt_version: str
     fieldset_version: str
+    output_schema_version: int = 1
     documents: list[DocumentExtraction]
     fields: list[FieldResult]
     validations: list[ValidationResult]

@@ -1,7 +1,7 @@
 {
   "case_id": "cpap_164",
   "checklist_version": "cpap-v1.2",
-  "generator_version": "gen-2.0",
+  "generator_version": "gen-2.1",
   "seed": 20261119164,
   "profile": "p03_oximetry",
   "expected_result": "documentation_incomplete",
@@ -204,6 +204,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "sleep_report_164",
+      "kind": "value",
       "value": "1991-02-15",
       "assertion": null,
       "raw": "02/15/1991",
@@ -219,6 +220,7 @@
     {
       "field_id": "sleep_test_date",
       "doc_id": "sleep_report_164",
+      "kind": "value",
       "value": "2026-03-28",
       "assertion": null,
       "raw": "03/28/2026",
@@ -234,6 +236,7 @@
     {
       "field_id": "sleep_test_type",
       "doc_id": "sleep_report_164",
+      "kind": "value",
       "value": "home_pulse_oximetry",
       "assertion": null,
       "raw": "overnight home oximetry",
@@ -249,6 +252,7 @@
     {
       "field_id": "test_supervising_physician",
       "doc_id": "sleep_report_164",
+      "kind": "value",
       "value": "Samuel Brightwater",
       "assertion": null,
       "raw": "Samuel Brightwater",
@@ -270,6 +274,7 @@
     {
       "field_id": "recording_hours",
       "doc_id": "sleep_report_164",
+      "kind": "value",
       "value": 5.6,
       "assertion": null,
       "raw": "Total recording time: 5.6 hrs",
@@ -285,6 +290,7 @@
     {
       "field_id": "respiratory_event_count",
       "doc_id": "sleep_report_164",
+      "kind": "value",
       "value": 217,
       "assertion": null,
       "raw": "Total apneas + hypopneas: 217",
@@ -300,6 +306,7 @@
     {
       "field_id": "respiratory_event_index",
       "doc_id": "sleep_report_164",
+      "kind": "value",
       "value": 38.7,
       "assertion": null,
       "raw": "38.7/h",
@@ -315,6 +322,7 @@
     {
       "field_id": "respiratory_event_index_type",
       "doc_id": "sleep_report_164",
+      "kind": "value",
       "value": "AHI",
       "assertion": null,
       "raw": "AHI",
@@ -330,6 +338,7 @@
     {
       "field_id": "hypopnea_airflow_reduction_pct",
       "doc_id": "sleep_report_164",
+      "kind": "value",
       "value": 30.0,
       "assertion": null,
       "raw": ">=30% airflow drop",
@@ -345,6 +354,7 @@
     {
       "field_id": "hypopnea_min_duration_seconds",
       "doc_id": "sleep_report_164",
+      "kind": "value",
       "value": 10.0,
       "assertion": null,
       "raw": ">=10s",
@@ -360,6 +370,7 @@
     {
       "field_id": "hypopnea_desaturation_pct",
       "doc_id": "sleep_report_164",
+      "kind": "value",
       "value": 4.0,
       "assertion": null,
       "raw": ">=4% desat",
@@ -375,6 +386,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "sleep_report_164",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "OSA",
@@ -390,6 +402,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "office_note_164",
+      "kind": "value",
       "value": "1991-02-15",
       "assertion": null,
       "raw": "02/15/1991",
@@ -411,6 +424,7 @@
     {
       "field_id": "evaluation_visit_date",
       "doc_id": "office_note_164",
+      "kind": "value",
       "value": "2026-02-21",
       "assertion": null,
       "raw": "02/21/2026",
@@ -426,6 +440,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "problem_list_164",
+      "kind": "value",
       "value": "1991-02-15",
       "assertion": null,
       "raw": "2/15/91",
@@ -441,6 +456,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "problem_list_164",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "Obstructive sleep apnea (G47.33)",
@@ -456,6 +472,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "order_164",
+      "kind": "value",
       "value": "1991-02-15",
       "assertion": null,
       "raw": "2/15/91",
@@ -471,6 +488,7 @@
     {
       "field_id": "test_ordering_physician",
       "doc_id": "order_164",
+      "kind": "value",
       "value": "Rahul Mehra",
       "assertion": null,
       "raw": "Dr. Rahul Mehra",

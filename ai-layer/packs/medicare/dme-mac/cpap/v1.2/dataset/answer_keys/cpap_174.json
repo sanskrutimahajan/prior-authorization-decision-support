@@ -1,7 +1,7 @@
 {
   "case_id": "cpap_174",
   "checklist_version": "cpap-v1.2",
-  "generator_version": "gen-2.0",
+  "generator_version": "gen-2.1",
   "seed": 20261119174,
   "profile": "p01_absent",
   "expected_result": "documentation_incomplete",
@@ -168,6 +168,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "sleep_report_174",
+      "kind": "value",
       "value": "1987-12-04",
       "assertion": null,
       "raw": "1987-12-04",
@@ -183,6 +184,7 @@
     {
       "field_id": "sleep_test_date",
       "doc_id": "sleep_report_174",
+      "kind": "value",
       "value": "2026-02-26",
       "assertion": null,
       "raw": "2026-02-26",
@@ -198,6 +200,7 @@
     {
       "field_id": "sleep_test_type",
       "doc_id": "sleep_report_174",
+      "kind": "value",
       "value": "hst_type_iii",
       "assertion": null,
       "raw": "Unattended home sleep apnea test, Type III device (4 channels: nasal\nairflow, respiratory effort, heart rate, SpO2)",
@@ -213,6 +216,7 @@
     {
       "field_id": "sleep_test_channels",
       "doc_id": "sleep_report_174",
+      "kind": "value",
       "value": 4,
       "assertion": null,
       "raw": "4 channels",
@@ -228,6 +232,7 @@
     {
       "field_id": "test_supervising_physician",
       "doc_id": "sleep_report_174",
+      "kind": "value",
       "value": "Samuel Brightwater",
       "assertion": null,
       "raw": "Samuel Brightwater",
@@ -249,6 +254,7 @@
     {
       "field_id": "recording_hours",
       "doc_id": "sleep_report_174",
+      "kind": "value",
       "value": 7.0,
       "assertion": null,
       "raw": "Total recording time: 7.0 hours",
@@ -264,6 +270,7 @@
     {
       "field_id": "respiratory_event_count",
       "doc_id": "sleep_report_174",
+      "kind": "value",
       "value": 349,
       "assertion": null,
       "raw": "Total apneas + hypopneas: 349",
@@ -279,6 +286,7 @@
     {
       "field_id": "respiratory_event_index",
       "doc_id": "sleep_report_174",
+      "kind": "value",
       "value": 49.8,
       "assertion": null,
       "raw": "49.8 /hr",
@@ -294,6 +302,7 @@
     {
       "field_id": "respiratory_event_index_type",
       "doc_id": "sleep_report_174",
+      "kind": "value",
       "value": "AHI",
       "assertion": null,
       "raw": "AHI",
@@ -309,6 +318,7 @@
     {
       "field_id": "hypopnea_airflow_reduction_pct",
       "doc_id": "sleep_report_174",
+      "kind": "value",
       "value": 30.0,
       "assertion": null,
       "raw": ">=30% reduction",
@@ -324,6 +334,7 @@
     {
       "field_id": "hypopnea_min_duration_seconds",
       "doc_id": "sleep_report_174",
+      "kind": "value",
       "value": 10.0,
       "assertion": null,
       "raw": ">=10 seconds",
@@ -339,6 +350,7 @@
     {
       "field_id": "hypopnea_desaturation_pct",
       "doc_id": "sleep_report_174",
+      "kind": "value",
       "value": 4.0,
       "assertion": null,
       "raw": ">=4% oxygen desaturation",
@@ -354,6 +366,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "sleep_report_174",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "obstructive sleep apnea",
@@ -369,6 +382,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "office_note_174",
+      "kind": "value",
       "value": "1987-12-04",
       "assertion": null,
       "raw": "1987-12-04",
@@ -384,6 +398,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "problem_list_174",
+      "kind": "value",
       "value": "1987-12-04",
       "assertion": null,
       "raw": "1987-12-04",
@@ -399,6 +414,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "problem_list_174",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "Obstructive sleep apnea (G47.33)",
@@ -414,6 +430,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "order_174",
+      "kind": "value",
       "value": "1987-12-04",
       "assertion": null,
       "raw": "1987-12-04",
@@ -429,6 +446,7 @@
     {
       "field_id": "test_ordering_physician",
       "doc_id": "order_174",
+      "kind": "value",
       "value": "Priya Raman",
       "assertion": null,
       "raw": "Dr. Priya Raman",

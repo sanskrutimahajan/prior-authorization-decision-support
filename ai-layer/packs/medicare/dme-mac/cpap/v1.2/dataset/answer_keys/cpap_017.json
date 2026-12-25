@@ -1,7 +1,7 @@
 {
   "case_id": "cpap_017",
   "checklist_version": "cpap-v1.2",
-  "generator_version": "gen-2.0",
+  "generator_version": "gen-2.1",
   "seed": 20261119017,
   "profile": "p06_ambiguous",
   "expected_result": "documentation_incomplete",
@@ -188,6 +188,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "sleep_report_017",
+      "kind": "value",
       "value": "1954-05-18",
       "assertion": null,
       "raw": "May 18, 1954",
@@ -203,6 +204,7 @@
     {
       "field_id": "sleep_test_date",
       "doc_id": "sleep_report_017",
+      "kind": "value",
       "value": "2026-10-08",
       "assertion": null,
       "raw": "October 8, 2026",
@@ -218,6 +220,7 @@
     {
       "field_id": "sleep_test_type",
       "doc_id": "sleep_report_017",
+      "kind": "value",
       "value": "hst_type_iii",
       "assertion": null,
       "raw": "Unattended home sleep apnea test, Type III device (4 channels: nasal airflow, respiratory\neffort, heart rate, SpO2)",
@@ -233,6 +236,7 @@
     {
       "field_id": "sleep_test_channels",
       "doc_id": "sleep_report_017",
+      "kind": "value",
       "value": 4,
       "assertion": null,
       "raw": "4 channels",
@@ -248,6 +252,7 @@
     {
       "field_id": "test_supervising_physician",
       "doc_id": "sleep_report_017",
+      "kind": "value",
       "value": "Helen Okafor",
       "assertion": null,
       "raw": "Helen Okafor",
@@ -267,8 +272,25 @@
       ]
     },
     {
+      "field_id": "recording_hours",
+      "doc_id": "sleep_report_017",
+      "kind": "unusable",
+      "value": null,
+      "assertion": null,
+      "raw": "Total recording time is documented in the technician log (not in this summary).",
+      "locations": [
+        {
+          "page": 1,
+          "start": 486,
+          "end": 565,
+          "quote": "Total recording time is documented in the technician log (not in this summary)."
+        }
+      ]
+    },
+    {
       "field_id": "respiratory_event_count",
       "doc_id": "sleep_report_017",
+      "kind": "value",
       "value": 254,
       "assertion": null,
       "raw": "254 apneas and hypopneas",
@@ -284,6 +306,7 @@
     {
       "field_id": "respiratory_event_index",
       "doc_id": "sleep_report_017",
+      "kind": "value",
       "value": 46.1,
       "assertion": null,
       "raw": "46.1 /hr",
@@ -299,6 +322,7 @@
     {
       "field_id": "respiratory_event_index_type",
       "doc_id": "sleep_report_017",
+      "kind": "value",
       "value": "AHI",
       "assertion": null,
       "raw": "apnea-hypopnea index (AHI)",
@@ -314,6 +338,7 @@
     {
       "field_id": "hypopnea_airflow_reduction_pct",
       "doc_id": "sleep_report_017",
+      "kind": "value",
       "value": 30.0,
       "assertion": null,
       "raw": "at least 30% drop",
@@ -329,6 +354,7 @@
     {
       "field_id": "hypopnea_min_duration_seconds",
       "doc_id": "sleep_report_017",
+      "kind": "value",
       "value": 10.0,
       "assertion": null,
       "raw": "at least 10 seconds",
@@ -344,6 +370,7 @@
     {
       "field_id": "hypopnea_desaturation_pct",
       "doc_id": "sleep_report_017",
+      "kind": "value",
       "value": 4.0,
       "assertion": null,
       "raw": "desaturation\nof 4% or more",
@@ -359,6 +386,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "sleep_report_017",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "obstructive sleep apnea",
@@ -374,6 +402,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "office_note_017",
+      "kind": "value",
       "value": "1954-05-18",
       "assertion": null,
       "raw": "May 18, 1954",
@@ -395,6 +424,7 @@
     {
       "field_id": "evaluation_visit_date",
       "doc_id": "office_note_017",
+      "kind": "value",
       "value": "2026-09-07",
       "assertion": null,
       "raw": "September 7, 2026",
@@ -410,6 +440,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "problem_list_017",
+      "kind": "value",
       "value": "1954-05-18",
       "assertion": null,
       "raw": "1954-05-18",
@@ -425,6 +456,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "problem_list_017",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "Obstructive sleep apnea (G47.33)",
@@ -440,6 +472,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "order_017",
+      "kind": "value",
       "value": "1954-05-18",
       "assertion": null,
       "raw": "1954-05-18",
@@ -455,6 +488,7 @@
     {
       "field_id": "test_ordering_physician",
       "doc_id": "order_017",
+      "kind": "value",
       "value": "Rahul Mehra",
       "assertion": null,
       "raw": "Dr. Rahul Mehra",
@@ -541,7 +575,7 @@
     },
     {
       "field_id": "recording_hours",
-      "status": "not_found"
+      "status": "unusable"
     },
     {
       "field_id": "respiratory_event_count",

@@ -61,10 +61,13 @@ def main() -> None:
     conf_ocr: list[float] = []
     exact_layer = 0
     quotes: dict[str, list[int]] = defaultdict(lambda: [0, 0, 0])  # key -> [n, exact, within 10%]
+    unreadable: dict[str, str] = {}
     t0 = time.perf_counter()
     for cid in split[args.split]:
         key = CaseKey.model_validate_json((data / "answer_keys" / f"{cid}.json").read_text("utf-8"))
-        docs = ingest_case(data / "cases" / cid, settings.ingest, ocr, cache)
+        ingested = ingest_case(data / "cases" / cid, settings.ingest, ocr, cache)
+        docs = ingested.documents
+        unreadable |= ingested.unreadable
         gold = {d.doc_id: d for d in key.documents}
         for doc_id, doc in docs.items():
             g = gold[doc_id]
@@ -111,6 +114,7 @@ def main() -> None:
             "ocr_engine": ocr.name,
             "ingest_settings": settings.ingest.model_dump(),
             "elapsed_seconds_incl_cache": round(elapsed, 1),
+            "documents_unreadable": unreadable,
         },
         "pages": {
             "total": pages_total,

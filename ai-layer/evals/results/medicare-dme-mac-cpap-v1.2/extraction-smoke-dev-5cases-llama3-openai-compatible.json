@@ -1,0 +1,204 @@
+{
+  "kind": "smoke check, not a scored evaluation",
+  "run_id": "smoke-llama3-openai",
+  "split": "dev",
+  "cases": [
+    "cpap_001",
+    "cpap_002",
+    "cpap_006",
+    "cpap_012",
+    "cpap_013"
+  ],
+  "model": "llama3:latest",
+  "model_digest": "llama3:latest@365c0bd3c000a25d28ddbf732fe1c6add414de7275464c4e4d1c3b5fcb5d8ad1",
+  "prompt_version": "extract-v1",
+  "document_field_pairs": 149,
+  "outcomes": {
+    "correct_value": 98,
+    "miss": 14,
+    "wrong_value": 9,
+    "correct_not_found": 28
+  },
+  "by_rendering": {
+    "scanned": {
+      "correct_value": 40,
+      "miss": 8,
+      "correct_not_found": 12,
+      "wrong_value": 3
+    },
+    "text_layer": {
+      "correct_value": 58,
+      "wrong_value": 6,
+      "correct_not_found": 16,
+      "miss": 6
+    }
+  },
+  "by_field": {
+    "birth_date": {
+      "correct_value": 24
+    },
+    "comorbid_conditions": {
+      "correct_not_found": 10
+    },
+    "evaluation_visit_date": {
+      "correct_value": 4,
+      "miss": 1
+    },
+    "hypopnea_airflow_reduction_pct": {
+      "miss": 4,
+      "correct_value": 1
+    },
+    "hypopnea_desaturation_pct": {
+      "miss": 4,
+      "correct_value": 1
+    },
+    "hypopnea_min_duration_seconds": {
+      "miss": 4,
+      "correct_value": 1
+    },
+    "osa_diagnosis": {
+      "correct_value": 12,
+      "wrong_value": 5,
+      "miss": 1,
+      "correct_not_found": 1
+    },
+    "recording_hours": {
+      "correct_value": 5
+    },
+    "respiratory_event_count": {
+      "correct_value": 5
+    },
+    "respiratory_event_index": {
+      "correct_value": 9,
+      "correct_not_found": 5
+    },
+    "respiratory_event_index_type": {
+      "correct_value": 9,
+      "correct_not_found": 5
+    },
+    "sleep_symptoms": {
+      "wrong_value": 1,
+      "correct_value": 1,
+      "correct_not_found": 7
+    },
+    "sleep_test_channels": {
+      "correct_value": 5
+    },
+    "sleep_test_date": {
+      "correct_value": 9
+    },
+    "sleep_test_type": {
+      "correct_value": 2,
+      "wrong_value": 3
+    },
+    "test_ordering_physician": {
+      "correct_value": 5
+    },
+    "test_supervising_physician": {
+      "correct_value": 5
+    }
+  },
+  "rejection_flags": {
+    "ungrounded": 5,
+    "no_quote": 30,
+    "item_not_in_quote": 18,
+    "found_without_value_or_quote": 2,
+    "page_corrected": 1
+  },
+  "wrong_values": [
+    {
+      "case": "cpap_001",
+      "doc": "office_note_001",
+      "field": "osa_diagnosis",
+      "gold": [],
+      "run": [
+        "('present', None)"
+      ]
+    },
+    {
+      "case": "cpap_001",
+      "doc": "office_note_001",
+      "field": "sleep_symptoms",
+      "gold": [
+        "('excessive daytime sleepiness', <Assertion.NEGATED: 'negated'>)",
+        "('impaired cognition', <Assertion.NEGATED: 'negated'>)",
+        "('insomnia', <Assertion.NEGATED: 'negated'>)",
+        "('mood disorders', <Assertion.NEGATED: 'negated'>)"
+      ],
+      "run": [
+        "('excessive daytime sleepiness', <Assertion.NEGATED: 'negated'>)"
+      ]
+    },
+    {
+      "case": "cpap_002",
+      "doc": "sleep_report_002",
+      "field": "sleep_test_type",
+      "gold": [
+        "('hst_type_iii', None)"
+      ],
+      "run": [
+        "('hst_type_iv', None)"
+      ]
+    },
+    {
+      "case": "cpap_002",
+      "doc": "office_note_002",
+      "field": "osa_diagnosis",
+      "gold": [],
+      "run": [
+        "('present', None)"
+      ]
+    },
+    {
+      "case": "cpap_006",
+      "doc": "office_note_006",
+      "field": "osa_diagnosis",
+      "gold": [],
+      "run": [
+        "('present', None)"
+      ]
+    },
+    {
+      "case": "cpap_012",
+      "doc": "sleep_report_012",
+      "field": "sleep_test_type",
+      "gold": [
+        "('hst_type_iii', None)"
+      ],
+      "run": [
+        "('home_test_unspecified_type', None)"
+      ]
+    },
+    {
+      "case": "cpap_012",
+      "doc": "office_note_012",
+      "field": "osa_diagnosis",
+      "gold": [],
+      "run": [
+        "('present', None)"
+      ]
+    },
+    {
+      "case": "cpap_013",
+      "doc": "sleep_report_013",
+      "field": "sleep_test_type",
+      "gold": [
+        "('hst_type_iii', None)"
+      ],
+      "run": [
+        "('home_test_unspecified_type', None)"
+      ]
+    },
+    {
+      "case": "cpap_013",
+      "doc": "office_note_013",
+      "field": "osa_diagnosis",
+      "gold": [],
+      "run": [
+        "('present', None)"
+      ]
+    }
+  ],
+  "seconds_per_uncached_model_call": 19.8,
+  "timing_note": null
+}

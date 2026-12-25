@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Literal
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field
@@ -15,26 +16,34 @@ class _Strict(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
 
+class OllamaSettings(_Strict):
+    num_ctx: int = Field(ge=2048)
+
+
+class OpenAICompatibleSettings(_Strict):
+    structured_output: Literal["json_schema", "json_object", "prompt_only"]
+    model_version: str  # required when this provider is selected (checked by the factory)
+    api_key_env: str = ""
+
+
 class LLMSettings(_Strict):
-    provider: str
+    provider: Literal["ollama", "openai_compatible"]
     model: str
     base_url: str
     temperature: float = Field(ge=0.0, le=2.0)
     seed: int
     timeout_s: float = Field(gt=0)
     max_retries: int = Field(ge=0)
+    retry_backoff_s: float = Field(default=1.0, ge=0)  # wait before retry n: backoff * 2**(n-1)
     repair_attempts: int = Field(ge=0)
-    num_ctx: int = Field(ge=2048)
     max_prompt_chars: int = Field(gt=0)
+    allowed_hosts: list[str] = Field(default_factory=list)
+    ollama: OllamaSettings
+    openai_compatible: OpenAICompatibleSettings
 
 
 class PromptSettings(_Strict):
-    dir: str
     extract_version: str
-
-
-class RetrievalSettings(_Strict):
-    top_k: int = Field(gt=0)
 
 
 class IngestSettings(_Strict):
@@ -48,6 +57,13 @@ class IngestSettings(_Strict):
 
 class ExtractionSettings(_Strict):
     two_digit_year_pivot: int = Field(ge=0, le=99)
+    # 1: scalar fields answer {found, value, page, quote}. 2: {status, value, page, quote} with
+    # status found | mentioned_without_value | not_found (ADR 027). 1 stays the default so runs made
+    # with prompt extract-v1 replay from the cache unchanged.
+    output_schema_version: Literal[1, 2] = 1
+    # ADR 036: on OCR-read pages a quote may differ from the page text by up to this share of its
+    # length (edits), if the closest place is unique. 0 = exact grounding only.
+    ocr_quote_max_error_rate: float = Field(default=0.0, ge=0.0, le=0.5)
 
 
 class PackSettings(_Strict):
@@ -59,23 +75,15 @@ class PathSettings(_Strict):
     cache_dir: str
     ingest_cache_dir: str
     runs_dir: str
-    data_dir: str
-
-
-class TracingSettings(_Strict):
-    enabled: bool
-    endpoint: str
 
 
 class Settings(_Strict):
     llm: LLMSettings
     prompts: PromptSettings
-    retrieval: RetrievalSettings
     ingest: IngestSettings
     extraction: ExtractionSettings
     packs: PackSettings
     paths: PathSettings
-    tracing: TracingSettings
 
     def resolve(self, relative: str) -> Path:
         """Resolve a config path relative to the project root."""

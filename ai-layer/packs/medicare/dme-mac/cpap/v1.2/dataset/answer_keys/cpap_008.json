@@ -1,7 +1,7 @@
 {
   "case_id": "cpap_008",
   "checklist_version": "cpap-v1.2",
-  "generator_version": "gen-2.0",
+  "generator_version": "gen-2.1",
   "seed": 20261119008,
   "profile": "p03_unspecified",
   "expected_result": "documentation_incomplete",
@@ -187,6 +187,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "sleep_report_008",
+      "kind": "value",
       "value": "1956-08-31",
       "assertion": null,
       "raw": "1956-08-31",
@@ -202,6 +203,7 @@
     {
       "field_id": "sleep_test_date",
       "doc_id": "sleep_report_008",
+      "kind": "value",
       "value": "2026-08-28",
       "assertion": null,
       "raw": "2026-08-28",
@@ -217,6 +219,7 @@
     {
       "field_id": "sleep_test_type",
       "doc_id": "sleep_report_008",
+      "kind": "value",
       "value": "home_test_unspecified_type",
       "assertion": null,
       "raw": "Home sleep test",
@@ -232,6 +235,7 @@
     {
       "field_id": "test_supervising_physician",
       "doc_id": "sleep_report_008",
+      "kind": "value",
       "value": "Victor Nakamura",
       "assertion": null,
       "raw": "Victor Nakamura",
@@ -253,6 +257,7 @@
     {
       "field_id": "recording_hours",
       "doc_id": "sleep_report_008",
+      "kind": "value",
       "value": 6.8,
       "assertion": null,
       "raw": "6.8 hours",
@@ -268,6 +273,7 @@
     {
       "field_id": "respiratory_event_count",
       "doc_id": "sleep_report_008",
+      "kind": "value",
       "value": 241,
       "assertion": null,
       "raw": "241",
@@ -283,6 +289,7 @@
     {
       "field_id": "respiratory_event_index",
       "doc_id": "sleep_report_008",
+      "kind": "value",
       "value": 35.5,
       "assertion": null,
       "raw": "35.5 events/hour",
@@ -298,6 +305,7 @@
     {
       "field_id": "respiratory_event_index_type",
       "doc_id": "sleep_report_008",
+      "kind": "value",
       "value": "AHI",
       "assertion": null,
       "raw": "apnea-hypopnea index (AHI)",
@@ -313,6 +321,7 @@
     {
       "field_id": "hypopnea_airflow_reduction_pct",
       "doc_id": "sleep_report_008",
+      "kind": "value",
       "value": 30.0,
       "assertion": null,
       "raw": ">=30% reduction",
@@ -328,6 +337,7 @@
     {
       "field_id": "hypopnea_min_duration_seconds",
       "doc_id": "sleep_report_008",
+      "kind": "value",
       "value": 10.0,
       "assertion": null,
       "raw": ">=10 seconds",
@@ -343,6 +353,7 @@
     {
       "field_id": "hypopnea_desaturation_pct",
       "doc_id": "sleep_report_008",
+      "kind": "value",
       "value": 4.0,
       "assertion": null,
       "raw": ">=4% oxygen desaturation",
@@ -358,6 +369,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "sleep_report_008",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "obstructive sleep apnea",
@@ -373,6 +385,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "office_note_008",
+      "kind": "value",
       "value": "1956-08-31",
       "assertion": null,
       "raw": "08/31/1956",
@@ -388,6 +401,7 @@
     {
       "field_id": "evaluation_visit_date",
       "doc_id": "office_note_008",
+      "kind": "value",
       "value": "2026-07-20",
       "assertion": null,
       "raw": "07/20/2026",
@@ -403,6 +417,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "problem_list_008",
+      "kind": "value",
       "value": "1956-08-31",
       "assertion": null,
       "raw": "08/31/1956",
@@ -418,6 +433,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "problem_list_008",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "Obstructive sleep apnea (G47.33)",
@@ -433,6 +449,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "order_008",
+      "kind": "value",
       "value": "1956-08-31",
       "assertion": null,
       "raw": "31-Aug-1956",
@@ -448,6 +465,7 @@
     {
       "field_id": "test_ordering_physician",
       "doc_id": "order_008",
+      "kind": "value",
       "value": "Rahul Mehra",
       "assertion": null,
       "raw": "Dr. Rahul Mehra",

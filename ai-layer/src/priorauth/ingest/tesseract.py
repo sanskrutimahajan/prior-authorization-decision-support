@@ -15,7 +15,7 @@ from pathlib import Path
 from PIL import Image
 
 from priorauth.config import IngestSettings
-from priorauth.ingest.pdf import OcrResult
+from priorauth.ingest.pdf import IngestError, OcrResult
 
 
 class TesseractOcr:
@@ -35,6 +35,23 @@ class TesseractOcr:
         return f"{first} (psm {self._s.tesseract_psm}, lang {self._s.tesseract_lang})"
 
     def recognize(self, image: Image.Image) -> OcrResult:
+        """OCR one page. A crash, timeout or unreadable output raises IngestError (one document).
+
+        A missing or broken program fails in `name` (FileNotFoundError or CalledProcessError), read
+        first here: that is a setup error for every document, so it stops the run, not recorded.
+        """
+        _ = self.name
+        try:
+            return self._recognize(image)
+        except subprocess.CalledProcessError as e:
+            err = (e.stderr or b"").decode(errors="replace").strip()[:200]
+            raise IngestError(f"tesseract exited with code {e.returncode}: {err}") from e
+        except subprocess.TimeoutExpired as e:
+            raise IngestError(f"tesseract timed out after {self._s.ocr_timeout_s} s") from e
+        except (OSError, UnicodeDecodeError, ValueError) as e:
+            raise IngestError(f"tesseract output unreadable: {e}") from e
+
+    def _recognize(self, image: Image.Image) -> OcrResult:
         with tempfile.TemporaryDirectory() as tmp:
             src, base = Path(tmp) / "page.png", Path(tmp) / "out"
             image.save(src)

@@ -1,7 +1,7 @@
 {
   "case_id": "cpap_159",
   "checklist_version": "cpap-v1.2",
-  "generator_version": "gen-2.0",
+  "generator_version": "gen-2.1",
   "seed": 20261119159,
   "profile": "p00_no_dx",
   "expected_result": "documentation_incomplete",
@@ -242,6 +242,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "sleep_report_159",
+      "kind": "value",
       "value": "1982-05-16",
       "assertion": null,
       "raw": "5/16/82",
@@ -257,6 +258,7 @@
     {
       "field_id": "sleep_test_date",
       "doc_id": "sleep_report_159",
+      "kind": "value",
       "value": "2026-07-17",
       "assertion": null,
       "raw": "7/17/26",
@@ -272,6 +274,7 @@
     {
       "field_id": "sleep_test_type",
       "doc_id": "sleep_report_159",
+      "kind": "value",
       "value": "hst_type_iv",
       "assertion": null,
       "raw": "HSAT type IV - 3 channels (airflow, SpO2, HR)",
@@ -287,6 +290,7 @@
     {
       "field_id": "sleep_test_channels",
       "doc_id": "sleep_report_159",
+      "kind": "value",
       "value": 3,
       "assertion": null,
       "raw": "3 channels",
@@ -302,6 +306,7 @@
     {
       "field_id": "test_supervising_physician",
       "doc_id": "sleep_report_159",
+      "kind": "value",
       "value": "Samuel Brightwater",
       "assertion": null,
       "raw": "Samuel Brightwater",
@@ -323,6 +328,7 @@
     {
       "field_id": "recording_hours",
       "doc_id": "sleep_report_159",
+      "kind": "value",
       "value": 5.9,
       "assertion": null,
       "raw": "5.9 hrs",
@@ -338,6 +344,7 @@
     {
       "field_id": "respiratory_event_count",
       "doc_id": "sleep_report_159",
+      "kind": "value",
       "value": 76,
       "assertion": null,
       "raw": "76",
@@ -353,6 +360,7 @@
     {
       "field_id": "respiratory_event_index",
       "doc_id": "sleep_report_159",
+      "kind": "value",
       "value": 12.9,
       "assertion": null,
       "raw": "12.9 ev/hr",
@@ -368,6 +376,7 @@
     {
       "field_id": "respiratory_event_index_type",
       "doc_id": "sleep_report_159",
+      "kind": "value",
       "value": "AHI",
       "assertion": null,
       "raw": "apnea-hypopnea index (AHI)",
@@ -383,6 +392,7 @@
     {
       "field_id": "hypopnea_airflow_reduction_pct",
       "doc_id": "sleep_report_159",
+      "kind": "value",
       "value": 30.0,
       "assertion": null,
       "raw": ">=30% airflow drop",
@@ -398,6 +408,7 @@
     {
       "field_id": "hypopnea_min_duration_seconds",
       "doc_id": "sleep_report_159",
+      "kind": "value",
       "value": 10.0,
       "assertion": null,
       "raw": ">=10s",
@@ -413,6 +424,7 @@
     {
       "field_id": "hypopnea_desaturation_pct",
       "doc_id": "sleep_report_159",
+      "kind": "value",
       "value": 4.0,
       "assertion": null,
       "raw": ">=4% desat",
@@ -426,8 +438,25 @@
       ]
     },
     {
+      "field_id": "osa_diagnosis",
+      "doc_id": "sleep_report_159",
+      "kind": "unusable",
+      "value": null,
+      "assertion": null,
+      "raw": "Results forwarded to the ordering physician for interpretation.",
+      "locations": [
+        {
+          "page": 1,
+          "start": 1070,
+          "end": 1133,
+          "quote": "Results forwarded to the ordering physician for interpretation."
+        }
+      ]
+    },
+    {
       "field_id": "birth_date",
       "doc_id": "office_note_159",
+      "kind": "value",
       "value": "1982-05-16",
       "assertion": null,
       "raw": "5/16/82",
@@ -449,6 +478,7 @@
     {
       "field_id": "evaluation_visit_date",
       "doc_id": "office_note_159",
+      "kind": "value",
       "value": "2026-06-26",
       "assertion": null,
       "raw": "6/26/26",
@@ -464,6 +494,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "problem_list_159",
+      "kind": "value",
       "value": "1982-05-16",
       "assertion": null,
       "raw": "5/16/82",
@@ -479,6 +510,7 @@
     {
       "field_id": "comorbid_conditions",
       "doc_id": "problem_list_159",
+      "kind": "value",
       "value": "history of stroke",
       "assertion": "present",
       "raw": "hx CVA / stroke (Z86.73)",
@@ -494,6 +526,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "order_159",
+      "kind": "value",
       "value": "1982-05-16",
       "assertion": null,
       "raw": "05/16/1982",
@@ -509,6 +542,7 @@
     {
       "field_id": "test_ordering_physician",
       "doc_id": "order_159",
+      "kind": "value",
       "value": "Priya Raman",
       "assertion": null,
       "raw": "Dr. Priya Raman",
@@ -524,6 +558,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "followup_note_159",
+      "kind": "value",
       "value": "1982-05-16",
       "assertion": null,
       "raw": "5/16/82",
@@ -539,6 +574,7 @@
     {
       "field_id": "sleep_test_date",
       "doc_id": "followup_note_159",
+      "kind": "value",
       "value": "2026-07-17",
       "assertion": null,
       "raw": "7/17/26",
@@ -554,6 +590,7 @@
     {
       "field_id": "respiratory_event_index",
       "doc_id": "followup_note_159",
+      "kind": "value",
       "value": 12.9,
       "assertion": null,
       "raw": "12.9 events/hour",
@@ -569,6 +606,7 @@
     {
       "field_id": "respiratory_event_index_type",
       "doc_id": "followup_note_159",
+      "kind": "value",
       "value": "AHI",
       "assertion": null,
       "raw": "AHI",
@@ -578,6 +616,22 @@
           "start": 178,
           "end": 181,
           "quote": "AHI"
+        }
+      ]
+    },
+    {
+      "field_id": "osa_diagnosis",
+      "doc_id": "followup_note_159",
+      "kind": "unusable",
+      "value": null,
+      "assertion": null,
+      "raw": "sleep study reviewed; formal interpretation pending.",
+      "locations": [
+        {
+          "page": 1,
+          "start": 212,
+          "end": 264,
+          "quote": "sleep study reviewed; formal interpretation pending."
         }
       ]
     }
@@ -592,7 +646,7 @@
     },
     {
       "field_id": "osa_diagnosis",
-      "status": "not_found"
+      "status": "unusable"
     },
     {
       "field_id": "evaluation_visit_date",

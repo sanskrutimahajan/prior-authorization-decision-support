@@ -18,6 +18,10 @@ from pydantic import BaseModel, ConfigDict, Field
 from priorauth.config import IngestSettings
 
 
+class IngestError(Exception):
+    """A document could not be read: corrupt PDF, or OCR failed or timed out on one of its pages."""
+
+
 class _Strict(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
@@ -72,7 +76,10 @@ def ingest_pdf(
     settings: IngestSettings,
     ocr: OcrEngine,
 ) -> IngestedDocument:
-    pdf = pdfium.PdfDocument(data)
+    try:
+        pdf = pdfium.PdfDocument(data)
+    except pdfium.PdfiumError as e:
+        raise IngestError(f"cannot open PDF: {e}") from e
     pages: list[PageText] = []
     used_ocr = False
     try:
@@ -93,6 +100,8 @@ def ingest_pdf(
                     ocr_confidence=result.confidence,
                 )
             )
+    except pdfium.PdfiumError as e:
+        raise IngestError(f"cannot read PDF page {len(pages) + 1}: {e}") from e
     finally:
         pdf.close()
     return IngestedDocument(

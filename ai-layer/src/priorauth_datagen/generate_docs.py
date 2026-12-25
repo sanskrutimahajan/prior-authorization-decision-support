@@ -29,7 +29,7 @@ from priorauth_datagen.generator2 import GENERATOR_VERSION, DraftCase, draft_cas
 from priorauth_datagen.paged import GEOMETRIES, LaidOut, layout, render_scanned_pdf, render_text_pdf
 from priorauth_datagen.roster import RosterPatient
 
-DATASET_VERSION = "cpap-ds-v3"  # v3: gen-2.0 paged PDFs (text layer + scanned) and field-level keys
+DATASET_VERSION = "cpap-ds-v3.1"  # v3.1: gen-2.1 adds "unusable mention" gold (ADR 027); PDFs as v3
 SPLIT_NAME = "split-v3"
 SERVICE = "CPAP device for obstructive sleep apnea (E0601), initial"  # as in cpap-ds-v2
 

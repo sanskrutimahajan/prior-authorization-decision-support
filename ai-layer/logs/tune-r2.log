@@ -1,0 +1,26 @@
+cpap_001: 5 docs, 230.2s, model calls 5
+cpap_002: 5 docs, 247.8s, model calls 5
+cpap_006: 4 docs, 181.6s, model calls 4
+cpap_012: 5 docs, 252.5s, model calls 5
+cpap_017: 4 docs, 206.9s, model calls 4
+cpap_019: 4 docs, 218.7s, model calls 4
+cpap_021: 5 docs, 246.9s, model calls 5
+cpap_022: 4 docs, 187.1s, model calls 4
+cpap_023: 4 docs, 153.0s, model calls 4
+cpap_024: 4 docs, 88.2s, model calls 4
+cpap_025: 4 docs, 101.4s, model calls 4
+cpap_026: 4 docs, 107.8s, model calls 4
+cpap_028: 5 docs, 115.7s, model calls 5
+cpap_031: 3 docs, 77.8s, model calls 3
+cpap_037: 5 docs, 125.4s, model calls 5
+cpap_043: 5 docs, 186.6s, model calls 5
+cpap_049: 4 docs, 97.2s, model calls 4
+cpap_050: 5 docs, 138.3s, model calls 5
+cpap_066: 4 docs, 145.1s, model calls 4
+cpap_073: 5 docs, 192.3s, model calls 5
+cpap_100: 5 docs, 197.8s, model calls 5
+cpap_113: 5 docs, 167.4s, model calls 5
+cpap_138: 5 docs, 821.7s, model calls 5
+{"cache": {"hits": 0, "misses": 103}, "seconds_per_case": 195.1, "seconds_per_uncached_model_call": 42.7}
+wrote runs/tune-r2-extract-v2.1
+EXIT 0

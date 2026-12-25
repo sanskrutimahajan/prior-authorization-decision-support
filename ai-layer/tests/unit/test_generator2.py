@@ -92,15 +92,20 @@ def test_hard_profiles_have_the_intended_field_gold(cpap_checklist: Checklist) -
         "history of stroke|family",
         "hypertension|family",
     ]
-    for design, field in (
-        (Design(profile="o", p02="ambiguous"), "test_ordering_physician"),
-        (Design(profile="u", p01="undated"), "evaluation_visit_date"),
-        (Design(profile="a", p01="absent"), "evaluation_visit_date"),
-        (Design(profile="t", p06="ambiguous"), "recording_hours"),
-        (Design(profile="v", p07="vague"), "hypopnea_desaturation_pct"),
-        (Design(profile="d", p00="no_dx"), "osa_diagnosis"),
+    for design, field, status in (
+        # mentioned without a usable value (ADR 027)
+        (Design(profile="o", p02="ambiguous"), "test_ordering_physician", "unusable"),
+        (Design(profile="u", p01="undated"), "evaluation_visit_date", "unusable"),
+        (Design(profile="t", p06="ambiguous"), "recording_hours", "unusable"),
+        (Design(profile="v", p07="vague"), "hypopnea_desaturation_pct", "unusable"),
+        (Design(profile="d", p00="no_dx"), "osa_diagnosis", "unusable"),
+        # not mentioned at all
+        (Design(profile="a", p01="absent"), "evaluation_visit_date", "not_found"),
+        (Design(profile="b", p02="absent"), "test_ordering_physician", "not_found"),
+        (Design(profile="c", p07="absent"), "hypopnea_desaturation_pct", "not_found"),
     ):
-        assert _answer(_build(design, cpap_checklist), field).status == "not_found", field
+        answer = _answer(_build(design, cpap_checklist), field)
+        assert (answer.status, answer.values) == (status, []), field
     low = _build(Design(profile="l", route="low", p00="no_dx"), cpap_checklist)
     assert _answer(low, "osa_diagnosis").values == ["absent"]
 

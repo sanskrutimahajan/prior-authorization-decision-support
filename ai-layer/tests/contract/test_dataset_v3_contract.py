@@ -85,7 +85,7 @@ def test_field_mentions_are_typed_and_point_at_page_text(
         docs = {d.doc_id: d for d in k.documents}
         for m in k.field_mentions:
             f = fieldset.field(m.field_id)
-            assert _value_ok(f, m), (cid, m.field_id, m.value)
+            assert m.kind == "unusable" or _value_ok(f, m), (cid, m.field_id, m.value)
             assert docs[m.doc_id].doc_type in f.doc_types, (cid, m.field_id, m.doc_id)
             for loc in m.locations:
                 assert docs[m.doc_id].pages[loc.page - 1][loc.start : loc.end] == loc.quote
@@ -97,15 +97,17 @@ def test_field_answers_follow_from_mentions(keys: dict[str, CaseKey], fieldset: 
     for cid, k in keys.items():
         assert [a.field_id for a in k.field_answers] == order, cid
         for a in k.field_answers:
-            ms = [m for m in k.field_mentions if m.field_id == a.field_id]
+            ms = [m for m in k.field_mentions if m.field_id == a.field_id and m.kind == "value"]
+            unusable = any(
+                m.field_id == a.field_id and m.kind == "unusable" for m in k.field_mentions
+            )
             values = {f"{m.value}|{m.assertion}" if m.assertion else m.value for m in ms}
             assert set(a.values) == values, (cid, a.field_id)
             findings = fieldset.field(a.field_id).type is FieldType.FINDINGS
-            expected = (
-                "not_found"
-                if not values
-                else ("found" if findings or len(values) == 1 else "conflicting")
-            )
+            if not values:
+                expected = "unusable" if unusable else "not_found"
+            else:
+                expected = "found" if findings or len(values) == 1 else "conflicting"
             assert a.status == expected, (cid, a.field_id)
 
 
@@ -199,3 +201,21 @@ def test_v12_checklist_binds_fields_and_reuses_v11_criteria(
         strict=True,
     ):
         assert a.name == b.name and a.read_bytes() == b.read_bytes()
+
+
+def test_unusable_mentions_match_the_profiles_labelled_unclear(keys: dict[str, CaseKey]) -> None:
+    """ADR 027: the profiles whose evidence is mentioned without a usable value carry that gold."""
+    expected = {
+        "p01_undated": {"evaluation_visit_date"},
+        "p02_ambiguous": {"test_ordering_physician"},
+        "p06_ambiguous": {"recording_hours"},
+        "p07_vague": {
+            "hypopnea_airflow_reduction_pct",
+            "hypopnea_min_duration_seconds",
+            "hypopnea_desaturation_pct",
+        },
+        "p00_no_dx": {"osa_diagnosis"},
+    }
+    for cid, k in keys.items():
+        got = {m.field_id for m in k.field_mentions if m.kind == "unusable"}
+        assert got == expected.get(k.profile or "", set()), (cid, k.profile, got)

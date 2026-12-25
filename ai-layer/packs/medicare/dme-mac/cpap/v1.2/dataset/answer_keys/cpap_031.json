@@ -1,7 +1,7 @@
 {
   "case_id": "cpap_031",
   "checklist_version": "cpap-v1.2",
-  "generator_version": "gen-2.0",
+  "generator_version": "gen-2.1",
   "seed": 20261119031,
   "profile": "p02_absent",
   "expected_result": "documentation_incomplete",
@@ -172,6 +172,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "sleep_report_031",
+      "kind": "value",
       "value": "1952-08-04",
       "assertion": null,
       "raw": "04-Aug-1952",
@@ -187,6 +188,7 @@
     {
       "field_id": "sleep_test_date",
       "doc_id": "sleep_report_031",
+      "kind": "value",
       "value": "2026-01-25",
       "assertion": null,
       "raw": "25-Jan-2026",
@@ -202,6 +204,7 @@
     {
       "field_id": "sleep_test_type",
       "doc_id": "sleep_report_031",
+      "kind": "value",
       "value": "attended_psg_lab",
       "assertion": null,
       "raw": "Attended in-laboratory polysomnography (PSG)",
@@ -217,6 +220,7 @@
     {
       "field_id": "test_supervising_physician",
       "doc_id": "sleep_report_031",
+      "kind": "value",
       "value": "Ruth Abernathy",
       "assertion": null,
       "raw": "Ruth Abernathy",
@@ -238,6 +242,7 @@
     {
       "field_id": "recording_hours",
       "doc_id": "sleep_report_031",
+      "kind": "value",
       "value": 5.8,
       "assertion": null,
       "raw": "Total sleep time was 5.8 hours",
@@ -253,6 +258,7 @@
     {
       "field_id": "respiratory_event_count",
       "doc_id": "sleep_report_031",
+      "kind": "value",
       "value": 46,
       "assertion": null,
       "raw": "46 apneas and hypopneas",
@@ -268,6 +274,7 @@
     {
       "field_id": "respiratory_event_index",
       "doc_id": "sleep_report_031",
+      "kind": "value",
       "value": 7.9,
       "assertion": null,
       "raw": "7.9 events/hour",
@@ -283,6 +290,7 @@
     {
       "field_id": "respiratory_event_index_type",
       "doc_id": "sleep_report_031",
+      "kind": "value",
       "value": "AHI",
       "assertion": null,
       "raw": "apnea-hypopnea index (AHI)",
@@ -298,6 +306,7 @@
     {
       "field_id": "hypopnea_airflow_reduction_pct",
       "doc_id": "sleep_report_031",
+      "kind": "value",
       "value": 30.0,
       "assertion": null,
       "raw": "at least 30% drop",
@@ -313,6 +322,7 @@
     {
       "field_id": "hypopnea_min_duration_seconds",
       "doc_id": "sleep_report_031",
+      "kind": "value",
       "value": 10.0,
       "assertion": null,
       "raw": "at least 10 seconds",
@@ -328,6 +338,7 @@
     {
       "field_id": "hypopnea_desaturation_pct",
       "doc_id": "sleep_report_031",
+      "kind": "value",
       "value": 4.0,
       "assertion": null,
       "raw": "desaturation of 4% or more",
@@ -343,6 +354,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "sleep_report_031",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "obstructive sleep apnea",
@@ -358,6 +370,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "office_note_031",
+      "kind": "value",
       "value": "1952-08-04",
       "assertion": null,
       "raw": "08/04/1952",
@@ -373,6 +386,7 @@
     {
       "field_id": "evaluation_visit_date",
       "doc_id": "office_note_031",
+      "kind": "value",
       "value": "2026-01-09",
       "assertion": null,
       "raw": "01/09/2026",
@@ -388,6 +402,7 @@
     {
       "field_id": "sleep_symptoms",
       "doc_id": "office_note_031",
+      "kind": "value",
       "value": "excessive daytime sleepiness",
       "assertion": "present",
       "raw": "Reports excessive daytime sleepiness; Epworth Sleepiness Scale score 18.",
@@ -403,6 +418,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "problem_list_031",
+      "kind": "value",
       "value": "1952-08-04",
       "assertion": null,
       "raw": "08/04/1952",
@@ -418,6 +434,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "problem_list_031",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "Obstructive sleep apnea (G47.33)",

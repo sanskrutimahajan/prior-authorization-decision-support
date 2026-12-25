@@ -1,7 +1,7 @@
 {
   "case_id": "cpap_039",
   "checklist_version": "cpap-v1.2",
-  "generator_version": "gen-2.0",
+  "generator_version": "gen-2.1",
   "seed": 20261119039,
   "profile": "complete_symptom",
   "expected_result": "documentation_complete",
@@ -210,6 +210,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "sleep_report_039",
+      "kind": "value",
       "value": "1954-06-16",
       "assertion": null,
       "raw": "6/16/54",
@@ -231,6 +232,7 @@
     {
       "field_id": "sleep_test_date",
       "doc_id": "sleep_report_039",
+      "kind": "value",
       "value": "2026-04-30",
       "assertion": null,
       "raw": "4/30/26",
@@ -246,6 +248,7 @@
     {
       "field_id": "sleep_test_type",
       "doc_id": "sleep_report_039",
+      "kind": "value",
       "value": "attended_psg_lab",
       "assertion": null,
       "raw": "attended PSG, sleep lab",
@@ -261,6 +264,7 @@
     {
       "field_id": "test_supervising_physician",
       "doc_id": "sleep_report_039",
+      "kind": "value",
       "value": "Samuel Brightwater",
       "assertion": null,
       "raw": "Dr. Samuel Brightwater",
@@ -282,6 +286,7 @@
     {
       "field_id": "recording_hours",
       "doc_id": "sleep_report_039",
+      "kind": "value",
       "value": 5.4,
       "assertion": null,
       "raw": "5.4 hrs",
@@ -297,6 +302,7 @@
     {
       "field_id": "respiratory_event_count",
       "doc_id": "sleep_report_039",
+      "kind": "value",
       "value": 36,
       "assertion": null,
       "raw": "36",
@@ -312,6 +318,7 @@
     {
       "field_id": "respiratory_event_index",
       "doc_id": "sleep_report_039",
+      "kind": "value",
       "value": 6.7,
       "assertion": null,
       "raw": "6.7 ev/hr",
@@ -327,6 +334,7 @@
     {
       "field_id": "respiratory_event_index_type",
       "doc_id": "sleep_report_039",
+      "kind": "value",
       "value": "RDI",
       "assertion": null,
       "raw": "respiratory disturbance index (RDI)",
@@ -342,6 +350,7 @@
     {
       "field_id": "hypopnea_airflow_reduction_pct",
       "doc_id": "sleep_report_039",
+      "kind": "value",
       "value": 30.0,
       "assertion": null,
       "raw": ">=30% airflow drop",
@@ -357,6 +366,7 @@
     {
       "field_id": "hypopnea_min_duration_seconds",
       "doc_id": "sleep_report_039",
+      "kind": "value",
       "value": 10.0,
       "assertion": null,
       "raw": ">=10s",
@@ -372,6 +382,7 @@
     {
       "field_id": "hypopnea_desaturation_pct",
       "doc_id": "sleep_report_039",
+      "kind": "value",
       "value": 4.0,
       "assertion": null,
       "raw": ">=4% desat",
@@ -387,6 +398,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "sleep_report_039",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "OSA",
@@ -402,6 +414,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "office_note_039",
+      "kind": "value",
       "value": "1954-06-16",
       "assertion": null,
       "raw": "06/16/1954",
@@ -417,6 +430,7 @@
     {
       "field_id": "evaluation_visit_date",
       "doc_id": "office_note_039",
+      "kind": "value",
       "value": "2026-04-22",
       "assertion": null,
       "raw": "04/22/2026",
@@ -432,6 +446,7 @@
     {
       "field_id": "sleep_symptoms",
       "doc_id": "office_note_039",
+      "kind": "value",
       "value": "impaired cognition",
       "assertion": "present",
       "raw": "pt notes impaired cognition - trouble concentrating,\nmemory lapses",
@@ -447,6 +462,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "problem_list_039",
+      "kind": "value",
       "value": "1954-06-16",
       "assertion": null,
       "raw": "06/16/1954",
@@ -462,6 +478,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "problem_list_039",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "Obstructive sleep apnea (G47.33)",
@@ -477,6 +494,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "order_039",
+      "kind": "value",
       "value": "1954-06-16",
       "assertion": null,
       "raw": "6/16/54",
@@ -492,6 +510,7 @@
     {
       "field_id": "test_ordering_physician",
       "doc_id": "order_039",
+      "kind": "value",
       "value": "Dana Whitfield",
       "assertion": null,
       "raw": "Dr. Dana Whitfield",

@@ -1,7 +1,7 @@
 {
   "case_id": "cpap_190",
   "checklist_version": "cpap-v1.2",
-  "generator_version": "gen-2.0",
+  "generator_version": "gen-2.1",
   "seed": 20261119190,
   "profile": "p02_absent",
   "expected_result": "documentation_incomplete",
@@ -189,6 +189,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "sleep_report_190",
+      "kind": "value",
       "value": "1970-10-07",
       "assertion": null,
       "raw": "10/7/70",
@@ -204,6 +205,7 @@
     {
       "field_id": "sleep_test_date",
       "doc_id": "sleep_report_190",
+      "kind": "value",
       "value": "2026-08-06",
       "assertion": null,
       "raw": "8/6/26",
@@ -219,6 +221,7 @@
     {
       "field_id": "sleep_test_type",
       "doc_id": "sleep_report_190",
+      "kind": "value",
       "value": "attended_psg_lab",
       "assertion": null,
       "raw": "attended PSG, sleep lab",
@@ -234,6 +237,7 @@
     {
       "field_id": "test_supervising_physician",
       "doc_id": "sleep_report_190",
+      "kind": "value",
       "value": "Helen Okafor",
       "assertion": null,
       "raw": "Helen Okafor",
@@ -255,6 +259,7 @@
     {
       "field_id": "recording_hours",
       "doc_id": "sleep_report_190",
+      "kind": "value",
       "value": 6.8,
       "assertion": null,
       "raw": "6.8 hrs",
@@ -270,6 +275,7 @@
     {
       "field_id": "respiratory_event_count",
       "doc_id": "sleep_report_190",
+      "kind": "value",
       "value": 75,
       "assertion": null,
       "raw": "75",
@@ -285,6 +291,7 @@
     {
       "field_id": "respiratory_event_index",
       "doc_id": "sleep_report_190",
+      "kind": "value",
       "value": 11.1,
       "assertion": null,
       "raw": "11.1 ev/hr",
@@ -300,6 +307,7 @@
     {
       "field_id": "respiratory_event_index_type",
       "doc_id": "sleep_report_190",
+      "kind": "value",
       "value": "AHI",
       "assertion": null,
       "raw": "apnea-hypopnea index (AHI)",
@@ -315,6 +323,7 @@
     {
       "field_id": "hypopnea_airflow_reduction_pct",
       "doc_id": "sleep_report_190",
+      "kind": "value",
       "value": 30.0,
       "assertion": null,
       "raw": ">=30% airflow drop",
@@ -330,6 +339,7 @@
     {
       "field_id": "hypopnea_min_duration_seconds",
       "doc_id": "sleep_report_190",
+      "kind": "value",
       "value": 10.0,
       "assertion": null,
       "raw": ">=10s",
@@ -345,6 +355,7 @@
     {
       "field_id": "hypopnea_desaturation_pct",
       "doc_id": "sleep_report_190",
+      "kind": "value",
       "value": 4.0,
       "assertion": null,
       "raw": ">=4% desat",
@@ -360,6 +371,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "sleep_report_190",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "OSA",
@@ -375,6 +387,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "office_note_190",
+      "kind": "value",
       "value": "1970-10-07",
       "assertion": null,
       "raw": "10/07/1970",
@@ -396,6 +409,7 @@
     {
       "field_id": "evaluation_visit_date",
       "doc_id": "office_note_190",
+      "kind": "value",
       "value": "2026-07-28",
       "assertion": null,
       "raw": "07/28/2026",
@@ -411,6 +425,7 @@
     {
       "field_id": "sleep_symptoms",
       "doc_id": "office_note_190",
+      "kind": "value",
       "value": "mood disorders",
       "assertion": "present",
       "raw": "mood disorder (MDD dx last yr)",
@@ -426,6 +441,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "problem_list_190",
+      "kind": "value",
       "value": "1970-10-07",
       "assertion": null,
       "raw": "10/07/1970",
@@ -441,6 +457,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "problem_list_190",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "Obstructive sleep apnea (G47.33)",

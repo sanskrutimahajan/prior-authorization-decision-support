@@ -1,6 +1,6 @@
 {
-  "dataset_version": "cpap-ds-v3",
-  "generator_version": "gen-2.0",
+  "dataset_version": "cpap-ds-v3.1",
+  "generator_version": "gen-2.1",
   "checklist_version": "cpap-v1.2",
   "fieldset_version": "cpap-fields-v1",
   "seed": 20261119,
@@ -28,7 +28,7 @@
     "sha256": "4506674e64566224994f53ddb190aa78f9e1cd30b996612f0e2e6f0cc7e3d396"
   },
   "pdf_sha256": "c5897621166413436f2e96b565e69a702134143cac457111177fe798df2edd71",
-  "answer_keys_sha256": "9072085cd72f71b0a418c01ac073ed522b1d6cf5cf4e30f35716cde45f62f8eb",
+  "answer_keys_sha256": "d533f43383cd5f0ebd7a512233906ffa776b0c8535e04c1cac80400a38f69c60",
   "libraries": {
     "reportlab": "5.1.0",
     "pypdfium2": "5.15.2",

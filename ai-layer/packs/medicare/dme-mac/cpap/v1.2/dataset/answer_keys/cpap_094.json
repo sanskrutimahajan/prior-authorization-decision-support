@@ -1,7 +1,7 @@
 {
   "case_id": "cpap_094",
   "checklist_version": "cpap-v1.2",
-  "generator_version": "gen-2.0",
+  "generator_version": "gen-2.1",
   "seed": 20261119094,
   "profile": "p05_negation",
   "expected_result": "documentation_incomplete",
@@ -229,6 +229,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "sleep_report_094",
+      "kind": "value",
       "value": "1956-03-02",
       "assertion": null,
       "raw": "March 2, 1956",
@@ -250,6 +251,7 @@
     {
       "field_id": "sleep_test_date",
       "doc_id": "sleep_report_094",
+      "kind": "value",
       "value": "2026-07-17",
       "assertion": null,
       "raw": "July 17, 2026",
@@ -265,6 +267,7 @@
     {
       "field_id": "sleep_test_type",
       "doc_id": "sleep_report_094",
+      "kind": "value",
       "value": "hst_type_iii",
       "assertion": null,
       "raw": "Unattended home sleep apnea test, Type III device (4 channels: nasal airflow,\nrespiratory effort, heart rate, SpO2)",
@@ -280,6 +283,7 @@
     {
       "field_id": "sleep_test_channels",
       "doc_id": "sleep_report_094",
+      "kind": "value",
       "value": 4,
       "assertion": null,
       "raw": "4 channels",
@@ -295,6 +299,7 @@
     {
       "field_id": "test_supervising_physician",
       "doc_id": "sleep_report_094",
+      "kind": "value",
       "value": "Ruth Abernathy",
       "assertion": null,
       "raw": "Dr. Ruth Abernathy",
@@ -316,6 +321,7 @@
     {
       "field_id": "recording_hours",
       "doc_id": "sleep_report_094",
+      "kind": "value",
       "value": 5.4,
       "assertion": null,
       "raw": "324 minutes",
@@ -331,6 +337,7 @@
     {
       "field_id": "respiratory_event_count",
       "doc_id": "sleep_report_094",
+      "kind": "value",
       "value": 43,
       "assertion": null,
       "raw": "43",
@@ -346,6 +353,7 @@
     {
       "field_id": "respiratory_event_index",
       "doc_id": "sleep_report_094",
+      "kind": "value",
       "value": 7.9,
       "assertion": null,
       "raw": "7.9 /h",
@@ -361,6 +369,7 @@
     {
       "field_id": "respiratory_event_index_type",
       "doc_id": "sleep_report_094",
+      "kind": "value",
       "value": "AHI",
       "assertion": null,
       "raw": "apnea-hypopnea index (AHI)",
@@ -376,6 +385,7 @@
     {
       "field_id": "hypopnea_airflow_reduction_pct",
       "doc_id": "sleep_report_094",
+      "kind": "value",
       "value": 30.0,
       "assertion": null,
       "raw": "at least 30% drop",
@@ -391,6 +401,7 @@
     {
       "field_id": "hypopnea_min_duration_seconds",
       "doc_id": "sleep_report_094",
+      "kind": "value",
       "value": 10.0,
       "assertion": null,
       "raw": "at least 10 seconds",
@@ -406,6 +417,7 @@
     {
       "field_id": "hypopnea_desaturation_pct",
       "doc_id": "sleep_report_094",
+      "kind": "value",
       "value": 4.0,
       "assertion": null,
       "raw": "desaturation of 4% or more",
@@ -421,6 +433,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "sleep_report_094",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "obstructive sleep apnea",
@@ -436,6 +449,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "office_note_094",
+      "kind": "value",
       "value": "1956-03-02",
       "assertion": null,
       "raw": "March 2, 1956",
@@ -457,6 +471,7 @@
     {
       "field_id": "evaluation_visit_date",
       "doc_id": "office_note_094",
+      "kind": "value",
       "value": "2026-07-05",
       "assertion": null,
       "raw": "July 5, 2026",
@@ -472,6 +487,7 @@
     {
       "field_id": "sleep_symptoms",
       "doc_id": "office_note_094",
+      "kind": "value",
       "value": "excessive daytime sleepiness",
       "assertion": "negated",
       "raw": "Specifically denies daytime sleepiness, insomnia, cognitive\ncomplaints or depressed mood.",
@@ -487,6 +503,7 @@
     {
       "field_id": "sleep_symptoms",
       "doc_id": "office_note_094",
+      "kind": "value",
       "value": "impaired cognition",
       "assertion": "negated",
       "raw": "Specifically denies daytime sleepiness, insomnia, cognitive\ncomplaints or depressed mood.",
@@ -502,6 +519,7 @@
     {
       "field_id": "sleep_symptoms",
       "doc_id": "office_note_094",
+      "kind": "value",
       "value": "mood disorders",
       "assertion": "negated",
       "raw": "Specifically denies daytime sleepiness, insomnia, cognitive\ncomplaints or depressed mood.",
@@ -517,6 +535,7 @@
     {
       "field_id": "sleep_symptoms",
       "doc_id": "office_note_094",
+      "kind": "value",
       "value": "insomnia",
       "assertion": "negated",
       "raw": "Specifically denies daytime sleepiness, insomnia, cognitive\ncomplaints or depressed mood.",
@@ -532,6 +551,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "problem_list_094",
+      "kind": "value",
       "value": "1956-03-02",
       "assertion": null,
       "raw": "03/02/1956",
@@ -547,6 +567,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "problem_list_094",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "Obstructive sleep apnea (G47.33)",
@@ -562,6 +583,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "order_094",
+      "kind": "value",
       "value": "1956-03-02",
       "assertion": null,
       "raw": "03/02/1956",
@@ -577,6 +599,7 @@
     {
       "field_id": "test_ordering_physician",
       "doc_id": "order_094",
+      "kind": "value",
       "value": "Rahul Mehra",
       "assertion": null,
       "raw": "Dr. Rahul Mehra",
@@ -592,6 +615,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "followup_note_094",
+      "kind": "value",
       "value": "1956-03-02",
       "assertion": null,
       "raw": "02-Mar-1956",
@@ -607,6 +631,7 @@
     {
       "field_id": "sleep_test_date",
       "doc_id": "followup_note_094",
+      "kind": "value",
       "value": "2026-07-17",
       "assertion": null,
       "raw": "17-Jul-2026",
@@ -622,6 +647,7 @@
     {
       "field_id": "respiratory_event_index",
       "doc_id": "followup_note_094",
+      "kind": "value",
       "value": 7.9,
       "assertion": null,
       "raw": "7.9 events per hour",
@@ -637,6 +663,7 @@
     {
       "field_id": "respiratory_event_index_type",
       "doc_id": "followup_note_094",
+      "kind": "value",
       "value": "AHI",
       "assertion": null,
       "raw": "AHI",
@@ -652,6 +679,7 @@
     {
       "field_id": "sleep_symptoms",
       "doc_id": "followup_note_094",
+      "kind": "value",
       "value": "excessive daytime sleepiness",
       "assertion": "negated",
       "raw": "Again denies daytime sleepiness.",
@@ -667,6 +695,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "followup_note_094",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "obstructive sleep apnea",

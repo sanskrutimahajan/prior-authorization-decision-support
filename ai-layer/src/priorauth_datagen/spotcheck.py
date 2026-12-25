@@ -2,6 +2,8 @@
 
 Usage: uv run python -m priorauth_datagen.spotcheck --split dev --n 12
 Samples one case per profile (dev split only by default, so test cases stay unseen).
+Why it is kept next to spotcheck_docs: it writes the committed v1.1 sheet (spotcheck-v2.md,
+criterion spans); spotcheck_docs writes the v1.2 sheet (spotcheck-v3.md, documents and fields).
 """
 
 from __future__ import annotations

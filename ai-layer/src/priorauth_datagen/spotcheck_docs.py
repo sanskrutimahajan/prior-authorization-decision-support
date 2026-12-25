@@ -33,7 +33,10 @@ def render(key: CaseKey) -> str:
     for m in key.field_mentions:
         if m.field_id == "birth_date":
             continue
-        value = f"{m.value} ({m.assertion})" if m.assertion else str(m.value)
+        if m.kind == "unusable":
+            value = "(mentioned, no usable value)"
+        else:
+            value = f"{m.value} ({m.assertion})" if m.assertion else str(m.value)
         loc = m.locations[0]
         out.append(
             f"| {m.field_id} | {m.doc_id} | {_cell(value)} | {loc.page} | `{_cell(loc.quote)}` |"

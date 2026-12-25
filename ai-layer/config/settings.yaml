@@ -1,21 +1,30 @@
 # All tunables live here (ADR config-over-code). Code reads them through priorauth.config.
 llm:
+  # Any local model works through an adapter (ADR 035). `provider` picks the adapter: `ollama` (default)
+  # or `openai_compatible` (a local server offering an OpenAI-style chat completions API).
   provider: ollama
   model: "qwen2.5:7b-instruct"
   base_url: "http://localhost:11434"
   temperature: 0.0
   seed: 42
   timeout_s: 600          # per model call; generation slows sharply on battery or under load
-  max_retries: 2          # transport retries
+  max_retries: 2          # retries after transport errors and 5xx responses (4xx fails at once)
+  retry_backoff_s: 1.0    # wait before retry n: retry_backoff_s * 2**(n-1) seconds
   repair_attempts: 1      # structured-output repair attempts before abstaining as "unclear"
-  num_ctx: 8192           # context window; prompt + one document + schema fit well inside
-  max_prompt_chars: 20000 # refuse longer prompts: Ollama truncates input past num_ctx without an
-                          # error. Assumes >= ~3 characters per token (conservative for English).
+  max_prompt_chars: 20000 # refuse longer prompts: servers may truncate input past the context window
+                          # without an error. Assumes >= ~3 characters per token (conservative).
+  # Patient data never goes to a third-party model provider (binding rule 6, ADR 001): the base_url must
+  # be loopback or a private-network address, or a host name listed here (e.g. a Compose service name).
+  allowed_hosts: []
+  ollama:
+    num_ctx: 8192         # context window; prompt + one document + schema fit well inside
+  openai_compatible:
+    structured_output: json_schema   # json_schema | json_object | prompt_only (server capability)
+    model_version: ""     # required for this provider: an exact model identifier (e.g. weights sha256),
+                          # recorded in every run and in cache keys
+    api_key_env: ""       # name of an environment variable holding a key, if the local server needs one
 prompts:
-  dir: "prompts"
   extract_version: "extract-v1"
-retrieval:
-  top_k: 5
 ingest:
   min_text_chars: 20      # a page with fewer non-space characters in its text layer is OCR'd
   ocr_dpi: 300            # render resolution for OCR
@@ -27,15 +36,20 @@ extraction:
   two_digit_year_pivot: 30  # "5/8/26" -> 2026, "11/14/52" -> 1952; a 1930 or earlier birth year
                             # written with 2 digits would be read wrong. Slash dates are read as
                             # US month/day/year (design choice for US providers).
+  # 1 = found/not found; 2 adds "mentioned without a usable value" (ADR 027). Prompt extract-v1 was
+  # written for 1; a prompt that describes the new status (extract-v2, plan step 4) uses 2.
+  output_schema_version: 1
+  # ADR 036: OCR-read pages only; quote within 10% edits of a unique place on the page (same rate as
+  # the evaluator's "evidence quote correct"). The page's own text is stored, flagged
+  # approximate_quote. 0 turns it off.
+  ocr_quote_max_error_rate: 0.10
 packs:
   root: "packs"
-  # Used by the offline harness until pack selection (ADR 018) is built.
+  # Used by the offline harness until pack selection (ADR 018) is built. It stays v1.1 because the
+  # criterion-level regex baseline (run_baseline) reads it; the extraction tools take --pack.
   default: "medicare/dme-mac/cpap/v1.1"
 paths:
   cache_dir: ".cache/llm"
   ingest_cache_dir: ".cache/ingest"
   runs_dir: "runs"
-  data_dir: "data"
-tracing:
-  enabled: false          # Phoenix (OpenTelemetry) wired in Phase 2
-  endpoint: "http://localhost:6006"
+# Retrieval and tracing (ADR 006) settings are added when those features are built.

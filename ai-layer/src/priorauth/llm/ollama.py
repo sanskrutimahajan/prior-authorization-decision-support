@@ -14,7 +14,7 @@ from typing import Any
 import httpx
 
 from priorauth.config import LLMSettings
-from priorauth.llm.base import LLMError
+from priorauth.llm.base import LLMError, post_with_retries
 
 
 class OllamaError(LLMError):
@@ -34,9 +34,16 @@ class OllamaProvider:
 
     @cached_property
     def _digest(self) -> str:
-        resp = self._client.get("/api/tags")
-        resp.raise_for_status()
-        for m in resp.json().get("models", []):
+        try:
+            resp = self._client.get("/api/tags")
+            resp.raise_for_status()
+            models = resp.json().get("models", [])
+        except (httpx.HTTPError, json.JSONDecodeError) as e:
+            # an LLMError like every other model-server failure, so callers handle one type
+            raise OllamaError(
+                f"cannot read the model list from the Ollama server at {self._s.base_url}"
+            ) from e
+        for m in models:
             if m.get("name") == self._s.model or m.get("model") == self._s.model:
                 return str(m["digest"])
         raise OllamaError(f"model {self._s.model!r} is not pulled in the local Ollama")
@@ -48,7 +55,7 @@ class OllamaProvider:
         return {
             "temperature": self._s.temperature,
             "seed": self._s.seed,
-            "num_ctx": self._s.num_ctx,
+            "num_ctx": self._s.ollama.num_ctx,
         }
 
     def complete_json(self, prompt: str, *, schema: dict[str, Any]) -> str:
@@ -66,17 +73,15 @@ class OllamaProvider:
             "options": self.options(),
             "stream": False,
         }
-        last: Exception | None = None
-        for _ in range(self._s.max_retries + 1):
-            try:
-                resp = self._client.post("/api/chat", json=body)
-                resp.raise_for_status()
-                return str(resp.json()["message"]["content"])
-            except (
-                httpx.TransportError,
-                httpx.HTTPStatusError,
-                KeyError,
-                json.JSONDecodeError,
-            ) as e:
-                last = e
-        raise OllamaError(f"Ollama call failed after {self._s.max_retries + 1} attempts") from last
+        data = post_with_retries(
+            self._client,
+            "/api/chat",
+            body,
+            attempts=self._s.max_retries + 1,
+            backoff_s=self._s.retry_backoff_s,
+            error=OllamaError,
+        )
+        try:
+            return str(data["message"]["content"])
+        except (KeyError, TypeError) as e:
+            raise OllamaError("Ollama response has no message content") from e

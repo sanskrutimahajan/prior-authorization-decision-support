@@ -2,7 +2,7 @@
 
 | ADR | Decision | Status |
 |---|---|---|
-| [001](001-local-llm.md) | Local LLM inference only (Qwen 2.5 7B on Ollama); no third-party LLM provider receives patient data; cases stay in the local database, Power Apps traffic passes through Microsoft's cloud | Accepted, amended 2026-11-19 |
+| [001](001-local-llm.md) | Local LLM inference only (Qwen 2.5 7B on Ollama); no third-party LLM provider receives patient data; cases stay in the local database, Power Apps traffic passes through Microsoft's cloud | Accepted, amended 2026-11-19 and 2026-12-20 |
 | [002](002-medicare-policy-source.md) | Criteria come only from Medicare NCD/LCD text, cited by section | Accepted |
 | [003](003-synthetic-data.md) | Synthetic patients (Synthea) and notes with planted evidence as the answer key | Accepted |
 | [004](004-llm-extracts-python-decides.md) | The LLM extracts evidence; Python applies thresholds, dates and AND/OR logic | Accepted |
@@ -36,11 +36,14 @@
 | [032](032-safety-controls-and-change-control.md) | Safety controls, change control, shadow then assisted mode, error reporting | Accepted |
 | [033](033-security-identity-and-data-protection.md) | Security: one identity across entry paths, scoped access, audit scope, data protection | Accepted |
 | [034](034-pilot-and-rollout.md) | Pilot and rollout plan; this project delivers an end-to-end demo and a playbook | Accepted |
+| [035](035-model-independent-provider-layer.md) | Model-independent provider layer (factory, Ollama and OpenAI-style adapters), local servers only | Accepted |
+| [036](036-approximate-quote-grounding-on-ocr-pages.md) | Approximate quote grounding on OCR-read pages only (10% edits, unique match, page text stored, flagged) | Accepted |
 
 001–008 decided 2026-11-19; 009–016 and the 001 amendment after the real-world review; 017–024 for
 architecture and generality (spec); 025–026 are rejected alternatives, kept for the record; 027–028 and the 008 amendment come from the
 extraction-stage plan (`docs/plan-extraction-stage.md`), approved 2026-12-20; 029 and the 2026-12-20
 amendments to 007, 009, 015 and 021 come from deployment design step 1, 030 from step 2 and 031 from step 3, 032 and the 014 amendment from step 4, and 033
 and the 013 and 024 amendments from step 5, and 034
-from step 6 (`docs/deployment/`).
+from step 6 (`docs/deployment/`); 035 (model independence) and 036 (OCR quote grounding) are owner
+decisions of 2026-12-20.
 Format: context, options considered, decision, consequences. External facts link to primary sources.

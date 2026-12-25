@@ -1,7 +1,7 @@
 {
   "case_id": "cpap_095",
   "checklist_version": "cpap-v1.2",
-  "generator_version": "gen-2.0",
+  "generator_version": "gen-2.1",
   "seed": 20261119095,
   "profile": "p05_negation",
   "expected_result": "documentation_incomplete",
@@ -197,6 +197,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "sleep_report_095",
+      "kind": "value",
       "value": "1980-05-26",
       "assertion": null,
       "raw": "26-May-1980",
@@ -218,6 +219,7 @@
     {
       "field_id": "sleep_test_date",
       "doc_id": "sleep_report_095",
+      "kind": "value",
       "value": "2026-01-15",
       "assertion": null,
       "raw": "15-Jan-2026",
@@ -233,6 +235,7 @@
     {
       "field_id": "sleep_test_type",
       "doc_id": "sleep_report_095",
+      "kind": "value",
       "value": "attended_psg_lab",
       "assertion": null,
       "raw": "Attended in-laboratory polysomnography (PSG)",
@@ -248,6 +251,7 @@
     {
       "field_id": "test_supervising_physician",
       "doc_id": "sleep_report_095",
+      "kind": "value",
       "value": "Victor Nakamura",
       "assertion": null,
       "raw": "Victor Nakamura",
@@ -269,6 +273,7 @@
     {
       "field_id": "recording_hours",
       "doc_id": "sleep_report_095",
+      "kind": "value",
       "value": 4.5,
       "assertion": null,
       "raw": "Total sleep time was 4.5 hours",
@@ -284,6 +289,7 @@
     {
       "field_id": "respiratory_event_count",
       "doc_id": "sleep_report_095",
+      "kind": "value",
       "value": 27,
       "assertion": null,
       "raw": "27 apneas and hypopneas",
@@ -299,6 +305,7 @@
     {
       "field_id": "respiratory_event_index",
       "doc_id": "sleep_report_095",
+      "kind": "value",
       "value": 6.0,
       "assertion": null,
       "raw": "6.0 events/hour",
@@ -314,6 +321,7 @@
     {
       "field_id": "respiratory_event_index_type",
       "doc_id": "sleep_report_095",
+      "kind": "value",
       "value": "AHI",
       "assertion": null,
       "raw": "apnea-hypopnea index (AHI)",
@@ -329,6 +337,7 @@
     {
       "field_id": "hypopnea_airflow_reduction_pct",
       "doc_id": "sleep_report_095",
+      "kind": "value",
       "value": 30.0,
       "assertion": null,
       "raw": "at least 30% drop",
@@ -344,6 +353,7 @@
     {
       "field_id": "hypopnea_min_duration_seconds",
       "doc_id": "sleep_report_095",
+      "kind": "value",
       "value": 10.0,
       "assertion": null,
       "raw": "at least 10 seconds",
@@ -359,6 +369,7 @@
     {
       "field_id": "hypopnea_desaturation_pct",
       "doc_id": "sleep_report_095",
+      "kind": "value",
       "value": 4.0,
       "assertion": null,
       "raw": "desaturation\nof 4% or more",
@@ -374,6 +385,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "sleep_report_095",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "Obstructive sleep apnea",
@@ -389,6 +401,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "office_note_095",
+      "kind": "value",
       "value": "1980-05-26",
       "assertion": null,
       "raw": "May 26, 1980",
@@ -410,6 +423,7 @@
     {
       "field_id": "evaluation_visit_date",
       "doc_id": "office_note_095",
+      "kind": "value",
       "value": "2025-12-11",
       "assertion": null,
       "raw": "December 11, 2025",
@@ -425,6 +439,7 @@
     {
       "field_id": "sleep_symptoms",
       "doc_id": "office_note_095",
+      "kind": "value",
       "value": "excessive daytime sleepiness",
       "assertion": "negated",
       "raw": "Specifically denies\ndaytime sleepiness, insomnia, cognitive complaints or depressed mood.",
@@ -440,6 +455,7 @@
     {
       "field_id": "sleep_symptoms",
       "doc_id": "office_note_095",
+      "kind": "value",
       "value": "impaired cognition",
       "assertion": "negated",
       "raw": "Specifically denies\ndaytime sleepiness, insomnia, cognitive complaints or depressed mood.",
@@ -455,6 +471,7 @@
     {
       "field_id": "sleep_symptoms",
       "doc_id": "office_note_095",
+      "kind": "value",
       "value": "mood disorders",
       "assertion": "negated",
       "raw": "Specifically denies\ndaytime sleepiness, insomnia, cognitive complaints or depressed mood.",
@@ -470,6 +487,7 @@
     {
       "field_id": "sleep_symptoms",
       "doc_id": "office_note_095",
+      "kind": "value",
       "value": "insomnia",
       "assertion": "negated",
       "raw": "Specifically denies\ndaytime sleepiness, insomnia, cognitive complaints or depressed mood.",
@@ -485,6 +503,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "problem_list_095",
+      "kind": "value",
       "value": "1980-05-26",
       "assertion": null,
       "raw": "1980-05-26",
@@ -500,6 +519,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "problem_list_095",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "Obstructive sleep apnea (G47.33)",
@@ -515,6 +535,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "order_095",
+      "kind": "value",
       "value": "1980-05-26",
       "assertion": null,
       "raw": "1980-05-26",
@@ -530,6 +551,7 @@
     {
       "field_id": "test_ordering_physician",
       "doc_id": "order_095",
+      "kind": "value",
       "value": "Grace Lindqvist",
       "assertion": null,
       "raw": "Dr. Grace Lindqvist",

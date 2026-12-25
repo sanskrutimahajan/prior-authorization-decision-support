@@ -24,7 +24,7 @@ flowchart LR
     API["API (FastAPI)<br/>authorize · audit · cases"]
     W["Worker<br/>readiness check"]
     PG[("PostgreSQL + pgvector<br/>cases · verdicts · evidence · versions<br/>audit log · job table · LLM cache")]
-    OL["Ollama<br/>Qwen 2.5 7B"]
+    OL["Local LLM server<br/>default: Ollama + Qwen 2.5 7B"]
     PX["Phoenix<br/>traces"]
     PK["Versioned repo files<br/>policy packs · prompts · config"]
   end
@@ -52,7 +52,7 @@ flowchart LR
 | Worker | Runs readiness checks in the background; writes results back to the EHR | Local LLM extraction takes about two minutes per case; users must not wait | ADR 021, 030 |
 | [HAPI FHIR](https://hapifhir.io/) server + SMART launcher | Stand in for the hospital EHR's FHIR API and app launch | So the read, write-back and launch code carries over. Fallback if memory is tight: FHIR files behind the same interface | ADR 021, 030 |
 | PostgreSQL + [pgvector](https://github.com/pgvector/pgvector) | Cases, verdicts, evidence, versions, audit log, job table, LLM cache; the single record of each case | One durable store; audit and versioning need transactions | ADR 021, 023, 030 |
-| Ollama | Local LLM | Inference stays local | ADR 001 |
+| Local LLM server (default Ollama with Qwen 2.5 7B; any local server through an adapter) | Extraction model | Inference stays local; the model is swappable by configuration, and non-local servers are refused | ADR 001, 035 |
 | Phoenix | Traces for every check | Traceability requirement | ADR 006 |
 | Power Apps (existing app) + connector + on-premises gateway | The authorization team's queue and KPI dashboard, read-only over the API | Team leads need queue and turnaround views; the app exists | ADR 015, 029 |
 | Versioned repo files | Policy packs, prompts, config | Reproducibility; every run records the versions used | ADR 017, 008 |
@@ -113,9 +113,9 @@ it, so tests and evals run offline.
 | Step | What happens | Why it's needed | Code |
 |---|---|---|---|
 | 1. Select pack | Look up the pack by payer, jurisdiction or plan, service code and date of service | Fixes which criteria apply; records the pack version | `policy/` (checklist loading **built**) |
-| 2. Fetch data | FHIR queries limited to each criterion's declared resource types and look-back window; PDF documents become page text (text layer, else local Tesseract OCR), keeping page numbers (`ingest/`, **built**) | Minimum necessary ([DTR](https://hl7.org/fhir/us/davinci-dtr/en/security.html)); less noise for the model | `patients/` |
-| 3. Structured path (A) | Deterministic answers from coded data | Exact where data is coded; no LLM (ADR 011) | `patients/`, `rules/` |
-| 4. Retrieve | Hybrid search (embeddings plus full-text) over narrative documents, for remaining criteria only | Real charts are too long to send whole | `retrieval/` |
+| 2. Fetch data | FHIR queries limited to each criterion's declared resource types and look-back window; PDF documents become page text (text layer, else local Tesseract OCR), keeping page numbers (`ingest/`, **built**) | Minimum necessary ([DTR](https://hl7.org/fhir/us/davinci-dtr/en/security.html)); less noise for the model | `patients/` (planned) |
+| 3. Structured path (A) | Deterministic answers from coded data | Exact where data is coded; no LLM (ADR 011) | `patients/` (planned), `rules/` |
+| 4. Retrieve | Hybrid search (embeddings plus full-text) over narrative documents, for remaining criteria only | Real charts are too long to send whole | `retrieval/` (planned) |
 | 5. Extract (B) | LLM returns facts as JSON per criterion, with chunk ID and quote | The only step that needs language understanding (ADR 004) | `extraction/`, `llm/` (interface + cache key **built**) |
 | 6. Ground | Find each quote in its chunk and compute offsets; not found → "unclear" | Catches made-up evidence (ADR 005) | `grounding/` (**built**) |
 | 7. Decide | Python check types turn facts into verdicts and the case result | Testable logic (ADR 004, 019) | `rules/` (case logic **built**) |
@@ -135,7 +135,7 @@ sequenceDiagram
   participant DB as PostgreSQL
   participant W as Worker
   participant F as HAPI FHIR
-  participant O as Ollama
+  participant O as Local LLM
   PA->>API: POST /cases (via connector + gateway, Entra token)
   API->>API: validate token, check role
   API->>DB: insert case (status Checking) + job row + audit entry

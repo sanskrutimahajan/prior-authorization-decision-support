@@ -18,8 +18,18 @@ Definitions (also written into the output file):
   not_found. "Missing evidence" restricts this to fields that a blocking criterion reads (a
   criterion whose expected verdict keeps the case incomplete, from the checklist's case logic) and
   that no document states: the evidence the case needs is missing.
+- Unusable mentions (answer key cpap-ds-v3.1 on, ADR 027): a document refers to a field without a
+  usable value. They are not values, so they are left out of value P/R/F1 and scored on their own:
+  per (document, field) pair, a detection is a pair where the extractor reported "unusable";
+  precision, recall and F1 over pairs, and the share of correct detections whose quote is correct
+  (same rule as above, against the unusable mention's locations). Case level: "unusable detected" is
+  the share of fields the answer key marks unusable that the run also reports unusable. Correct "not
+  found" and missing evidence count only fields the answer key marks not_found, as before.
 - Rendering: text_layer documents are read from their text layer and scanned documents by OCR (on
   dev, ingestion chose the method matching the rendering for every page; see ingest-quality).
+- Answer-key version: the dataset version in the pack's dataset-manifest.json at scoring time
+  (`dataset_version`); `run_dataset_version` is the dataset the run read its documents from. The
+  documents are byte-identical across cpap-ds-v3 and v3.1, so a v3 run can be scored on v3.1 keys.
 - Bootstrap: 95% intervals from 1000 resamples of cases (seed 20261122).
 """
 
@@ -74,6 +84,9 @@ class Unit:
     tp_exact: int = 0
     exact_eligible: int = 0
     quote_ok: int = 0
+    unusable_gold: bool = False
+    unusable_pred: bool = False
+    unusable_quote_ok: bool = False
     gold: list[str] = field(default_factory=list)
     pred: list[str] = field(default_factory=list)
     categories: list[str] = field(default_factory=list)
@@ -97,16 +110,27 @@ def score_case(key: CaseKey, run: CaseExtraction, fieldset: FieldSet) -> list[Un
     for d in run.documents:
         for fid in d.fields_requested:
             ftype = fieldset.field(fid).type
-            gold_m = [m for m in key.field_mentions if m.doc_id == d.doc_id and m.field_id == fid]
+            here = [m for m in key.field_mentions if m.doc_id == d.doc_id and m.field_id == fid]
+            gold_m = [m for m in here if m.kind == "value"]
+            gold_unusable = [m for m in here if m.kind == "unusable"]
             gold = {value_key(m.value, m.assertion): m for m in gold_m}
             vals = [v for v in d.values if v.field_id == fid]
             found = [v for v in vals if v.status == "found" and v.evidence is not None]
+            unusable = [v for v in vals if v.status == "unusable" and v.evidence is not None]
             pred: dict[str, Any] = {}
             for v in found:
                 pred.setdefault(value_key(v.value, v.assertion), v)
             u = Unit(key.case_id, d.doc_id, d.doc_type, rendering[d.doc_id], fid)
             u.exact_type = ftype in EXACT_TYPES
             u.gold, u.pred = sorted(gold), sorted(pred)
+            u.unusable_gold, u.unusable_pred = bool(gold_unusable), bool(unusable)
+            if gold_unusable and unusable:
+                locs = [loc for m in gold_unusable for loc in m.locations]
+                u.unusable_quote_ok = any(
+                    _quote_ok(v.evidence.page, v.evidence.quote, locs)
+                    for v in unusable
+                    if v.evidence is not None
+                )
             for k, v in pred.items():
                 if k in gold:
                     u.tp += 1
@@ -134,6 +158,10 @@ def score_case(key: CaseKey, run: CaseExtraction, fieldset: FieldSet) -> list[Un
                 u.categories.append("spurious_value")
             elif u.fp and not u.fn:
                 u.categories.append("extra_value")
+            if u.unusable_gold and not u.unusable_pred:
+                u.categories.append("unusable_missed")
+            elif u.unusable_pred and not u.unusable_gold:
+                u.categories.append("unusable_spurious")
             if u.categories:
                 u.example = {
                     "case": key.case_id,
@@ -144,6 +172,10 @@ def score_case(key: CaseKey, run: CaseExtraction, fieldset: FieldSet) -> list[Un
                     "pred": u.pred,
                     "pred_raw": [v.raw for v in vals if v.raw],
                     "pred_quotes": [v.evidence.quote for v in found if v.evidence],
+                    "gold_unusable_quotes": [
+                        loc.quote for m in gold_unusable for loc in m.locations
+                    ],
+                    "pred_unusable_quotes": [v.evidence.quote for v in unusable if v.evidence],
                     "flags": flags,
                 }
             units.append(u)
@@ -180,6 +212,15 @@ def _agg(units: list[Unit]) -> dict[str, Any]:
     out["evidence_quote_correct_share"] = (
         round(sum(u.quote_ok for u in units) / tp, 4) if tp else None
     )
+    det = _prf(
+        sum(u.unusable_gold and u.unusable_pred for u in units),
+        sum(u.unusable_pred and not u.unusable_gold for u in units),
+        sum(u.unusable_gold and not u.unusable_pred for u in units),
+    )
+    det["quote_correct_share"] = (
+        round(sum(u.unusable_quote_ok for u in units) / det["tp"], 4) if det["tp"] else None
+    )
+    out["unusable_detection"] = det
     out["pairs"] = len(units)
     out["pairs_gold_empty_and_pred_empty"] = sum(1 for u in units if not u.gold and not u.pred)
     return out
@@ -210,6 +251,8 @@ def case_level(
                 )
         if a.status == "conflicting":
             out["conflict_detected"].append((a.field_id, same))
+        if a.status == "unusable":
+            out["unusable_detected"].append((a.field_id, r.status == "unusable"))
     return out
 
 
@@ -230,6 +273,7 @@ def evaluate(run_dir: Path, system: str) -> dict[str, Any]:
     pack_dir = load_settings().pack_dir(meta["pack"])
     fieldset = load_fieldset(pack_dir / "extraction" / "fields.yaml")
     checklist = load_checklist(pack_dir / "checklist.json")
+    manifest = json.loads((pack_dir / "dataset" / "dataset-manifest.json").read_text("utf-8"))
     keys = {
         cid: CaseKey.model_validate_json(
             (pack_dir / "dataset" / "answer_keys" / f"{cid}.json").read_text("utf-8")
@@ -264,6 +308,8 @@ def evaluate(run_dir: Path, system: str) -> dict[str, Any]:
             boot[k].append(float(a[k]))
         if a["evidence_quote_correct_share"] is not None:
             boot["evidence_quote_correct_share"].append(float(a["evidence_quote_correct_share"]))
+        if a["unusable_detection"]["tp"] + a["unusable_detection"]["fn"]:
+            boot["unusable_detection_recall"].append(float(a["unusable_detection"]["recall"]))
         for k in ("field_correct", "not_found_correct", "missing_evidence_not_found_correct"):
             pairs = [p for cid in sample for p in per_case_lvl[cid][k]]
             if pairs:
@@ -288,7 +334,9 @@ def evaluate(run_dir: Path, system: str) -> dict[str, Any]:
             "run_id": meta["run_id"],
             "evaluated": dt.date.today().isoformat(),
             "pack": meta["pack"],
-            "dataset_version": meta["dataset_version"],
+            "dataset_version": manifest["dataset_version"],
+            "run_dataset_version": meta["dataset_version"],
+            "answer_keys_sha256": manifest["answer_keys_sha256"],
             "split": meta["split"],
             "milestone": meta.get("milestone"),
             "cases": len(meta["cases"]),
@@ -297,6 +345,7 @@ def evaluate(run_dir: Path, system: str) -> dict[str, Any]:
             "prompt_version": meta.get("prompt_version"),
             "fieldset_version": meta.get("fieldset_version"),
             "ocr_engine": meta.get("ocr_engine"),
+            "output_schema_version": meta.get("output_schema_version", 1),
         },
         "definitions": __doc__.split("Definitions (also written into the output file):")[1].strip(),
         "headline": {
@@ -305,6 +354,7 @@ def evaluate(run_dir: Path, system: str) -> dict[str, Any]:
             "not_found_correct": _rate(lvl["not_found_correct"]),
             "missing_evidence_not_found_correct": _rate(lvl["missing_evidence_not_found_correct"]),
             "conflict_detected": _rate(lvl["conflict_detected"]),
+            "unusable_detected": _rate(lvl["unusable_detected"]),
         },
         "ci95": {k: _ci(v) for k, v in sorted(boot.items())},
         "by_field": by("field_id"),
@@ -349,8 +399,10 @@ def main() -> None:
         "case_field_correct",
         "not_found_correct",
         "missing_evidence_not_found_correct",
+        "unusable_detected",
     )
     print({k: h[k] for k in keys})
+    print("unusable detection", h["unusable_detection"])
     print("CI", report["ci95"])
     print("errors", report["error_categories"])
     print(f"wrote {out}")

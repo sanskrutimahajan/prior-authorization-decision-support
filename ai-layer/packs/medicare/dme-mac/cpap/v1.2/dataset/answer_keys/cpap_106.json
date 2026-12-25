@@ -1,7 +1,7 @@
 {
   "case_id": "cpap_106",
   "checklist_version": "cpap-v1.2",
-  "generator_version": "gen-2.0",
+  "generator_version": "gen-2.1",
   "seed": 20261119106,
   "profile": "p03_unspecified",
   "expected_result": "documentation_incomplete",
@@ -193,6 +193,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "sleep_report_106",
+      "kind": "value",
       "value": "1977-12-11",
       "assertion": null,
       "raw": "1977-12-11",
@@ -208,6 +209,7 @@
     {
       "field_id": "sleep_test_date",
       "doc_id": "sleep_report_106",
+      "kind": "value",
       "value": "2026-02-22",
       "assertion": null,
       "raw": "2026-02-22",
@@ -223,6 +225,7 @@
     {
       "field_id": "sleep_test_type",
       "doc_id": "sleep_report_106",
+      "kind": "value",
       "value": "home_test_unspecified_type",
       "assertion": null,
       "raw": "Home sleep test",
@@ -238,6 +241,7 @@
     {
       "field_id": "test_supervising_physician",
       "doc_id": "sleep_report_106",
+      "kind": "value",
       "value": "Samuel Brightwater",
       "assertion": null,
       "raw": "Samuel Brightwater",
@@ -259,6 +263,7 @@
     {
       "field_id": "recording_hours",
       "doc_id": "sleep_report_106",
+      "kind": "value",
       "value": 7.3,
       "assertion": null,
       "raw": "Total recording time was 7.3 h",
@@ -274,6 +279,7 @@
     {
       "field_id": "respiratory_event_count",
       "doc_id": "sleep_report_106",
+      "kind": "value",
       "value": 101,
       "assertion": null,
       "raw": "101 apneas and hypopneas",
@@ -289,6 +295,7 @@
     {
       "field_id": "respiratory_event_index",
       "doc_id": "sleep_report_106",
+      "kind": "value",
       "value": 13.9,
       "assertion": null,
       "raw": "13.9 events per hour",
@@ -304,6 +311,7 @@
     {
       "field_id": "respiratory_event_index_type",
       "doc_id": "sleep_report_106",
+      "kind": "value",
       "value": "AHI",
       "assertion": null,
       "raw": "apnea-hypopnea index (AHI)",
@@ -319,6 +327,7 @@
     {
       "field_id": "hypopnea_airflow_reduction_pct",
       "doc_id": "sleep_report_106",
+      "kind": "value",
       "value": 30.0,
       "assertion": null,
       "raw": ">=30% reduction",
@@ -334,6 +343,7 @@
     {
       "field_id": "hypopnea_min_duration_seconds",
       "doc_id": "sleep_report_106",
+      "kind": "value",
       "value": 10.0,
       "assertion": null,
       "raw": ">=10 seconds",
@@ -349,6 +359,7 @@
     {
       "field_id": "hypopnea_desaturation_pct",
       "doc_id": "sleep_report_106",
+      "kind": "value",
       "value": 4.0,
       "assertion": null,
       "raw": ">=4% oxygen desaturation",
@@ -364,6 +375,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "sleep_report_106",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "obstructive sleep apnea",
@@ -379,6 +391,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "office_note_106",
+      "kind": "value",
       "value": "1977-12-11",
       "assertion": null,
       "raw": "1977-12-11",
@@ -394,6 +407,7 @@
     {
       "field_id": "evaluation_visit_date",
       "doc_id": "office_note_106",
+      "kind": "value",
       "value": "2026-02-01",
       "assertion": null,
       "raw": "2026-02-01",
@@ -409,6 +423,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "problem_list_106",
+      "kind": "value",
       "value": "1977-12-11",
       "assertion": null,
       "raw": "12/11/1977",
@@ -424,6 +439,7 @@
     {
       "field_id": "comorbid_conditions",
       "doc_id": "problem_list_106",
+      "kind": "value",
       "value": "ischemic heart disease",
       "assertion": "present",
       "raw": "Ischemic heart disease (I25.10)",
@@ -439,6 +455,7 @@
     {
       "field_id": "osa_diagnosis",
       "doc_id": "problem_list_106",
+      "kind": "value",
       "value": "present",
       "assertion": null,
       "raw": "Obstructive sleep apnea (G47.33)",
@@ -454,6 +471,7 @@
     {
       "field_id": "birth_date",
       "doc_id": "order_106",
+      "kind": "value",
       "value": "1977-12-11",
       "assertion": null,
       "raw": "December 11, 1977",
@@ -469,6 +487,7 @@
     {
       "field_id": "test_ordering_physician",
       "doc_id": "order_106",
+      "kind": "value",
       "value": "Owen Castellano",
       "assertion": null,
       "raw": "Dr. Owen Castellano",

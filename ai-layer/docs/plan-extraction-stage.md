@@ -46,6 +46,20 @@ minutes, on mains power.
 
 ### Step 3: add a "mentioned without a usable value" field status *(decision 1, approved; ADR 027)*
 
+**Done 2026-12-20.** Answer keys `cpap-ds-v3.1` (gen-2.1: 46 unusable mentions, 42 case-level
+`unusable` answers; PDFs and split unchanged); engine output schema version 2 (`status: found |
+mentioned_without_value | not_found`, setting `extraction.output_schema_version`, default 1 so v1 runs
+replay); `unusable` in `ExtractedValue`/`FieldResult`, validator and merge; evaluator scores unusable
+detection on its own. v1 and regex re-scored on v3.1: value scores unchanged; neither detects the new
+status (v1 schema cannot express it). Notes:
+`evals/notes/medicare-dme-mac-cpap-v1.2/step3-unusable-status.md`. The prompt that describes the new
+status is `extract-v2` (step 4), run with output schema version 2.
+
+**Owner decision before step 4 (2026-12-20): approximate quote grounding on OCR pages, allowed**
+(ADR 036). Exact first; then OCR-read pages only, within 10% edits, unique best match, page text
+stored and flagged. v1 replay on dev: 21 values recovered, all correct; step 4 compares against these
+numbers (`evals/notes/medicare-dme-mac-cpap-v1.2/ocr-approximate-grounding-dev.md`).
+
 - **Decision (recommended):** extend extraction output with a third status for a field the document
   refers to but gives no usable value for, reported with its quote. Record it in the answer key for
   the five profiles where this happens and score it separately.

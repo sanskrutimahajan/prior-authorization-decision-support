@@ -80,27 +80,41 @@ class DocumentKey(_Strict):
 
 
 class FieldMention(_Strict):
-    """One value a document states for a field, with every place it is written."""
+    """One value a document states for a field, with every place it is written; or (kind "unusable")
+    a place where the document refers to the field without a usable value (ADR 027)."""
 
     field_id: str = Field(pattern=FIELD_ID)
     doc_id: str = Field(min_length=1)
-    value: str | int | float  # normalized: ISO date, canonical unit/category, or text
+    kind: Literal["value", "unusable"] = "value"
+    value: str | int | float | None = None  # normalized: ISO date, canonical unit/category, or text
     assertion: Assertion | None = None  # findings fields only
     raw: str = Field(min_length=1)  # as written in the document
     locations: list[GoldLocation] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def _value_matches_kind(self) -> FieldMention:
+        if (self.kind == "value") != (self.value is not None):
+            raise ValueError(
+                f"{self.field_id}: a value mention has a value; an unusable one has none"
+            )
+        if self.kind == "unusable" and self.assertion is not None:
+            raise ValueError(f"{self.field_id}: an unusable mention carries no assertion")
+        return self
 
 
 class FieldAnswer(_Strict):
     """Case-level answer for a field after combining all documents."""
 
     field_id: str = Field(pattern=FIELD_ID)
-    status: Literal["found", "not_found", "conflicting"]
+    status: Literal["found", "not_found", "conflicting", "unusable"]
     values: list[str | int | float] = Field(default_factory=list)  # findings: "item|assertion"
 
     @model_validator(mode="after")
     def _status_matches_values(self) -> FieldAnswer:
-        if (self.status == "not_found") != (not self.values):
-            raise ValueError(f"{self.field_id}: not_found exactly when there are no values")
+        if (self.status in ("not_found", "unusable")) != (not self.values):
+            raise ValueError(
+                f"{self.field_id}: not_found or unusable exactly when there are no values"
+            )
         if self.status == "conflicting" and len(self.values) < 2:
             raise ValueError(f"{self.field_id}: a conflict needs at least two values")
         return self
