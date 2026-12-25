@@ -1,0 +1,50 @@
+{
+  "manifest_version": 1,
+  "dataset": "handwritten.jsonl",
+  "dataset_sha256": "3335e4a3a1b966b6e6195cc6088a56aa2e4613fec2f4ecd40c844721ee44595c",
+  "frozen_on": "2026-12-25",
+  "generator": "hand-written: drafted by Claude from scenario cards (scenario-cards.md), reviewed by the owner",
+  "seed": null,
+  "splits": {
+    "dev": {
+      "count": 0,
+      "ids": [],
+      "labels_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "documents_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "test": {
+      "count": 20,
+      "ids": [
+        "hw-001",
+        "hw-002",
+        "hw-003",
+        "hw-004",
+        "hw-005",
+        "hw-006",
+        "hw-007",
+        "hw-008",
+        "hw-009",
+        "hw-010",
+        "hw-011",
+        "hw-012",
+        "hw-013",
+        "hw-014",
+        "hw-015",
+        "hw-016",
+        "hw-017",
+        "hw-018",
+        "hw-019",
+        "hw-020"
+      ],
+      "labels_sha256": "bd3b1da7c962aeeecbbd756e449a236e9e094390356f92c2abddd01287a14945",
+      "documents_sha256": "6223f25a1ce238cec9e5023b56d55a49d5d7a77a165d239b8d79eac2c1a16e6c"
+    }
+  },
+  "history": [
+    {
+      "frozen_on": "2026-12-25",
+      "reason": "initial freeze",
+      "previous": null
+    }
+  ]
+}
