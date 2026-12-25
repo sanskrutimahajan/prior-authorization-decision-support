@@ -28,7 +28,7 @@ counts and bootstrap intervals for every rate; a majority baseline and a rules-a
 are scored on dev (`evals/results/README.md`). A hand-written set (20 notes drafted by Claude from
 scenario cards and reviewed by the owner, who verifies every label; reported on its own) has
 instructions and a checker in
-`evals/datasets/extraction/handwritten/`; all 20 notes are written and reviewed. No model has been run on
+`evals/datasets/extraction/handwritten/`; all 20 notes are written, reviewed and frozen. No model has been run on
 this data yet.
 
 The model is configured through environment variables, or a git-ignored `ai-service/.env` copied

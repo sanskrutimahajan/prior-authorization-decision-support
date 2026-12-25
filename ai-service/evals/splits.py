@@ -1,6 +1,7 @@
 """Frozen dev/test split for an extraction dataset, and the gate in front of every test-split run.
 
-`freeze` writes a manifest next to the dataset: the date, the generator command and seed, the
+`freeze` writes a manifest next to the dataset: the date, the generator command and seed (no seed
+for a hand-written set), the
 dataset's SHA-256, and for each split its case ids, a SHA-256 of its labels (expected values,
 quotes, warnings and injected values) and a SHA-256 of its note texts. An existing manifest is
 never overwritten unless `--force` and `--reason` are given, so a split cannot be changed by
@@ -18,6 +19,9 @@ results use test only.
 
     uv run python -m evals.splits freeze --data evals/datasets/extraction/generated.jsonl \
         --seed 42 --frozen-on 2026-12-25
+    uv run python -m evals.splits freeze \
+        --data evals/datasets/extraction/handwritten/handwritten.jsonl --frozen-on 2026-12-25 \
+        --generator "hand-written: drafted by Claude from scenario cards, reviewed by the owner"
     uv run python -m evals.splits verify --data evals/datasets/extraction/generated.jsonl
     uv run python -m evals.splits gate --data evals/datasets/extraction/generated.jsonl \
         --split test --milestone phase1-v2-gpt
@@ -66,7 +70,7 @@ def _label(case: ExtractionCase) -> dict[str, Any]:
 
 
 def build_manifest(
-    cases: list[ExtractionCase], data: Path, seed: int, frozen_on: date, generator: str
+    cases: list[ExtractionCase], data: Path, seed: int | None, frozen_on: date, generator: str
 ) -> dict[str, Any]:
     unsplit = [c.id for c in cases if c.split is None]
     if unsplit:
@@ -92,7 +96,10 @@ def build_manifest(
 
 
 def results_dir(data: Path) -> Path:
-    """`evals/results` for a dataset under `evals/datasets/<name>/`."""
+    """`evals/results` for a dataset anywhere under `evals/datasets/`."""
+    for parent in data.resolve().parents:
+        if parent.name == "datasets":
+            return parent.parent / "results"
     return data.parent.parent.parent / "results"
 
 
@@ -122,7 +129,7 @@ def _hashes(manifest: dict[str, Any]) -> dict[str, Any]:
 
 def freeze(
     data: Path,
-    seed: int,
+    seed: int | None,
     frozen_on: date,
     generator: str,
     force: bool = False,
@@ -219,7 +226,7 @@ def main(argv: list[str] | None = None) -> None:
     sub = parser.add_subparsers(dest="command", required=True)
     f = sub.add_parser("freeze", help="write the split manifest")
     f.add_argument("--data", type=Path, required=True)
-    f.add_argument("--seed", type=int, required=True, help="the generator seed")
+    f.add_argument("--seed", type=int, help="the generator seed (omit for a hand-written set)")
     f.add_argument("--frozen-on", type=date.fromisoformat, required=True)
     f.add_argument("--generator", default="evals/generators/extraction.py")
     f.add_argument("--force", action="store_true", help="replace an existing manifest")

@@ -16,11 +16,13 @@ from evals.splits import (
     manifest_path,
     model_results,
     open_test_run,
+    results_dir,
     verify,
 )
 
 ROOT = Path(__file__).parents[1]
 DATA = ROOT / "evals" / "datasets" / "extraction" / "generated.jsonl"
+HANDWRITTEN = ROOT / "evals" / "datasets" / "extraction" / "handwritten" / "handwritten.jsonl"
 
 
 def _copy(tmp_path: Path) -> Path:
@@ -40,6 +42,18 @@ def test_committed_dataset_matches_its_frozen_split() -> None:
 def test_no_test_run_has_been_recorded_yet() -> None:
     # Remove this test when the first milestone uses the test split.
     assert not ledger_path(DATA).exists()
+
+
+def test_committed_handwritten_set_matches_its_frozen_split() -> None:
+    manifest = verify(HANDWRITTEN)
+    assert manifest["frozen_on"] == "2026-12-25" and manifest["seed"] is None
+    assert {s: manifest["splits"][s]["count"] for s in ("dev", "test")} == {"dev": 0, "test": 20}
+    assert [h["reason"] for h in manifest["history"]] == ["initial freeze"]
+    assert not ledger_path(HANDWRITTEN).exists()  # remove when a milestone uses it
+
+
+def test_results_dir_is_the_same_for_nested_datasets() -> None:
+    assert results_dir(HANDWRITTEN) == results_dir(DATA) == (ROOT / "evals" / "results").resolve()
 
 
 GEN = "evals/generators/extraction.py"
