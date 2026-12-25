@@ -32,6 +32,14 @@ def test_the_recorded_outputs_are_found() -> None:
 WELL_FORMED = [p for p in RECORDED if p.name != "conflict.actual.json"]
 
 
+def test_free_text_warnings_from_ai_builder_are_rejected() -> None:
+    # conflict.actual.json has free-text warnings (and a null scopeMatch); warnings are codes now
+    data = _load(RECORDED[1])
+    assert isinstance(data["warnings"][0], str)
+    with pytest.raises(ValidationError, match="warnings"):
+        EvidenceExtraction.model_validate(data | {"scopeMatch": {"value": True, "quote": "x"}})
+
+
 @pytest.mark.parametrize("path", WELL_FORMED, ids=lambda p: p.name)
 def test_recorded_model_outputs_parse(path: Path) -> None:
     out = EvidenceExtraction.model_validate(_load(path))
@@ -40,9 +48,10 @@ def test_recorded_model_outputs_parse(path: Path) -> None:
 
 def test_recorded_conflict_output_breaks_the_shape() -> None:
     # Known bug 1 (PLAN.md section 1): the model returned "scopeMatch": null instead of an object
-    # with value and quote. The schema rejects exactly that and nothing else.
+    # with value and quote. Replayed without its free-text warnings (tests/recorded.py), the schema
+    # rejects exactly that and nothing else.
     with pytest.raises(ValidationError) as err:
-        EvidenceExtraction.model_validate(_load(RECORDED[1]))
+        EvidenceExtraction.model_validate(_load(RECORDED[1]) | {"warnings": []})
     assert [e["loc"] for e in err.value.errors()] == [("scopeMatch",)]
 
 

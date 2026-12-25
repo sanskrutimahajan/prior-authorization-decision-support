@@ -1,0 +1,49 @@
+# Diagnosis and treatment names that count as the same scope for scopeMatch.
+# How a name is compared (app/extraction/scope.py): drop an ICD-10 code in parentheses, drop spinal
+# levels (L5, L4-L5, L5-S1), lower-case and turn punctuation into spaces, drop ignore_words (and for
+# a treatment treatment_ignore_words), expand treatment_abbreviations, and if a lumbar level was
+# given with no region word, put `region` first. The result must then equal the canonical name or a
+# synonym, compared the same way; a longer or partial name is not a match.
+# Synonyms are a reviewed list, not a guess: bare "ESI" is left out because a cervical ESI is a
+# different treatment, and an S1 level alone does not make a name lumbar.
+
+[lumbar_esi]
+# canonical names, copied from ai/prompt-definition.json (a test keeps them equal)
+diagnosis = "Lumbar Radiculopathy"
+treatment = "Lumbar Epidural Steroid Injection"
+diagnosis_synonyms = [
+    "lumbar radic",
+]
+treatment_synonyms = [
+    "LESI",
+    "L-ESI",
+    "lumbar ESI",
+]
+# "L5 radiculopathy" or "Left L5 TFESI" become "lumbar radiculopathy" / "lumbar esi"
+region = "lumbar"
+ignore_words = ["left", "right", "bilateral"]
+treatment_ignore_words = ["transforaminal", "interlaminar", "caudal"]
+# clinical qualifiers on a diagnosis: the words are dropped; a trailing qualifier is cut from that
+# phrase to the end ("Lumbar radiculopathy secondary to L5 disc herniation"). "suspected", "ruled
+# out", "history of" and "no" are not qualifiers: they change the meaning, so they never match.
+diagnosis_qualifier_words = ["chronic", "acute"]
+diagnosis_trailing_qualifiers = ["secondary to", "due to", "with"]
+# how the injection is guided does not change what is requested
+treatment_procedural_phrases = [
+    "under fluoroscopy",
+    "under fluoroscopic guidance",
+    "with fluoroscopic guidance",
+    "with imaging guidance",
+]
+# transforaminal / interlaminar ESI; written with or without a hyphen
+treatment_abbreviations = { "tfesi" = "esi", "tf esi" = "esi", "ilesi" = "esi", "il esi" = "esi" }
+
+# Policy decisions: names a reviewer may choose to accept. They are NOT matched by default.
+# - "lumbosacral radiculopathy" is a separate ICD-10 code (M54.17, lumbar is M54.16); whether a
+#   lumbosacral diagnosis supports a lumbar ESI request is a payer policy question, not a synonym.
+# - A repeat injection ("repeat", "second", "#2" lumbar ESI) usually has separate payer criteria
+#   (response to the first injection, time since it), so it is not matched as a first request.
+policy_decisions = [
+    "lumbosacral radiculopathy",
+    "repeat lumbar epidural steroid injection",
+]

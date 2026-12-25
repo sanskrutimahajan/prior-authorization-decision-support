@@ -43,7 +43,7 @@ class Settings(BaseSettings):
     price_output_per_mtok: float | None = Field(default=None, ge=0)
 
     prompts_dir: Path = SERVICE_ROOT / "prompts"
-    extract_prompt_version: str = "extract_v1"
+    extract_prompt_version: str = "extract_v2"
     max_document_chars: int = Field(default=20_000, gt=0)
 
     @property

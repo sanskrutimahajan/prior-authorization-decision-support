@@ -20,6 +20,7 @@ from app.llm import LLMUnavailable, make_model
 from app.main import app, get_model
 from app.schemas.evidence import EVIDENCE_FIELDS, EvidenceExtraction
 from tests.fakes import FakeModel, reply
+from tests.recorded import recorded_json
 
 ROOT = Path(__file__).parents[2]
 EVAL = ROOT / "ai" / "evaluation"
@@ -39,16 +40,22 @@ UNSUPPORTED_SCOPE_REPLY = json.dumps(
             for k in EVIDENCE_FIELDS
             if k not in ("scopeMatch", "diagnosis", "treatment")
         },
-        "warnings": ["Diagnosis and treatment are outside the supported scope."],
+        "warnings": [
+            {
+                "code": "UNSUPPORTED_SCOPE",
+                "field": "scopeMatch",
+                "message": "Diagnosis and treatment are outside the supported scope.",
+            }
+        ],
     }
 )
 
 # The four seed cases of ai/evaluation, with the answers the model gave (the unsupported-scope
 # case was only recorded as an app screenshot, so its answer is written out above).
 SEEDS = [
-    ("complete.txt", _text("complete.actual.json")),
-    ("conflict.txt", _text("conflict.actual.json")),
-    ("missing-negated.txt", _text("missing-negated.revised.actual.json")),
+    ("complete.txt", recorded_json("complete.actual.json")),
+    ("conflict.txt", recorded_json("conflict.actual.json")),
+    ("missing-negated.txt", recorded_json("missing-negated.revised.actual.json")),
     ("unsupported-scope.txt", UNSUPPORTED_SCOPE_REPLY),
 ]
 
@@ -111,7 +118,9 @@ def test_all_four_seed_cases_return_validated_evidence(source: str, answer: str)
 
 def test_conflict_case_comes_back_fixed_without_a_retry() -> None:
     out = extract_evidence(
-        _text("conflict.txt"), FakeModel([reply(_text("conflict.actual.json"))]), _settings()
+        _text("conflict.txt"),
+        FakeModel([reply(recorded_json("conflict.actual.json"))]),
+        _settings(),
     )
     assert out.run.attempts == 1 and out.evidence is not None
     assert out.evidence.scopeMatch.value is True  # bug 1 fixed
@@ -134,7 +143,7 @@ def test_conflict_case_comes_back_fixed_without_a_retry() -> None:
     ids=["not-json", "empty", "refusal", "wrong-shape"],
 )
 def test_one_retry_with_the_error_then_success(bad: Any) -> None:
-    model = FakeModel([bad, reply(_text("complete.actual.json"))])
+    model = FakeModel([bad, reply(recorded_json("complete.actual.json"))])
     out = extract_evidence(_text("complete.txt"), model, _settings())
     assert out.status == "ok" and out.run.attempts == 2 and len(out.errors) == 1
     retry_msg = model.calls[1][-1]["content"]
@@ -152,7 +161,7 @@ def test_two_failures_give_needs_manual_entry_and_no_evidence() -> None:
 
 
 def test_cost_is_computed_only_from_configured_prices() -> None:
-    answer = reply(_text("complete.actual.json"))
+    answer = reply(recorded_json("complete.actual.json"))
     assert extract_evidence("x", FakeModel([answer]), _settings()).run.cost_usd is None
     priced = _settings(price_input_per_mtok=0.4, price_output_per_mtok=1.6)
     out = extract_evidence(_text("complete.txt"), FakeModel([answer]), priced)
@@ -162,10 +171,12 @@ def test_cost_is_computed_only_from_configured_prices() -> None:
 def test_run_is_logged_without_document_text(caplog: pytest.LogCaptureFixture) -> None:
     with caplog.at_level(logging.INFO, logger="app.extraction.service"):
         extract_evidence(
-            _text("conflict.txt"), FakeModel([reply(_text("conflict.actual.json"))]), _settings()
+            _text("conflict.txt"),
+            FakeModel([reply(recorded_json("conflict.actual.json"))]),
+            _settings(),
         )
     (line,) = [r.getMessage() for r in caplog.records if r.name == "app.extraction.service"]
-    assert "prompt=extract_v1" in line and "deployment=fake-deployment" in line
+    assert "prompt=extract_v2" in line and "deployment=fake-deployment" in line
     assert "tokens=100+20" in line and "issues=scope_match_malformed" in line
     assert "Radiculopathy" not in caplog.text and "physical therapy" not in caplog.text
 
@@ -185,12 +196,12 @@ def _use(model: FakeModel, **settings: Any) -> None:
 
 
 def test_extract_endpoint_returns_validated_evidence(client: TestClient) -> None:
-    _use(FakeModel([reply(_text("conflict.actual.json"))]))
+    _use(FakeModel([reply(recorded_json("conflict.actual.json"))]))
     res = client.post("/extract", json={"document_text": _text("conflict.txt")})
     assert res.status_code == 200
     body = res.json()
     assert body["status"] == "ok" and body["evidence"]["scopeMatch"]["value"] is True
-    assert body["run"]["prompt_version"] == "extract_v1"
+    assert body["run"]["prompt_version"] == "extract_v2"
     EvidenceExtraction.model_validate(body["evidence"])
 
 
@@ -317,7 +328,26 @@ def test_local_runs_record_the_provider_and_no_cost() -> None:
         price_input_per_mtok=0.4,
         price_output_per_mtok=1.6,
     )
-    answer = reply(_text("complete.actual.json"))
+    answer = reply(recorded_json("complete.actual.json"))
     out = extract_evidence(_text("complete.txt"), FakeModel([answer]), settings)
     assert out.status == "ok"
     assert (out.run.provider, out.run.cost_usd) == ("local", None)
+
+
+def test_extract_v2_is_the_default_prompt() -> None:
+    assert Settings.model_fields["extract_prompt_version"].default == "extract_v2"
+    text = load_prompt(_settings().prompts_dir, "extract_v2").text.lower()
+    assert "copied forward" in text and "never a conflict" in text
+    assert "six weeks" in text and "tfesi" in text
+
+
+def test_extract_v2_names_every_warning_code_and_renders() -> None:
+    from typing import get_args
+
+    from app.schemas.evidence import WarningCode
+
+    prompt = load_prompt(_settings().prompts_dir, "extract_v2")
+    assert all(code in prompt.text for code in get_args(WarningCode))
+    assert "conservative care is providing adequate relief" in prompt.text.lower()
+    rendered = render_extraction(prompt, "NOTE TEXT")
+    assert rendered.count("NOTE TEXT") == 1 and rendered.endswith("NOTE TEXT\n \n")

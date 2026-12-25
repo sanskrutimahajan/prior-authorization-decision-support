@@ -5,12 +5,24 @@ Rules, in the order they run for every field except scopeMatch:
    empty quote is removed (every value needs a verbatim quote or must be null).
 2. A quote must appear verbatim in the document; only runs of whitespace may differ.
 3. A text value (diagnosis, treatment) must be named in its own quote.
-4. A number must be stated in its quote followed by the field's own unit ("6 weeks" for
-   physicalTherapyWeeks). This is how "never convert units" is enforced: 12 weeks is not 3 months.
-   Non-negative numbers are already enforced by the schema.
+4. A number must be stated in its quote followed by the field's own unit ("6 weeks" or "six weeks"
+   for physicalTherapyWeeks; words one to twenty-four, "twenty-one" or "twenty one"). This is how
+   "never convert units" is enforced: 12 weeks is not 3 months. A quote that states a range in
+   that unit ("6 to 8 weeks", "6-8 weeks") supports no value: the field is unknown. Non-negative
+   numbers are already enforced by the schema.
+Then warnings are checked against the values (codes in `app/schemas/evidence.py`):
+5. A repeated warning (same code and field) is removed.
+6. CONFLICT, UNIT_MISMATCH and RANGE_STATED must name the field they are about (UNIT_MISMATCH and
+   RANGE_STATED only a number field). A CONFLICT means the field is unknown, so a value on that
+   field is removed. A UNIT_MISMATCH or RANGE_STATED on a field whose value survived rule 4 is
+   contradicted (a single number is stated in the field's unit) and is removed.
 Then scopeMatch is recomputed from the validated diagnosis and treatment, as the prompt defines it:
-true if both match the scope, false if either differs, null if either is unknown. A missing or
+true if both match the scope (names normalized, synonyms from `config/scopes.toml`), false if
+either differs, null if either is unknown. A missing or
 malformed scopeMatch from the model is not a reason to retry, because the value is computed here.
+Finally the scope warning follows from scopeMatch: false needs exactly one UNSUPPORTED_SCOPE, null
+exactly one SCOPE_UNDETERMINED, true neither. A missing one is added, a wrong one removed.
+INJECTION_DETECTED cannot be checked against the values and is kept as given.
 
 Every change is returned as a ValidationIssue so a reviewer can see what was removed and why. Logs
 carry field names and issue codes only, never document text.
@@ -20,6 +32,7 @@ from __future__ import annotations
 
 import logging
 import re
+from collections.abc import Callable
 from typing import Any
 
 from pydantic import ValidationError
@@ -28,12 +41,14 @@ from app.extraction.scope import Scope
 from app.schemas.evidence import (
     EVIDENCE_FIELDS,
     EvidenceExtraction,
+    EvidenceWarning,
     FlagEvidence,
     IssueCode,
     NumberEvidence,
     TextEvidence,
     ValidatedEvidence,
     ValidationIssue,
+    WarningCode,
 )
 
 log = logging.getLogger(__name__)
@@ -44,6 +59,30 @@ UNIT_PATTERNS: dict[str, str] = {
 }
 TEXT_FIELDS = ("diagnosis", "treatment")
 _NUMBER = r"(\d+(?:\.\d+)?)"
+_UNITS = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
+_TEENS = ["eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen"]
+_ONE_TO_TWENTY = [*_UNITS, *_TEENS, "eighteen", "nineteen", "twenty"]
+# keys use a space; "twenty-one" and "twenty one" are both read (`_word_value`)
+NUMBER_WORDS: dict[str, int] = {w: i for i, w in enumerate(_ONE_TO_TWENTY, start=1)} | {
+    f"twenty {w}": 20 + i for i, w in enumerate(_UNITS[:4], start=1)
+}
+# atomic group: "twenty-one" is one number, never "twenty" followed by "-one"
+_WORD = (
+    r"(?>twenty[\s-]+(?:one|two|three|four)\b|"
+    + "|".join(sorted(_ONE_TO_TWENTY, key=len, reverse=True))
+    + ")"
+)
+_AMOUNT = rf"(?:\d+(?:\.\d+)?|{_WORD})"
+
+
+def _word_value(word: str) -> int:
+    return NUMBER_WORDS[re.sub(r"[\s-]+", " ", word.casefold())]
+
+
+def _states_range(quote: str, unit_pattern: str) -> bool:
+    """True if the quote gives a range in the unit: "6 to 8 weeks", "6-8 weeks", "six to eight"."""
+    pattern = rf"\b{_AMOUNT}\s*(?:-|\u2013|to)\s*{_AMOUNT}\s*-?\s*(?:{unit_pattern})\b"
+    return re.search(pattern, quote, re.IGNORECASE) is not None
 
 
 class EvidenceSchemaError(ValueError):
@@ -68,8 +107,12 @@ def _norm(text: str) -> str:
 
 
 def _number_in_quote(value: float, quote: str, unit_pattern: str) -> bool:
-    for m in re.finditer(_NUMBER + r"\s*-?\s*(?:" + unit_pattern + r")\b", quote, re.IGNORECASE):
+    unit = r"\s*-?\s*(?:" + unit_pattern + r")\b"
+    for m in re.finditer(_NUMBER + unit, quote, re.IGNORECASE):
         if float(m.group(1)) == value:
+            return True
+    for m in re.finditer(r"\b(" + _WORD + ")" + unit, quote, re.IGNORECASE):
+        if _word_value(m.group(1)) == value:
             return True
     return False
 
@@ -114,6 +157,9 @@ def validate_evidence(raw: Any, source: str, scope: Scope) -> ValidatedEvidence:
         elif isinstance(ev, TextEvidence) and _norm(str(ev.value)) not in _norm(ev.quote):
             issue("value_not_in_quote", name, f"removed value {ev.value!r}: not in its quote")
             ev = empty
+        elif isinstance(ev, NumberEvidence) and _states_range(ev.quote, UNIT_PATTERNS[name]):
+            issue("value_from_range", name, f"removed value {ev.value!r}: quote states a range")
+            ev = empty
         elif (
             isinstance(ev, NumberEvidence)
             and ev.value is not None
@@ -127,6 +173,7 @@ def validate_evidence(raw: Any, source: str, scope: Scope) -> ValidatedEvidence:
             ev = empty
         fixed[name] = ev
 
+    warnings = _check_field_warnings(list(parsed.warnings), fixed, issue)
     scope_ev = _scope_match(fixed["diagnosis"], fixed["treatment"], source, scope)
     if model_scope is not None and model_scope.value != scope_ev.value:
         issue(
@@ -142,7 +189,69 @@ def validate_evidence(raw: Any, source: str, scope: Scope) -> ValidatedEvidence:
     ):
         scope_ev = model_scope  # same answer, and the model's quote is verbatim: keep it
     fixed["scopeMatch"] = scope_ev
-    return ValidatedEvidence(evidence=parsed.model_copy(update=fixed), issues=issues)
+    warnings = _check_scope_warning(warnings, scope_ev.value, issue)
+    evidence = parsed.model_copy(update={**fixed, "warnings": warnings})
+    return ValidatedEvidence(evidence=evidence, issues=issues)
+
+
+_Issue = Callable[[IssueCode, str, str], None]  # the `issue` callback of validate_evidence
+FIELD_WARNINGS = {"CONFLICT", "UNIT_MISMATCH", "RANGE_STATED"}
+NUMBER_WARNINGS = {"UNIT_MISMATCH", "RANGE_STATED"}  # only on a number field
+SCOPE_WARNINGS: dict[bool | None, WarningCode] = {
+    False: "UNSUPPORTED_SCOPE",
+    None: "SCOPE_UNDETERMINED",
+}
+SCOPE_MESSAGES: dict[str, str] = {
+    "UNSUPPORTED_SCOPE": "The diagnosis or treatment is outside the supported scope.",
+    "SCOPE_UNDETERMINED": "The diagnosis or treatment is not stated, so scope is unknown.",
+}
+
+
+def _check_field_warnings(
+    warnings: list[EvidenceWarning],
+    fixed: dict[str, TextEvidence | FlagEvidence | NumberEvidence],
+    issue: _Issue,
+) -> list[EvidenceWarning]:
+    kept: list[EvidenceWarning] = []
+    seen: set[tuple[str, str | None]] = set()
+    for w in warnings:
+        key = (w.code, w.field)
+        if key in seen:
+            issue("warning_removed", w.field or "warnings", f"repeated {w.code}")
+            continue
+        seen.add(key)
+        if w.code in FIELD_WARNINGS:
+            allowed = UNIT_PATTERNS if w.code in NUMBER_WARNINGS else fixed
+            if w.field is None or w.field not in allowed:
+                issue("warning_removed", w.field or "warnings", f"{w.code} must name its field")
+                continue
+            ev = fixed[w.field]
+            if ev.value is not None and w.code == "CONFLICT":
+                issue("value_removed_by_conflict", w.field, f"removed value {ev.value!r}")
+                fixed[w.field] = ev.model_copy(update={"value": None, "quote": ""})
+            elif ev.value is not None:  # a single number in the field's unit survived rule 4
+                issue("warning_removed", w.field, f"{w.code} contradicts the validated value")
+                continue
+        kept.append(w)
+    return kept
+
+
+def _check_scope_warning(
+    warnings: list[EvidenceWarning], scope_value: bool | None, issue: _Issue
+) -> list[EvidenceWarning]:
+    required = SCOPE_WARNINGS.get(scope_value)
+    kept: list[EvidenceWarning] = []
+    for w in warnings:
+        if w.code in SCOPE_MESSAGES and (w.code != required or required in {k.code for k in kept}):
+            issue("warning_removed", "scopeMatch", f"{w.code} with scopeMatch {scope_value!r}")
+            continue
+        kept.append(w)
+    if required and required not in {w.code for w in kept}:
+        issue("warning_added", "scopeMatch", f"{required} for scopeMatch {scope_value!r}")
+        kept.append(
+            EvidenceWarning(code=required, field="scopeMatch", message=SCOPE_MESSAGES[required])
+        )
+    return kept
 
 
 def _scope_match(
@@ -153,9 +262,9 @@ def _scope_match(
 ) -> FlagEvidence:
     if diagnosis.value is None or treatment.value is None:
         return FlagEvidence(value=None, quote="")
-    matches = _norm(str(diagnosis.value)) == _norm(scope.diagnosis) and _norm(
+    matches = scope.matches_diagnosis(str(diagnosis.value)) and scope.matches_treatment(
         str(treatment.value)
-    ) == _norm(scope.treatment)
+    )
     spans = [locate(diagnosis.quote, source), locate(treatment.quote, source)]
     start = min(s[0] for s in spans if s)
     end = max(s[1] for s in spans if s)
