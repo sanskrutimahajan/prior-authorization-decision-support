@@ -10,7 +10,7 @@ from pydantic import BaseModel
 from app import __version__
 from app.config import Settings, get_settings
 from app.extraction.service import extract_evidence
-from app.llm import AzureOpenAIChat, ChatModel, LLMUnavailable
+from app.llm import ChatModel, LLMUnavailable, make_model
 from app.schemas.extraction import ExtractRequest, ExtractResult
 
 
@@ -27,7 +27,7 @@ SettingsDep = Annotated[Settings, Depends(get_settings)]
 def get_model(settings: SettingsDep) -> ChatModel:
     if not settings.model_configured:
         raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "model is not configured")
-    return AzureOpenAIChat(settings)
+    return make_model(settings)
 
 
 @app.get("/health")

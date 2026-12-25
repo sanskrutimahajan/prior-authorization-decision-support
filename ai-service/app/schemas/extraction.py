@@ -20,6 +20,7 @@ class ExtractRequest(_Strict):
 class RunInfo(_Strict):
     """Recorded for every call (PLAN.md section 7). Cost is null when no prices are configured."""
 
+    provider: Literal["azure", "local"]
     prompt_version: str
     prompt_sha256: str
     model: str
