@@ -3,7 +3,10 @@
 `freeze` writes a manifest next to the dataset: the date, the generator command and seed, the
 dataset's SHA-256, and for each split its case ids, a SHA-256 of its labels (expected values,
 quotes, warnings and injected values) and a SHA-256 of its note texts. An existing manifest is
-never overwritten unless `--force` is given, so a split cannot be changed by accident.
+never overwritten unless `--force` and `--reason` are given, so a split cannot be changed by
+accident; every freeze is appended to the manifest's `history` with its date, reason and the
+hashes it replaced. Once a model result file exists for the dataset (a result in `evals/results`
+naming it, from a run with a model call), the error lists those files.
 
 `verify` recomputes the hashes and fails on any difference: a regenerated dataset, a moved case or
 an edited label all stop the run. A contract test runs it on the committed files.
@@ -88,13 +91,76 @@ def build_manifest(
     }
 
 
+def results_dir(data: Path) -> Path:
+    """`evals/results` for a dataset under `evals/datasets/<name>/`."""
+    return data.parent.parent.parent / "results"
+
+
+def model_results(data: Path, results: Path | None = None) -> list[Path]:
+    """Result files of model runs (not baselines) scored on this dataset."""
+    found = []
+    for path in sorted((results or results_dir(data)).glob("*.json")):
+        try:
+            report = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        dataset = report.get("dataset") if isinstance(report, dict) else None
+        if isinstance(dataset, dict) and dataset.get("file") == data.name and report.get("run"):
+            found.append(path)
+    return found
+
+
+def _hashes(manifest: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "dataset_sha256": manifest["dataset_sha256"],
+        "splits": {
+            s: {k: manifest["splits"][s][k] for k in ("labels_sha256", "documents_sha256")}
+            for s in SPLITS
+        },
+    }
+
+
 def freeze(
-    data: Path, seed: int, frozen_on: date, generator: str, force: bool = False
+    data: Path,
+    seed: int,
+    frozen_on: date,
+    generator: str,
+    force: bool = False,
+    reason: str | None = None,
+    results: Path | None = None,
 ) -> dict[str, Any]:
+    """Freeze the split, or re-freeze it with --force and a reason recorded in `history`.
+
+    Once any model result exists for this dataset, a re-freeze would change what those results were
+    scored against; the error says so and names the files, and only --force with --reason goes on.
+    """
     out = manifest_path(data)
-    if out.exists() and not force:
-        raise SplitError(f"{out.name} exists; the split is frozen (use --force to replace it)")
+    previous: dict[str, Any] | None = None
+    history: list[dict[str, Any]] = []
+    scored: list[Path] = []
+    if out.exists():
+        previous = json.loads(out.read_text(encoding="utf-8"))
+        history = list(previous.get("history", []))
+        scored = model_results(data, results)
+        if scored and not (force and reason):
+            names = ", ".join(p.name for p in scored)
+            raise SplitError(
+                f"model results exist for {data.name} ({names}); re-freezing needs --force and "
+                "--reason"
+            )
+        if not force:
+            raise SplitError(f"{out.name} exists; the split is frozen (use --force to replace it)")
+        if not reason:
+            raise SplitError("a re-freeze needs --reason (it is recorded in the manifest history)")
     manifest = build_manifest(load_cases(data), data, seed, frozen_on, generator)
+    entry: dict[str, Any] = {
+        "frozen_on": frozen_on.isoformat(),
+        "reason": reason or "initial freeze",
+        "previous": _hashes(previous) if previous else None,
+    }
+    if scored:
+        entry["model_results_existed"] = [p.name for p in scored]
+    manifest["history"] = [*history, entry]
     out.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return manifest
 
@@ -157,6 +223,7 @@ def main(argv: list[str] | None = None) -> None:
     f.add_argument("--frozen-on", type=date.fromisoformat, required=True)
     f.add_argument("--generator", default="evals/generators/extraction.py")
     f.add_argument("--force", action="store_true", help="replace an existing manifest")
+    f.add_argument("--reason", help="why the split is re-frozen (required to re-freeze)")
     v = sub.add_parser("verify", help="check the dataset against its manifest")
     v.add_argument("--data", type=Path, required=True)
     g = sub.add_parser("gate", help="check that a run on a split is allowed")
@@ -166,7 +233,9 @@ def main(argv: list[str] | None = None) -> None:
     args = parser.parse_args(argv)
     try:
         if args.command == "freeze":
-            m = freeze(args.data, args.seed, args.frozen_on, args.generator, args.force)
+            m = freeze(
+                args.data, args.seed, args.frozen_on, args.generator, args.force, args.reason
+            )
             print(
                 f"froze {m['dataset']}: "
                 + ", ".join(f"{s} {m['splits'][s]['count']}" for s in SPLITS)

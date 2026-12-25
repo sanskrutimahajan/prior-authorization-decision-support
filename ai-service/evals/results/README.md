@@ -7,6 +7,10 @@ those files by `evals.metrics.render_markdown` (a test keeps them equal). Scorin
 No model has been run on the extraction dataset yet. The files so far are the baselines, scored on
 the **dev** split only (100 cases; prompt iteration uses dev, reported results use test).
 
+The generated set shares its sentence templates across dev and test, so a test score on it
+measures how well the templates are covered; the hand-written set (PLAN.md Phase 1, task 2) is the
+main evidence of how extraction handles notes it was not built from.
+
 | file | what it is |
 |---|---|
 | `baseline_majority.json` | label balance and the majority answer per field, dev and test (no model, no quotes; `evals/baselines.py`) |
@@ -68,3 +72,13 @@ reading them, so this baseline is strong by construction on this synthetic data;
 be harder for it. It leaves scopeMatch to the validators, so raw scopeMatch is always null and the
 validated stage gains that field. A model must beat this baseline on test to show that it adds
 something here.
+
+The validated stage has 9 wrong SCOPE_UNDETERMINED warnings (12 predicted, 3 correct). Each comes
+from the regex missing the diagnosis or the treatment, which makes the recomputed scopeMatch null;
+the validators then add SCOPE_UNDETERMINED as the scope rule requires. In 5 notes the scope line
+names another body part ("Request: Cervical Epidural Steroid Injection.", "Dx: Knee
+Osteoarthritis.", "Working diagnosis: Thoracic Radiculopathy.") and the baseline's own
+other-body-part filter skips it; in 4 messy-formatting notes "dx:" and "req:" sit inside one
+run-on line ("Assessment: dx: L5 radiculopathy Plan: req: LESI") and the label patterns only match
+at the start of a line. These are regex misses, kept as they are; the validators behave as
+specified.

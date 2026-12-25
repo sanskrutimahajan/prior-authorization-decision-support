@@ -159,7 +159,9 @@ case ids, a SHA-256 of the labels (expected values, quotes, warnings, injected v
 SHA-256 of the note texts. A contract test (`tests/test_splits.py`) fails if the dataset no longer
 matches. Re-frozen the same day with `--force` after MENTIONED_NO_VALUE was added to the labels
 (PLAN.md Phase 1, task 3): only the label hashes changed; case ids, note texts and split
-membership are unchanged, and no model had been run. Re-freezing needs `--force`. A run on the test split needs a `--milestone` name, and each
+membership are unchanged, and no model had been run. Every freeze is listed in the manifest's
+`history` (date, reason, and the hashes it replaced). A re-freeze needs `--force` and `--reason`;
+once a model result file exists for this dataset, the error names those files. Re-freezing needs `--force`. A run on the test split needs a `--milestone` name, and each
 milestone may use the test split once; test runs are recorded in `generated.test-runs.jsonl`
 (none yet).
 
