@@ -1,9 +1,10 @@
 """Check and build the hand-written extraction set (PLAN.md Phase 1, task 2).
 
-Each case is one JSON file in `evals/datasets/extraction/handwritten/cases/`, written by hand
-(instructions in that folder's README). `check` runs every case through the same schema and
-validators as the service and lists each problem with its file and field; `build` writes
-`handwritten.jsonl`, which the evaluator reads, once `check` passes.
+Each case is one JSON file in `evals/datasets/extraction/handwritten/cases/`, drafted by
+Claude from a scenario card and reviewed by the owner (instructions in that folder's README).
+`check` runs every case through the same schema and validators as the service and lists each
+problem with its file and field; `build` writes `handwritten.jsonl`, which the evaluator reads,
+once `check` passes.
 
     uv run python -m evals.handwritten check
     uv run python -m evals.handwritten build
@@ -25,6 +26,7 @@ from evals.dataset import ExtractionCase, load_cases
 FOLDER = Path("evals/datasets/extraction/handwritten")
 GENERATED = Path("evals/datasets/extraction/generated.jsonl")
 OUT_NAME = "handwritten.jsonl"
+TEXT_SOURCE = "claude-drafted, owner-reviewed"
 
 
 def _validator_problems(case: ExtractionCase) -> list[str]:
@@ -56,7 +58,9 @@ def check_case(path: Path, case_data: object) -> tuple[ExtractionCase | None, li
     if case.label_source != "human":
         problems.append('label_source must be "human"')
     if not (case.reviewed_by or "").strip():
-        problems.append("reviewed_by must name the person who wrote the labels")
+        problems.append("reviewed_by must name the person who verified the labels")
+    if case.text_source != TEXT_SOURCE:
+        problems.append(f"text_source must be {TEXT_SOURCE!r}")
     if case.split != "test":
         problems.append('split must be "test" (the whole set is held out)')
     if case.scenario != "lumbar_esi":

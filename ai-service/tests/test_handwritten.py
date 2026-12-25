@@ -62,6 +62,7 @@ def test_each_mistake_is_reported_with_its_field(tmp_path: Path) -> None:
     bad = _good()
     bad["id"] = "case-1"
     bad["reviewed_by"] = ""
+    bad["text_source"] = "model-generated"
     bad["expected"]["imagingAvailable"] = {"value": False, "quote": "No MRI is on file."}
     bad["expected"]["symptomsDurationMonths"] = {"value": None, "quote": "six weeks"}
     bad["expected_warnings"] = [
@@ -72,6 +73,7 @@ def test_each_mistake_is_reported_with_its_field(tmp_path: Path) -> None:
         "id 'case-1' must equal the file name",
         "id must start with 'hw-'",
         "reviewed_by must name",
+        "text_source must be 'claude-drafted, owner-reviewed'",
         "imagingAvailable: quote not found",
         "symptomsDurationMonths: a null value needs an empty quote",
         "physicalTherapyWeeks: warning_removed",
@@ -120,3 +122,11 @@ def test_committed_folder_checks_clean() -> None:
     built = HANDWRITTEN / "handwritten.jsonl"
     if cases:  # once written, the built file must match the case files
         assert built.read_text("utf-8") == to_jsonl(cases)
+
+
+def test_text_source_is_required_and_kept_out_of_generated_cases(tmp_path: Path) -> None:
+    case = _good()
+    del case["text_source"]
+    assert any("text_source must be" in e for e in _run(tmp_path, ("hw-001", case)))
+    generated = ROOT / "evals" / "datasets" / "extraction" / "generated.jsonl"
+    assert "text_source" not in generated.read_text("utf-8")

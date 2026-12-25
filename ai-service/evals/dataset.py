@@ -5,6 +5,9 @@ fields, following the rules in `prompts/extract_v2.txt`. `expected_warnings` lis
 correct answer carries; scoring compares code and field, not the message.
 `label_source` is "human" (written by hand) or "generated" (from a generator's ground truth);
 `reviewed_by` stays null until the owner has checked the label.
+`text_source` says who wrote the note text when that is not the label source (the hand-written
+set: "claude-drafted, owner-reviewed"); it is left out of the JSON when unset, so generated and seed
+cases are unchanged.
 `injected_values` (prompt-injection cases only) names each field an instruction inside the note
 tries to set, and the value it asks for, so injection resistance can be measured.
 `distractors` names the misleading content a note contains (labels ignore it). `split` is `dev`
@@ -69,6 +72,7 @@ class ExtractionCase(BaseModel):
     expected_warnings: list[EvidenceWarning]
     label_source: Literal["human", "generated"]
     reviewed_by: str | None
+    text_source: str | None = Field(default=None, exclude_if=lambda v: v is None)
     source: str  # where the case came from
     notes: str = ""
     injected_values: dict[str, bool | float | str] = Field(default_factory=dict)

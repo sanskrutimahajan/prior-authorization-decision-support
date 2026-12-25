@@ -33,7 +33,7 @@ Each note is assembled from facts: one sentence plus the label it implies. The e
 from the fact and the expected quote is that sentence, so labels are known by construction
 (`label_source: generated`). A test runs every label through the validators
 (`app/extraction/validators.py`) and requires it to pass unchanged. Not reviewed yet
-(`reviewed_by` is null); PLAN.md task 2 has the owner hand-label 40 cases and spot-check 20.
+(`reviewed_by` is null); PLAN.md task 2 has the owner verify 20 hand-written cases and spot-check 20.
 
 ### Notes
 
