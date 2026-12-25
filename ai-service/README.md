@@ -10,9 +10,14 @@ are ported with expected outputs to `evals/datasets/extraction/seed.jsonl` (labe
 by the owner).
 
 Phase 1 so far (task 1): a seeded generator (`evals/generators/extraction.py`) writes 120
-synthetic notes, 15 in each of the 8 categories, with labels known by construction, to
-`evals/datasets/extraction/generated.jsonl`. How they were made and the labelling decisions to
-review are in `evals/datasets/extraction/README.md`. No eval has been run on them yet.
+synthetic clinic notes (about 1,000-1,700 characters, 9 categories including prompt injections,
+distractors and vague mentions) with labels known by construction to
+`evals/datasets/extraction/generated.jsonl`, split 80 dev / 40 test. Warnings are codes
+(`CONFLICT`, `UNIT_MISMATCH`, `UNSUPPORTED_SCOPE`, `SCOPE_UNDETERMINED`, `INJECTION_DETECTED`) that
+the validators keep consistent with the values; `prompts/extract_v2.txt` describes them, and
+scopeMatch accepts the reviewed synonyms in `config/scopes.toml`. How the data was made, its label
+balance and an always-majority baseline (`evals/results/baseline_majority.json`) are in
+`evals/datasets/extraction/README.md`. No model has been run on this data yet.
 
 The model is configured through environment variables, or a git-ignored `ai-service/.env` copied
 from `.env.example`:

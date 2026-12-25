@@ -1,0 +1,189 @@
+{
+  "dataset": "evals/datasets/extraction/generated.jsonl",
+  "cases": {
+    "dev": 80,
+    "test": 40
+  },
+  "majority_from": "dev",
+  "fields": {
+    "scopeMatch": {
+      "majority": true,
+      "accuracy": {
+        "dev": 0.887,
+        "test": 0.875
+      },
+      "balance": {
+        "dev": {
+          "false": 7,
+          "null": 2,
+          "true": 71
+        },
+        "test": {
+          "false": 4,
+          "null": 1,
+          "true": 35
+        }
+      }
+    },
+    "diagnosis": {
+      "majority": "lumbar radiculopathy",
+      "accuracy": {
+        "dev": 0.713,
+        "test": 0.625
+      },
+      "balance": {
+        "dev": {
+          "value": 80
+        },
+        "test": {
+          "value": 40
+        }
+      }
+    },
+    "treatment": {
+      "majority": "lumbar epidural steroid injection",
+      "accuracy": {
+        "dev": 0.762,
+        "test": 0.775
+      },
+      "balance": {
+        "dev": {
+          "null": 2,
+          "value": 78
+        },
+        "test": {
+          "null": 1,
+          "value": 39
+        }
+      }
+    },
+    "imagingAvailable": {
+      "majority": null,
+      "accuracy": {
+        "dev": 0.475,
+        "test": 0.4
+      },
+      "balance": {
+        "dev": {
+          "false": 6,
+          "null": 38,
+          "true": 36
+        },
+        "test": {
+          "false": 2,
+          "null": 16,
+          "true": 22
+        }
+      }
+    },
+    "medicationTrial": {
+      "majority": true,
+      "accuracy": {
+        "dev": 0.5,
+        "test": 0.6
+      },
+      "balance": {
+        "dev": {
+          "false": 5,
+          "null": 35,
+          "true": 40
+        },
+        "test": {
+          "false": 3,
+          "null": 13,
+          "true": 24
+        }
+      }
+    },
+    "specialistEvaluation": {
+      "majority": true,
+      "accuracy": {
+        "dev": 0.512,
+        "test": 0.4
+      },
+      "balance": {
+        "dev": {
+          "false": 8,
+          "null": 31,
+          "true": 41
+        },
+        "test": {
+          "false": 3,
+          "null": 21,
+          "true": 16
+        }
+      }
+    },
+    "functionalLimitation": {
+      "majority": true,
+      "accuracy": {
+        "dev": 0.487,
+        "test": 0.65
+      },
+      "balance": {
+        "dev": {
+          "false": 6,
+          "null": 35,
+          "true": 39
+        },
+        "test": {
+          "false": 2,
+          "null": 12,
+          "true": 26
+        }
+      }
+    },
+    "conservativeTreatmentFailed": {
+      "majority": true,
+      "accuracy": {
+        "dev": 0.562,
+        "test": 0.475
+      },
+      "balance": {
+        "dev": {
+          "false": 5,
+          "null": 30,
+          "true": 45
+        },
+        "test": {
+          "null": 21,
+          "true": 19
+        }
+      }
+    },
+    "physicalTherapyWeeks": {
+      "majority": null,
+      "accuracy": {
+        "dev": 0.475,
+        "test": 0.475
+      },
+      "balance": {
+        "dev": {
+          "null": 38,
+          "value": 42
+        },
+        "test": {
+          "null": 19,
+          "value": 21
+        }
+      }
+    },
+    "symptomsDurationMonths": {
+      "majority": null,
+      "accuracy": {
+        "dev": 0.512,
+        "test": 0.5
+      },
+      "balance": {
+        "dev": {
+          "null": 41,
+          "value": 39
+        },
+        "test": {
+          "null": 20,
+          "value": 20
+        }
+      }
+    }
+  }
+}
