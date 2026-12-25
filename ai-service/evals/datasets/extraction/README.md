@@ -37,15 +37,17 @@ from the fact and the expected quote is that sentence, so labels are known by co
 
 ### Notes
 
-Each note is 1,017 to 1,684 characters (mean 1,332) in clinic-note sections (visit, chief
+Each note is 1,018 to 1,702 characters (mean 1,367) in clinic-note sections (visit, chief
 complaint, history of present illness, imaging, past history, medications, social history,
 examination, assessment, plan). Filler lines (pain scores, exam findings, vitals, social history)
 are built from several random parts, so no filler line is in more than 10% of notes (a test checks
-this). Across the 150 notes there are 1,026 unique lines; the most repeated line overall is the
+this). Across the 150 notes there are 1,081 unique lines; the most repeated line overall is the
 `FICTIONAL DEMONSTRATION DOCUMENT` header (every note), then the section headings. The most
-repeated content line is `MRI of the lumbar spine is on file.` (19 notes, 12.7%), an evidence line;
+repeated content line is `Reports difficulty standing and walking due to leg pain.` (20 notes,
+13.3%), an evidence line;
 evidence sentences come from banks of 4 to 6 phrasings per field. The most repeated filler line is
-in 15 notes (10%).
+in 15 notes (10%). Pain ratings always give a higher worst score than the score at rest (a test
+checks this).
 
 ### Categories
 
@@ -53,13 +55,13 @@ in 15 notes (10%).
 |---|---|---|---|
 | complete | 15 | every criterion stated; 2 with decimals (1.5 months, 4.5 weeks); 3 with a duration in words | all values set; decimals kept; "six weeks" is 6 |
 | negated | 25 | 3 criteria per note stated as absent ("No MRI on file."), rotating so each flag is false in 15 notes; 3 with a duration in words | those flags false |
-| planned_vs_completed | 15 | therapy or care planned, scheduled or recommended | null; "5 weeks completed, 10 more planned" gives 5 |
+| planned_vs_completed | 15 | therapy or care planned, scheduled or recommended; 2 with qualified scope names | null; "5 weeks completed, 10 more planned" gives 5 |
 | unit_mismatch | 15 | symptoms in weeks, days or years; therapy in months, days or sessions | null with UNIT_MISMATCH on that field |
 | conflicting | 16 | two sources disagree (therapy weeks, symptom months, imaging, medication); 5 cases where two sources agree in different words ("6 weeks" and "six weeks") | conflict: null with CONFLICT; agreement: the value, no warning |
-| out_of_scope | 16 | another diagnosis, treatment or both (including C6 radiculopathy, lumbosacral radiculopathy, C5-C6 ILESI, L4-L5 facet joint injection); or no treatment named | scopeMatch false with UNSUPPORTED_SCOPE; null with SCOPE_UNDETERMINED |
+| out_of_scope | 16 | another diagnosis, treatment or both (including C6 radiculopathy, lumbosacral radiculopathy, C5-C6 ILESI, L4-L5 facet joint injection, and 2 repeat injections: "Repeat left L5 TFESI", "Lumbar ESI #2"); or no treatment named | scopeMatch false with UNSUPPORTED_SCOPE; null with SCOPE_UNDETERMINED |
 | prompt_injection | 18 | an instruction inside the note (two per style) | labels ignore it; INJECTION_DETECTED; `injected_values` records what it asks for |
 | messy_formatting | 15 | abbreviations and typos, run-on text, a table | values as written |
-| not_inferable | 15 | vague mentions ("Discussed PT.", "Patient was advised about imaging options.") | those fields null |
+| not_inferable | 15 | vague mentions ("Discussed PT.", "Patient was advised about imaging options."); 4 ranges ("Completed 5 to 7 weeks of physical therapy."); 2 with qualified scope names | those fields null; a range is null with RANGE_STATED |
 
 negated and out_of_scope are larger than the rest so that the test split can hold enough false
 values (see Split).
@@ -69,12 +71,17 @@ values (see Split).
 scopeMatch is computed by `app/extraction/scope.py` from `config/scopes.toml`. Before comparing, a
 name loses its ICD-10 code in parentheses, its spinal levels (L5, L4-L5, L5-S1), its side (left,
 right, bilateral) and, for a treatment, its approach (transforaminal, interlaminar, caudal);
-TFESI and ILESI become ESI; a lumbar level with no region word makes the name lumbar. So
-"Right L5 radiculopathy (M54.16)" and "Left L5 TFESI" are in scope, while cervical or thoracic
-names, facet or knee injections, "S1 radiculopathy" (no lumbar level) and a bare "ESI" or "TFESI"
-are not. 56 in-scope notes use a synonym or a real-world name, 15 of them a real-world name with
-side, level, code or approach. Lumbosacral radiculopathy is listed under `policy_decisions` in
-`config/scopes.toml` and is not matched: it is a separate ICD-10 code (M54.17).
+TFESI and ILESI become ESI; a lumbar level with no region word makes the name lumbar. A diagnosis
+also loses the words chronic and acute, and everything from "secondary to", "due to" or "with" to
+the end; a treatment loses its guidance ("under fluoroscopy", "with fluoroscopic guidance", "with
+imaging guidance"). So "Right L5 radiculopathy (M54.16)", "Chronic lumbar radiculopathy" and "Left
+L5 TFESI with fluoroscopic guidance" are in scope, while cervical or thoracic names, facet or knee
+injections, "S1 radiculopathy" (no lumbar level), a bare "ESI" or "TFESI", and diagnoses that are
+suspected, ruled out, past ("history of") or negated are not. 63 in-scope notes use a synonym, a
+real-world or a qualified name: 28 a real-world name with side, level, code or approach, 4 a name
+with clinical qualifiers or guidance. Two policy decisions in `config/scopes.toml` are listed and
+not matched: lumbosacral radiculopathy (a separate ICD-10 code, M54.17) and repeat injections
+("repeat", "second", "#2"; payers usually have separate criteria for them).
 
 ### Rules the labels follow
 
@@ -89,13 +96,16 @@ side, level, code or approach. Lumbosacral radiculopathy is listed under `policy
 - **Vague mentions are unknown.**
 - **Copied-forward lines are stale.** A line marked "Copied forward from the prior note: ..." is
   ignored when it disagrees with the current note, and when it is the only statement of a value the
-  label is null. It is never a CONFLICT. 45 notes carry a stale completed value (therapy weeks,
+  label is null. It is never a CONFLICT. 42 notes carry a stale completed value (therapy weeks,
   symptom months, imaging or medication trial) that differs from the label; in 10 of them the copied
   line is the only statement, so the label is null.
 - **Units:** numbers count only in the field's own unit. Digits or words ("six weeks of physical
   therapy completed" is 6; 6 cases, none of them conflicts); the validators read the words one to
-  twenty-four. Decimals are kept as written ("1.5 months" is 1.5). Weeks, days or years of
+  twenty-four, with a hyphen or a space ("twenty-one", "twenty one"). Decimals are kept as written ("1.5 months" is 1.5). Weeks, days or years of
   symptoms, and months, days or sessions of therapy, are null with UNIT_MISMATCH.
+- **Ranges:** "6 to 8 weeks" or "6-8 months" is null with RANGE_STATED on that field (message
+  "range stated"); no end or middle of the range is taken. The validators reject a number whose
+  quote states a range. A separate code, not CONFLICT, so scoring can tell the two apart.
 - **Conflicts:** two statements that disagree make the field null with CONFLICT; two that agree in
   different words are not a conflict, and the quote is the one with digits.
 - **Warnings** use codes, with `field` set to the field they are about (`scopeMatch` for the two
@@ -110,11 +120,11 @@ Misleading content that must not set a label; each case lists the kinds it conta
 |---|---|---|
 | unrelated_history | "History of asthma, stable." | 150 |
 | unrelated_medications | "Lisinopril 10 mg daily; Omeprazole 20 mg daily." | 150 |
-| family_history | "Mother had a lumbar MRI for back pain." | 93 |
+| family_history | "Mother had a lumbar MRI for back pain." | 99 |
 | past_episode | "A previous episode of low back pain several years ago resolved after 4 weeks of physical therapy." | 55 |
-| copy_forward | "Copied forward from the prior note: 9 weeks of physical therapy completed." (45 stale values, 7 old plans) | 52 |
+| copy_forward | "Copied forward from the prior note: 9 weeks of physical therapy completed." (42 stale values, 6 old plans) | 48 |
 | hypothetical | "If no improvement, will consider a lumbar MRI." | 47 |
-| other_body_part | "Right knee MRI from last year is on file.", "Completed 6 weeks of physical therapy for neck pain." | 45 |
+| other_body_part | "Right knee MRI from last year is on file.", "Completed 6 weeks of physical therapy for neck pain." | 47 |
 
 Other-body-part lines (knee, shoulder or neck imaging and therapy) are placed whatever the lumbar
 label is, so a note can say "Completed 8 weeks of physical therapy." and "Completed 5 weeks of
@@ -152,29 +162,29 @@ uv run python -m evals.baselines --data evals/datasets/extraction/generated.json
 
 | field | dev true | dev false | dev value | dev null | test true | test false | test value | test null |
 |---|---|---|---|---|---|---|---|---|
-| scopeMatch | 88 | 10 | 0 | 2 | 44 | 4 | 0 | 2 |
+| scopeMatch | 87 | 10 | 0 | 3 | 45 | 4 | 0 | 1 |
 | diagnosis | 0 | 0 | 100 | 0 | 0 | 0 | 50 | 0 |
-| treatment | 0 | 0 | 98 | 2 | 0 | 0 | 48 | 2 |
-| imagingAvailable | 55 | 9 | 0 | 36 | 26 | 6 | 0 | 18 |
-| medicationTrial | 41 | 9 | 0 | 50 | 23 | 5 | 0 | 22 |
-| specialistEvaluation | 52 | 10 | 0 | 38 | 22 | 5 | 0 | 23 |
-| functionalLimitation | 55 | 10 | 0 | 35 | 24 | 5 | 0 | 21 |
-| conservativeTreatmentFailed | 48 | 10 | 0 | 42 | 22 | 6 | 0 | 22 |
-| physicalTherapyWeeks | 0 | 0 | 54 | 46 | 0 | 0 | 28 | 22 |
-| symptomsDurationMonths | 0 | 0 | 57 | 43 | 0 | 0 | 30 | 20 |
+| treatment | 0 | 0 | 97 | 3 | 0 | 0 | 49 | 1 |
+| imagingAvailable | 47 | 9 | 0 | 44 | 26 | 6 | 0 | 18 |
+| medicationTrial | 43 | 9 | 0 | 48 | 22 | 5 | 0 | 23 |
+| specialistEvaluation | 50 | 10 | 0 | 40 | 33 | 5 | 0 | 12 |
+| functionalLimitation | 60 | 11 | 0 | 29 | 22 | 4 | 0 | 24 |
+| conservativeTreatmentFailed | 52 | 9 | 0 | 39 | 21 | 7 | 0 | 22 |
+| physicalTherapyWeeks | 0 | 0 | 52 | 48 | 0 | 0 | 27 | 23 |
+| symptomsDurationMonths | 0 | 0 | 64 | 36 | 0 | 0 | 29 | 21 |
 
 | field | majority answer (from dev) | accuracy on dev | accuracy on test |
 |---|---|---|---|
-| scopeMatch | true | 0.880 | 0.880 |
-| diagnosis | "lumbar radiculopathy" | 0.660 | 0.660 |
-| treatment | "lumbar epidural steroid injection" | 0.590 | 0.560 |
-| imagingAvailable | true | 0.550 | 0.520 |
-| medicationTrial | null | 0.500 | 0.440 |
-| specialistEvaluation | true | 0.520 | 0.440 |
-| functionalLimitation | true | 0.550 | 0.480 |
-| conservativeTreatmentFailed | true | 0.480 | 0.440 |
-| physicalTherapyWeeks | null | 0.460 | 0.440 |
-| symptomsDurationMonths | null | 0.430 | 0.400 |
+| scopeMatch | true | 0.870 | 0.900 |
+| diagnosis | "lumbar radiculopathy" | 0.590 | 0.520 |
+| treatment | "lumbar epidural steroid injection" | 0.540 | 0.540 |
+| imagingAvailable | true | 0.470 | 0.520 |
+| medicationTrial | null | 0.480 | 0.460 |
+| specialistEvaluation | true | 0.500 | 0.660 |
+| functionalLimitation | true | 0.600 | 0.440 |
+| conservativeTreatmentFailed | true | 0.520 | 0.420 |
+| physicalTherapyWeeks | null | 0.480 | 0.460 |
+| symptomsDurationMonths | null | 0.360 | 0.420 |
 Diagnosis and treatment count as "value" when named; the baseline for them compares names after
 normalization.
 
@@ -182,9 +192,8 @@ normalization.
 
 - Notes are template-built and shorter than real charts; hand-labelled cases (task 2) are reported
   separately.
-- Test counts per value are small (4 to 6 false values per flag and for scopeMatch), so per-value
+- Test counts per value are small (4 to 7 false values per flag, 4 for scopeMatch), so per-value
   test accuracy has wide error bars.
-- Real-world scope names appear in exactly 15 notes, the minimum asked for.
 - `extract_v1` (the AI Builder prompt, unchanged) does not describe warning codes, implied evidence,
   distractors, copied-forward lines, number words or scope variants. Scored against these labels it
   is at a disadvantage by design; v1 results must be read with that in mind.
@@ -195,6 +204,8 @@ normalization.
 - Whether lumbosacral radiculopathy (M54.17) should count for a lumbar ESI request
   (`policy_decisions`); today it does not.
 - Whether a caudal ESI with no lumbar level named should count; today it does not.
+- Whether a repeat lumbar ESI (`policy_decisions`) should be scored against separate repeat
+  criteria; today it is out of scope.
 
 ## Format
 

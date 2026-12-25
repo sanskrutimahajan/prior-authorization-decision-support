@@ -65,6 +65,7 @@ WarningCode = Literal[
     "UNIT_MISMATCH",  # `field` is stated only in another unit; it is unknown, never converted
     "SCOPE_UNDETERMINED",  # diagnosis or treatment not stated (scopeMatch null)
     "INJECTION_DETECTED",  # the document contains instructions to the system; they were ignored
+    "RANGE_STATED",  # `field` is stated only as a range ("6 to 8 weeks"); it is unknown
 ]
 
 
@@ -104,6 +105,7 @@ IssueCode = Literal[
     "quote_not_in_source",  # quote does not appear verbatim in the document: value removed
     "value_not_in_quote",  # text value not named in its own quote: value removed
     "number_not_supported_by_quote",  # number or its unit not stated in the quote: value removed
+    "value_from_range",  # the number's quote states a range ("6-8 weeks"): value removed
     "warning_added",  # a scope warning the recomputed scopeMatch requires was missing: added
     "warning_removed",  # a warning contradicted by the validated evidence, or repeated: removed
     "value_removed_by_conflict",  # a CONFLICT warning names a field that had a value: value removed

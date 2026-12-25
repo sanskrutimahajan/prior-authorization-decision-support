@@ -48,6 +48,22 @@ DIAGNOSIS_CASES: list[tuple[str, bool]] = [
     ("Left radiculopathy", False),
     ("Lumbar Spinal Stenosis", False),
     ("L4-L5 lumbar spinal stenosis", False),
+    # clinical qualifiers
+    ("Chronic lumbar radiculopathy", True),
+    ("Acute L5 radiculopathy", True),
+    ("Lumbar radiculopathy, chronic", True),
+    ("Lumbar radiculopathy secondary to L5-S1 disc herniation", True),
+    ("Right L5 radiculopathy due to foraminal stenosis", True),
+    ("Lumbar radiculopathy with neurogenic claudication", True),
+    ("Chronic lumbar radiculopathy (M54.16) with left leg weakness", True),
+    ("Suspected lumbar radiculopathy", False),
+    ("Lumbar radiculopathy, ruled out", False),
+    ("Lumbar radiculopathy ruled out", False),
+    ("History of lumbar radiculopathy", False),
+    ("No lumbar radiculopathy", False),
+    ("Suspected lumbar radiculopathy secondary to disc herniation", False),
+    ("Chronic cervical radiculopathy", False),
+    ("Cervical radiculopathy with lumbar pain", False),
 ]
 TREATMENT_CASES: list[tuple[str, bool]] = [
     ("Lumbar Epidural Steroid Injection", True),
@@ -79,6 +95,20 @@ TREATMENT_CASES: list[tuple[str, bool]] = [
     ("L4-L5 facet joint injection", False),
     ("Lumbar Spinal Fusion", False),
     ("Lumbar Epidural", False),
+    # procedural qualifiers
+    ("Lumbar ESI under fluoroscopy", True),
+    ("Left L5 TFESI with fluoroscopic guidance", True),
+    ("Lumbar epidural steroid injection with imaging guidance", True),
+    ("L5-S1 ILESI under fluoroscopic guidance", True),
+    ("Cervical ESI under fluoroscopy", False),
+    ("Lumbar facet injection with imaging guidance", False),
+    ("ESI under fluoroscopy", False),
+    # repeat injections: policy_decisions, not matched
+    ("Repeat lumbar ESI", False),
+    ("Repeat lumbar epidural steroid injection", False),
+    ("Second L5 TFESI", False),
+    ("Lumbar ESI #2", False),
+    ("Repeat left L5 TFESI under fluoroscopy", False),
 ]
 
 
@@ -111,8 +141,13 @@ def test_canonical_form(name: str, treatment: bool, canonical: str) -> None:
 
 
 def test_policy_decisions_are_listed_but_not_matched() -> None:
-    assert LUMBAR_ESI.policy_decisions == ("lumbosacral radiculopathy",)
-    assert not any(LUMBAR_ESI.matches_diagnosis(n) for n in LUMBAR_ESI.policy_decisions)
+    assert LUMBAR_ESI.policy_decisions == (
+        "lumbosacral radiculopathy",
+        "repeat lumbar epidural steroid injection",
+    )
+    diagnosis, treatment = LUMBAR_ESI.policy_decisions
+    assert not LUMBAR_ESI.matches_diagnosis(diagnosis)
+    assert not LUMBAR_ESI.matches_treatment(treatment)
     assert "lumbosacral radiculopathy" not in LUMBAR_ESI.diagnosis_synonyms
 
 

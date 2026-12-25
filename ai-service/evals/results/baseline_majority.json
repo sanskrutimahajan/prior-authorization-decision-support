@@ -9,27 +9,27 @@
     "scopeMatch": {
       "majority": true,
       "accuracy": {
-        "dev": 0.88,
-        "test": 0.88
+        "dev": 0.87,
+        "test": 0.9
       },
       "balance": {
         "dev": {
           "false": 10,
-          "null": 2,
-          "true": 88
+          "null": 3,
+          "true": 87
         },
         "test": {
           "false": 4,
-          "null": 2,
-          "true": 44
+          "null": 1,
+          "true": 45
         }
       }
     },
     "diagnosis": {
       "majority": "lumbar radiculopathy",
       "accuracy": {
-        "dev": 0.66,
-        "test": 0.66
+        "dev": 0.59,
+        "test": 0.52
       },
       "balance": {
         "dev": {
@@ -43,31 +43,31 @@
     "treatment": {
       "majority": "lumbar epidural steroid injection",
       "accuracy": {
-        "dev": 0.59,
-        "test": 0.56
+        "dev": 0.54,
+        "test": 0.54
       },
       "balance": {
         "dev": {
-          "null": 2,
-          "value": 98
+          "null": 3,
+          "value": 97
         },
         "test": {
-          "null": 2,
-          "value": 48
+          "null": 1,
+          "value": 49
         }
       }
     },
     "imagingAvailable": {
       "majority": true,
       "accuracy": {
-        "dev": 0.55,
+        "dev": 0.47,
         "test": 0.52
       },
       "balance": {
         "dev": {
           "false": 9,
-          "null": 36,
-          "true": 55
+          "null": 44,
+          "true": 47
         },
         "test": {
           "false": 6,
@@ -79,33 +79,14 @@
     "medicationTrial": {
       "majority": null,
       "accuracy": {
-        "dev": 0.5,
-        "test": 0.44
+        "dev": 0.48,
+        "test": 0.46
       },
       "balance": {
         "dev": {
           "false": 9,
-          "null": 50,
-          "true": 41
-        },
-        "test": {
-          "false": 5,
-          "null": 22,
-          "true": 23
-        }
-      }
-    },
-    "specialistEvaluation": {
-      "majority": true,
-      "accuracy": {
-        "dev": 0.52,
-        "test": 0.44
-      },
-      "balance": {
-        "dev": {
-          "false": 10,
-          "null": 38,
-          "true": 52
+          "null": 48,
+          "true": 43
         },
         "test": {
           "false": 5,
@@ -114,75 +95,94 @@
         }
       }
     },
-    "functionalLimitation": {
+    "specialistEvaluation": {
       "majority": true,
       "accuracy": {
-        "dev": 0.55,
-        "test": 0.48
+        "dev": 0.5,
+        "test": 0.66
       },
       "balance": {
         "dev": {
           "false": 10,
-          "null": 35,
-          "true": 55
+          "null": 40,
+          "true": 50
         },
         "test": {
           "false": 5,
-          "null": 21,
-          "true": 24
+          "null": 12,
+          "true": 33
+        }
+      }
+    },
+    "functionalLimitation": {
+      "majority": true,
+      "accuracy": {
+        "dev": 0.6,
+        "test": 0.44
+      },
+      "balance": {
+        "dev": {
+          "false": 11,
+          "null": 29,
+          "true": 60
+        },
+        "test": {
+          "false": 4,
+          "null": 24,
+          "true": 22
         }
       }
     },
     "conservativeTreatmentFailed": {
       "majority": true,
       "accuracy": {
-        "dev": 0.48,
-        "test": 0.44
+        "dev": 0.52,
+        "test": 0.42
       },
       "balance": {
         "dev": {
-          "false": 10,
-          "null": 42,
-          "true": 48
+          "false": 9,
+          "null": 39,
+          "true": 52
         },
         "test": {
-          "false": 6,
+          "false": 7,
           "null": 22,
-          "true": 22
+          "true": 21
         }
       }
     },
     "physicalTherapyWeeks": {
       "majority": null,
       "accuracy": {
-        "dev": 0.46,
-        "test": 0.44
+        "dev": 0.48,
+        "test": 0.46
       },
       "balance": {
         "dev": {
-          "null": 46,
-          "value": 54
+          "null": 48,
+          "value": 52
         },
         "test": {
-          "null": 22,
-          "value": 28
+          "null": 23,
+          "value": 27
         }
       }
     },
     "symptomsDurationMonths": {
       "majority": null,
       "accuracy": {
-        "dev": 0.43,
-        "test": 0.4
+        "dev": 0.36,
+        "test": 0.42
       },
       "balance": {
         "dev": {
-          "null": 43,
-          "value": 57
+          "null": 36,
+          "value": 64
         },
         "test": {
-          "null": 20,
-          "value": 30
+          "null": 21,
+          "value": 29
         }
       }
     }

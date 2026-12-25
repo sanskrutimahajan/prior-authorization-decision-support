@@ -23,12 +23,27 @@ treatment_synonyms = [
 region = "lumbar"
 ignore_words = ["left", "right", "bilateral"]
 treatment_ignore_words = ["transforaminal", "interlaminar", "caudal"]
+# clinical qualifiers on a diagnosis: the words are dropped; a trailing qualifier is cut from that
+# phrase to the end ("Lumbar radiculopathy secondary to L5 disc herniation"). "suspected", "ruled
+# out", "history of" and "no" are not qualifiers: they change the meaning, so they never match.
+diagnosis_qualifier_words = ["chronic", "acute"]
+diagnosis_trailing_qualifiers = ["secondary to", "due to", "with"]
+# how the injection is guided does not change what is requested
+treatment_procedural_phrases = [
+    "under fluoroscopy",
+    "under fluoroscopic guidance",
+    "with fluoroscopic guidance",
+    "with imaging guidance",
+]
 # transforaminal / interlaminar ESI; written with or without a hyphen
 treatment_abbreviations = { "tfesi" = "esi", "tf esi" = "esi", "ilesi" = "esi", "il esi" = "esi" }
 
 # Policy decisions: names a reviewer may choose to accept. They are NOT matched by default.
 # - "lumbosacral radiculopathy" is a separate ICD-10 code (M54.17, lumbar is M54.16); whether a
 #   lumbosacral diagnosis supports a lumbar ESI request is a payer policy question, not a synonym.
+# - A repeat injection ("repeat", "second", "#2" lumbar ESI) usually has separate payer criteria
+#   (response to the first injection, time since it), so it is not matched as a first request.
 policy_decisions = [
     "lumbosacral radiculopathy",
+    "repeat lumbar epidural steroid injection",
 ]

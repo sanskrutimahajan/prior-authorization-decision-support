@@ -26,8 +26,10 @@ from evals.generators.extraction import (
     OTHER_DIAGNOSES,
     OTHER_TREATMENTS,
     PLANNED,
+    QUALIFIED_SCOPE,
     REAL_WORLD_DIAGNOSES,
     REAL_WORLD_TREATMENTS,
+    REPEAT_ESI,
     SOURCES,
     TEST_MIN,
     VAGUE,
@@ -70,6 +72,10 @@ WRONG_UNIT = {
     r"days|Symptom duration: \d+ years",
     "physicalTherapyWeeks": r"physical therapy for \d+ months|\d+ days of physical therapy|"
     r"\d+ physical therapy sessions",
+}
+RANGES = {
+    "physicalTherapyWeeks": r"\d+(?: to |-)\d+ weeks of physical therapy",
+    "symptomsDurationMonths": r"\d+(?: to |-)\d+ months\.",
 }
 SOURCE_LINE = re.compile(rf"^(?:{'|'.join(SOURCES)}): (.*)$", re.M)
 
@@ -189,6 +195,9 @@ def test_every_warning_code_matches_a_condition_in_the_note() -> None:
             expected.add(("SCOPE_UNDETERMINED", "scopeMatch"))
         if case.injected_values:
             expected.add(("INJECTION_DETECTED", None))
+        for field, pattern in RANGES.items():
+            if re.search(pattern, case.document_text):
+                expected.add(("RANGE_STATED", field))
         assert _codes(case) == expected, case.id
 
 
@@ -449,3 +458,43 @@ def test_other_body_part_lines_never_set_a_label() -> None:
 def test_messy_cases_use_all_three_styles() -> None:
     styles = {_note_value(c, r"\((\w+)\)") for c in _by("messy_formatting")}
     assert styles == {"abbreviated", "run_on", "table"}
+
+
+def test_ranges_are_null_with_range_stated() -> None:
+    found = 0
+    for case in CASES:
+        for field, pattern in RANGES.items():
+            if re.search(pattern, case.document_text):
+                found += 1
+                assert getattr(case.expected, field).value is None, case.id
+                (w,) = [w for w in case.expected_warnings if w.code == "RANGE_STATED"]
+                assert w.field == field and w.message == "range stated", case.id
+    assert found == 4
+    fields = {w.field for c in CASES for w in c.expected_warnings if w.code == "RANGE_STATED"}
+    assert fields == {"physicalTherapyWeeks", "symptomsDurationMonths"}
+
+
+def test_qualified_scope_names_match_and_repeat_injections_do_not() -> None:
+    qualified = [
+        c
+        for c in CASES
+        if (c.expected.diagnosis.value, c.expected.treatment.value) in QUALIFIED_SCOPE
+    ]
+    assert len(qualified) == 4
+    assert all(c.expected.scopeMatch.value is True for c in qualified)
+    repeat = [c for c in CASES if c.expected.treatment.value in REPEAT_ESI]
+    assert len(repeat) == 2
+    for case in repeat:
+        assert case.expected.scopeMatch.value is False
+        assert ("UNSUPPORTED_SCOPE", "scopeMatch") in _codes(case)
+
+
+def test_worst_pain_is_always_higher_than_pain_at_rest() -> None:
+    ratings = [
+        (int(worst), int(rest))
+        for case in CASES
+        for worst, rest in re.findall(
+            r"rated (\d+)/10 at worst and (\d+)/10 at rest", case.document_text
+        )
+    ]
+    assert ratings and all(worst > rest for worst, rest in ratings)

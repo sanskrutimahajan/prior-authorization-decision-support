@@ -290,6 +290,10 @@ def test_unit_mismatch_on_a_null_number_is_kept() -> None:
     [
         (6, "Six weeks of physical therapy completed.", True),
         (24, "Completed twenty-four weeks of physical therapy.", True),
+        (21, "Completed twenty one weeks of physical therapy.", True),
+        (21, "Completed twenty-one weeks of physical therapy.", True),
+        (1, "Completed twenty-one weeks of physical therapy.", False),
+        (20, "Completed twenty one weeks of physical therapy.", False),
         (14, "Fourteen weeks of physical therapy completed.", True),
         (4, "Fourteen weeks of physical therapy completed.", False),  # whole words only
         (6, "Six months of physical therapy completed.", False),  # wrong unit
@@ -300,3 +304,50 @@ def test_numbers_written_in_words_are_read(value: int, sentence: str, kept: bool
     raw = _complete_with("physicalTherapyWeeks", value, sentence)
     result = validate_evidence(raw, SOURCE + "\n" + sentence, LUMBAR_ESI)
     assert (result.evidence.physicalTherapyWeeks.value == value) is kept
+
+
+@pytest.mark.parametrize(
+    "sentence",
+    [
+        "Completed 6 to 8 weeks of physical therapy.",
+        "Completed 6-8 weeks of physical therapy.",
+        "Completed 6 - 8 weeks of physical therapy.",
+        "Completed six to eight weeks of physical therapy.",
+    ],
+)
+@pytest.mark.parametrize("value", [6, 7, 8])
+def test_a_value_taken_from_a_range_is_rejected(sentence: str, value: int) -> None:
+    raw = _complete_with("physicalTherapyWeeks", value, sentence)
+    result = validate_evidence(raw, SOURCE + "\n" + sentence, LUMBAR_ESI)
+    assert result.evidence.physicalTherapyWeeks.value is None
+    assert ("value_from_range", "physicalTherapyWeeks") in _codes(result)
+
+
+def test_hyphenated_unit_and_number_words_are_not_ranges() -> None:
+    for value, sentence in [
+        (4.5, "Completed a 4.5-week course of physical therapy."),
+        (21, "Completed twenty-one weeks of physical therapy."),
+    ]:
+        raw = _complete_with("physicalTherapyWeeks", value, sentence)
+        result = validate_evidence(raw, SOURCE + "\n" + sentence, LUMBAR_ESI)
+        assert result.evidence.physicalTherapyWeeks.value == value and result.issues == []
+
+
+def _range_warning(field: str | None) -> dict[str, object]:
+    return {"code": "RANGE_STATED", "field": field, "message": "range stated"}
+
+
+def test_range_warning_is_kept_on_a_null_number_and_removed_otherwise() -> None:
+    sentence = "Completed 6 to 8 weeks of physical therapy."
+    source = SOURCE + "\n" + sentence
+    empty = _complete_with("physicalTherapyWeeks", None, "")
+    kept = validate_evidence(
+        empty | {"warnings": [_range_warning("physicalTherapyWeeks")]}, source, LUMBAR_ESI
+    )
+    assert [w.code for w in kept.evidence.warnings] == ["RANGE_STATED"]
+    six = _complete_with("physicalTherapyWeeks", 6, "Completed physical therapy for 6 weeks.")
+    source6 = SOURCE + "\nCompleted physical therapy for 6 weeks."
+    for field in ("physicalTherapyWeeks", "imagingAvailable", None):
+        out = validate_evidence(six | {"warnings": [_range_warning(field)]}, source6, LUMBAR_ESI)
+        assert out.evidence.warnings == [], field
+        assert ("warning_removed", field or "warnings") in _codes(out)

@@ -11,13 +11,18 @@ its synonyms. The canonical form (`Scope.canonical`):
 2. drops spinal levels L1-L5 and S1, alone or as a range ("L5", "L4-L5", "L5-S1"), remembering
    whether a lumbar level (L1-L5) was given;
 3. lower-cases, turns every run of punctuation or whitespace into one space ("L-ESI" -> "l esi");
-4. drops the scope's ignored words (side: left, right, bilateral) and, for a treatment, its approach
+4. for a diagnosis, cuts everything from a trailing qualifier ("secondary to", "due to", "with") to
+   the end and drops qualifier words (chronic, acute); for a treatment, drops procedural phrases
+   ("under fluoroscopy", "with imaging guidance");
+5. drops the scope's ignored words (side: left, right, bilateral) and, for a treatment, its approach
    words (transforaminal, interlaminar, caudal), then expands its abbreviations ("tfesi" -> "esi");
-5. if a lumbar level was given and no region word (cervical, thoracic, lumbar, lumbosacral, sacral)
+6. if a lumbar level was given and no region word (cervical, thoracic, lumbar, lumbosacral, sacral)
    is left, puts the scope's region first: "Left L5 TFESI" -> "lumbar esi".
 
 So "Left L5 TFESI" matches "lumbar ESI", while bare "ESI", "S1 radiculopathy" (no lumbar level) and
-anything naming another region or procedure (cervical ESI, facet injection) do not.
+anything naming another region or procedure (cervical ESI, facet injection) do not. Words that
+change what is meant ("suspected", "ruled out", "history of", "no", "repeat", "second", "#2") are
+not dropped, so such names never match.
 """
 
 from __future__ import annotations
@@ -50,6 +55,9 @@ class Scope(BaseModel):
     ignore_words: tuple[str, ...] = ()
     treatment_ignore_words: tuple[str, ...] = ()
     treatment_abbreviations: dict[str, str] = {}
+    diagnosis_qualifier_words: tuple[str, ...] = ()  # dropped wherever they appear
+    diagnosis_trailing_qualifiers: tuple[str, ...] = ()  # cut from the first one to the end
+    treatment_procedural_phrases: tuple[str, ...] = ()  # dropped
     # names a reviewer may decide to accept; listed for review, never matched
     policy_decisions: tuple[str, ...] = ()
 
@@ -57,10 +65,19 @@ class Scope(BaseModel):
         """The form names are compared in (steps in the module docstring)."""
         text = _ICD10.sub(" ", name)
         lumbar_level = any(m.group(1).upper() == "L" for m in _LEVEL.finditer(text))
-        text = normalize_name(_LEVEL.sub(" ", text))
+        text = f" {normalize_name(_LEVEL.sub(' ', text))} "
+        if treatment:
+            for phrase in self.treatment_procedural_phrases:
+                text = text.replace(f" {normalize_name(phrase)} ", " ")
+        else:
+            cuts = [text.find(f" {normalize_name(q)} ") for q in self.diagnosis_trailing_qualifiers]
+            if any(c >= 0 for c in cuts):
+                text = text[: min(c for c in cuts if c >= 0)]
         ignored = set(self.ignore_words)
         if treatment:
             ignored |= set(self.treatment_ignore_words)
+        else:
+            ignored |= set(self.diagnosis_qualifier_words)
         words = [w for w in text.split() if w not in ignored]
         if treatment:
             text = " ".join(words)
