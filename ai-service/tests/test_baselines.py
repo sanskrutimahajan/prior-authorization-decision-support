@@ -26,7 +26,7 @@ def test_readme_tables_are_rendered_from_the_committed_file() -> None:
 
 def test_majority_answer_and_accuracy_are_computed_from_dev() -> None:
     result = json.loads(RESULT.read_text(encoding="utf-8"))
-    assert result["cases"] == {"dev": 80, "test": 40} and result["majority_from"] == "dev"
+    assert result["cases"] == {"dev": 100, "test": 50} and result["majority_from"] == "dev"
     scope = result["fields"]["scopeMatch"]
     assert scope["majority"] is True
     dev = scope["balance"]["dev"]
