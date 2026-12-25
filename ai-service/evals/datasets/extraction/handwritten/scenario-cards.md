@@ -102,7 +102,7 @@ Coverage (a note may have more than one category):
 - **Labels:** diagnosis lumbar radiculopathy; treatment L5-S1 transforaminal ESI; scopeMatch true;
   imaging true; medication trial true; functional limitation true; conservative treatment failed
   true.
-- **Null:** symptoms stated only as "about a year" (another unit); physical therapy stated only as
+- **Null:** symptoms stated only as "for 1 year" (another unit); physical therapy stated only as
   a range ("6-8 weeks").
 - **Warnings:** UNIT_MISMATCH (symptomsDurationMonths), RANGE_STATED (physicalTherapyWeeks).
 
