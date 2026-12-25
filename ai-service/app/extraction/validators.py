@@ -1,4 +1,4 @@
-"""Enforce the rules of `ai/prompt.txt` in code instead of trusting the model to follow them.
+"""Enforce the rules of `ai-builder/prompt.txt` in code, not trusting the model to follow them.
 
 Rules, in the order they run for every field except scopeMatch:
 1. Unknown means value null AND quote "": a quote with a null value is removed; a value with an

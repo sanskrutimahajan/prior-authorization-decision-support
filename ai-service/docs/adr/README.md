@@ -3,7 +3,7 @@
 Decisions for ai-service. Each record says where it came from and its status
 (Accepted, Proposed or Superseded). Records 001-004 were adapted on 2026-12-25 from the
 archived ai-layer project (tag `archive/ai-layer-snapshot`); the review that chose them is
-`docs/migration/ai-layer-inventory.md`.
+`docs/history/ai-layer-inventory.md`.
 
 | ADR | Decision | Status |
 |---|---|---|

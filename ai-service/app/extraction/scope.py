@@ -1,8 +1,8 @@
 """The diagnosis and treatment a prompt is written for, and how names are matched to them.
 
 Scopes are read from `config/scopes.toml`. The lumbar scope's canonical names are copied from
-`ai/prompt-definition.json` (a test keeps them equal); its synonyms and the words ignored when
-matching are a reviewed list kept in that file.
+`ai-builder/prompt-definition.json` (a test keeps them equal); its synonyms and the words ignored
+when matching are a reviewed list kept in that file.
 
 A name matches when its canonical form equals the canonical form of the scope's name or of one of
 its synonyms. The canonical form (`Scope.canonical`):

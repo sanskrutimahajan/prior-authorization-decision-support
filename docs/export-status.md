@@ -2,7 +2,7 @@
 
 Prepared 12 October 2026.
 
-The canvas app was published on 12 October 2026. A fresh native app download was obtained afterward; its four screen YAML files and App YAML are included in `src/canvas`. Their SHA-256 hashes, and those of the Power BI report-definition files, are recorded in [`source-manifest.json`](source-manifest.json). App formulas live in that YAML; `src/power-fx` holds only administrative scripts that are not part of the app (demo seeding, decision-history migration and view). These are Power Apps-generated source for review and reconstruction in Studio, not a standalone executable or a full Dataverse solution.
+The canvas app was published on 12 October 2026. A fresh native app download was obtained afterward; its four screen YAML files and App YAML are included in `power-apps/canvas`. Their SHA-256 hashes, and those of the Power BI report-definition files, are recorded in [`source-manifest.json`](source-manifest.json). App formulas live in that YAML; `power-apps/power-fx` holds only administrative scripts that are not part of the app (demo seeding, decision-history migration and view). These are Power Apps-generated source for review and reconstruction in Studio, not a standalone executable or a full Dataverse solution.
 
 The original native `.msapp` is preserved locally outside this repository. Native app bindings include the originating Dataverse instance and AI model identifiers. The public version supplies source without those environment bindings; configure the destination connections and AI Builder prompt in Studio. No native package has been import-tested in a clean environment.
 

@@ -5,7 +5,7 @@ fictional. Labels follow `prompts/extract_v2.txt`.
 
 ## seed.jsonl (4 cases)
 
-The four hand-written fictional notes from `ai/evaluation/` (complete, conflict, missing-negated,
+The four hand-written fictional notes from `ai-builder/evaluation/` (complete, conflict, missing-negated,
 unsupported-scope), ported with an expected output for each. Not generated: no script or seed.
 The note text is copied byte for byte from those files (a test checks this). Seeds have no split.
 
@@ -18,7 +18,7 @@ The note text is copied byte for byte from those files (a test checks this). See
 
 **How the labels were made.** Written by Claude Code from the prompt's rules and not yet reviewed
 by the owner (`reviewed_by` is null). They are what a correct answer looks like, not the recorded
-AI Builder outputs (`ai/evaluation/*.actual.json`), which contain the known bugs.
+AI Builder outputs (`ai-builder/evaluation/*.actual.json`), which contain the known bugs.
 
 ## generated.jsonl (150 cases)
 

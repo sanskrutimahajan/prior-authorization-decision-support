@@ -215,7 +215,7 @@ Packaging note: `priorauth_datagen` imports reportlab, but reportlab is only in 
 - **Public-safety check:** no `/Users` paths, usernames or emails. It mentions a timezone (IST),
   a shared-notes file name, and an Ollama "breach" note. The interview-questions section is
   personal prep and probably should not go public. Remove these before committing it as
-  `docs/audit-2026-12.md`.
+  `docs/history/audit-2026-12.md`.
 
 ---
 

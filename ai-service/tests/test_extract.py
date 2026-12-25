@@ -23,7 +23,7 @@ from tests.fakes import FakeModel, reply
 from tests.recorded import recorded_json
 
 ROOT = Path(__file__).parents[2]
-EVAL = ROOT / "ai" / "evaluation"
+EVAL = ROOT / "ai-builder" / "evaluation"
 
 
 def _text(name: str) -> str:
@@ -50,8 +50,9 @@ UNSUPPORTED_SCOPE_REPLY = json.dumps(
     }
 )
 
-# The four seed cases of ai/evaluation, with the answers the model gave (the unsupported-scope
-# case was only recorded as an app screenshot, so its answer is written out above).
+# The four seed cases of ai-builder/evaluation, with the answers the model gave (the
+# unsupported-scope case was only recorded as an app screenshot, so its answer is written out
+# above).
 SEEDS = [
     ("complete.txt", recorded_json("complete.actual.json")),
     ("conflict.txt", recorded_json("conflict.actual.json")),
@@ -69,7 +70,7 @@ def _settings(**kw: Any) -> Settings:
 
 def test_extract_v1_is_the_ai_builder_prompt_unchanged() -> None:
     ours = (Path(__file__).parents[1] / "prompts" / "extract_v1.txt").read_bytes()
-    assert ours == (ROOT / "ai" / "prompt.txt").read_bytes()
+    assert ours == (ROOT / "ai-builder" / "prompt.txt").read_bytes()
 
 
 def test_rendering_puts_the_document_where_ai_builder_did() -> None:

@@ -29,3 +29,12 @@ Instructions for Claude Code in this repository.
   ```
 
   (`-D` is needed because squash merges are not seen as merged by Git.)
+
+## Working with PLAN.md
+
+- Read the whole of PLAN.md and the existing repo (`README.md`, `ai-builder/`, `data/`, `docs/`, `power-apps/`) before writing any code.
+- Work **one task at a time**, in the order listed. After each task, stop, summarize what changed, show test/eval results, and wait for approval before starting the next task.
+- Never skip an acceptance criterion. If one can't be met, say so and explain why instead of working around it.
+- Before using any SDK (Microsoft Agent Framework, Azure AI Search, Document Intelligence, Presidio, Azure OpenAI), check the current official docs for the API. Don't rely on memory for method names or package versions.
+- Ask before creating paid Azure resources or anything that costs money.
+- Keep the existing Power Platform app working at every step. The new service is added beside it, not instead of it, until Phase 5.

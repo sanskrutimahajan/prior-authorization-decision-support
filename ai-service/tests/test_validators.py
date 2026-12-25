@@ -14,7 +14,7 @@ from app.extraction.scope import LUMBAR_ESI
 from app.extraction.validators import EvidenceSchemaError, locate, validate_evidence
 from tests.recorded import recorded
 
-AI = Path(__file__).parents[2] / "ai"
+AI = Path(__file__).parents[2] / "ai-builder"
 EVAL = AI / "evaluation"
 
 
@@ -43,7 +43,7 @@ def test_complete_case_passes_unchanged() -> None:
 
 
 def test_both_known_bugs_are_caught_and_fixed() -> None:
-    # PLAN.md section 1, from ai/evaluation/conflict.actual.json
+    # PLAN.md section 1, from ai-builder/evaluation/conflict.actual.json
     result = validate_evidence(recorded("conflict.actual.json"), _text("conflict.txt"), LUMBAR_ESI)
     ev = result.evidence
     assert _codes(result) == [

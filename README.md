@@ -14,6 +14,10 @@ A Power Platform application that brings case intake, evidence checks and review
 - **Report activity:** Power BI shows case volumes, status distribution, urgency and recorded decision events.
 - **Notify reviewers:** Power Automate contains the Dataverse trigger, case checks and Outlook email action for transitions into In Review. [Configuration and deployment](docs/power-automate.md).
 
+## AI service (in progress)
+
+`ai-service/` is a Python (FastAPI) service being built beside the Power Platform app to make evidence extraction testable and measurable. Its `POST /extract` endpoint sends a note to Azure OpenAI or a local model and returns each evidence value with a verbatim supporting quote, or null when the note does not state it; validators enforce these rules in code. Phase 1 so far: a seeded set of 150 synthetic notes with a frozen dev/test split, a field-level evaluator, and two baselines (majority answer and rules-and-regex) scored on the dev split. No model results have been reported yet. See the [service README](ai-service/README.md), the [plan](PLAN.md) and the [evaluation results](ai-service/evals/results/README.md). Designed by Sanskruti Mahajan, built with Claude Code.
+
 ## App walkthrough
 
 <details>
@@ -76,7 +80,7 @@ flowchart LR
 ## Run the demo
 
 1. Provision the Dataverse schema and import the demonstration requirements.
-2. Reconstruct the app in Studio from `src/canvas`, then bind your Dataverse connections and AI Builder prompt.
+2. Reconstruct the app in Studio from `power-apps/canvas`, then bind your Dataverse connections and AI Builder prompt.
 3. Create a fictional case, reopen it, check incomplete/complete evidence, record a decision and verify the dashboard/history update.
 4. Configure `DataverseHost` for reporting and destination connections for notifications.
 

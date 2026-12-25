@@ -6,7 +6,7 @@
 
 Source: condensed on 2026-12-25 from the archived ai-layer design (tag
 `archive/ai-layer-snapshot`: ADRs 009-013, 029-034 and `docs/deployment/01-06`, about 900 lines).
-The review that kept only this summary is `docs/migration/ai-layer-inventory.md`.
+The review that kept only this summary is `docs/history/ai-layer-inventory.md`.
 
 ## Where the system would sit in the standards
 

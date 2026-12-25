@@ -1,6 +1,6 @@
 # Expanded demonstration data
 
-Forty additional fictional cases were saved to Dataverse on 9 October 2026, using the administrative formula in `src/power-fx/portfolio-data-seed.fx`. Their deterministic case numbers are DEMO-BI-001 through DEMO-BI-040. The 40-row manifest is `data/portfolio-demo-cases.csv`.
+Forty additional fictional cases were saved to Dataverse on 9 October 2026, using the administrative formula in `power-apps/power-fx/portfolio-data-seed.fx`. Their deterministic case numbers are DEMO-BI-001 through DEMO-BI-040. The 40-row manifest is `data/portfolio-demo-cases.csv`.
 
 The cases use the six existing payer/treatment/diagnosis combinations. No new policy definitions or unsupported requirement names were introduced. Approved scenarios have all five evidence flags selected, six physical-therapy weeks and three symptom months. Other scenarios include incomplete evidence. All reviewer addresses use example.com.
 
