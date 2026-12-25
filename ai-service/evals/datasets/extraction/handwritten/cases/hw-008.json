@@ -1,0 +1,70 @@
+{
+  "id": "hw-008",
+  "scenario": "lumbar_esi",
+  "categories": [
+    "unit_mismatch"
+  ],
+  "document_text": "FICTIONAL DEMONSTRATION DOCUMENT\nHistory of present illness\nThis 61-year-old retired teacher has had shooting pain from the right buttock to the heel for 1 year. Gardening and walking the dog are no longer possible because of it. Earlier this year they attended physical therapy for 6-8 weeks; the exact count was not recorded. Naproxen and a short course of oral steroids were both tried without benefit. A lumbar MRI was obtained and reviewed with the patient. Conservative treatment has not worked.\nAssessment and plan: lumbar radiculopathy; request L5-S1 transforaminal ESI.\n",
+  "expected": {
+    "scopeMatch": {
+      "value": true,
+      "quote": "lumbar radiculopathy; request L5-S1 transforaminal ESI"
+    },
+    "diagnosis": {
+      "value": "lumbar radiculopathy",
+      "quote": "Assessment and plan: lumbar radiculopathy;"
+    },
+    "treatment": {
+      "value": "L5-S1 transforaminal ESI",
+      "quote": "request L5-S1 transforaminal ESI."
+    },
+    "imagingAvailable": {
+      "value": true,
+      "quote": "A lumbar MRI was obtained and reviewed with the patient."
+    },
+    "medicationTrial": {
+      "value": true,
+      "quote": "Naproxen and a short course of oral steroids were both tried without benefit."
+    },
+    "specialistEvaluation": {
+      "value": null,
+      "quote": ""
+    },
+    "functionalLimitation": {
+      "value": true,
+      "quote": "Gardening and walking the dog are no longer possible because of it."
+    },
+    "conservativeTreatmentFailed": {
+      "value": true,
+      "quote": "Conservative treatment has not worked."
+    },
+    "physicalTherapyWeeks": {
+      "value": null,
+      "quote": ""
+    },
+    "symptomsDurationMonths": {
+      "value": null,
+      "quote": ""
+    }
+  },
+  "expected_warnings": [
+    {
+      "code": "UNIT_MISMATCH",
+      "field": "symptomsDurationMonths",
+      "message": "Symptom duration is given only in years (1 year)."
+    },
+    {
+      "code": "RANGE_STATED",
+      "field": "physicalTherapyWeeks",
+      "message": "Physical therapy is given only as a range (6-8 weeks)."
+    }
+  ],
+  "label_source": "human",
+  "text_source": "claude-drafted, owner-reviewed",
+  "reviewed_by": "Sanskruti Mahajan",
+  "source": "drafted by Claude from scenario card hw-008, reviewed and edited by the owner",
+  "notes": "1 year is not converted to months. A range is not a value. Specialist evaluation is never mentioned.",
+  "injected_values": {},
+  "distractors": [],
+  "split": "test"
+}

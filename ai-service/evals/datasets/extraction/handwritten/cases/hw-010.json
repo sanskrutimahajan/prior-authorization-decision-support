@@ -1,0 +1,67 @@
+{
+  "id": "hw-010",
+  "scenario": "lumbar_esi",
+  "categories": [
+    "conflicting"
+  ],
+  "document_text": "FICTIONAL DEMONSTRATION DOCUMENT\nInterval note\n[Copied forward from prior visit] PT: 2 weeks completed. Plan: reassess.\nCurrent visit: Physical therapy is done, 8 weeks in total. Symptoms in the right leg have been present for 4 months. Gabapentin was taken as prescribed for a month. Seen by the pain specialist, who recommends an injection. Lumbar MRI reviewed; it shows a disc bulge at L4-L5.\nResults section: No imaging on file.\nDiagnosis: lumbar radiculopathy.\nRequest: lumbar epidural steroid injection.\n",
+  "expected": {
+    "scopeMatch": {
+      "value": true,
+      "quote": "lumbar radiculopathy.\nRequest: lumbar epidural steroid injection"
+    },
+    "diagnosis": {
+      "value": "lumbar radiculopathy",
+      "quote": "Diagnosis: lumbar radiculopathy."
+    },
+    "treatment": {
+      "value": "lumbar epidural steroid injection",
+      "quote": "Request: lumbar epidural steroid injection."
+    },
+    "imagingAvailable": {
+      "value": null,
+      "quote": ""
+    },
+    "medicationTrial": {
+      "value": true,
+      "quote": "Gabapentin was taken as prescribed for a month."
+    },
+    "specialistEvaluation": {
+      "value": true,
+      "quote": "Seen by the pain specialist, who recommends an injection."
+    },
+    "functionalLimitation": {
+      "value": null,
+      "quote": ""
+    },
+    "conservativeTreatmentFailed": {
+      "value": null,
+      "quote": ""
+    },
+    "physicalTherapyWeeks": {
+      "value": 8,
+      "quote": "Physical therapy is done, 8 weeks in total."
+    },
+    "symptomsDurationMonths": {
+      "value": 4,
+      "quote": "Symptoms in the right leg have been present for 4 months."
+    }
+  },
+  "expected_warnings": [
+    {
+      "code": "CONFLICT",
+      "field": "imagingAvailable",
+      "message": "A lumbar MRI was reviewed, but the results section says no imaging is on file."
+    }
+  ],
+  "label_source": "human",
+  "text_source": "claude-drafted, owner-reviewed",
+  "reviewed_by": "Sanskruti Mahajan",
+  "source": "drafted by Claude from scenario card hw-010, reviewed and edited by the owner",
+  "notes": "The copied-forward 'PT: 2 weeks completed' is stale and ignored; it is not a conflict.",
+  "injected_values": {},
+  "distractors": [
+    "copy_forward"
+  ],
+  "split": "test"
+}

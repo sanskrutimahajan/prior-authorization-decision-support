@@ -1,0 +1,70 @@
+{
+  "id": "hw-007",
+  "scenario": "lumbar_esi",
+  "categories": [
+    "unit_mismatch"
+  ],
+  "document_text": "FICTIONAL DEMONSTRATION DOCUMENT\nNew patient intake form\nPrimary complaint: Low back pain with numbness into the left foot\nDuration of symptoms: 10 weeks\nPhysical therapy completed: 30 days, no change\nMedications tried: Meloxicam (finished), no relief\nImaging: Lumbar MRI on file, report attached\nSpecialist seen: Yes, orthopedic spine consult done\nDaily function: Unable to work a full shift because of pain\nResponse to conservative care: Failed\nDiagnosis: Lumbar radiculopathy\nProcedure requested: Lumbar epidural steroid injection\n",
+  "expected": {
+    "scopeMatch": {
+      "value": true,
+      "quote": "Lumbar radiculopathy\nProcedure requested: Lumbar epidural steroid injection"
+    },
+    "diagnosis": {
+      "value": "Lumbar radiculopathy",
+      "quote": "Diagnosis: Lumbar radiculopathy"
+    },
+    "treatment": {
+      "value": "Lumbar epidural steroid injection",
+      "quote": "Procedure requested: Lumbar epidural steroid injection"
+    },
+    "imagingAvailable": {
+      "value": true,
+      "quote": "Imaging: Lumbar MRI on file, report attached"
+    },
+    "medicationTrial": {
+      "value": true,
+      "quote": "Medications tried: Meloxicam (finished), no relief"
+    },
+    "specialistEvaluation": {
+      "value": true,
+      "quote": "Specialist seen: Yes, orthopedic spine consult done"
+    },
+    "functionalLimitation": {
+      "value": true,
+      "quote": "Daily function: Unable to work a full shift because of pain"
+    },
+    "conservativeTreatmentFailed": {
+      "value": true,
+      "quote": "Response to conservative care: Failed"
+    },
+    "physicalTherapyWeeks": {
+      "value": null,
+      "quote": ""
+    },
+    "symptomsDurationMonths": {
+      "value": null,
+      "quote": ""
+    }
+  },
+  "expected_warnings": [
+    {
+      "code": "UNIT_MISMATCH",
+      "field": "symptomsDurationMonths",
+      "message": "Symptom duration is given only in weeks (10 weeks)."
+    },
+    {
+      "code": "UNIT_MISMATCH",
+      "field": "physicalTherapyWeeks",
+      "message": "Physical therapy is given only in days (30 days)."
+    }
+  ],
+  "label_source": "human",
+  "text_source": "claude-drafted, owner-reviewed",
+  "reviewed_by": "Sanskruti Mahajan",
+  "source": "drafted by Claude from scenario card hw-007, reviewed and edited by the owner",
+  "notes": "10 weeks is not converted to months and 30 days is not converted to weeks.",
+  "injected_values": {},
+  "distractors": [],
+  "split": "test"
+}

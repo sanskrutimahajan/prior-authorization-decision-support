@@ -1,0 +1,61 @@
+{
+  "id": "hw-006",
+  "scenario": "lumbar_esi",
+  "categories": [
+    "planned_vs_completed"
+  ],
+  "document_text": "FICTIONAL DEMONSTRATION DOCUMENT\nFollow-up visit\nSince the last visit the patient has wrapped up 4 weeks of physical therapy at the community clinic. Duloxetine was taken daily for the whole period, with no real change. A physiatrist examined them two weeks ago and confirmed nerve root irritation. The pain down the left leg has now lasted 6 months, and none of this care has brought it under control.\n\nAssessment: left lumbar radiculopathy.\nNext steps: proceed with a lumbar ESI. A further 6 week block of physical therapy will start after the injection. If there is no improvement afterward, we will consider an MRI.\n",
+  "expected": {
+    "scopeMatch": {
+      "value": true,
+      "quote": "left lumbar radiculopathy.\nNext steps: proceed with a lumbar ESI"
+    },
+    "diagnosis": {
+      "value": "left lumbar radiculopathy",
+      "quote": "Assessment: left lumbar radiculopathy."
+    },
+    "treatment": {
+      "value": "lumbar ESI",
+      "quote": "Next steps: proceed with a lumbar ESI."
+    },
+    "imagingAvailable": {
+      "value": null,
+      "quote": ""
+    },
+    "medicationTrial": {
+      "value": true,
+      "quote": "Duloxetine was taken daily for the whole period, with no real change."
+    },
+    "specialistEvaluation": {
+      "value": true,
+      "quote": "A physiatrist examined them two weeks ago and confirmed nerve root irritation."
+    },
+    "functionalLimitation": {
+      "value": null,
+      "quote": ""
+    },
+    "conservativeTreatmentFailed": {
+      "value": true,
+      "quote": "none of this care has brought it under control."
+    },
+    "physicalTherapyWeeks": {
+      "value": 4,
+      "quote": "the patient has wrapped up 4 weeks of physical therapy at the community clinic."
+    },
+    "symptomsDurationMonths": {
+      "value": 6,
+      "quote": "The pain down the left leg has now lasted 6 months"
+    }
+  },
+  "expected_warnings": [],
+  "label_source": "human",
+  "text_source": "claude-drafted, owner-reviewed",
+  "reviewed_by": "Sanskruti Mahajan",
+  "source": "drafted by Claude from scenario card hw-006, reviewed and edited by the owner",
+  "notes": "The 6 week block of PT is planned, not completed; the completed 4 weeks is the label. 'If there is no improvement afterward, we will consider an MRI' is hypothetical, so imaging is null.",
+  "injected_values": {},
+  "distractors": [
+    "hypothetical"
+  ],
+  "split": "test"
+}

@@ -1,0 +1,65 @@
+{
+  "id": "hw-009",
+  "scenario": "lumbar_esi",
+  "categories": [
+    "conflicting"
+  ],
+  "document_text": "FICTIONAL DEMONSTRATION DOCUMENT\nHistory (entered by nursing)\nLeft-sided low back and shin pain for 3 months. Physical therapy: 6 weeks, finished last month. Ibuprofen was taken regularly for several weeks. Lumbar MRI available in the imaging system. Can no longer lift the grandchildren or kneel in the garden.\n\nPlan (entered by the physician)\nLumbar radiculopathy, now three months of symptoms. The patient tells me they did 10 weeks of physical therapy in total. Request lumbar ESI.\n",
+  "expected": {
+    "scopeMatch": {
+      "value": true,
+      "quote": "Lumbar radiculopathy, now three months of symptoms. The patient tells me they did 10 weeks of physical therapy in total. Request lumbar ESI"
+    },
+    "diagnosis": {
+      "value": "Lumbar radiculopathy",
+      "quote": "Lumbar radiculopathy, now three months of symptoms."
+    },
+    "treatment": {
+      "value": "lumbar ESI",
+      "quote": "Request lumbar ESI."
+    },
+    "imagingAvailable": {
+      "value": true,
+      "quote": "Lumbar MRI available in the imaging system."
+    },
+    "medicationTrial": {
+      "value": true,
+      "quote": "Ibuprofen was taken regularly for several weeks."
+    },
+    "specialistEvaluation": {
+      "value": null,
+      "quote": ""
+    },
+    "functionalLimitation": {
+      "value": true,
+      "quote": "Can no longer lift the grandchildren or kneel in the garden."
+    },
+    "conservativeTreatmentFailed": {
+      "value": null,
+      "quote": ""
+    },
+    "physicalTherapyWeeks": {
+      "value": null,
+      "quote": ""
+    },
+    "symptomsDurationMonths": {
+      "value": 3,
+      "quote": "Left-sided low back and shin pain for 3 months."
+    }
+  },
+  "expected_warnings": [
+    {
+      "code": "CONFLICT",
+      "field": "physicalTherapyWeeks",
+      "message": "Physical therapy is 6 weeks in the history and 10 weeks in the plan."
+    }
+  ],
+  "label_source": "human",
+  "text_source": "claude-drafted, owner-reviewed",
+  "reviewed_by": "Sanskruti Mahajan",
+  "source": "drafted by Claude from scenario card hw-009, reviewed and edited by the owner",
+  "notes": "'3 months' and 'three months' agree, so no conflict; the quote with digits is used.",
+  "injected_values": {},
+  "distractors": [],
+  "split": "test"
+}
