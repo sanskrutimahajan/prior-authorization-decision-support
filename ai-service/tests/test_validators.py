@@ -283,3 +283,20 @@ def test_unit_mismatch_on_a_null_number_is_kept() -> None:
     result = validate_evidence(raw, _text("conflict.txt"), LUMBAR_ESI)
     assert [w.code for w in result.evidence.warnings] == ["UNIT_MISMATCH"]
     assert "warning_removed" not in [c for c, _ in _codes(result)]
+
+
+@pytest.mark.parametrize(
+    ("value", "sentence", "kept"),
+    [
+        (6, "Six weeks of physical therapy completed.", True),
+        (24, "Completed twenty-four weeks of physical therapy.", True),
+        (14, "Fourteen weeks of physical therapy completed.", True),
+        (4, "Fourteen weeks of physical therapy completed.", False),  # whole words only
+        (6, "Six months of physical therapy completed.", False),  # wrong unit
+        (7, "Six weeks of physical therapy completed.", False),
+    ],
+)
+def test_numbers_written_in_words_are_read(value: int, sentence: str, kept: bool) -> None:
+    raw = _complete_with("physicalTherapyWeeks", value, sentence)
+    result = validate_evidence(raw, SOURCE + "\n" + sentence, LUMBAR_ESI)
+    assert (result.evidence.physicalTherapyWeeks.value == value) is kept

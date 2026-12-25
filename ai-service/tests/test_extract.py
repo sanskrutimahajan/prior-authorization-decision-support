@@ -176,7 +176,7 @@ def test_run_is_logged_without_document_text(caplog: pytest.LogCaptureFixture) -
             _settings(),
         )
     (line,) = [r.getMessage() for r in caplog.records if r.name == "app.extraction.service"]
-    assert "prompt=extract_v1" in line and "deployment=fake-deployment" in line
+    assert "prompt=extract_v2" in line and "deployment=fake-deployment" in line
     assert "tokens=100+20" in line and "issues=scope_match_malformed" in line
     assert "Radiculopathy" not in caplog.text and "physical therapy" not in caplog.text
 
@@ -201,7 +201,7 @@ def test_extract_endpoint_returns_validated_evidence(client: TestClient) -> None
     assert res.status_code == 200
     body = res.json()
     assert body["status"] == "ok" and body["evidence"]["scopeMatch"]["value"] is True
-    assert body["run"]["prompt_version"] == "extract_v1"
+    assert body["run"]["prompt_version"] == "extract_v2"
     EvidenceExtraction.model_validate(body["evidence"])
 
 
@@ -284,6 +284,13 @@ def test_azure_client_failures_become_llm_unavailable() -> None:
         chat.complete_json([{"role": "user", "content": "hi"}], {"type": "object"}, "S")
     with pytest.raises(LLMUnavailable, match="not configured"):
         AzureOpenAIChat(_settings())
+
+
+def test_extract_v2_is_the_default_prompt() -> None:
+    assert Settings.model_fields["extract_prompt_version"].default == "extract_v2"
+    text = load_prompt(_settings().prompts_dir, "extract_v2").text.lower()
+    assert "copied forward" in text and "never a conflict" in text
+    assert "six weeks" in text and "tfesi" in text
 
 
 def test_extract_v2_names_every_warning_code_and_renders() -> None:

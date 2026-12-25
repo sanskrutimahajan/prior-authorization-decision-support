@@ -5,9 +5,9 @@ Rules, in the order they run for every field except scopeMatch:
    empty quote is removed (every value needs a verbatim quote or must be null).
 2. A quote must appear verbatim in the document; only runs of whitespace may differ.
 3. A text value (diagnosis, treatment) must be named in its own quote.
-4. A number must be stated in its quote followed by the field's own unit ("6 weeks" for
-   physicalTherapyWeeks). This is how "never convert units" is enforced: 12 weeks is not 3 months.
-   Non-negative numbers are already enforced by the schema.
+4. A number must be stated in its quote followed by the field's own unit ("6 weeks" or "six weeks"
+   for physicalTherapyWeeks; words one to twenty-four). This is how "never convert units" is
+   enforced: 12 weeks is not 3 months. Non-negative numbers are already enforced by the schema.
 Then warnings are checked against the values (codes in `app/schemas/evidence.py`):
 5. A repeated warning (same code and field) is removed.
 6. CONFLICT and UNIT_MISMATCH must name the field they are about (UNIT_MISMATCH only a number
@@ -57,6 +57,13 @@ UNIT_PATTERNS: dict[str, str] = {
 }
 TEXT_FIELDS = ("diagnosis", "treatment")
 _NUMBER = r"(\d+(?:\.\d+)?)"
+_UNITS = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
+_TEENS = ["eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen"]
+_ONE_TO_TWENTY = [*_UNITS, *_TEENS, "eighteen", "nineteen", "twenty"]
+NUMBER_WORDS: dict[str, int] = {w: i for i, w in enumerate(_ONE_TO_TWENTY, start=1)} | {
+    f"twenty-{w}": 20 + i for i, w in enumerate(_UNITS[:4], start=1)
+}
+_WORD = "(" + "|".join(sorted(NUMBER_WORDS, key=len, reverse=True)) + ")"
 
 
 class EvidenceSchemaError(ValueError):
@@ -81,8 +88,12 @@ def _norm(text: str) -> str:
 
 
 def _number_in_quote(value: float, quote: str, unit_pattern: str) -> bool:
-    for m in re.finditer(_NUMBER + r"\s*-?\s*(?:" + unit_pattern + r")\b", quote, re.IGNORECASE):
+    unit = r"\s*-?\s*(?:" + unit_pattern + r")\b"
+    for m in re.finditer(_NUMBER + unit, quote, re.IGNORECASE):
         if float(m.group(1)) == value:
+            return True
+    for m in re.finditer(r"\b" + _WORD + unit, quote, re.IGNORECASE):
+        if NUMBER_WORDS[m.group(1).casefold()] == value:
             return True
     return False
 

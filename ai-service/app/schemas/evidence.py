@@ -7,9 +7,10 @@ prompt's wording:
 - physicalTherapyWeeks, symptomsDurationMonths: "a nonnegative number ... or null"; decimals
   such as 1.5 are allowed when the note states them, and are never rounded
 - warnings: a list of `{code, field, message}` with a fixed set of codes (`WarningCode`), so they
-  can be scored and acted on. `extract_v1` (the AI Builder prompt, kept unchanged) still describes
-  warnings as strings; `extract_v2` describes the codes. Structured output sends this schema with
-  either prompt, so the answer always has this shape.
+  can be scored and acted on. `extract_v2` (the service default) describes the codes;
+  `extract_v1` (the AI Builder prompt, kept unchanged for the AI Builder replay tests) still
+  describes warnings as strings. Structured output sends this schema with either prompt, so the
+  answer always has this shape.
 
 This module checks shape and types only. The rules that need the source text or cross-field logic
 (null value <=> empty quote, quote appears verbatim, scopeMatch recomputed from diagnosis and
