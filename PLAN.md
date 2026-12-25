@@ -324,6 +324,7 @@ prior-authorization-decision-support/
 2. `docs/decisions.md`: key decisions with reasons and rejected alternatives, linking the ADRs in `ai-service/docs/adr/`.
 3. 3-minute demo video: upload a chart → evidence with page citations → readiness → agent drafts letter → reviewer approves → dashboard updates.
 4. Draft resume bullets from committed metrics only (specific: what was built, with what, and the measured result).
+5. **Rename default Power Apps controls** (manual Studio step, done by Sanskruti): rename `Screen1`, `Dropdown1`–`Dropdown6`, `TextInput1`–`TextInput5`, `Button1`, `Button2`, `Label6` and `Rectangle5` to descriptive names (e.g. `scrDashboard`, `ddPayer`, `txtReason`), updating every formula that refers to them. Then re-export the app source into `src/canvas` and update the hashes in `docs/source-manifest.json`. Claude Code checks afterwards that no default names remain in `src/canvas` and that the manifest hashes match the files.
 
 ---
 
