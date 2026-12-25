@@ -9,6 +9,22 @@ Nothing here changes ai-service. PLAN.md stays the source of truth: every port b
 an existing PLAN.md phase. Anything that would change the stack, scenarios or phase order is
 listed under [Proposals](#8-proposals-need-owner-approval) and is not adopted.
 
+## Owner decisions (2026-12-25)
+
+- Ports 1-8 in section 9 approved, in that order; they are tasks in PLAN.md Phases 1-3.
+- Second scenario: knee MRI stays (P-S1 rejected). CPAP archived.
+- P-R1 approved: approximate quote matching on OCR-read pages only, fixed similarity threshold,
+  quote flagged as approximate and shown to the reviewer; text-layer documents stay verbatim
+  (Phase 3).
+- P-R2 approved as warning code `MENTIONED_NO_VALUE` (value null, quote empty; never on the same
+  field as UNIT_MISMATCH or RANGE_STATED).
+- P-E1 (held-out document formats in test) and P-E2 (targets before the test run) approved.
+- All other proposals rejected.
+- The 150-note split was frozen before any model run (`ai-service/evals/splits.py`).
+- ADRs 004, 005, 008 and 032 adapted as ai-service ADRs 001-004 (`ai-service/docs/adr/`); the
+  FHIR / Da Vinci / deployment material condensed into `docs/design/interoperability-and-deployment.md`
+  (design only).
+
 Checks run on the snapshot (2026-12-25, Python 3.12, uv, Tesseract installed):
 
 | Check | Result |

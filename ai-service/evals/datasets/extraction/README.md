@@ -150,6 +150,19 @@ least 4 true, 4 false and 4 null for every true/false evidence field and at leas
 scopeMatch (a test checks this). **Prompt iteration uses dev only; reported results use test
 only.**
 
+**Frozen on 2026-12-25**, before any model was run on this dataset. `evals/splits.py` wrote
+`generated.split.json`: freeze date, generator and seed, the dataset's SHA-256, and per split the
+case ids, a SHA-256 of the labels (expected values, quotes, warnings, injected values) and a
+SHA-256 of the note texts. A contract test (`tests/test_splits.py`) fails if the dataset no longer
+matches. Re-freezing needs `--force`. A run on the test split needs a `--milestone` name, and each
+milestone may use the test split once; test runs are recorded in `generated.test-runs.jsonl`
+(none yet).
+
+```bash
+uv run python -m evals.splits verify --data evals/datasets/extraction/generated.jsonl
+uv run python -m evals.splits gate --data evals/datasets/extraction/generated.jsonl --split test --milestone <name>
+```
+
 ### Label balance and the majority-answer baseline
 
 Computed by `evals/baselines.py` into `evals/results/baseline_majority.json`; the tables below are
