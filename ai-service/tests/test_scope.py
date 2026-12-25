@@ -1,4 +1,4 @@
-"""Scope names are matched after normalization, against a reviewed synonym list only."""
+"""Scope names are matched in canonical form, against a reviewed synonym list only."""
 
 from __future__ import annotations
 
@@ -23,56 +23,97 @@ def test_normalize_name(raw: str, normal: str) -> None:
     assert normalize_name(raw) == normal
 
 
+# (name, matches): every rule is tested in both directions
+DIAGNOSIS_CASES: list[tuple[str, bool]] = [
+    ("Lumbar Radiculopathy", True),
+    ("lumbar radiculopathy.", True),
+    ("Lumbar radic", True),
+    ("L5 radiculopathy", True),  # lumbar level, no region word -> lumbar
+    ("L4 Radiculopathy", True),
+    ("Right L5 radiculopathy", True),
+    ("Left L4-L5 lumbar radiculopathy", True),
+    ("Bilateral L5-S1 radiculopathy", True),
+    ("Lumbar radiculopathy (M54.16)", True),
+    ("Right L5 radiculopathy (M54.16)", True),
+    ("Lumbar Radiculopathy, left", True),
+    ("Cervical Radiculopathy", False),
+    ("Right C6 radiculopathy (M54.12)", False),
+    ("Thoracic radiculopathy", False),
+    ("Left T10 thoracic radiculopathy", False),
+    ("L5 cervical radiculopathy", False),  # a region word wins over the level
+    ("S1 radiculopathy", False),  # S1 alone is not a lumbar level
+    ("Lumbosacral radiculopathy", False),  # policy_decisions: separate ICD-10 code
+    ("Lumbosacral radiculopathy (M54.17)", False),
+    ("Radiculopathy", False),
+    ("Left radiculopathy", False),
+    ("Lumbar Spinal Stenosis", False),
+    ("L4-L5 lumbar spinal stenosis", False),
+]
+TREATMENT_CASES: list[tuple[str, bool]] = [
+    ("Lumbar Epidural Steroid Injection", True),
+    ("LESI", True),
+    ("L-ESI", True),
+    ("l esi", True),
+    ("Lumbar ESI", True),
+    ("lumbar-esi", True),
+    ("Left L5 TFESI", True),
+    ("Right L4-L5 TF-ESI", True),
+    ("Bilateral L5-S1 ILESI", True),
+    ("L5-S1 interlaminar epidural steroid injection", True),
+    ("Right L4-L5 transforaminal epidural steroid injection", True),
+    ("Lumbar interlaminar ESI", True),
+    ("Left lumbar transforaminal ESI", True),
+    ("ESI", False),  # ambiguous: could be cervical
+    ("TFESI", False),  # no level or region: could be cervical
+    ("Left TFESI", False),
+    ("Caudal epidural steroid injection", False),  # no region given
+    ("Cervical ESI", False),
+    ("Cervical Epidural Steroid Injection", False),
+    ("C5-C6 ILESI", False),
+    ("Right C6-C7 transforaminal epidural steroid injection", False),
+    ("Thoracic ESI", False),
+    ("T11-T12 interlaminar epidural steroid injection", False),
+    ("Knee Injection", False),
+    ("Right knee steroid injection", False),
+    ("Lumbar facet injection", False),
+    ("L4-L5 facet joint injection", False),
+    ("Lumbar Spinal Fusion", False),
+    ("Lumbar Epidural", False),
+]
+
+
+@pytest.mark.parametrize(("name", "matches"), DIAGNOSIS_CASES)
+def test_diagnosis_matching(name: str, matches: bool) -> None:
+    assert LUMBAR_ESI.matches_diagnosis(name) is matches
+
+
+@pytest.mark.parametrize(("name", "matches"), TREATMENT_CASES)
+def test_treatment_matching(name: str, matches: bool) -> None:
+    assert LUMBAR_ESI.matches_treatment(name) is matches
+
+
 @pytest.mark.parametrize(
-    "name",
+    ("name", "treatment", "canonical"),
     [
-        "Lumbar Radiculopathy",
-        "lumbar radiculopathy.",
-        "Lumbar radic",
-        "L5 radiculopathy",
-        "L4 Radiculopathy",
-        "Lumbosacral radiculopathy",
+        ("Left L5 TFESI", True, "lumbar esi"),
+        ("Right L5 radiculopathy (M54.16)", False, "lumbar radiculopathy"),
+        (
+            "L5-S1 interlaminar epidural steroid injection",
+            True,
+            "lumbar epidural steroid injection",
+        ),
+        ("Left C6 radiculopathy", False, "c6 radiculopathy"),
+        ("S1 radiculopathy", False, "radiculopathy"),
     ],
 )
-def test_diagnosis_synonyms_match(name: str) -> None:
-    assert LUMBAR_ESI.matches_diagnosis(name)
+def test_canonical_form(name: str, treatment: bool, canonical: str) -> None:
+    assert LUMBAR_ESI.canonical(name, treatment=treatment) == canonical
 
 
-@pytest.mark.parametrize(
-    "name",
-    ["Lumbar Epidural Steroid Injection", "LESI", "L-ESI", "l esi", "Lumbar ESI", "lumbar-esi"],
-)
-def test_treatment_synonyms_match(name: str) -> None:
-    assert LUMBAR_ESI.matches_treatment(name)
-
-
-@pytest.mark.parametrize(
-    "name",
-    [
-        "Cervical Radiculopathy",
-        "Radiculopathy",
-        "Lumbar Spinal Stenosis",
-        "S1 radiculopathy",  # not in the reviewed list
-        "Lumbar Radiculopathy, left",  # longer names are not matched
-    ],
-)
-def test_other_diagnoses_do_not_match(name: str) -> None:
-    assert not LUMBAR_ESI.matches_diagnosis(name)
-
-
-@pytest.mark.parametrize(
-    "name",
-    [
-        "Knee Injection",
-        "ESI",  # ambiguous: could be cervical
-        "Cervical ESI",
-        "Cervical Epidural Steroid Injection",
-        "Lumbar Spinal Fusion",
-        "Lumbar Epidural",
-    ],
-)
-def test_other_treatments_do_not_match(name: str) -> None:
-    assert not LUMBAR_ESI.matches_treatment(name)
+def test_policy_decisions_are_listed_but_not_matched() -> None:
+    assert LUMBAR_ESI.policy_decisions == ("lumbosacral radiculopathy",)
+    assert not any(LUMBAR_ESI.matches_diagnosis(n) for n in LUMBAR_ESI.policy_decisions)
+    assert "lumbosacral radiculopathy" not in LUMBAR_ESI.diagnosis_synonyms
 
 
 def test_scope_file_is_read(tmp_path: Path) -> None:
@@ -115,6 +156,8 @@ def _evidence(diagnosis: str, treatment: str) -> tuple[dict[str, object], str]:
         ("Cervical Radiculopathy", "LESI", False),
         ("L5 radiculopathy", "Knee Injection", False),
         ("L5 radiculopathy", "ESI", False),
+        ("Right L5 radiculopathy (M54.16)", "Left L5 TFESI", True),
+        ("Lumbosacral radiculopathy", "LESI", False),
     ],
 )
 def test_validator_uses_the_synonyms(diagnosis: str, treatment: str, expected: bool) -> None:

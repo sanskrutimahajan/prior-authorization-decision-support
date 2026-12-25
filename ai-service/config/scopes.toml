@@ -1,8 +1,11 @@
 # Diagnosis and treatment names that count as the same scope for scopeMatch.
-# Matching first normalizes both sides: lower case, every run of punctuation or whitespace becomes
-# one space ("L-ESI" -> "l esi"). Then the name must equal the canonical name or a synonym exactly;
-# a longer or partial name is not a match. Synonyms are a reviewed list, not a guess: bare "ESI" is
-# left out because a cervical ESI is a different treatment.
+# How a name is compared (app/extraction/scope.py): drop an ICD-10 code in parentheses, drop spinal
+# levels (L5, L4-L5, L5-S1), lower-case and turn punctuation into spaces, drop ignore_words (and for
+# a treatment treatment_ignore_words), expand treatment_abbreviations, and if a lumbar level was
+# given with no region word, put `region` first. The result must then equal the canonical name or a
+# synonym, compared the same way; a longer or partial name is not a match.
+# Synonyms are a reviewed list, not a guess: bare "ESI" is left out because a cervical ESI is a
+# different treatment, and an S1 level alone does not make a name lumbar.
 
 [lumbar_esi]
 # canonical names, copied from ai/prompt-definition.json (a test keeps them equal)
@@ -10,12 +13,22 @@ diagnosis = "Lumbar Radiculopathy"
 treatment = "Lumbar Epidural Steroid Injection"
 diagnosis_synonyms = [
     "lumbar radic",
-    "L4 radiculopathy",
-    "L5 radiculopathy",
-    "lumbosacral radiculopathy",
 ]
 treatment_synonyms = [
     "LESI",
     "L-ESI",
     "lumbar ESI",
+]
+# "L5 radiculopathy" or "Left L5 TFESI" become "lumbar radiculopathy" / "lumbar esi"
+region = "lumbar"
+ignore_words = ["left", "right", "bilateral"]
+treatment_ignore_words = ["transforaminal", "interlaminar", "caudal"]
+# transforaminal / interlaminar ESI; written with or without a hyphen
+treatment_abbreviations = { "tfesi" = "esi", "tf esi" = "esi", "ilesi" = "esi", "il esi" = "esi" }
+
+# Policy decisions: names a reviewer may choose to accept. They are NOT matched by default.
+# - "lumbosacral radiculopathy" is a separate ICD-10 code (M54.17, lumbar is M54.16); whether a
+#   lumbosacral diagnosis supports a lumbar ESI request is a payer policy question, not a synonym.
+policy_decisions = [
+    "lumbosacral radiculopathy",
 ]
