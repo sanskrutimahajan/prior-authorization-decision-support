@@ -22,8 +22,10 @@ names after dropping side, spinal level, ICD-10 code, approach, clinical qualifi
 against the reviewed synonyms in `config/scopes.toml`. How the data was made, its label balance and an always-majority baseline
 (`evals/results/baseline_majority.json`) are in `evals/datasets/extraction/README.md`. The split
 was frozen on 2026-12-25 (`evals/splits.py`: manifest with per-split label hashes, re-freezing
-needs `--force`, a test-split run needs `--milestone`; checked by a contract test). No model has
-been run on this data yet.
+needs `--force`, a test-split run needs `--milestone`; checked by a contract test). The
+field-level evaluator (`evals/metrics.py`) scores raw and post-validation answers separately, with
+counts and bootstrap intervals for every rate; a majority baseline and a rules-and-regex baseline
+are scored on dev (`evals/results/README.md`). No model has been run on this data yet.
 
 The model is configured through environment variables, or a git-ignored `ai-service/.env` copied
 from `.env.example`. `LLM_PROVIDER` picks one of two:

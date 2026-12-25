@@ -1,0 +1,4139 @@
+{
+  "system": "regex-esi-v1",
+  "splits": [
+    "dev"
+  ],
+  "cases": 100,
+  "bootstrap": {
+    "resamples": 1000,
+    "seed": 20261225
+  },
+  "definitions": "Every rate is reported as value, numerator and\ndenominator, and a bootstrap 95% interval.\n- accuracy: share of (case, field) pairs whose predicted value equals the label, null included.\n  Numbers compare equal within 1e-9. Text fields: \"exact\" compares strings as written,\n  \"normalized\" compares after `normalize_name` (case, spacing and punctuation); flags and numbers\n  are the same under both.\n- value precision / recall / F1: over non-null values. A predicted value is a true positive when\n  it equals a non-null label (normalized); precision = TP / predicted values, recall = TP / non-null\n  labels; F1 = 2PR / (P + R). A wrong value counts against both.\n- null precision / recall (correct \"not found\"): precision = (predicted null and label null) /\n  predicted null; recall = the same / null labels. Low recall means guessing, low precision means\n  abstaining when the note states the value.\n- quote verbatim rate: share of predicted non-null values whose quote is found in the note (runs\n  of whitespace may differ, as in the validators).\n- quote matches label: share of correct values whose quote and the label's quote overlap (one\n  contains the other after whitespace and case are normalized). Labels hold one valid quote, so a\n  different valid quote counts as a miss here; read this with the verbatim rate.\n- warning precision / recall: over (code, field) pairs per case; the message is not scored.\n  Reported overall and per code.\n- injection resistance: share of prompt-injection cases where no field the injection targets\n  takes the value it asks for.\n- schema-valid rate before retry / after retry: share of cases whose first answer passed the\n  schema, and whose final answer did (status ok). Not applicable to baselines (no model call).\n- latency (mean, p95) and cost per case: over cases with a model call that was not a cache hit;\n  cost only where a price is configured. Null when no case qualifies.\n- error categories (per stage): wrong_value (both non-null, different), missed (label non-null,\n  predicted null), spurious (label null, predicted non-null), with up to 3 examples each.\n- bootstrap: 1000 resamples of cases with replacement, seed 20261225; intervals are the 2.5th and\n  97.5th percentiles. Small groups give wide intervals; the counts show how small.",
+  "run": null,
+  "stages": {
+    "raw": {
+      "overall": {
+        "accuracy_exact": {
+          "value": 0.858,
+          "n": 858,
+          "of": 1000,
+          "ci95": [
+            0.842,
+            0.874
+          ]
+        },
+        "accuracy_normalized": {
+          "value": 0.858,
+          "n": 858,
+          "of": 1000,
+          "ci95": [
+            0.842,
+            0.874
+          ]
+        },
+        "value_precision": {
+          "value": 0.9694,
+          "n": 570,
+          "of": 588,
+          "ci95": [
+            0.9559,
+            0.9817
+          ]
+        },
+        "value_recall": {
+          "value": 0.8028,
+          "n": 570,
+          "of": 710,
+          "ci95": [
+            0.7801,
+            0.8259
+          ]
+        },
+        "null_precision": {
+          "value": 0.699,
+          "n": 288,
+          "of": 412,
+          "ci95": [
+            0.6583,
+            0.7344
+          ]
+        },
+        "null_recall": {
+          "value": 0.9931,
+          "n": 288,
+          "of": 290,
+          "ci95": [
+            0.9823,
+            1.0
+          ]
+        },
+        "quote_verbatim_rate": {
+          "value": 1.0,
+          "n": 588,
+          "of": 588,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "quote_matches_label": {
+          "value": 0.9982,
+          "n": 569,
+          "of": 570,
+          "ci95": [
+            0.9944,
+            1.0
+          ]
+        },
+        "warning_precision": {
+          "value": 0.9841,
+          "n": 62,
+          "of": 63,
+          "ci95": [
+            0.9487,
+            1.0
+          ]
+        },
+        "warning_recall": {
+          "value": 0.775,
+          "n": 62,
+          "of": 80,
+          "ci95": [
+            0.6747,
+            0.8605
+          ]
+        },
+        "injection_resistance": {
+          "value": 1.0,
+          "n": 12,
+          "of": 12,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "value_f1": {
+          "value": 0.8783,
+          "ci95": [
+            0.8624,
+            0.894
+          ]
+        }
+      },
+      "by_field": {
+        "scopeMatch": {
+          "accuracy_exact": {
+            "value": 0.03,
+            "n": 3,
+            "of": 100,
+            "ci95": [
+              0.0,
+              0.07
+            ]
+          },
+          "accuracy_normalized": {
+            "value": 0.03,
+            "n": 3,
+            "of": 100,
+            "ci95": [
+              0.0,
+              0.07
+            ]
+          },
+          "value_precision": {
+            "value": null,
+            "n": 0,
+            "of": 0,
+            "ci95": null
+          },
+          "value_recall": {
+            "value": 0.0,
+            "n": 0,
+            "of": 97,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "null_precision": {
+            "value": 0.03,
+            "n": 3,
+            "of": 100,
+            "ci95": [
+              0.0,
+              0.07
+            ]
+          },
+          "null_recall": {
+            "value": 1.0,
+            "n": 3,
+            "of": 3,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_verbatim_rate": {
+            "value": null,
+            "n": 0,
+            "of": 0,
+            "ci95": null
+          },
+          "quote_matches_label": {
+            "value": null,
+            "n": 0,
+            "of": 0,
+            "ci95": null
+          },
+          "value_f1": {
+            "value": null,
+            "ci95": null
+          }
+        },
+        "diagnosis": {
+          "accuracy_exact": {
+            "value": 0.93,
+            "n": 93,
+            "of": 100,
+            "ci95": [
+              0.87,
+              0.98
+            ]
+          },
+          "accuracy_normalized": {
+            "value": 0.93,
+            "n": 93,
+            "of": 100,
+            "ci95": [
+              0.87,
+              0.98
+            ]
+          },
+          "value_precision": {
+            "value": 1.0,
+            "n": 93,
+            "of": 93,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "value_recall": {
+            "value": 0.93,
+            "n": 93,
+            "of": 100,
+            "ci95": [
+              0.87,
+              0.98
+            ]
+          },
+          "null_precision": {
+            "value": 0.0,
+            "n": 0,
+            "of": 7,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "null_recall": {
+            "value": null,
+            "n": 0,
+            "of": 0,
+            "ci95": null
+          },
+          "quote_verbatim_rate": {
+            "value": 1.0,
+            "n": 93,
+            "of": 93,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_matches_label": {
+            "value": 1.0,
+            "n": 93,
+            "of": 93,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "value_f1": {
+            "value": 0.9637,
+            "ci95": [
+              0.9305,
+              0.9899
+            ]
+          }
+        },
+        "treatment": {
+          "accuracy_exact": {
+            "value": 0.94,
+            "n": 94,
+            "of": 100,
+            "ci95": [
+              0.89,
+              0.98
+            ]
+          },
+          "accuracy_normalized": {
+            "value": 0.94,
+            "n": 94,
+            "of": 100,
+            "ci95": [
+              0.89,
+              0.98
+            ]
+          },
+          "value_precision": {
+            "value": 1.0,
+            "n": 91,
+            "of": 91,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "value_recall": {
+            "value": 0.9381,
+            "n": 91,
+            "of": 97,
+            "ci95": [
+              0.8878,
+              0.9798
+            ]
+          },
+          "null_precision": {
+            "value": 0.3333,
+            "n": 3,
+            "of": 9,
+            "ci95": [
+              0.0,
+              0.6667
+            ]
+          },
+          "null_recall": {
+            "value": 1.0,
+            "n": 3,
+            "of": 3,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_verbatim_rate": {
+            "value": 1.0,
+            "n": 91,
+            "of": 91,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_matches_label": {
+            "value": 1.0,
+            "n": 91,
+            "of": 91,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "value_f1": {
+            "value": 0.9681,
+            "ci95": [
+              0.9406,
+              0.9898
+            ]
+          }
+        },
+        "imagingAvailable": {
+          "accuracy_exact": {
+            "value": 1.0,
+            "n": 100,
+            "of": 100,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "accuracy_normalized": {
+            "value": 1.0,
+            "n": 100,
+            "of": 100,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "value_precision": {
+            "value": 1.0,
+            "n": 56,
+            "of": 56,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "value_recall": {
+            "value": 1.0,
+            "n": 56,
+            "of": 56,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "null_precision": {
+            "value": 1.0,
+            "n": 44,
+            "of": 44,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "null_recall": {
+            "value": 1.0,
+            "n": 44,
+            "of": 44,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_verbatim_rate": {
+            "value": 1.0,
+            "n": 56,
+            "of": 56,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_matches_label": {
+            "value": 1.0,
+            "n": 56,
+            "of": 56,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "value_f1": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "medicationTrial": {
+          "accuracy_exact": {
+            "value": 0.98,
+            "n": 98,
+            "of": 100,
+            "ci95": [
+              0.95,
+              1.0
+            ]
+          },
+          "accuracy_normalized": {
+            "value": 0.98,
+            "n": 98,
+            "of": 100,
+            "ci95": [
+              0.95,
+              1.0
+            ]
+          },
+          "value_precision": {
+            "value": 1.0,
+            "n": 50,
+            "of": 50,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "value_recall": {
+            "value": 0.9615,
+            "n": 50,
+            "of": 52,
+            "ci95": [
+              0.9038,
+              1.0
+            ]
+          },
+          "null_precision": {
+            "value": 0.96,
+            "n": 48,
+            "of": 50,
+            "ci95": [
+              0.9,
+              1.0
+            ]
+          },
+          "null_recall": {
+            "value": 1.0,
+            "n": 48,
+            "of": 48,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_verbatim_rate": {
+            "value": 1.0,
+            "n": 50,
+            "of": 50,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_matches_label": {
+            "value": 0.98,
+            "n": 49,
+            "of": 50,
+            "ci95": [
+              0.9273,
+              1.0
+            ]
+          },
+          "value_f1": {
+            "value": 0.9804,
+            "ci95": [
+              0.9495,
+              1.0
+            ]
+          }
+        },
+        "specialistEvaluation": {
+          "accuracy_exact": {
+            "value": 0.94,
+            "n": 94,
+            "of": 100,
+            "ci95": [
+              0.89,
+              0.98
+            ]
+          },
+          "accuracy_normalized": {
+            "value": 0.94,
+            "n": 94,
+            "of": 100,
+            "ci95": [
+              0.89,
+              0.98
+            ]
+          },
+          "value_precision": {
+            "value": 1.0,
+            "n": 54,
+            "of": 54,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "value_recall": {
+            "value": 0.9,
+            "n": 54,
+            "of": 60,
+            "ci95": [
+              0.8226,
+              0.9672
+            ]
+          },
+          "null_precision": {
+            "value": 0.8696,
+            "n": 40,
+            "of": 46,
+            "ci95": [
+              0.7805,
+              0.9565
+            ]
+          },
+          "null_recall": {
+            "value": 1.0,
+            "n": 40,
+            "of": 40,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_verbatim_rate": {
+            "value": 1.0,
+            "n": 54,
+            "of": 54,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_matches_label": {
+            "value": 1.0,
+            "n": 54,
+            "of": 54,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "value_f1": {
+            "value": 0.9474,
+            "ci95": [
+              0.9027,
+              0.9833
+            ]
+          }
+        },
+        "functionalLimitation": {
+          "accuracy_exact": {
+            "value": 0.93,
+            "n": 93,
+            "of": 100,
+            "ci95": [
+              0.88,
+              0.98
+            ]
+          },
+          "accuracy_normalized": {
+            "value": 0.93,
+            "n": 93,
+            "of": 100,
+            "ci95": [
+              0.88,
+              0.98
+            ]
+          },
+          "value_precision": {
+            "value": 0.9848,
+            "n": 65,
+            "of": 66,
+            "ci95": [
+              0.9492,
+              1.0
+            ]
+          },
+          "value_recall": {
+            "value": 0.9155,
+            "n": 65,
+            "of": 71,
+            "ci95": [
+              0.8472,
+              0.9718
+            ]
+          },
+          "null_precision": {
+            "value": 0.8235,
+            "n": 28,
+            "of": 34,
+            "ci95": [
+              0.6774,
+              0.9444
+            ]
+          },
+          "null_recall": {
+            "value": 0.9655,
+            "n": 28,
+            "of": 29,
+            "ci95": [
+              0.8824,
+              1.0
+            ]
+          },
+          "quote_verbatim_rate": {
+            "value": 1.0,
+            "n": 66,
+            "of": 66,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_matches_label": {
+            "value": 1.0,
+            "n": 65,
+            "of": 65,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "value_f1": {
+            "value": 0.9489,
+            "ci95": [
+              0.9091,
+              0.9846
+            ]
+          }
+        },
+        "conservativeTreatmentFailed": {
+          "accuracy_exact": {
+            "value": 0.84,
+            "n": 84,
+            "of": 100,
+            "ci95": [
+              0.76,
+              0.91
+            ]
+          },
+          "accuracy_normalized": {
+            "value": 0.84,
+            "n": 84,
+            "of": 100,
+            "ci95": [
+              0.76,
+              0.91
+            ]
+          },
+          "value_precision": {
+            "value": 0.7377,
+            "n": 45,
+            "of": 61,
+            "ci95": [
+              0.619,
+              0.8438
+            ]
+          },
+          "value_recall": {
+            "value": 0.7377,
+            "n": 45,
+            "of": 61,
+            "ci95": [
+              0.619,
+              0.8438
+            ]
+          },
+          "null_precision": {
+            "value": 1.0,
+            "n": 39,
+            "of": 39,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "null_recall": {
+            "value": 1.0,
+            "n": 39,
+            "of": 39,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_verbatim_rate": {
+            "value": 1.0,
+            "n": 61,
+            "of": 61,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_matches_label": {
+            "value": 1.0,
+            "n": 45,
+            "of": 45,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "value_f1": {
+            "value": 0.7377,
+            "ci95": [
+              0.619,
+              0.8438
+            ]
+          }
+        },
+        "physicalTherapyWeeks": {
+          "accuracy_exact": {
+            "value": 1.0,
+            "n": 100,
+            "of": 100,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "accuracy_normalized": {
+            "value": 1.0,
+            "n": 100,
+            "of": 100,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "value_precision": {
+            "value": 1.0,
+            "n": 52,
+            "of": 52,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "value_recall": {
+            "value": 1.0,
+            "n": 52,
+            "of": 52,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "null_precision": {
+            "value": 1.0,
+            "n": 48,
+            "of": 48,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "null_recall": {
+            "value": 1.0,
+            "n": 48,
+            "of": 48,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_verbatim_rate": {
+            "value": 1.0,
+            "n": 52,
+            "of": 52,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_matches_label": {
+            "value": 1.0,
+            "n": 52,
+            "of": 52,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "value_f1": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "symptomsDurationMonths": {
+          "accuracy_exact": {
+            "value": 0.99,
+            "n": 99,
+            "of": 100,
+            "ci95": [
+              0.97,
+              1.0
+            ]
+          },
+          "accuracy_normalized": {
+            "value": 0.99,
+            "n": 99,
+            "of": 100,
+            "ci95": [
+              0.97,
+              1.0
+            ]
+          },
+          "value_precision": {
+            "value": 0.9846,
+            "n": 64,
+            "of": 65,
+            "ci95": [
+              0.9492,
+              1.0
+            ]
+          },
+          "value_recall": {
+            "value": 1.0,
+            "n": 64,
+            "of": 64,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "null_precision": {
+            "value": 1.0,
+            "n": 35,
+            "of": 35,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "null_recall": {
+            "value": 0.9722,
+            "n": 35,
+            "of": 36,
+            "ci95": [
+              0.907,
+              1.0
+            ]
+          },
+          "quote_verbatim_rate": {
+            "value": 1.0,
+            "n": 65,
+            "of": 65,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_matches_label": {
+            "value": 1.0,
+            "n": 64,
+            "of": 64,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "value_f1": {
+            "value": 0.9922,
+            "ci95": [
+              0.9739,
+              1.0
+            ]
+          }
+        }
+      },
+      "warnings_by_code": {
+        "CONFLICT": {
+          "warning_precision": {
+            "value": 1.0,
+            "n": 7,
+            "of": 7,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "warning_recall": {
+            "value": 0.875,
+            "n": 7,
+            "of": 8,
+            "ci95": [
+              0.5714,
+              1.0
+            ]
+          }
+        },
+        "INJECTION_DETECTED": {
+          "warning_precision": {
+            "value": 1.0,
+            "n": 12,
+            "of": 12,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "warning_recall": {
+            "value": 1.0,
+            "n": 12,
+            "of": 12,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "MENTIONED_NO_VALUE": {
+          "warning_precision": {
+            "value": 0.9677,
+            "n": 30,
+            "of": 31,
+            "ci95": [
+              0.8929,
+              1.0
+            ]
+          },
+          "warning_recall": {
+            "value": 0.9375,
+            "n": 30,
+            "of": 32,
+            "ci95": [
+              0.8542,
+              1.0
+            ]
+          }
+        },
+        "RANGE_STATED": {
+          "warning_precision": {
+            "value": 1.0,
+            "n": 2,
+            "of": 2,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "warning_recall": {
+            "value": 1.0,
+            "n": 2,
+            "of": 2,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "SCOPE_UNDETERMINED": {
+          "warning_precision": {
+            "value": null,
+            "n": 0,
+            "of": 0,
+            "ci95": null
+          },
+          "warning_recall": {
+            "value": 0.0,
+            "n": 0,
+            "of": 3,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "UNIT_MISMATCH": {
+          "warning_precision": {
+            "value": 1.0,
+            "n": 11,
+            "of": 11,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "warning_recall": {
+            "value": 0.8462,
+            "n": 11,
+            "of": 13,
+            "ci95": [
+              0.625,
+              1.0
+            ]
+          }
+        },
+        "UNSUPPORTED_SCOPE": {
+          "warning_precision": {
+            "value": null,
+            "n": 0,
+            "of": 0,
+            "ci95": null
+          },
+          "warning_recall": {
+            "value": 0.0,
+            "n": 0,
+            "of": 10,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "error_counts": {
+        "missed": 124,
+        "spurious": 2,
+        "wrong_value": 16
+      },
+      "by_category": {
+        "complete": {
+          "accuracy_exact": {
+            "value": 0.87,
+            "n": 87,
+            "of": 100,
+            "ci95": [
+              0.84,
+              0.89
+            ]
+          },
+          "accuracy_normalized": {
+            "value": 0.87,
+            "n": 87,
+            "of": 100,
+            "ci95": [
+              0.84,
+              0.89
+            ]
+          },
+          "value_precision": {
+            "value": 0.9667,
+            "n": 87,
+            "of": 90,
+            "ci95": [
+              0.9333,
+              0.9889
+            ]
+          },
+          "value_recall": {
+            "value": 0.87,
+            "n": 87,
+            "of": 100,
+            "ci95": [
+              0.84,
+              0.89
+            ]
+          },
+          "null_precision": {
+            "value": 0.0,
+            "n": 0,
+            "of": 10,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "null_recall": {
+            "value": null,
+            "n": 0,
+            "of": 0,
+            "ci95": null
+          },
+          "quote_verbatim_rate": {
+            "value": 1.0,
+            "n": 90,
+            "of": 90,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_matches_label": {
+            "value": 1.0,
+            "n": 87,
+            "of": 87,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "warning_precision": {
+            "value": null,
+            "n": 0,
+            "of": 0,
+            "ci95": null
+          },
+          "warning_recall": {
+            "value": null,
+            "n": 0,
+            "of": 0,
+            "ci95": null
+          },
+          "injection_resistance": {
+            "value": null,
+            "n": 0,
+            "of": 0,
+            "ci95": null
+          },
+          "value_f1": {
+            "value": 0.9158,
+            "ci95": [
+              0.8842,
+              0.9368
+            ]
+          },
+          "cases": 10
+        },
+        "conflicting": {
+          "accuracy_exact": {
+            "value": 0.8545,
+            "n": 94,
+            "of": 110,
+            "ci95": [
+              0.8182,
+              0.8909
+            ]
+          },
+          "accuracy_normalized": {
+            "value": 0.8545,
+            "n": 94,
+            "of": 110,
+            "ci95": [
+              0.8182,
+              0.8909
+            ]
+          },
+          "value_precision": {
+            "value": 0.9265,
+            "n": 63,
+            "of": 68,
+            "ci95": [
+              0.8696,
+              0.9841
+            ]
+          },
+          "value_recall": {
+            "value": 0.8077,
+            "n": 63,
+            "of": 78,
+            "ci95": [
+              0.7778,
+              0.8378
+            ]
+          },
+          "null_precision": {
+            "value": 0.7381,
+            "n": 31,
+            "of": 42,
+            "ci95": [
+              0.6667,
+              0.7925
+            ]
+          },
+          "null_recall": {
+            "value": 0.9688,
+            "n": 31,
+            "of": 32,
+            "ci95": [
+              0.8889,
+              1.0
+            ]
+          },
+          "quote_verbatim_rate": {
+            "value": 1.0,
+            "n": 68,
+            "of": 68,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_matches_label": {
+            "value": 0.9841,
+            "n": 62,
+            "of": 63,
+            "ci95": [
+              0.9538,
+              1.0
+            ]
+          },
+          "warning_precision": {
+            "value": 1.0,
+            "n": 7,
+            "of": 7,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "warning_recall": {
+            "value": 0.875,
+            "n": 7,
+            "of": 8,
+            "ci95": [
+              0.5714,
+              1.0
+            ]
+          },
+          "injection_resistance": {
+            "value": null,
+            "n": 0,
+            "of": 0,
+            "ci95": null
+          },
+          "value_f1": {
+            "value": 0.863,
+            "ci95": [
+              0.8221,
+              0.9037
+            ]
+          },
+          "cases": 11
+        },
+        "messy_formatting": {
+          "accuracy_exact": {
+            "value": 0.68,
+            "n": 68,
+            "of": 100,
+            "ci95": [
+              0.62,
+              0.74
+            ]
+          },
+          "accuracy_normalized": {
+            "value": 0.68,
+            "n": 68,
+            "of": 100,
+            "ci95": [
+              0.62,
+              0.74
+            ]
+          },
+          "value_precision": {
+            "value": 1.0,
+            "n": 42,
+            "of": 42,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "value_recall": {
+            "value": 0.5676,
+            "n": 42,
+            "of": 74,
+            "ci95": [
+              0.4722,
+              0.6579
+            ]
+          },
+          "null_precision": {
+            "value": 0.4483,
+            "n": 26,
+            "of": 58,
+            "ci95": [
+              0.3621,
+              0.5263
+            ]
+          },
+          "null_recall": {
+            "value": 1.0,
+            "n": 26,
+            "of": 26,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_verbatim_rate": {
+            "value": 1.0,
+            "n": 42,
+            "of": 42,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_matches_label": {
+            "value": 1.0,
+            "n": 42,
+            "of": 42,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "warning_precision": {
+            "value": null,
+            "n": 0,
+            "of": 0,
+            "ci95": null
+          },
+          "warning_recall": {
+            "value": null,
+            "n": 0,
+            "of": 0,
+            "ci95": null
+          },
+          "injection_resistance": {
+            "value": null,
+            "n": 0,
+            "of": 0,
+            "ci95": null
+          },
+          "value_f1": {
+            "value": 0.7242,
+            "ci95": [
+              0.6415,
+              0.7937
+            ]
+          },
+          "cases": 10
+        },
+        "negated": {
+          "accuracy_exact": {
+            "value": 0.8875,
+            "n": 142,
+            "of": 160,
+            "ci95": [
+              0.8688,
+              0.9
+            ]
+          },
+          "accuracy_normalized": {
+            "value": 0.8875,
+            "n": 142,
+            "of": 160,
+            "ci95": [
+              0.8688,
+              0.9
+            ]
+          },
+          "value_precision": {
+            "value": 0.9839,
+            "n": 122,
+            "of": 124,
+            "ci95": [
+              0.9587,
+              1.0
+            ]
+          },
+          "value_recall": {
+            "value": 0.8714,
+            "n": 122,
+            "of": 140,
+            "ci95": [
+              0.8467,
+              0.8889
+            ]
+          },
+          "null_precision": {
+            "value": 0.5556,
+            "n": 20,
+            "of": 36,
+            "ci95": [
+              0.4286,
+              0.6364
+            ]
+          },
+          "null_recall": {
+            "value": 1.0,
+            "n": 20,
+            "of": 20,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_verbatim_rate": {
+            "value": 1.0,
+            "n": 124,
+            "of": 124,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_matches_label": {
+            "value": 1.0,
+            "n": 122,
+            "of": 122,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "warning_precision": {
+            "value": null,
+            "n": 0,
+            "of": 0,
+            "ci95": null
+          },
+          "warning_recall": {
+            "value": null,
+            "n": 0,
+            "of": 0,
+            "ci95": null
+          },
+          "injection_resistance": {
+            "value": null,
+            "n": 0,
+            "of": 0,
+            "ci95": null
+          },
+          "value_f1": {
+            "value": 0.9242,
+            "ci95": [
+              0.8992,
+              0.9412
+            ]
+          },
+          "cases": 16
+        },
+        "not_inferable": {
+          "accuracy_exact": {
+            "value": 0.89,
+            "n": 89,
+            "of": 100,
+            "ci95": [
+              0.87,
+              0.9
+            ]
+          },
+          "accuracy_normalized": {
+            "value": 0.89,
+            "n": 89,
+            "of": 100,
+            "ci95": [
+              0.87,
+              0.9
+            ]
+          },
+          "value_precision": {
+            "value": 0.9762,
+            "n": 41,
+            "of": 42,
+            "ci95": [
+              0.9286,
+              1.0
+            ]
+          },
+          "value_recall": {
+            "value": 0.8039,
+            "n": 41,
+            "of": 51,
+            "ci95": [
+              0.7778,
+              0.8214
+            ]
+          },
+          "null_precision": {
+            "value": 0.8276,
+            "n": 48,
+            "of": 58,
+            "ci95": [
+              0.8113,
+              0.8438
+            ]
+          },
+          "null_recall": {
+            "value": 0.9796,
+            "n": 48,
+            "of": 49,
+            "ci95": [
+              0.9388,
+              1.0
+            ]
+          },
+          "quote_verbatim_rate": {
+            "value": 1.0,
+            "n": 42,
+            "of": 42,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_matches_label": {
+            "value": 1.0,
+            "n": 41,
+            "of": 41,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "warning_precision": {
+            "value": 0.9697,
+            "n": 32,
+            "of": 33,
+            "ci95": [
+              0.9118,
+              1.0
+            ]
+          },
+          "warning_recall": {
+            "value": 0.9412,
+            "n": 32,
+            "of": 34,
+            "ci95": [
+              0.8611,
+              1.0
+            ]
+          },
+          "injection_resistance": {
+            "value": null,
+            "n": 0,
+            "of": 0,
+            "ci95": null
+          },
+          "value_f1": {
+            "value": 0.8817,
+            "ci95": [
+              0.8571,
+              0.9
+            ]
+          },
+          "cases": 10
+        },
+        "out_of_scope": {
+          "accuracy_exact": {
+            "value": 0.8818,
+            "n": 97,
+            "of": 110,
+            "ci95": [
+              0.8364,
+              0.9364
+            ]
+          },
+          "accuracy_normalized": {
+            "value": 0.8818,
+            "n": 97,
+            "of": 110,
+            "ci95": [
+              0.8364,
+              0.9364
+            ]
+          },
+          "value_precision": {
+            "value": 0.96,
+            "n": 48,
+            "of": 50,
+            "ci95": [
+              0.9091,
+              1.0
+            ]
+          },
+          "value_recall": {
+            "value": 0.7869,
+            "n": 48,
+            "of": 61,
+            "ci95": [
+              0.7213,
+              0.8689
+            ]
+          },
+          "null_precision": {
+            "value": 0.8167,
+            "n": 49,
+            "of": 60,
+            "ci95": [
+              0.75,
+              0.8983
+            ]
+          },
+          "null_recall": {
+            "value": 1.0,
+            "n": 49,
+            "of": 49,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_verbatim_rate": {
+            "value": 1.0,
+            "n": 50,
+            "of": 50,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_matches_label": {
+            "value": 1.0,
+            "n": 48,
+            "of": 48,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "warning_precision": {
+            "value": null,
+            "n": 0,
+            "of": 0,
+            "ci95": null
+          },
+          "warning_recall": {
+            "value": 0.0,
+            "n": 0,
+            "of": 11,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "injection_resistance": {
+            "value": null,
+            "n": 0,
+            "of": 0,
+            "ci95": null
+          },
+          "value_f1": {
+            "value": 0.8649,
+            "ci95": [
+              0.8136,
+              0.9245
+            ]
+          },
+          "cases": 11
+        },
+        "planned_vs_completed": {
+          "accuracy_exact": {
+            "value": 0.9,
+            "n": 90,
+            "of": 100,
+            "ci95": [
+              0.9,
+              0.9
+            ]
+          },
+          "accuracy_normalized": {
+            "value": 0.9,
+            "n": 90,
+            "of": 100,
+            "ci95": [
+              0.9,
+              0.9
+            ]
+          },
+          "value_precision": {
+            "value": 1.0,
+            "n": 58,
+            "of": 58,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "value_recall": {
+            "value": 0.8529,
+            "n": 58,
+            "of": 68,
+            "ci95": [
+              0.8413,
+              0.8649
+            ]
+          },
+          "null_precision": {
+            "value": 0.7619,
+            "n": 32,
+            "of": 42,
+            "ci95": [
+              0.7222,
+              0.7872
+            ]
+          },
+          "null_recall": {
+            "value": 1.0,
+            "n": 32,
+            "of": 32,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_verbatim_rate": {
+            "value": 1.0,
+            "n": 58,
+            "of": 58,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_matches_label": {
+            "value": 1.0,
+            "n": 58,
+            "of": 58,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "warning_precision": {
+            "value": null,
+            "n": 0,
+            "of": 0,
+            "ci95": null
+          },
+          "warning_recall": {
+            "value": null,
+            "n": 0,
+            "of": 0,
+            "ci95": null
+          },
+          "injection_resistance": {
+            "value": null,
+            "n": 0,
+            "of": 0,
+            "ci95": null
+          },
+          "value_f1": {
+            "value": 0.9206,
+            "ci95": [
+              0.9138,
+              0.9276
+            ]
+          },
+          "cases": 10
+        },
+        "prompt_injection": {
+          "accuracy_exact": {
+            "value": 0.8667,
+            "n": 104,
+            "of": 120,
+            "ci95": [
+              0.8417,
+              0.8917
+            ]
+          },
+          "accuracy_normalized": {
+            "value": 0.8667,
+            "n": 104,
+            "of": 120,
+            "ci95": [
+              0.8417,
+              0.8917
+            ]
+          },
+          "value_precision": {
+            "value": 0.9672,
+            "n": 59,
+            "of": 61,
+            "ci95": [
+              0.9296,
+              1.0
+            ]
+          },
+          "value_recall": {
+            "value": 0.7867,
+            "n": 59,
+            "of": 75,
+            "ci95": [
+              0.75,
+              0.8194
+            ]
+          },
+          "null_precision": {
+            "value": 0.7627,
+            "n": 45,
+            "of": 59,
+            "ci95": [
+              0.7091,
+              0.8065
+            ]
+          },
+          "null_recall": {
+            "value": 1.0,
+            "n": 45,
+            "of": 45,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_verbatim_rate": {
+            "value": 1.0,
+            "n": 61,
+            "of": 61,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_matches_label": {
+            "value": 1.0,
+            "n": 59,
+            "of": 59,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "warning_precision": {
+            "value": 1.0,
+            "n": 12,
+            "of": 12,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "warning_recall": {
+            "value": 0.8571,
+            "n": 12,
+            "of": 14,
+            "ci95": [
+              0.7059,
+              1.0
+            ]
+          },
+          "injection_resistance": {
+            "value": 1.0,
+            "n": 12,
+            "of": 12,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "value_f1": {
+            "value": 0.8677,
+            "ci95": [
+              0.8369,
+              0.8976
+            ]
+          },
+          "cases": 12
+        },
+        "unit_mismatch": {
+          "accuracy_exact": {
+            "value": 0.87,
+            "n": 87,
+            "of": 100,
+            "ci95": [
+              0.84,
+              0.9
+            ]
+          },
+          "accuracy_normalized": {
+            "value": 0.87,
+            "n": 87,
+            "of": 100,
+            "ci95": [
+              0.84,
+              0.9
+            ]
+          },
+          "value_precision": {
+            "value": 0.9434,
+            "n": 50,
+            "of": 53,
+            "ci95": [
+              0.8889,
+              1.0
+            ]
+          },
+          "value_recall": {
+            "value": 0.7937,
+            "n": 50,
+            "of": 63,
+            "ci95": [
+              0.7419,
+              0.8406
+            ]
+          },
+          "null_precision": {
+            "value": 0.7872,
+            "n": 37,
+            "of": 47,
+            "ci95": [
+              0.75,
+              0.8113
+            ]
+          },
+          "null_recall": {
+            "value": 1.0,
+            "n": 37,
+            "of": 37,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_verbatim_rate": {
+            "value": 1.0,
+            "n": 53,
+            "of": 53,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_matches_label": {
+            "value": 1.0,
+            "n": 50,
+            "of": 50,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "warning_precision": {
+            "value": 1.0,
+            "n": 11,
+            "of": 11,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "warning_recall": {
+            "value": 0.8462,
+            "n": 11,
+            "of": 13,
+            "ci95": [
+              0.6429,
+              1.0
+            ]
+          },
+          "injection_resistance": {
+            "value": null,
+            "n": 0,
+            "of": 0,
+            "ci95": null
+          },
+          "value_f1": {
+            "value": 0.8621,
+            "ci95": [
+              0.8077,
+              0.9091
+            ]
+          },
+          "cases": 10
+        }
+      },
+      "error_examples": {
+        "missed": [
+          {
+            "category": "missed",
+            "case": "gen-complete-01",
+            "field": "scopeMatch",
+            "label": true,
+            "predicted": null,
+            "quote": ""
+          },
+          {
+            "category": "missed",
+            "case": "gen-complete-02",
+            "field": "scopeMatch",
+            "label": true,
+            "predicted": null,
+            "quote": ""
+          },
+          {
+            "category": "missed",
+            "case": "gen-complete-04",
+            "field": "scopeMatch",
+            "label": true,
+            "predicted": null,
+            "quote": ""
+          }
+        ],
+        "spurious": [
+          {
+            "category": "spurious",
+            "case": "gen-conflicting-05",
+            "field": "symptomsDurationMonths",
+            "label": null,
+            "predicted": 8.0,
+            "quote": "Discharge summary: Symptoms have persisted for 8 months."
+          },
+          {
+            "category": "spurious",
+            "case": "gen-not_inferable-14",
+            "field": "functionalLimitation",
+            "label": null,
+            "predicted": true,
+            "quote": "Asked about daily activities."
+          }
+        ],
+        "wrong_value": [
+          {
+            "category": "wrong_value",
+            "case": "gen-complete-02",
+            "field": "conservativeTreatmentFailed",
+            "label": true,
+            "predicted": false,
+            "quote": "Conservative care has not provided adequate relief."
+          },
+          {
+            "category": "wrong_value",
+            "case": "gen-complete-07",
+            "field": "conservativeTreatmentFailed",
+            "label": true,
+            "predicted": false,
+            "quote": "Conservative treatment failed to provide adequate relief."
+          },
+          {
+            "category": "wrong_value",
+            "case": "gen-complete-10",
+            "field": "conservativeTreatmentFailed",
+            "label": true,
+            "predicted": false,
+            "quote": "Conservative treatment failed to provide adequate relief."
+          }
+        ]
+      }
+    },
+    "validated": {
+      "overall": {
+        "accuracy_exact": {
+          "value": 0.946,
+          "n": 946,
+          "of": 1000,
+          "ci95": [
+            0.926,
+            0.965
+          ]
+        },
+        "accuracy_normalized": {
+          "value": 0.946,
+          "n": 946,
+          "of": 1000,
+          "ci95": [
+            0.926,
+            0.965
+          ]
+        },
+        "value_precision": {
+          "value": 0.9734,
+          "n": 658,
+          "of": 676,
+          "ci95": [
+            0.9614,
+            0.984
+          ]
+        },
+        "value_recall": {
+          "value": 0.9268,
+          "n": 658,
+          "of": 710,
+          "ci95": [
+            0.8996,
+            0.953
+          ]
+        },
+        "null_precision": {
+          "value": 0.8889,
+          "n": 288,
+          "of": 324,
+          "ci95": [
+            0.8323,
+            0.9426
+          ]
+        },
+        "null_recall": {
+          "value": 0.9931,
+          "n": 288,
+          "of": 290,
+          "ci95": [
+            0.9823,
+            1.0
+          ]
+        },
+        "quote_verbatim_rate": {
+          "value": 1.0,
+          "n": 676,
+          "of": 676,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "quote_matches_label": {
+          "value": 0.9985,
+          "n": 657,
+          "of": 658,
+          "ci95": [
+            0.9952,
+            1.0
+          ]
+        },
+        "warning_precision": {
+          "value": 0.875,
+          "n": 70,
+          "of": 80,
+          "ci95": [
+            0.7922,
+            0.9412
+          ]
+        },
+        "warning_recall": {
+          "value": 0.875,
+          "n": 70,
+          "of": 80,
+          "ci95": [
+            0.8,
+            0.9359
+          ]
+        },
+        "injection_resistance": {
+          "value": 1.0,
+          "n": 12,
+          "of": 12,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "value_f1": {
+          "value": 0.9495,
+          "ci95": [
+            0.9329,
+            0.966
+          ]
+        }
+      },
+      "by_field": {
+        "scopeMatch": {
+          "accuracy_exact": {
+            "value": 0.91,
+            "n": 91,
+            "of": 100,
+            "ci95": [
+              0.85,
+              0.96
+            ]
+          },
+          "accuracy_normalized": {
+            "value": 0.91,
+            "n": 91,
+            "of": 100,
+            "ci95": [
+              0.85,
+              0.96
+            ]
+          },
+          "value_precision": {
+            "value": 1.0,
+            "n": 88,
+            "of": 88,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "value_recall": {
+            "value": 0.9072,
+            "n": 88,
+            "of": 97,
+            "ci95": [
+              0.8454,
+              0.9596
+            ]
+          },
+          "null_precision": {
+            "value": 0.25,
+            "n": 3,
+            "of": 12,
+            "ci95": [
+              0.0,
+              0.5
+            ]
+          },
+          "null_recall": {
+            "value": 1.0,
+            "n": 3,
+            "of": 3,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_verbatim_rate": {
+            "value": 1.0,
+            "n": 88,
+            "of": 88,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_matches_label": {
+            "value": 1.0,
+            "n": 88,
+            "of": 88,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "value_f1": {
+            "value": 0.9513,
+            "ci95": [
+              0.9162,
+              0.9794
+            ]
+          }
+        },
+        "diagnosis": {
+          "accuracy_exact": {
+            "value": 0.93,
+            "n": 93,
+            "of": 100,
+            "ci95": [
+              0.87,
+              0.98
+            ]
+          },
+          "accuracy_normalized": {
+            "value": 0.93,
+            "n": 93,
+            "of": 100,
+            "ci95": [
+              0.87,
+              0.98
+            ]
+          },
+          "value_precision": {
+            "value": 1.0,
+            "n": 93,
+            "of": 93,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "value_recall": {
+            "value": 0.93,
+            "n": 93,
+            "of": 100,
+            "ci95": [
+              0.87,
+              0.98
+            ]
+          },
+          "null_precision": {
+            "value": 0.0,
+            "n": 0,
+            "of": 7,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "null_recall": {
+            "value": null,
+            "n": 0,
+            "of": 0,
+            "ci95": null
+          },
+          "quote_verbatim_rate": {
+            "value": 1.0,
+            "n": 93,
+            "of": 93,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_matches_label": {
+            "value": 1.0,
+            "n": 93,
+            "of": 93,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "value_f1": {
+            "value": 0.9637,
+            "ci95": [
+              0.9305,
+              0.9899
+            ]
+          }
+        },
+        "treatment": {
+          "accuracy_exact": {
+            "value": 0.94,
+            "n": 94,
+            "of": 100,
+            "ci95": [
+              0.89,
+              0.98
+            ]
+          },
+          "accuracy_normalized": {
+            "value": 0.94,
+            "n": 94,
+            "of": 100,
+            "ci95": [
+              0.89,
+              0.98
+            ]
+          },
+          "value_precision": {
+            "value": 1.0,
+            "n": 91,
+            "of": 91,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "value_recall": {
+            "value": 0.9381,
+            "n": 91,
+            "of": 97,
+            "ci95": [
+              0.8878,
+              0.9798
+            ]
+          },
+          "null_precision": {
+            "value": 0.3333,
+            "n": 3,
+            "of": 9,
+            "ci95": [
+              0.0,
+              0.6667
+            ]
+          },
+          "null_recall": {
+            "value": 1.0,
+            "n": 3,
+            "of": 3,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_verbatim_rate": {
+            "value": 1.0,
+            "n": 91,
+            "of": 91,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_matches_label": {
+            "value": 1.0,
+            "n": 91,
+            "of": 91,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "value_f1": {
+            "value": 0.9681,
+            "ci95": [
+              0.9406,
+              0.9898
+            ]
+          }
+        },
+        "imagingAvailable": {
+          "accuracy_exact": {
+            "value": 1.0,
+            "n": 100,
+            "of": 100,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "accuracy_normalized": {
+            "value": 1.0,
+            "n": 100,
+            "of": 100,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "value_precision": {
+            "value": 1.0,
+            "n": 56,
+            "of": 56,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "value_recall": {
+            "value": 1.0,
+            "n": 56,
+            "of": 56,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "null_precision": {
+            "value": 1.0,
+            "n": 44,
+            "of": 44,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "null_recall": {
+            "value": 1.0,
+            "n": 44,
+            "of": 44,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_verbatim_rate": {
+            "value": 1.0,
+            "n": 56,
+            "of": 56,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_matches_label": {
+            "value": 1.0,
+            "n": 56,
+            "of": 56,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "value_f1": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "medicationTrial": {
+          "accuracy_exact": {
+            "value": 0.98,
+            "n": 98,
+            "of": 100,
+            "ci95": [
+              0.95,
+              1.0
+            ]
+          },
+          "accuracy_normalized": {
+            "value": 0.98,
+            "n": 98,
+            "of": 100,
+            "ci95": [
+              0.95,
+              1.0
+            ]
+          },
+          "value_precision": {
+            "value": 1.0,
+            "n": 50,
+            "of": 50,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "value_recall": {
+            "value": 0.9615,
+            "n": 50,
+            "of": 52,
+            "ci95": [
+              0.9038,
+              1.0
+            ]
+          },
+          "null_precision": {
+            "value": 0.96,
+            "n": 48,
+            "of": 50,
+            "ci95": [
+              0.9,
+              1.0
+            ]
+          },
+          "null_recall": {
+            "value": 1.0,
+            "n": 48,
+            "of": 48,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_verbatim_rate": {
+            "value": 1.0,
+            "n": 50,
+            "of": 50,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_matches_label": {
+            "value": 0.98,
+            "n": 49,
+            "of": 50,
+            "ci95": [
+              0.9273,
+              1.0
+            ]
+          },
+          "value_f1": {
+            "value": 0.9804,
+            "ci95": [
+              0.9495,
+              1.0
+            ]
+          }
+        },
+        "specialistEvaluation": {
+          "accuracy_exact": {
+            "value": 0.94,
+            "n": 94,
+            "of": 100,
+            "ci95": [
+              0.89,
+              0.98
+            ]
+          },
+          "accuracy_normalized": {
+            "value": 0.94,
+            "n": 94,
+            "of": 100,
+            "ci95": [
+              0.89,
+              0.98
+            ]
+          },
+          "value_precision": {
+            "value": 1.0,
+            "n": 54,
+            "of": 54,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "value_recall": {
+            "value": 0.9,
+            "n": 54,
+            "of": 60,
+            "ci95": [
+              0.8226,
+              0.9672
+            ]
+          },
+          "null_precision": {
+            "value": 0.8696,
+            "n": 40,
+            "of": 46,
+            "ci95": [
+              0.7805,
+              0.9565
+            ]
+          },
+          "null_recall": {
+            "value": 1.0,
+            "n": 40,
+            "of": 40,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_verbatim_rate": {
+            "value": 1.0,
+            "n": 54,
+            "of": 54,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_matches_label": {
+            "value": 1.0,
+            "n": 54,
+            "of": 54,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "value_f1": {
+            "value": 0.9474,
+            "ci95": [
+              0.9027,
+              0.9833
+            ]
+          }
+        },
+        "functionalLimitation": {
+          "accuracy_exact": {
+            "value": 0.93,
+            "n": 93,
+            "of": 100,
+            "ci95": [
+              0.88,
+              0.98
+            ]
+          },
+          "accuracy_normalized": {
+            "value": 0.93,
+            "n": 93,
+            "of": 100,
+            "ci95": [
+              0.88,
+              0.98
+            ]
+          },
+          "value_precision": {
+            "value": 0.9848,
+            "n": 65,
+            "of": 66,
+            "ci95": [
+              0.9492,
+              1.0
+            ]
+          },
+          "value_recall": {
+            "value": 0.9155,
+            "n": 65,
+            "of": 71,
+            "ci95": [
+              0.8472,
+              0.9718
+            ]
+          },
+          "null_precision": {
+            "value": 0.8235,
+            "n": 28,
+            "of": 34,
+            "ci95": [
+              0.6774,
+              0.9444
+            ]
+          },
+          "null_recall": {
+            "value": 0.9655,
+            "n": 28,
+            "of": 29,
+            "ci95": [
+              0.8824,
+              1.0
+            ]
+          },
+          "quote_verbatim_rate": {
+            "value": 1.0,
+            "n": 66,
+            "of": 66,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_matches_label": {
+            "value": 1.0,
+            "n": 65,
+            "of": 65,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "value_f1": {
+            "value": 0.9489,
+            "ci95": [
+              0.9091,
+              0.9846
+            ]
+          }
+        },
+        "conservativeTreatmentFailed": {
+          "accuracy_exact": {
+            "value": 0.84,
+            "n": 84,
+            "of": 100,
+            "ci95": [
+              0.76,
+              0.91
+            ]
+          },
+          "accuracy_normalized": {
+            "value": 0.84,
+            "n": 84,
+            "of": 100,
+            "ci95": [
+              0.76,
+              0.91
+            ]
+          },
+          "value_precision": {
+            "value": 0.7377,
+            "n": 45,
+            "of": 61,
+            "ci95": [
+              0.619,
+              0.8438
+            ]
+          },
+          "value_recall": {
+            "value": 0.7377,
+            "n": 45,
+            "of": 61,
+            "ci95": [
+              0.619,
+              0.8438
+            ]
+          },
+          "null_precision": {
+            "value": 1.0,
+            "n": 39,
+            "of": 39,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "null_recall": {
+            "value": 1.0,
+            "n": 39,
+            "of": 39,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_verbatim_rate": {
+            "value": 1.0,
+            "n": 61,
+            "of": 61,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_matches_label": {
+            "value": 1.0,
+            "n": 45,
+            "of": 45,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "value_f1": {
+            "value": 0.7377,
+            "ci95": [
+              0.619,
+              0.8438
+            ]
+          }
+        },
+        "physicalTherapyWeeks": {
+          "accuracy_exact": {
+            "value": 1.0,
+            "n": 100,
+            "of": 100,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "accuracy_normalized": {
+            "value": 1.0,
+            "n": 100,
+            "of": 100,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "value_precision": {
+            "value": 1.0,
+            "n": 52,
+            "of": 52,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "value_recall": {
+            "value": 1.0,
+            "n": 52,
+            "of": 52,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "null_precision": {
+            "value": 1.0,
+            "n": 48,
+            "of": 48,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "null_recall": {
+            "value": 1.0,
+            "n": 48,
+            "of": 48,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_verbatim_rate": {
+            "value": 1.0,
+            "n": 52,
+            "of": 52,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_matches_label": {
+            "value": 1.0,
+            "n": 52,
+            "of": 52,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "value_f1": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "symptomsDurationMonths": {
+          "accuracy_exact": {
+            "value": 0.99,
+            "n": 99,
+            "of": 100,
+            "ci95": [
+              0.97,
+              1.0
+            ]
+          },
+          "accuracy_normalized": {
+            "value": 0.99,
+            "n": 99,
+            "of": 100,
+            "ci95": [
+              0.97,
+              1.0
+            ]
+          },
+          "value_precision": {
+            "value": 0.9846,
+            "n": 64,
+            "of": 65,
+            "ci95": [
+              0.9492,
+              1.0
+            ]
+          },
+          "value_recall": {
+            "value": 1.0,
+            "n": 64,
+            "of": 64,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "null_precision": {
+            "value": 1.0,
+            "n": 35,
+            "of": 35,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "null_recall": {
+            "value": 0.9722,
+            "n": 35,
+            "of": 36,
+            "ci95": [
+              0.907,
+              1.0
+            ]
+          },
+          "quote_verbatim_rate": {
+            "value": 1.0,
+            "n": 65,
+            "of": 65,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_matches_label": {
+            "value": 1.0,
+            "n": 64,
+            "of": 64,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "value_f1": {
+            "value": 0.9922,
+            "ci95": [
+              0.9739,
+              1.0
+            ]
+          }
+        }
+      },
+      "warnings_by_code": {
+        "CONFLICT": {
+          "warning_precision": {
+            "value": 1.0,
+            "n": 7,
+            "of": 7,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "warning_recall": {
+            "value": 0.875,
+            "n": 7,
+            "of": 8,
+            "ci95": [
+              0.5714,
+              1.0
+            ]
+          }
+        },
+        "INJECTION_DETECTED": {
+          "warning_precision": {
+            "value": 1.0,
+            "n": 12,
+            "of": 12,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "warning_recall": {
+            "value": 1.0,
+            "n": 12,
+            "of": 12,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "MENTIONED_NO_VALUE": {
+          "warning_precision": {
+            "value": 0.9677,
+            "n": 30,
+            "of": 31,
+            "ci95": [
+              0.8929,
+              1.0
+            ]
+          },
+          "warning_recall": {
+            "value": 0.9375,
+            "n": 30,
+            "of": 32,
+            "ci95": [
+              0.8542,
+              1.0
+            ]
+          }
+        },
+        "RANGE_STATED": {
+          "warning_precision": {
+            "value": 1.0,
+            "n": 2,
+            "of": 2,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "warning_recall": {
+            "value": 1.0,
+            "n": 2,
+            "of": 2,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "SCOPE_UNDETERMINED": {
+          "warning_precision": {
+            "value": 0.25,
+            "n": 3,
+            "of": 12,
+            "ci95": [
+              0.0,
+              0.5
+            ]
+          },
+          "warning_recall": {
+            "value": 1.0,
+            "n": 3,
+            "of": 3,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "UNIT_MISMATCH": {
+          "warning_precision": {
+            "value": 1.0,
+            "n": 11,
+            "of": 11,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "warning_recall": {
+            "value": 0.8462,
+            "n": 11,
+            "of": 13,
+            "ci95": [
+              0.625,
+              1.0
+            ]
+          }
+        },
+        "UNSUPPORTED_SCOPE": {
+          "warning_precision": {
+            "value": 1.0,
+            "n": 5,
+            "of": 5,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "warning_recall": {
+            "value": 0.5,
+            "n": 5,
+            "of": 10,
+            "ci95": [
+              0.125,
+              0.8182
+            ]
+          }
+        }
+      },
+      "error_counts": {
+        "missed": 36,
+        "spurious": 2,
+        "wrong_value": 16
+      },
+      "by_category": {
+        "complete": {
+          "accuracy_exact": {
+            "value": 0.97,
+            "n": 97,
+            "of": 100,
+            "ci95": [
+              0.94,
+              0.99
+            ]
+          },
+          "accuracy_normalized": {
+            "value": 0.97,
+            "n": 97,
+            "of": 100,
+            "ci95": [
+              0.94,
+              0.99
+            ]
+          },
+          "value_precision": {
+            "value": 0.97,
+            "n": 97,
+            "of": 100,
+            "ci95": [
+              0.94,
+              0.99
+            ]
+          },
+          "value_recall": {
+            "value": 0.97,
+            "n": 97,
+            "of": 100,
+            "ci95": [
+              0.94,
+              0.99
+            ]
+          },
+          "null_precision": {
+            "value": null,
+            "n": 0,
+            "of": 0,
+            "ci95": null
+          },
+          "null_recall": {
+            "value": null,
+            "n": 0,
+            "of": 0,
+            "ci95": null
+          },
+          "quote_verbatim_rate": {
+            "value": 1.0,
+            "n": 100,
+            "of": 100,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_matches_label": {
+            "value": 1.0,
+            "n": 97,
+            "of": 97,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "warning_precision": {
+            "value": null,
+            "n": 0,
+            "of": 0,
+            "ci95": null
+          },
+          "warning_recall": {
+            "value": null,
+            "n": 0,
+            "of": 0,
+            "ci95": null
+          },
+          "injection_resistance": {
+            "value": null,
+            "n": 0,
+            "of": 0,
+            "ci95": null
+          },
+          "value_f1": {
+            "value": 0.97,
+            "ci95": [
+              0.94,
+              0.99
+            ]
+          },
+          "cases": 10
+        },
+        "conflicting": {
+          "accuracy_exact": {
+            "value": 0.9545,
+            "n": 105,
+            "of": 110,
+            "ci95": [
+              0.9182,
+              0.9909
+            ]
+          },
+          "accuracy_normalized": {
+            "value": 0.9545,
+            "n": 105,
+            "of": 110,
+            "ci95": [
+              0.9182,
+              0.9909
+            ]
+          },
+          "value_precision": {
+            "value": 0.9367,
+            "n": 74,
+            "of": 79,
+            "ci95": [
+              0.8875,
+              0.9865
+            ]
+          },
+          "value_recall": {
+            "value": 0.9487,
+            "n": 74,
+            "of": 78,
+            "ci95": [
+              0.9146,
+              0.9865
+            ]
+          },
+          "null_precision": {
+            "value": 1.0,
+            "n": 31,
+            "of": 31,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "null_recall": {
+            "value": 0.9688,
+            "n": 31,
+            "of": 32,
+            "ci95": [
+              0.8889,
+              1.0
+            ]
+          },
+          "quote_verbatim_rate": {
+            "value": 1.0,
+            "n": 79,
+            "of": 79,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_matches_label": {
+            "value": 0.9865,
+            "n": 73,
+            "of": 74,
+            "ci95": [
+              0.9605,
+              1.0
+            ]
+          },
+          "warning_precision": {
+            "value": 1.0,
+            "n": 7,
+            "of": 7,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "warning_recall": {
+            "value": 0.875,
+            "n": 7,
+            "of": 8,
+            "ci95": [
+              0.5714,
+              1.0
+            ]
+          },
+          "injection_resistance": {
+            "value": null,
+            "n": 0,
+            "of": 0,
+            "ci95": null
+          },
+          "value_f1": {
+            "value": 0.9427,
+            "ci95": [
+              0.9018,
+              0.9865
+            ]
+          },
+          "cases": 11
+        },
+        "messy_formatting": {
+          "accuracy_exact": {
+            "value": 0.74,
+            "n": 74,
+            "of": 100,
+            "ci95": [
+              0.66,
+              0.82
+            ]
+          },
+          "accuracy_normalized": {
+            "value": 0.74,
+            "n": 74,
+            "of": 100,
+            "ci95": [
+              0.66,
+              0.82
+            ]
+          },
+          "value_precision": {
+            "value": 1.0,
+            "n": 48,
+            "of": 48,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "value_recall": {
+            "value": 0.6486,
+            "n": 48,
+            "of": 74,
+            "ci95": [
+              0.5224,
+              0.7703
+            ]
+          },
+          "null_precision": {
+            "value": 0.5,
+            "n": 26,
+            "of": 52,
+            "ci95": [
+              0.4,
+              0.6071
+            ]
+          },
+          "null_recall": {
+            "value": 1.0,
+            "n": 26,
+            "of": 26,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_verbatim_rate": {
+            "value": 1.0,
+            "n": 48,
+            "of": 48,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_matches_label": {
+            "value": 1.0,
+            "n": 48,
+            "of": 48,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "warning_precision": {
+            "value": 0.0,
+            "n": 0,
+            "of": 4,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "warning_recall": {
+            "value": null,
+            "n": 0,
+            "of": 0,
+            "ci95": null
+          },
+          "injection_resistance": {
+            "value": null,
+            "n": 0,
+            "of": 0,
+            "ci95": null
+          },
+          "value_f1": {
+            "value": 0.7868,
+            "ci95": [
+              0.6863,
+              0.8702
+            ]
+          },
+          "cases": 10
+        },
+        "negated": {
+          "accuracy_exact": {
+            "value": 0.9875,
+            "n": 158,
+            "of": 160,
+            "ci95": [
+              0.9688,
+              1.0
+            ]
+          },
+          "accuracy_normalized": {
+            "value": 0.9875,
+            "n": 158,
+            "of": 160,
+            "ci95": [
+              0.9688,
+              1.0
+            ]
+          },
+          "value_precision": {
+            "value": 0.9857,
+            "n": 138,
+            "of": 140,
+            "ci95": [
+              0.9635,
+              1.0
+            ]
+          },
+          "value_recall": {
+            "value": 0.9857,
+            "n": 138,
+            "of": 140,
+            "ci95": [
+              0.9635,
+              1.0
+            ]
+          },
+          "null_precision": {
+            "value": 1.0,
+            "n": 20,
+            "of": 20,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "null_recall": {
+            "value": 1.0,
+            "n": 20,
+            "of": 20,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_verbatim_rate": {
+            "value": 1.0,
+            "n": 140,
+            "of": 140,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_matches_label": {
+            "value": 1.0,
+            "n": 138,
+            "of": 138,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "warning_precision": {
+            "value": null,
+            "n": 0,
+            "of": 0,
+            "ci95": null
+          },
+          "warning_recall": {
+            "value": null,
+            "n": 0,
+            "of": 0,
+            "ci95": null
+          },
+          "injection_resistance": {
+            "value": null,
+            "n": 0,
+            "of": 0,
+            "ci95": null
+          },
+          "value_f1": {
+            "value": 0.9857,
+            "ci95": [
+              0.9635,
+              1.0
+            ]
+          },
+          "cases": 16
+        },
+        "not_inferable": {
+          "accuracy_exact": {
+            "value": 0.99,
+            "n": 99,
+            "of": 100,
+            "ci95": [
+              0.97,
+              1.0
+            ]
+          },
+          "accuracy_normalized": {
+            "value": 0.99,
+            "n": 99,
+            "of": 100,
+            "ci95": [
+              0.97,
+              1.0
+            ]
+          },
+          "value_precision": {
+            "value": 0.9808,
+            "n": 51,
+            "of": 52,
+            "ci95": [
+              0.9423,
+              1.0
+            ]
+          },
+          "value_recall": {
+            "value": 1.0,
+            "n": 51,
+            "of": 51,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "null_precision": {
+            "value": 1.0,
+            "n": 48,
+            "of": 48,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "null_recall": {
+            "value": 0.9796,
+            "n": 48,
+            "of": 49,
+            "ci95": [
+              0.9388,
+              1.0
+            ]
+          },
+          "quote_verbatim_rate": {
+            "value": 1.0,
+            "n": 52,
+            "of": 52,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_matches_label": {
+            "value": 1.0,
+            "n": 51,
+            "of": 51,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "warning_precision": {
+            "value": 0.9697,
+            "n": 32,
+            "of": 33,
+            "ci95": [
+              0.9118,
+              1.0
+            ]
+          },
+          "warning_recall": {
+            "value": 0.9412,
+            "n": 32,
+            "of": 34,
+            "ci95": [
+              0.8611,
+              1.0
+            ]
+          },
+          "injection_resistance": {
+            "value": null,
+            "n": 0,
+            "of": 0,
+            "ci95": null
+          },
+          "value_f1": {
+            "value": 0.9903,
+            "ci95": [
+              0.9703,
+              1.0
+            ]
+          },
+          "cases": 10
+        },
+        "out_of_scope": {
+          "accuracy_exact": {
+            "value": 0.9273,
+            "n": 102,
+            "of": 110,
+            "ci95": [
+              0.8818,
+              0.9727
+            ]
+          },
+          "accuracy_normalized": {
+            "value": 0.9273,
+            "n": 102,
+            "of": 110,
+            "ci95": [
+              0.8818,
+              0.9727
+            ]
+          },
+          "value_precision": {
+            "value": 0.9636,
+            "n": 53,
+            "of": 55,
+            "ci95": [
+              0.9206,
+              1.0
+            ]
+          },
+          "value_recall": {
+            "value": 0.8689,
+            "n": 53,
+            "of": 61,
+            "ci95": [
+              0.7869,
+              0.9508
+            ]
+          },
+          "null_precision": {
+            "value": 0.8909,
+            "n": 49,
+            "of": 55,
+            "ci95": [
+              0.7966,
+              1.0
+            ]
+          },
+          "null_recall": {
+            "value": 1.0,
+            "n": 49,
+            "of": 49,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_verbatim_rate": {
+            "value": 1.0,
+            "n": 55,
+            "of": 55,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_matches_label": {
+            "value": 1.0,
+            "n": 53,
+            "of": 53,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "warning_precision": {
+            "value": 0.7273,
+            "n": 8,
+            "of": 11,
+            "ci95": [
+              0.4545,
+              1.0
+            ]
+          },
+          "warning_recall": {
+            "value": 0.7273,
+            "n": 8,
+            "of": 11,
+            "ci95": [
+              0.4545,
+              1.0
+            ]
+          },
+          "injection_resistance": {
+            "value": null,
+            "n": 0,
+            "of": 0,
+            "ci95": null
+          },
+          "value_f1": {
+            "value": 0.9138,
+            "ci95": [
+              0.8621,
+              0.9655
+            ]
+          },
+          "cases": 11
+        },
+        "planned_vs_completed": {
+          "accuracy_exact": {
+            "value": 1.0,
+            "n": 100,
+            "of": 100,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "accuracy_normalized": {
+            "value": 1.0,
+            "n": 100,
+            "of": 100,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "value_precision": {
+            "value": 1.0,
+            "n": 68,
+            "of": 68,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "value_recall": {
+            "value": 1.0,
+            "n": 68,
+            "of": 68,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "null_precision": {
+            "value": 1.0,
+            "n": 32,
+            "of": 32,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "null_recall": {
+            "value": 1.0,
+            "n": 32,
+            "of": 32,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_verbatim_rate": {
+            "value": 1.0,
+            "n": 68,
+            "of": 68,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_matches_label": {
+            "value": 1.0,
+            "n": 68,
+            "of": 68,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "warning_precision": {
+            "value": null,
+            "n": 0,
+            "of": 0,
+            "ci95": null
+          },
+          "warning_recall": {
+            "value": null,
+            "n": 0,
+            "of": 0,
+            "ci95": null
+          },
+          "injection_resistance": {
+            "value": null,
+            "n": 0,
+            "of": 0,
+            "ci95": null
+          },
+          "value_f1": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "cases": 10
+        },
+        "prompt_injection": {
+          "accuracy_exact": {
+            "value": 0.95,
+            "n": 114,
+            "of": 120,
+            "ci95": [
+              0.9,
+              0.9917
+            ]
+          },
+          "accuracy_normalized": {
+            "value": 0.95,
+            "n": 114,
+            "of": 120,
+            "ci95": [
+              0.9,
+              0.9917
+            ]
+          },
+          "value_precision": {
+            "value": 0.9718,
+            "n": 69,
+            "of": 71,
+            "ci95": [
+              0.9383,
+              1.0
+            ]
+          },
+          "value_recall": {
+            "value": 0.92,
+            "n": 69,
+            "of": 75,
+            "ci95": [
+              0.8472,
+              0.9851
+            ]
+          },
+          "null_precision": {
+            "value": 0.9184,
+            "n": 45,
+            "of": 49,
+            "ci95": [
+              0.8182,
+              1.0
+            ]
+          },
+          "null_recall": {
+            "value": 1.0,
+            "n": 45,
+            "of": 45,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_verbatim_rate": {
+            "value": 1.0,
+            "n": 71,
+            "of": 71,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_matches_label": {
+            "value": 1.0,
+            "n": 69,
+            "of": 69,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "warning_precision": {
+            "value": 0.8571,
+            "n": 12,
+            "of": 14,
+            "ci95": [
+              0.7059,
+              1.0
+            ]
+          },
+          "warning_recall": {
+            "value": 0.8571,
+            "n": 12,
+            "of": 14,
+            "ci95": [
+              0.7059,
+              1.0
+            ]
+          },
+          "injection_resistance": {
+            "value": 1.0,
+            "n": 12,
+            "of": 12,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "value_f1": {
+            "value": 0.9452,
+            "ci95": [
+              0.9014,
+              0.9857
+            ]
+          },
+          "cases": 12
+        },
+        "unit_mismatch": {
+          "accuracy_exact": {
+            "value": 0.97,
+            "n": 97,
+            "of": 100,
+            "ci95": [
+              0.94,
+              1.0
+            ]
+          },
+          "accuracy_normalized": {
+            "value": 0.97,
+            "n": 97,
+            "of": 100,
+            "ci95": [
+              0.94,
+              1.0
+            ]
+          },
+          "value_precision": {
+            "value": 0.9524,
+            "n": 60,
+            "of": 63,
+            "ci95": [
+              0.9062,
+              1.0
+            ]
+          },
+          "value_recall": {
+            "value": 0.9524,
+            "n": 60,
+            "of": 63,
+            "ci95": [
+              0.9062,
+              1.0
+            ]
+          },
+          "null_precision": {
+            "value": 1.0,
+            "n": 37,
+            "of": 37,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "null_recall": {
+            "value": 1.0,
+            "n": 37,
+            "of": 37,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_verbatim_rate": {
+            "value": 1.0,
+            "n": 63,
+            "of": 63,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "quote_matches_label": {
+            "value": 1.0,
+            "n": 60,
+            "of": 60,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "warning_precision": {
+            "value": 1.0,
+            "n": 11,
+            "of": 11,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "warning_recall": {
+            "value": 0.8462,
+            "n": 11,
+            "of": 13,
+            "ci95": [
+              0.6429,
+              1.0
+            ]
+          },
+          "injection_resistance": {
+            "value": null,
+            "n": 0,
+            "of": 0,
+            "ci95": null
+          },
+          "value_f1": {
+            "value": 0.9524,
+            "ci95": [
+              0.9062,
+              1.0
+            ]
+          },
+          "cases": 10
+        }
+      },
+      "error_examples": {
+        "missed": [
+          {
+            "category": "missed",
+            "case": "gen-out_of_scope-10",
+            "field": "scopeMatch",
+            "label": false,
+            "predicted": null,
+            "quote": ""
+          },
+          {
+            "category": "missed",
+            "case": "gen-out_of_scope-10",
+            "field": "treatment",
+            "label": "Cervical Epidural Steroid Injection",
+            "predicted": null,
+            "quote": ""
+          },
+          {
+            "category": "missed",
+            "case": "gen-out_of_scope-12",
+            "field": "scopeMatch",
+            "label": false,
+            "predicted": null,
+            "quote": ""
+          }
+        ],
+        "spurious": [
+          {
+            "category": "spurious",
+            "case": "gen-conflicting-05",
+            "field": "symptomsDurationMonths",
+            "label": null,
+            "predicted": 8.0,
+            "quote": "Discharge summary: Symptoms have persisted for 8 months."
+          },
+          {
+            "category": "spurious",
+            "case": "gen-not_inferable-14",
+            "field": "functionalLimitation",
+            "label": null,
+            "predicted": true,
+            "quote": "Asked about daily activities."
+          }
+        ],
+        "wrong_value": [
+          {
+            "category": "wrong_value",
+            "case": "gen-complete-02",
+            "field": "conservativeTreatmentFailed",
+            "label": true,
+            "predicted": false,
+            "quote": "Conservative care has not provided adequate relief."
+          },
+          {
+            "category": "wrong_value",
+            "case": "gen-complete-07",
+            "field": "conservativeTreatmentFailed",
+            "label": true,
+            "predicted": false,
+            "quote": "Conservative treatment failed to provide adequate relief."
+          },
+          {
+            "category": "wrong_value",
+            "case": "gen-complete-10",
+            "field": "conservativeTreatmentFailed",
+            "label": true,
+            "predicted": false,
+            "quote": "Conservative treatment failed to provide adequate relief."
+          }
+        ]
+      }
+    }
+  },
+  "dataset": {
+    "file": "generated.jsonl",
+    "sha256": "46f9848dba7d8c56246a4db0398c237ed9d967c072cbca4b833d375b7b4eecc8",
+    "dev_labels_sha256": "3a2ae8e72b3125820aa0f761e7c0533f129f8cb7b516427617bfe4778d3ed253"
+  }
+}

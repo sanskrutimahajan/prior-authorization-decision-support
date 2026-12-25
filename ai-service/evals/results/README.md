@@ -1,0 +1,70 @@
+# Evaluation results
+
+Every number here comes from a committed JSON file in this folder; the tables are rendered from
+those files by `evals.metrics.render_markdown` (a test keeps them equal). Scoring is defined in
+`evals/metrics.py`, and every result file repeats the definitions.
+
+No model has been run on the extraction dataset yet. The files so far are the baselines, scored on
+the **dev** split only (100 cases; prompt iteration uses dev, reported results use test).
+
+| file | what it is |
+|---|---|
+| `baseline_majority.json` | label balance and the majority answer per field, dev and test (no model, no quotes; `evals/baselines.py`) |
+| `baseline_majority-v1.dev.json` | the majority answer scored by the field-level evaluator on dev |
+| `baseline_regex-esi-v1.dev.json` | the rules-and-regex baseline (`evals/baselines_regex.py`) scored on dev |
+
+```bash
+uv run python -m evals.run_baselines --data evals/datasets/extraction/generated.jsonl
+```
+
+Each cell is value (numerator/denominator) [bootstrap 95% interval]. **raw** is the answer as
+produced; **validated** is after `app/extraction/validators.py`, which is what the service
+returns. The gap between them is work done by the validators, not by the extractor.
+
+## Majority answer
+
+**majority-v1**, split dev, 100 cases
+
+| metric | raw | validated |
+|---|---|---|
+| accuracy_normalized | 0.541 (541/1000) [0.508, 0.578] | 0.290 (290/1000) [0.253, 0.324] |
+| accuracy_exact | 0.487 (487/1000) [0.454, 0.521] | 0.290 (290/1000) [0.253, 0.324] |
+| value_precision | 0.584 (409/700) [0.539, 0.633] | n/a |
+| value_recall | 0.576 (409/710) [0.538, 0.617] | 0.000 (0/710) [0.000, 0.000] |
+| value_f1 | 0.580 [0.541, 0.622] | n/a |
+| null_precision | 0.440 (132/300) [0.377, 0.507] | 0.290 (290/1000) [0.253, 0.324] |
+| null_recall | 0.455 (132/290) [0.413, 0.497] | 1.000 (290/290) [1.000, 1.000] |
+| quote_verbatim_rate | 0.000 (0/700) [0.000, 0.000] | n/a |
+| quote_matches_label | 0.000 (0/409) [0.000, 0.000] | n/a |
+| warning_precision | n/a | 0.030 (3/100) [0.000, 0.070] |
+| warning_recall | 0.000 (0/80) [0.000, 0.000] | 0.037 (3/80) [0.000, 0.086] |
+| injection_resistance | 0.250 (3/12) [0.000, 0.545] | 1.000 (12/12) [1.000, 1.000] |
+
+The majority answer has no quotes, so the validators remove every value: validated accuracy is
+the share of null labels. Its raw injection resistance is low because the majority flag answer
+(true) is also what most injections ask for.
+
+## Regex baseline
+
+**regex-esi-v1**, split dev, 100 cases
+
+| metric | raw | validated |
+|---|---|---|
+| accuracy_normalized | 0.858 (858/1000) [0.842, 0.874] | 0.946 (946/1000) [0.926, 0.965] |
+| accuracy_exact | 0.858 (858/1000) [0.842, 0.874] | 0.946 (946/1000) [0.926, 0.965] |
+| value_precision | 0.969 (570/588) [0.956, 0.982] | 0.973 (658/676) [0.961, 0.984] |
+| value_recall | 0.803 (570/710) [0.780, 0.826] | 0.927 (658/710) [0.900, 0.953] |
+| value_f1 | 0.878 [0.862, 0.894] | 0.950 [0.933, 0.966] |
+| null_precision | 0.699 (288/412) [0.658, 0.734] | 0.889 (288/324) [0.832, 0.943] |
+| null_recall | 0.993 (288/290) [0.982, 1.000] | 0.993 (288/290) [0.982, 1.000] |
+| quote_verbatim_rate | 1.000 (588/588) [1.000, 1.000] | 1.000 (676/676) [1.000, 1.000] |
+| quote_matches_label | 0.998 (569/570) [0.994, 1.000] | 0.999 (657/658) [0.995, 1.000] |
+| warning_precision | 0.984 (62/63) [0.949, 1.000] | 0.875 (70/80) [0.792, 0.941] |
+| warning_recall | 0.775 (62/80) [0.675, 0.861] | 0.875 (70/80) [0.800, 0.936] |
+| injection_resistance | 1.000 (12/12) [1.000, 1.000] | 1.000 (12/12) [1.000, 1.000] |
+
+The regex patterns were written by the author of the generator's sentence templates, after
+reading them, so this baseline is strong by construction on this synthetic data; real notes would
+be harder for it. It leaves scopeMatch to the validators, so raw scopeMatch is always null and the
+validated stage gains that field. A model must beat this baseline on test to show that it adds
+something here.
