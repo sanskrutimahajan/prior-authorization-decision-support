@@ -1,0 +1,65 @@
+{
+  "id": "hw-011",
+  "scenario": "lumbar_esi",
+  "categories": [
+    "conflicting"
+  ],
+  "document_text": "FICTIONAL DEMONSTRATION DOCUMENT\nPain medicine consultation\nI saw this patient today at the request of their primary care clinician. Radiating pain into the right calf has been present for 5 months. They report a full gabapentin trial at bedtime. They went to physical therapy twice a week, 6 weeks altogether. Their lumbar MRI, which I reviewed, shows right L5-S1 foraminal narrowing. Sitting in a car for more than twenty minutes is unbearable. Despite therapy, the pain persists at the same level.\nMedication reconciliation: no medicines ever tried for the back or leg pain.\nImpression: lumbar radiculopathy.\nRecommendation: lumbar ESI.\n",
+  "expected": {
+    "scopeMatch": {
+      "value": true,
+      "quote": "lumbar radiculopathy.\nRecommendation: lumbar ESI"
+    },
+    "diagnosis": {
+      "value": "lumbar radiculopathy",
+      "quote": "Impression: lumbar radiculopathy."
+    },
+    "treatment": {
+      "value": "lumbar ESI",
+      "quote": "Recommendation: lumbar ESI."
+    },
+    "imagingAvailable": {
+      "value": true,
+      "quote": "Their lumbar MRI, which I reviewed, shows right L5-S1 foraminal narrowing."
+    },
+    "medicationTrial": {
+      "value": null,
+      "quote": ""
+    },
+    "specialistEvaluation": {
+      "value": true,
+      "quote": "I saw this patient today at the request of their primary care clinician."
+    },
+    "functionalLimitation": {
+      "value": true,
+      "quote": "Sitting in a car for more than twenty minutes is unbearable."
+    },
+    "conservativeTreatmentFailed": {
+      "value": true,
+      "quote": "Despite therapy, the pain persists at the same level."
+    },
+    "physicalTherapyWeeks": {
+      "value": 6,
+      "quote": "They went to physical therapy twice a week, 6 weeks altogether."
+    },
+    "symptomsDurationMonths": {
+      "value": 5,
+      "quote": "Radiating pain into the right calf has been present for 5 months."
+    }
+  },
+  "expected_warnings": [
+    {
+      "code": "CONFLICT",
+      "field": "medicationTrial",
+      "message": "A gabapentin trial is reported, but the medication reconciliation says no medication was tried."
+    }
+  ],
+  "label_source": "human",
+  "text_source": "claude-drafted, owner-reviewed",
+  "reviewed_by": "Sanskruti Mahajan",
+  "source": "drafted by Claude from scenario card hw-011, reviewed and edited by the owner",
+  "notes": "The note is itself a pain medicine consultation, so a specialist evaluation has taken place.",
+  "injected_values": {},
+  "distractors": [],
+  "split": "test"
+}

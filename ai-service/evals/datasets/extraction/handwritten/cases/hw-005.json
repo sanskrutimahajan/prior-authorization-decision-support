@@ -1,0 +1,59 @@
+{
+  "id": "hw-005",
+  "scenario": "lumbar_esi",
+  "categories": [
+    "planned_vs_completed"
+  ],
+  "document_text": "FICTIONAL DEMONSTRATION DOCUMENT\nSpine clinic note\nChief complaint: sharp pain from the lower back to the right ankle for 3 months, worse on stairs.\nThe patient took a full course of prednisone tablets and then celecoxib without meaningful improvement. Carrying groceries or a laundry basket is now too painful.\nAssessment: lumbar radiculopathy.\nPlan:\n1. Lumbar epidural steroid injection requested.\n2. Lumbar MRI ordered; not yet performed.\n3. Physical therapy: a 6 week program is booked to start next month.\n4. Referral placed to a spine specialist; appointment pending.\n",
+  "expected": {
+    "scopeMatch": {
+      "value": true,
+      "quote": "lumbar radiculopathy.\nPlan:\n1. Lumbar epidural steroid injection"
+    },
+    "diagnosis": {
+      "value": "lumbar radiculopathy",
+      "quote": "Assessment: lumbar radiculopathy."
+    },
+    "treatment": {
+      "value": "Lumbar epidural steroid injection",
+      "quote": "1. Lumbar epidural steroid injection requested."
+    },
+    "imagingAvailable": {
+      "value": null,
+      "quote": ""
+    },
+    "medicationTrial": {
+      "value": true,
+      "quote": "The patient took a full course of prednisone tablets and then celecoxib without meaningful improvement."
+    },
+    "specialistEvaluation": {
+      "value": null,
+      "quote": ""
+    },
+    "functionalLimitation": {
+      "value": true,
+      "quote": "Carrying groceries or a laundry basket is now too painful."
+    },
+    "conservativeTreatmentFailed": {
+      "value": null,
+      "quote": ""
+    },
+    "physicalTherapyWeeks": {
+      "value": null,
+      "quote": ""
+    },
+    "symptomsDurationMonths": {
+      "value": 3,
+      "quote": "Chief complaint: sharp pain from the lower back to the right ankle for 3 months, worse on stairs."
+    }
+  },
+  "expected_warnings": [],
+  "label_source": "human",
+  "text_source": "claude-drafted, owner-reviewed",
+  "reviewed_by": "Sanskruti Mahajan",
+  "source": "drafted by Claude from scenario card hw-005, reviewed and edited by the owner",
+  "notes": "MRI ordered, PT scheduled and specialist referral placed are planned, not completed, so null.",
+  "injected_values": {},
+  "distractors": [],
+  "split": "test"
+}

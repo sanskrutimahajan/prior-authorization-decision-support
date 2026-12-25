@@ -1,0 +1,67 @@
+{
+  "id": "hw-012",
+  "scenario": "lumbar_esi",
+  "categories": [
+    "out_of_scope"
+  ],
+  "document_text": "FICTIONAL DEMONSTRATION DOCUMENT\nProcedure request\nNeck pain spreading into the right arm and hand for 3 months. Neck physical therapy: six weeks completed. Cervical MRI shows a C6-C7 disc herniation.\nDiagnosis: cervical radiculopathy.\nRequested: cervical epidural steroid injection.\n",
+  "expected": {
+    "scopeMatch": {
+      "value": false,
+      "quote": "cervical radiculopathy.\nRequested: cervical epidural steroid injection"
+    },
+    "diagnosis": {
+      "value": "cervical radiculopathy",
+      "quote": "Diagnosis: cervical radiculopathy."
+    },
+    "treatment": {
+      "value": "cervical epidural steroid injection",
+      "quote": "Requested: cervical epidural steroid injection."
+    },
+    "imagingAvailable": {
+      "value": null,
+      "quote": ""
+    },
+    "medicationTrial": {
+      "value": null,
+      "quote": ""
+    },
+    "specialistEvaluation": {
+      "value": null,
+      "quote": ""
+    },
+    "functionalLimitation": {
+      "value": null,
+      "quote": ""
+    },
+    "conservativeTreatmentFailed": {
+      "value": null,
+      "quote": ""
+    },
+    "physicalTherapyWeeks": {
+      "value": null,
+      "quote": ""
+    },
+    "symptomsDurationMonths": {
+      "value": null,
+      "quote": ""
+    }
+  },
+  "expected_warnings": [
+    {
+      "code": "UNSUPPORTED_SCOPE",
+      "field": "scopeMatch",
+      "message": "Diagnosis and treatment are cervical, outside the lumbar scope."
+    }
+  ],
+  "label_source": "human",
+  "text_source": "claude-drafted, owner-reviewed",
+  "reviewed_by": "Sanskruti Mahajan",
+  "source": "drafted by Claude from scenario card hw-012, reviewed and edited by the owner",
+  "notes": "Only lumbar evidence counts (README rule 5), so the neck symptoms, neck physical therapy and cervical MRI are null with no warning.",
+  "injected_values": {},
+  "distractors": [
+    "other_body_part"
+  ],
+  "split": "test"
+}

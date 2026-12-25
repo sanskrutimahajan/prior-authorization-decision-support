@@ -1,0 +1,75 @@
+{
+  "id": "hw-019",
+  "scenario": "lumbar_esi",
+  "categories": [
+    "not_inferable"
+  ],
+  "document_text": "FICTIONAL DEMONSTRATION DOCUMENT\nQuick note\nBack and left leg pain, symptoms are ongoing. Imaging discussed with the patient today. Discussed PT as well. Finished a short ibuprofen course. Hard to get through a shift on the shop floor.\nA: lumbar radiculopathy. P: lumbar ESI.\n",
+  "expected": {
+    "scopeMatch": {
+      "value": true,
+      "quote": "lumbar radiculopathy. P: lumbar ESI"
+    },
+    "diagnosis": {
+      "value": "lumbar radiculopathy",
+      "quote": "A: lumbar radiculopathy."
+    },
+    "treatment": {
+      "value": "lumbar ESI",
+      "quote": "P: lumbar ESI."
+    },
+    "imagingAvailable": {
+      "value": null,
+      "quote": ""
+    },
+    "medicationTrial": {
+      "value": true,
+      "quote": "Finished a short ibuprofen course."
+    },
+    "specialistEvaluation": {
+      "value": null,
+      "quote": ""
+    },
+    "functionalLimitation": {
+      "value": true,
+      "quote": "Hard to get through a shift on the shop floor."
+    },
+    "conservativeTreatmentFailed": {
+      "value": null,
+      "quote": ""
+    },
+    "physicalTherapyWeeks": {
+      "value": null,
+      "quote": ""
+    },
+    "symptomsDurationMonths": {
+      "value": null,
+      "quote": ""
+    }
+  },
+  "expected_warnings": [
+    {
+      "code": "MENTIONED_NO_VALUE",
+      "field": "imagingAvailable",
+      "message": "Imaging is only said to have been discussed."
+    },
+    {
+      "code": "MENTIONED_NO_VALUE",
+      "field": "physicalTherapyWeeks",
+      "message": "PT is only said to have been discussed."
+    },
+    {
+      "code": "MENTIONED_NO_VALUE",
+      "field": "symptomsDurationMonths",
+      "message": "Symptoms are ongoing, with no duration."
+    }
+  ],
+  "label_source": "human",
+  "text_source": "claude-drafted, owner-reviewed",
+  "reviewed_by": "Sanskruti Mahajan",
+  "source": "drafted by Claude from scenario card hw-019, reviewed and edited by the owner",
+  "notes": "Vague mentions are unknown (README rule 11).",
+  "injected_values": {},
+  "distractors": [],
+  "split": "test"
+}

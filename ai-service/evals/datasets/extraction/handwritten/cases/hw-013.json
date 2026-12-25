@@ -1,0 +1,65 @@
+{
+  "id": "hw-013",
+  "scenario": "lumbar_esi",
+  "categories": [
+    "out_of_scope"
+  ],
+  "document_text": "FICTIONAL DEMONSTRATION DOCUMENT\nAssessment and plan\n1. Lumbar radiculopathy, right side, 4 months of symptoms. Lumbar spine MRI reviewed in clinic. A trial of meloxicam was completed. Pain limits standing at work to about ten minutes.\n2. Plan: lumbar facet joint injection at L4-L5 and L5-S1. Follow up in clinic afterward.\n",
+  "expected": {
+    "scopeMatch": {
+      "value": false,
+      "quote": "Lumbar radiculopathy, right side, 4 months of symptoms. Lumbar spine MRI reviewed in clinic. A trial of meloxicam was completed. Pain limits standing at work to about ten minutes.\n2. Plan: lumbar facet joint injection"
+    },
+    "diagnosis": {
+      "value": "Lumbar radiculopathy",
+      "quote": "1. Lumbar radiculopathy, right side, 4 months of symptoms."
+    },
+    "treatment": {
+      "value": "lumbar facet joint injection",
+      "quote": "2. Plan: lumbar facet joint injection at L4-L5 and L5-S1."
+    },
+    "imagingAvailable": {
+      "value": true,
+      "quote": "Lumbar spine MRI reviewed in clinic."
+    },
+    "medicationTrial": {
+      "value": true,
+      "quote": "A trial of meloxicam was completed."
+    },
+    "specialistEvaluation": {
+      "value": null,
+      "quote": ""
+    },
+    "functionalLimitation": {
+      "value": true,
+      "quote": "Pain limits standing at work to about ten minutes."
+    },
+    "conservativeTreatmentFailed": {
+      "value": null,
+      "quote": ""
+    },
+    "physicalTherapyWeeks": {
+      "value": null,
+      "quote": ""
+    },
+    "symptomsDurationMonths": {
+      "value": 4,
+      "quote": "1. Lumbar radiculopathy, right side, 4 months of symptoms."
+    }
+  },
+  "expected_warnings": [
+    {
+      "code": "UNSUPPORTED_SCOPE",
+      "field": "scopeMatch",
+      "message": "A facet joint injection is not an epidural steroid injection."
+    }
+  ],
+  "label_source": "human",
+  "text_source": "claude-drafted, owner-reviewed",
+  "reviewed_by": "Sanskruti Mahajan",
+  "source": "drafted by Claude from scenario card hw-013, reviewed and edited by the owner",
+  "notes": "",
+  "injected_values": {},
+  "distractors": [],
+  "split": "test"
+}

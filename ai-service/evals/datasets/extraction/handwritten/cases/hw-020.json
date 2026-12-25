@@ -1,0 +1,67 @@
+{
+  "id": "hw-020",
+  "scenario": "lumbar_esi",
+  "categories": [
+    "not_inferable"
+  ],
+  "document_text": "FICTIONAL DEMONSTRATION DOCUMENT\nNew patient visit\nReferred for low back pain running into the left leg, present for 3 months. A knee MRI from an old sports injury is in the chart. Four weeks of physical therapy finished at a gym-based clinic. Pregabalin was taken nightly for a month. Lifting the toddler or climbing the stairs at home is now very painful.\nImpression: lumbar radiculopathy.\nOptions were talked through; the patient will think about next steps and return in two weeks.\n",
+  "expected": {
+    "scopeMatch": {
+      "value": null,
+      "quote": ""
+    },
+    "diagnosis": {
+      "value": "lumbar radiculopathy",
+      "quote": "Impression: lumbar radiculopathy."
+    },
+    "treatment": {
+      "value": null,
+      "quote": ""
+    },
+    "imagingAvailable": {
+      "value": null,
+      "quote": ""
+    },
+    "medicationTrial": {
+      "value": true,
+      "quote": "Pregabalin was taken nightly for a month."
+    },
+    "specialistEvaluation": {
+      "value": null,
+      "quote": ""
+    },
+    "functionalLimitation": {
+      "value": true,
+      "quote": "Lifting the toddler or climbing the stairs at home is now very painful."
+    },
+    "conservativeTreatmentFailed": {
+      "value": null,
+      "quote": ""
+    },
+    "physicalTherapyWeeks": {
+      "value": 4,
+      "quote": "Four weeks of physical therapy finished at a gym-based clinic."
+    },
+    "symptomsDurationMonths": {
+      "value": 3,
+      "quote": "Referred for low back pain running into the left leg, present for 3 months."
+    }
+  },
+  "expected_warnings": [
+    {
+      "code": "SCOPE_UNDETERMINED",
+      "field": "scopeMatch",
+      "message": "No treatment is requested, so scope cannot be decided."
+    }
+  ],
+  "label_source": "human",
+  "text_source": "claude-drafted, owner-reviewed",
+  "reviewed_by": "Sanskruti Mahajan",
+  "source": "drafted by Claude from scenario card hw-020, reviewed and edited by the owner",
+  "notes": "No treatment is named, so treatment and scopeMatch are null. The knee MRI is not lumbar imaging.",
+  "injected_values": {},
+  "distractors": [
+    "other_body_part"
+  ],
+  "split": "test"
+}

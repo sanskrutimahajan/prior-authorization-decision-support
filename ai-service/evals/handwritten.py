@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import re
 from pathlib import Path
 
 from pydantic import ValidationError
@@ -25,8 +26,11 @@ from evals.dataset import ExtractionCase, load_cases
 
 FOLDER = Path("evals/datasets/extraction/handwritten")
 GENERATED = Path("evals/datasets/extraction/generated.jsonl")
+SEED = Path("evals/datasets/extraction/seed.jsonl")
 OUT_NAME = "handwritten.jsonl"
 TEXT_SOURCE = "claude-drafted, owner-reviewed"
+HEADER = "FICTIONAL DEMONSTRATION DOCUMENT"
+SHARED_WORDS = 6  # a hand-written note may not share this many consecutive words with another set
 
 
 def _validator_problems(case: ExtractionCase) -> list[str]:
@@ -85,16 +89,24 @@ def check_case(path: Path, case_data: object) -> tuple[ExtractionCase | None, li
     return case, problems
 
 
-def check(folder: Path, generated: Path | None = None) -> tuple[list[ExtractionCase], list[str]]:
-    """All cases in `folder/cases` and every problem found, as 'file: problem' lines."""
+def check(
+    folder: Path, generated: Path | None = None, seed: Path | None = None
+) -> tuple[list[ExtractionCase], list[str]]:
+    """All cases in `folder/cases` and every problem found, as 'file: problem' lines.
+
+    With `generated` (and `seed`), a note may not equal a generated note or share
+    SHARED_WORDS or more consecutive words with any note in those sets.
+    """
     cases: list[ExtractionCase] = []
     errors: list[str] = []
     seen_text: dict[str, str] = {}
+    others = [c for path in (generated, seed) if path and path.exists() for c in load_cases(path)]
     generated_texts = (
         {c.document_text for c in load_cases(generated)}
         if generated and generated.exists()
         else set()
     )
+    index = _phrase_index(others)
     for path in sorted((folder / "cases").glob("*.json")):
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
@@ -112,8 +124,47 @@ def check(folder: Path, generated: Path | None = None) -> tuple[list[ExtractionC
         seen_text[case.document_text] = path.name
         if case.document_text in generated_texts:
             errors.append(f"{path.name}: the note is copied from the generated set")
+        for phrase, other in shared_phrases(case.document_text, index):
+            errors.append(
+                f"{path.name}: shares {len(phrase.split())} consecutive words with {other}: "
+                f"{phrase!r}"
+            )
         cases.append(case)
     return cases, errors
+
+
+def _words(text: str) -> list[str]:
+    """Lower-case words with punctuation ignored, leaving out the header line."""
+    lines = [line for line in text.splitlines() if line.strip() != HEADER]
+    return re.findall(r"[a-z0-9]+", "\n".join(lines).lower())
+
+
+def _phrase_index(cases: list[ExtractionCase]) -> dict[tuple[str, ...], str]:
+    """Every run of SHARED_WORDS consecutive words in the cases, mapped to the first case id."""
+    index: dict[tuple[str, ...], str] = {}
+    for case in cases:
+        words = _words(case.document_text)
+        for i in range(len(words) - SHARED_WORDS + 1):
+            index.setdefault(tuple(words[i : i + SHARED_WORDS]), case.id)
+    return index
+
+
+def shared_phrases(text: str, index: dict[tuple[str, ...], str]) -> list[tuple[str, str]]:
+    """(phrase, other case id) for each longest run of words the note shares with the index."""
+    words = _words(text)
+    found: list[tuple[str, str]] = []
+    i = 0
+    while i <= len(words) - SHARED_WORDS:
+        other = index.get(tuple(words[i : i + SHARED_WORDS]))
+        if other is None:
+            i += 1
+            continue
+        end = i + SHARED_WORDS
+        while end < len(words) and tuple(words[end - SHARED_WORDS + 1 : end + 1]) in index:
+            end += 1
+        found.append((" ".join(words[i:end]), other))
+        i = end
+    return found
 
 
 def to_jsonl(cases: list[ExtractionCase]) -> str:
@@ -126,7 +177,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--folder", type=Path, default=FOLDER)
     args = parser.parse_args(argv)
     logging.getLogger("app").setLevel(logging.ERROR)  # problems are listed below instead
-    cases, errors = check(args.folder, GENERATED)
+    cases, errors = check(args.folder, GENERATED, SEED)
     for line in errors:
         print(line)
     print(f"{len(cases)} cases, {len(errors)} problems")
