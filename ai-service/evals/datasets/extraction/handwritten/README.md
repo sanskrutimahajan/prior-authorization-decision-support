@@ -6,7 +6,7 @@ set shares its sentence templates across dev and test, so its test split only me
 those templates are covered. This set is the main evidence of how extraction handles notes it was
 not built from. It is reported as its own section and never pooled with the generated set.
 
-Status: 10 of 20 notes written and reviewed (hw-001 to hw-010).
+Status: 15 of 20 notes written and reviewed (hw-001 to hw-015).
 
 ## What to write
 

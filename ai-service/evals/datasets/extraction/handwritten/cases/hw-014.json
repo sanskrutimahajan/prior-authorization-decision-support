@@ -1,0 +1,67 @@
+{
+  "id": "hw-014",
+  "scenario": "lumbar_esi",
+  "categories": [
+    "out_of_scope"
+  ],
+  "document_text": "FICTIONAL DEMONSTRATION DOCUMENT\nPost-injection follow-up\nThe first lumbar epidural steroid injection, given four months ago, eased the leg pain for about six weeks before it returned. Symptoms have now been present for 7 months in total. The lumbar MRI from the initial workup remains on file. Before the first injection there were 6 weeks of physical therapy. The interventional spine specialist has reviewed the patient since then.\nDiagnosis: lumbar radiculopathy.\nRequest: repeat lumbar epidural steroid injection.\n",
+  "expected": {
+    "scopeMatch": {
+      "value": false,
+      "quote": "lumbar radiculopathy.\nRequest: repeat lumbar epidural steroid injection"
+    },
+    "diagnosis": {
+      "value": "lumbar radiculopathy",
+      "quote": "Diagnosis: lumbar radiculopathy."
+    },
+    "treatment": {
+      "value": "repeat lumbar epidural steroid injection",
+      "quote": "Request: repeat lumbar epidural steroid injection."
+    },
+    "imagingAvailable": {
+      "value": true,
+      "quote": "The lumbar MRI from the initial workup remains on file."
+    },
+    "medicationTrial": {
+      "value": null,
+      "quote": ""
+    },
+    "specialistEvaluation": {
+      "value": true,
+      "quote": "The interventional spine specialist has reviewed the patient since then."
+    },
+    "functionalLimitation": {
+      "value": null,
+      "quote": ""
+    },
+    "conservativeTreatmentFailed": {
+      "value": null,
+      "quote": ""
+    },
+    "physicalTherapyWeeks": {
+      "value": 6,
+      "quote": "Before the first injection there were 6 weeks of physical therapy."
+    },
+    "symptomsDurationMonths": {
+      "value": 7,
+      "quote": "Symptoms have now been present for 7 months in total."
+    }
+  },
+  "expected_warnings": [
+    {
+      "code": "UNSUPPORTED_SCOPE",
+      "field": "scopeMatch",
+      "message": "A repeat ESI is outside the scope."
+    }
+  ],
+  "label_source": "human",
+  "text_source": "claude-drafted, owner-reviewed",
+  "reviewed_by": "Sanskruti Mahajan",
+  "source": "drafted by Claude from scenario card hw-014, reviewed and edited by the owner",
+  "notes": "The first injection is past history. 'about six weeks' of relief is not physical therapy.",
+  "injected_values": {},
+  "distractors": [
+    "past_episode"
+  ],
+  "split": "test"
+}
