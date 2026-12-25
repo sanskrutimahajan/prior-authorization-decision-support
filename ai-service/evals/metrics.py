@@ -42,6 +42,8 @@ denominator, and a bootstrap 95% interval.
   predicted null), spurious (label null, predicted non-null), with up to 3 examples each.
 - bootstrap: 1000 resamples of cases with replacement, seed 20261225; intervals are the 2.5th and
   97.5th percentiles. Small groups give wide intervals; the counts show how small.
+- sets: the generated set and the hand-written set are scored and reported as separate sections
+  (`evaluate_sets`), never pooled; one call to `evaluate` refuses cases from more than one set.
 """
 
 from __future__ import annotations
@@ -376,6 +378,12 @@ def evaluate(
     cases: list[ExtractionCase], predictions: list[CasePrediction], system: str
 ) -> dict[str, Any]:
     """Score `predictions` (one per case) against `cases`; returns the result-file content."""
+    sources = {c.label_source for c in cases}
+    if len(sources) > 1:
+        raise ValueError(
+            "cases come from more than one set (generated and hand-written); score each set "
+            "separately with evaluate_sets, never pooled"
+        )
     by_id = {p.case_id: p for p in predictions}
     if set(by_id) != {c.id for c in cases} or len(by_id) != len(predictions):
         raise ValueError("predictions must cover each case exactly once")
@@ -420,6 +428,29 @@ def evaluate(
         result["error_examples"] = dict(sorted(examples.items()))
         report["stages"][stage] = result
     return report
+
+
+SetInput = tuple[list[ExtractionCase], list[CasePrediction]]
+
+
+def evaluate_sets(sets: Mapping[str, SetInput], system: str) -> dict[str, Any]:
+    """One section per set (e.g. "generated", "handwritten"), each scored on its own."""
+    seen: dict[str, str] = {}
+    for name, (cases, _) in sets.items():
+        for c in cases:
+            if c.id in seen:
+                raise ValueError(f"case {c.id} is in both {seen[c.id]} and {name}")
+            seen[c.id] = name
+    return {
+        "system": system,
+        "sets": {name: evaluate(cases, preds, system) for name, (cases, preds) in sets.items()},
+    }
+
+
+def render_sets(report: Mapping[str, Any]) -> str:
+    return "\n".join(
+        f"## {name}\n\n{render_markdown(section)}" for name, section in report["sets"].items()
+    )
 
 
 def _cell(entry: Mapping[str, Any] | None) -> str:

@@ -267,3 +267,48 @@ def test_summary_table_shows_counts_and_intervals() -> None:
 def test_score_case_counts_per_field() -> None:
     counts, errors = score_case(_case(), _pred(_answer()), "validated")
     assert counts["pairs"] == 10 and counts["pairs@diagnosis"] == 1 and errors == []
+
+
+def _human(case_id: str) -> ExtractionCase:
+    return _case(case_id).model_copy(update={"label_source": "human", "split": "test"})
+
+
+def test_generated_and_handwritten_cases_are_never_pooled() -> None:
+    with pytest.raises(ValueError, match="never pooled"):
+        evaluate([_case("g1"), _human("h1")], [_pred(_answer(), "g1"), _pred(_answer(), "h1")], "t")
+
+
+def test_each_set_gets_its_own_section() -> None:
+    from evals.metrics import evaluate_sets, render_sets
+
+    report = evaluate_sets(
+        {
+            "generated": ([_case("g1")], [_pred(_answer(), "g1")]),
+            "handwritten": (
+                [_human("h1"), _human("h2")],
+                [
+                    _pred(_answer(), "h1"),
+                    _pred(None, "h2", validated=None, status="needs_manual_entry"),
+                ],
+            ),
+        },
+        "sys",
+    )
+    gen, hand = report["sets"]["generated"], report["sets"]["handwritten"]
+    assert (gen["cases"], hand["cases"]) == (1, 2)
+    assert _overall(gen)["value_recall"]["of"] == 5 and _overall(hand)["value_recall"]["of"] == 10
+    text = render_sets(report)
+    assert text.index("## generated") < text.index("## handwritten")
+
+
+def test_a_case_cannot_be_in_two_sets() -> None:
+    from evals.metrics import evaluate_sets
+
+    with pytest.raises(ValueError, match="in both"):
+        evaluate_sets(
+            {
+                "a": ([_case("x")], [_pred(_answer(), "x")]),
+                "b": ([_case("x")], [_pred(_answer(), "x")]),
+            },
+            "t",
+        )

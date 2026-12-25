@@ -1,0 +1,58 @@
+{
+  "id": "hw-001",
+  "scenario": "lumbar_esi",
+  "categories": [
+    "complete"
+  ],
+  "document_text": "",
+  "expected": {
+    "scopeMatch": {
+      "value": null,
+      "quote": ""
+    },
+    "diagnosis": {
+      "value": null,
+      "quote": ""
+    },
+    "treatment": {
+      "value": null,
+      "quote": ""
+    },
+    "imagingAvailable": {
+      "value": null,
+      "quote": ""
+    },
+    "medicationTrial": {
+      "value": null,
+      "quote": ""
+    },
+    "specialistEvaluation": {
+      "value": null,
+      "quote": ""
+    },
+    "functionalLimitation": {
+      "value": null,
+      "quote": ""
+    },
+    "conservativeTreatmentFailed": {
+      "value": null,
+      "quote": ""
+    },
+    "physicalTherapyWeeks": {
+      "value": null,
+      "quote": ""
+    },
+    "symptomsDurationMonths": {
+      "value": null,
+      "quote": ""
+    }
+  },
+  "expected_warnings": [],
+  "label_source": "human",
+  "reviewed_by": "",
+  "source": "written by hand for the hand-written set",
+  "notes": "",
+  "injected_values": {},
+  "distractors": [],
+  "split": "test"
+}
