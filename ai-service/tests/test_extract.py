@@ -16,7 +16,7 @@ from app.config import Settings, get_settings
 from app.extraction.prompts import load_prompt, render_extraction
 from app.extraction.service import extract_evidence
 from app.extraction.strict_schema import UNSUPPORTED, strict_schema
-from app.llm import AzureOpenAIChat, LLMUnavailable
+from app.llm import LLMUnavailable, make_model
 from app.main import app, get_model
 from app.schemas.evidence import EVIDENCE_FIELDS, EvidenceExtraction
 from tests.fakes import FakeModel, reply
@@ -249,7 +249,7 @@ def test_azure_client_sends_strict_structured_output_request() -> None:
             },
         )
 
-    chat = AzureOpenAIChat(
+    chat = make_model(
         _settings(**AZURE), http_client=httpx2.Client(transport=httpx2.MockTransport(handler))
     )
     out = chat.complete_json([{"role": "user", "content": "hi"}], {"type": "object"}, "S")
@@ -277,13 +277,61 @@ def test_azure_client_failures_become_llm_unavailable() -> None:
     def handler(request: httpx2.Request) -> httpx2.Response:
         return httpx2.Response(500, json={"error": {"message": "boom"}})
 
-    chat = AzureOpenAIChat(
+    chat = make_model(
         _settings(**AZURE), http_client=httpx2.Client(transport=httpx2.MockTransport(handler))
     )
     with pytest.raises(LLMUnavailable, match="InternalServerError"):
         chat.complete_json([{"role": "user", "content": "hi"}], {"type": "object"}, "S")
     with pytest.raises(LLMUnavailable, match="not configured"):
-        AzureOpenAIChat(_settings())
+        make_model(_settings())
+    with pytest.raises(LLMUnavailable, match="local model is not configured"):
+        make_model(_settings(llm_provider="local"))
+
+
+def _completion(model: str) -> dict[str, object]:
+    return {
+        "id": "c1",
+        "object": "chat.completion",
+        "created": 0,
+        "model": model,
+        "choices": [
+            {"index": 0, "finish_reason": "stop", "message": {"role": "assistant", "content": "{}"}}
+        ],
+        "usage": {"prompt_tokens": 7, "completion_tokens": 2, "total_tokens": 9},
+    }
+
+
+def test_local_provider_calls_the_local_server_even_with_azure_set() -> None:
+    seen: list[httpx2.Request] = []
+
+    def handler(request: httpx2.Request) -> httpx2.Response:
+        seen.append(request)
+        return httpx2.Response(200, json=_completion("qwen2.5:7b-instruct"))
+
+    settings = _settings(**AZURE, llm_provider="local", local_llm_model="qwen2.5:7b-instruct")
+    chat = make_model(settings, http_client=httpx2.Client(transport=httpx2.MockTransport(handler)))
+    assert chat.deployment == "qwen2.5:7b-instruct"
+    out = chat.complete_json([{"role": "user", "content": "hi"}], {"type": "object"}, "S")
+    (request,) = seen
+    assert str(request.url) == "http://localhost:11434/v1/chat/completions"
+    assert request.headers["authorization"] == "Bearer ollama"  # never the Azure key
+    body = json.loads(request.content)
+    assert body["model"] == "qwen2.5:7b-instruct"
+    assert body["response_format"]["json_schema"]["strict"] is True
+    assert (out.refusal, out.prompt_tokens) == (None, 7)
+
+
+def test_local_runs_record_the_provider_and_no_cost() -> None:
+    settings = _settings(
+        llm_provider="local",
+        local_llm_model="qwen2.5:7b-instruct",
+        price_input_per_mtok=0.4,
+        price_output_per_mtok=1.6,
+    )
+    answer = reply(recorded_json("complete.actual.json"))
+    out = extract_evidence(_text("complete.txt"), FakeModel([answer]), settings)
+    assert out.status == "ok"
+    assert (out.run.provider, out.run.cost_usd) == ("local", None)
 
 
 def test_extract_v2_is_the_default_prompt() -> None:

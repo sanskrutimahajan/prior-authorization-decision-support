@@ -4,7 +4,8 @@ FastAPI service being built beside the Power Platform app, task by task, followi
 [../PLAN.md](../PLAN.md). Built so far (Phase 0, tasks 1-6): project setup, `/health`, the `EvidenceExtraction` schema for
 the AI Builder prompt's output, validators that enforce the prompt's rules in code
 (`app/extraction/validators.py`), and `POST /extract`: the extraction prompt (in Phase 0 the AI
-Builder prompt, unchanged, in `prompts/extract_v1.txt`) sent to Azure OpenAI with strict structured output, then validated; one
+Builder prompt, unchanged, in `prompts/extract_v1.txt`) sent to the configured model (Azure OpenAI,
+or a local model) with strict structured output, then validated; one
 retry with the error if the answer is unusable, else `needs_manual_entry`. The four `ai/evaluation` cases
 are ported with expected outputs to `evals/datasets/extraction/seed.jsonl` (labels not yet reviewed
 by the owner).
@@ -23,16 +24,27 @@ against the reviewed synonyms in `config/scopes.toml`. How the data was made, it
 has been run on this data yet.
 
 The model is configured through environment variables, or a git-ignored `ai-service/.env` copied
-from `.env.example`:
-`AZURE_OPENAI_BASE_URL` (`https://<resource>.openai.azure.com/openai/v1/`),
-`AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_DEPLOYMENT`; optional `PRICE_INPUT_PER_MTOK` and
-`PRICE_OUTPUT_PER_MTOK` (USD per million tokens) to report cost. Without them `/extract` answers 503.
+from `.env.example`. `LLM_PROVIDER` picks one of two:
+
+- `azure` (default; the deployed service and the reported results): `AZURE_OPENAI_BASE_URL`
+  (`https://<resource>.openai.azure.com/openai/v1/`), `AZURE_OPENAI_API_KEY`,
+  `AZURE_OPENAI_DEPLOYMENT`; optional `PRICE_INPUT_PER_MTOK` and `PRICE_OUTPUT_PER_MTOK` (USD per
+  million tokens) to report cost.
+- `local` (day-to-day eval work at no token cost): `LOCAL_LLM_MODEL`, for example
+  `qwen2.5:7b-instruct` served by [Ollama](https://docs.ollama.com/api/openai-compatibility)
+  (`LOCAL_LLM_BASE_URL` defaults to `http://localhost:11434/v1/`). The same client, prompt,
+  strict schema and validators are used; cost is reported as null. Set `LLM_TIMEOUT_S=300` on a
+  laptop.
+
+Every result records which provider and model produced it (`run.provider`, `run.model`). Without
+the chosen provider configured, `/extract` answers 503.
 
 ```bash
 uv sync
 uv run uvicorn app.main:app --reload      # http://127.0.0.1:8000/health, docs at /docs
 uv run pytest                              # unit tests, no model calls
-uv run pytest -m integration               # the 4 seed cases against Azure OpenAI (costs money)
+uv run pytest -m integration               # the 4 seed cases against the configured model
+                                           # (Azure costs money; local is free but slow)
 uv run ruff check . && uv run ruff format --check . && uv run mypy
 ```
 

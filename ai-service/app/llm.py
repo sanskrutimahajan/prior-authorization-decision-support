@@ -1,10 +1,14 @@
 """Model access behind a small interface, so tests and evals can swap the model.
 
-`AzureOpenAIChat` uses the OpenAI client against the Azure OpenAI v1 endpoint with structured
-output (`response_format` type `json_schema`, `strict`), as Microsoft documents it:
-https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/structured-outputs
-The SDK retries connection errors, 429 and 5xx (`llm_transport_retries`); a failure after that
-raises `LLMUnavailable`.
+`OpenAIChat` uses the OpenAI client with structured output (`response_format` type
+`json_schema`, `strict`) against either endpoint:
+- Azure OpenAI v1, as Microsoft documents it:
+  https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/structured-outputs
+- a local OpenAI-compatible server (Ollama: https://docs.ollama.com/api/openai-compatibility).
+  Ollama needs an API key in the request but ignores it. Its page does not name `json_schema`;
+  a run against qwen2.5:7b-instruct returned JSON with exactly the schema's keys and token usage.
+`make_model(settings)` builds the one LLM_PROVIDER names. The SDK retries connection errors,
+429 and 5xx (`llm_transport_retries`); a failure after that raises `LLMUnavailable`.
 """
 
 from __future__ import annotations
@@ -43,16 +47,24 @@ class ChatModel(Protocol):
     ) -> LLMReply: ...
 
 
-class AzureOpenAIChat:
-    def __init__(self, settings: Settings, http_client: httpx2.Client | None = None) -> None:
-        if not settings.model_configured:
-            raise LLMUnavailable("Azure OpenAI is not configured")
-        assert settings.azure_openai_api_key is not None and settings.azure_openai_deployment
+LOCAL_API_KEY = "ollama"  # required by the client, ignored by the local server
+
+
+class OpenAIChat:
+    def __init__(
+        self,
+        settings: Settings,
+        *,
+        base_url: str,
+        api_key: str,
+        deployment: str,
+        http_client: httpx2.Client | None = None,
+    ) -> None:
         self._settings = settings
-        self._deployment = settings.azure_openai_deployment
+        self._deployment = deployment
         self._client = openai.OpenAI(
-            base_url=settings.azure_openai_base_url,
-            api_key=settings.azure_openai_api_key.get_secret_value(),
+            base_url=base_url,
+            api_key=api_key,
             timeout=settings.llm_timeout_s,
             max_retries=settings.llm_transport_retries,
             http_client=http_client,  # tests pass a mock transport
@@ -91,3 +103,27 @@ class AzureOpenAIChat:
             completion_tokens=usage.completion_tokens if usage else 0,
             latency_ms=round(latency_ms, 1),
         )
+
+
+def make_model(settings: Settings, http_client: httpx2.Client | None = None) -> OpenAIChat:
+    """The model LLM_PROVIDER names; `LLMUnavailable` if that provider is not configured."""
+    if not settings.model_configured:
+        raise LLMUnavailable(f"the {settings.llm_provider} model is not configured")
+    if settings.llm_provider == "local":
+        assert settings.local_llm_model
+        return OpenAIChat(
+            settings,
+            base_url=settings.local_llm_base_url,
+            api_key=LOCAL_API_KEY,
+            deployment=settings.local_llm_model,
+            http_client=http_client,
+        )
+    assert settings.azure_openai_base_url and settings.azure_openai_deployment
+    assert settings.azure_openai_api_key is not None
+    return OpenAIChat(
+        settings,
+        base_url=settings.azure_openai_base_url,
+        api_key=settings.azure_openai_api_key.get_secret_value(),
+        deployment=settings.azure_openai_deployment,
+        http_client=http_client,
+    )
