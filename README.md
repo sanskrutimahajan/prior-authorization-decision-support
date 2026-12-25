@@ -10,7 +10,7 @@ A Power Platform application that brings case intake, evidence checks and review
 - **Check requirements:** match payer, treatment and diagnosis against active rules. Dependent dropdowns prevent inconsistent selections.
 - **Calculate readiness:** use Power Fx to mark each requirement Met or Missing. Readiness is the percentage met; changing evidence clears the previous analysis.
 - **Record decisions:** require a reviewer and reason for status changes, with notes, UTC timestamps and decision history.
-- **Assist evidence entry:** AI Builder extracts seven values and supporting excerpts from pasted text. Reviewers must check and confirm them before saving.
+- **Assist evidence entry:** AI Builder extracts seven values and supporting excerpts from pasted text. Reviewers must check and confirm them before saving. [Details](docs/ai-evidence-assist.md).
 - **Report activity:** Power BI shows case volumes, status distribution, urgency and recorded decision events.
 - **Notify reviewers:** Power Automate contains the Dataverse trigger, case checks and Outlook email action for transitions into In Review. [Configuration and deployment](docs/power-automate.md).
 
