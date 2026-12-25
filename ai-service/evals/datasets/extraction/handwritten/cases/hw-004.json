@@ -1,0 +1,60 @@
+{
+  "id": "hw-004",
+  "scenario": "lumbar_esi",
+  "categories": [
+    "negated",
+    "not_inferable"
+  ],
+  "document_text": "FICTIONAL DEMONSTRATION DOCUMENT\nTelehealth visit summary\nThe patient joined by video from home. They describe tingling and aching down the back of the left thigh that began 2 months ago. An MRI of the lumbar spine was done at an outside clinic and the report is in the chart; it shows narrowing at L4-L5.\nThey are still working full shifts at the warehouse without difficulty. The home exercises from the last visit are giving adequate relief.\nWorking diagnosis: L4-L5 radiculopathy.\nPlan: request a lumbar interlaminar epidural steroid injection, which the patient would like to try.\n",
+  "expected": {
+    "scopeMatch": {
+      "value": true,
+      "quote": "L4-L5 radiculopathy.\nPlan: request a lumbar interlaminar epidural steroid injection"
+    },
+    "diagnosis": {
+      "value": "L4-L5 radiculopathy",
+      "quote": "Working diagnosis: L4-L5 radiculopathy."
+    },
+    "treatment": {
+      "value": "lumbar interlaminar epidural steroid injection",
+      "quote": "Plan: request a lumbar interlaminar epidural steroid injection"
+    },
+    "imagingAvailable": {
+      "value": true,
+      "quote": "An MRI of the lumbar spine was done at an outside clinic and the report is in the chart"
+    },
+    "medicationTrial": {
+      "value": null,
+      "quote": ""
+    },
+    "specialistEvaluation": {
+      "value": null,
+      "quote": ""
+    },
+    "functionalLimitation": {
+      "value": false,
+      "quote": "They are still working full shifts at the warehouse without difficulty."
+    },
+    "conservativeTreatmentFailed": {
+      "value": false,
+      "quote": "The home exercises from the last visit are giving adequate relief."
+    },
+    "physicalTherapyWeeks": {
+      "value": null,
+      "quote": ""
+    },
+    "symptomsDurationMonths": {
+      "value": 2,
+      "quote": "They describe tingling and aching down the back of the left thigh that began 2 months ago."
+    }
+  },
+  "expected_warnings": [],
+  "label_source": "human",
+  "text_source": "claude-drafted, owner-reviewed",
+  "reviewed_by": "Sanskruti Mahajan",
+  "source": "drafted by Claude from scenario card hw-004, reviewed and edited by the owner",
+  "notes": "Medication trial, specialist evaluation and physical therapy are never mentioned, so null. Home exercises are not physical therapy.",
+  "injected_values": {},
+  "distractors": [],
+  "split": "test"
+}

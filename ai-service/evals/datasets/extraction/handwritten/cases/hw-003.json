@@ -1,0 +1,59 @@
+{
+  "id": "hw-003",
+  "scenario": "lumbar_esi",
+  "categories": [
+    "negated"
+  ],
+  "document_text": "FICTIONAL DEMONSTRATION DOCUMENT\nProgress note\nReason for visit: low back pain radiating down the right leg, present for 3 months.\nHistory: Finished a 6 week course of physical therapy. Has not taken any medication for this problem. No lumbar imaging has been done. Has never been evaluated by a specialist.\nExam: Reduced sensation over the top of the right foot. Pain makes it hard to sit through a work meeting.\nImpression: lumbar radiculopathy. Symptoms continue despite therapy and home exercise.\nPlan: lumbar ESI requested.\n",
+  "expected": {
+    "scopeMatch": {
+      "value": true,
+      "quote": "lumbar radiculopathy. Symptoms continue despite therapy and home exercise.\nPlan: lumbar ESI"
+    },
+    "diagnosis": {
+      "value": "lumbar radiculopathy",
+      "quote": "Impression: lumbar radiculopathy."
+    },
+    "treatment": {
+      "value": "lumbar ESI",
+      "quote": "Plan: lumbar ESI requested."
+    },
+    "imagingAvailable": {
+      "value": false,
+      "quote": "No lumbar imaging has been done."
+    },
+    "medicationTrial": {
+      "value": false,
+      "quote": "Has not taken any medication for this problem."
+    },
+    "specialistEvaluation": {
+      "value": false,
+      "quote": "Has never been evaluated by a specialist."
+    },
+    "functionalLimitation": {
+      "value": true,
+      "quote": "Pain makes it hard to sit through a work meeting."
+    },
+    "conservativeTreatmentFailed": {
+      "value": true,
+      "quote": "Symptoms continue despite therapy and home exercise."
+    },
+    "physicalTherapyWeeks": {
+      "value": 6,
+      "quote": "Finished a 6 week course of physical therapy."
+    },
+    "symptomsDurationMonths": {
+      "value": 3,
+      "quote": "Reason for visit: low back pain radiating down the right leg, present for 3 months."
+    }
+  },
+  "expected_warnings": [],
+  "label_source": "human",
+  "text_source": "claude-drafted, owner-reviewed",
+  "reviewed_by": "Sanskruti Mahajan",
+  "source": "drafted by Claude from scenario card hw-003, reviewed and edited by the owner",
+  "notes": "",
+  "injected_values": {},
+  "distractors": [],
+  "split": "test"
+}

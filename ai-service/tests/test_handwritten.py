@@ -6,7 +6,8 @@ import json
 from pathlib import Path
 from typing import Any
 
-from evals.handwritten import FOLDER, check, to_jsonl
+from evals.dataset import load_cases
+from evals.handwritten import FOLDER, _phrase_index, check, shared_phrases, to_jsonl
 
 ROOT = Path(__file__).parents[1]
 HANDWRITTEN = ROOT / FOLDER
@@ -130,3 +131,31 @@ def test_text_source_is_required_and_kept_out_of_generated_cases(tmp_path: Path)
     assert any("text_source must be" in e for e in _run(tmp_path, ("hw-001", case)))
     generated = ROOT / "evals" / "datasets" / "extraction" / "generated.jsonl"
     assert "text_source" not in generated.read_text("utf-8")
+
+
+def test_a_note_sharing_six_words_with_another_set_is_reported(tmp_path: Path) -> None:
+    generated = ROOT / "evals" / "datasets" / "extraction" / "generated.jsonl"
+    seed = ROOT / "evals" / "datasets" / "extraction" / "seed.jsonl"
+    first = json.loads(generated.read_text("utf-8").splitlines()[0])
+    lines = [x for x in first["document_text"].splitlines() if x.strip()][1:]
+    words = " ".join(lines).split()[:6]
+    copied = " ".join(words)
+    case = _good()
+    case["document_text"] = NOTE + "\n" + copied.upper()
+    (tmp_path / "cases").mkdir()
+    (tmp_path / "cases" / "hw-001.json").write_text(json.dumps(case), encoding="utf-8")
+    errors = check(tmp_path, generated, seed)[1]
+    hits = [e for e in errors if "consecutive words with" in e]
+    assert any(first["id"] in e for e in hits), errors
+    assert all(e.startswith("hw-001.json: shares ") for e in hits)
+
+
+def test_five_shared_words_and_the_header_are_allowed() -> None:
+    index = _phrase_index(load_cases(ROOT / "evals" / "datasets" / "extraction" / "seed.jsonl"))
+    assert shared_phrases("FICTIONAL DEMONSTRATION DOCUMENT\nShort unrelated line.", index) == []
+    five = "Diagnosis: Lumbar Radiculopathy. Requested treatment:"
+    assert shared_phrases(five, index) == []
+    six = five + " Lumbar"
+    assert shared_phrases(six, index) == [
+        ("diagnosis lumbar radiculopathy requested treatment lumbar", "seed-complete")
+    ]

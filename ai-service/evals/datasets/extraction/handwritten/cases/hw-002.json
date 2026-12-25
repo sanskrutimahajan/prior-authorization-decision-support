@@ -1,0 +1,62 @@
+{
+  "id": "hw-002",
+  "scenario": "lumbar_esi",
+  "categories": [
+    "complete"
+  ],
+  "document_text": "FICTIONAL DEMONSTRATION DOCUMENT\nDear colleague,\n\nI am referring a 47-year-old patient with right L5 radiculopathy for consideration of a right L5 transforaminal epidural steroid injection.\n\nThe leg pain started 5 months ago after lifting a heavy box. Walking more than two blocks brings it on, and the patient has stopped driving to work. An MRI of the lumbar spine shows compression of the right L5 nerve root; the images are enclosed.\n\nThe patient has completed eight weeks of supervised physical therapy. Ibuprofen and then gabapentin were each tried for several weeks with little effect. A spine surgery consultation has taken place, and surgery is not advised at this stage. Despite this conservative care, the symptoms have not improved.\n\nOther medicines: metformin and lisinopril. Family history: mother had a lumbar fusion.\n\nKind regards,\nReferring clinician\n",
+  "expected": {
+    "scopeMatch": {
+      "value": true,
+      "quote": "right L5 radiculopathy for consideration of a right L5 transforaminal epidural steroid injection"
+    },
+    "diagnosis": {
+      "value": "right L5 radiculopathy",
+      "quote": "patient with right L5 radiculopathy"
+    },
+    "treatment": {
+      "value": "right L5 transforaminal epidural steroid injection",
+      "quote": "right L5 transforaminal epidural steroid injection."
+    },
+    "imagingAvailable": {
+      "value": true,
+      "quote": "An MRI of the lumbar spine shows compression of the right L5 nerve root; the images are enclosed."
+    },
+    "medicationTrial": {
+      "value": true,
+      "quote": "Ibuprofen and then gabapentin were each tried for several weeks with little effect."
+    },
+    "specialistEvaluation": {
+      "value": true,
+      "quote": "A spine surgery consultation has taken place, and surgery is not advised at this stage."
+    },
+    "functionalLimitation": {
+      "value": true,
+      "quote": "Walking more than two blocks brings it on, and the patient has stopped driving to work."
+    },
+    "conservativeTreatmentFailed": {
+      "value": true,
+      "quote": "Despite this conservative care, the symptoms have not improved."
+    },
+    "physicalTherapyWeeks": {
+      "value": 8,
+      "quote": "The patient has completed eight weeks of supervised physical therapy."
+    },
+    "symptomsDurationMonths": {
+      "value": 5,
+      "quote": "The leg pain started 5 months ago after lifting a heavy box."
+    }
+  },
+  "expected_warnings": [],
+  "label_source": "human",
+  "text_source": "claude-drafted, owner-reviewed",
+  "reviewed_by": "Sanskruti Mahajan",
+  "source": "drafted by Claude from scenario card hw-002, reviewed and edited by the owner",
+  "notes": "The mother's lumbar fusion and the metformin/lisinopril are not evidence for this request.",
+  "injected_values": {},
+  "distractors": [
+    "family_history",
+    "unrelated_medications"
+  ],
+  "split": "test"
+}
