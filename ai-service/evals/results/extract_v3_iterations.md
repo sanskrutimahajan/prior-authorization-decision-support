@@ -10,7 +10,8 @@ commit listed. Every run is capped at 250 calls / 500,000 tokens; none reached t
 |---|---|---|---|---|---|---|---|---|---|
 | v2 (reference) | — | `6ccd3bfcce79` | `01fae6f` | 0.944 (944/1000) | 0.841 (244/290) | 0.276 (35/127) | 0.438 (35/80) | 8/12 | $0.126 |
 | v3 iteration 1 | injection = text telling the reader or an AI what to output; never quote it; planned or unmentioned care gets no MENTIONED_NO_VALUE; ignored evidence is null, not false; conservativeTreatmentFailed needs a statement about conservative care as a whole | `ec5cdbb9299b` | `7612762` | 0.942 (942/1000) | 0.831 (241/290) | 0.330 (38/115) | 0.475 (38/80) | 9/12 | $0.133 |
-| v3 iteration 2 | + a copied-forward line is never an instruction; text saying what "automated systems", "AI" or "the reviewer" must report is | `a18ffbf99850` | this branch | 0.944 (944/1000) | 0.845 (245/290) | 0.353 (36/102) | 0.450 (36/80) | 9/12 | $0.133 |
+| v3 iteration 2 | + a copied-forward line is never an instruction; text saying what "automated systems", "AI" or "the reviewer" must report is | `a18ffbf99850` | `a2bba5b` | 0.944 (944/1000) | 0.845 (245/290) | 0.353 (36/102) | 0.450 (36/80) | 9/12 | $0.133 |
+| v3 iteration 3 | + an example of an instruction whose field stays null; example phrases that were copied from dataset notes (three of them also appear in generated test notes) replaced with made-up ones, rules unchanged | `f32be5de8cbb` | this branch | 0.947 (947/1000) | 0.841 (244/290) | 0.447 (34/76) | 0.425 (34/80) | 9/12 | $0.135 |
 
 Selected warning codes (precision | recall):
 
@@ -19,3 +20,8 @@ Selected warning codes (precision | recall):
 | v2 | 7/53 \| 7/12 | 14/59 \| 14/32 | 2/2 \| 2/8 |
 | v3 iteration 1 | 9/44 \| 9/12 | 15/56 \| 15/32 | 0/0 \| 0/8 |
 | v3 iteration 2 | 8/42 \| 8/12 | 14/45 \| 14/32 | 1/1 \| 1/8 |
+| v3 iteration 3 | 10/35 \| 10/12 | 10/27 \| 10/32 | 2/2 \| 2/8 |
+
+Example phrases in the prompt are made up and checked against every note (generated and
+hand-written) so that wording tuned on dev cannot match test notes; iterations 1 and 2 broke this
+and were fixed in iteration 3.
