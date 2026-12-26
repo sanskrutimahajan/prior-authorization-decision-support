@@ -32,8 +32,9 @@ The same seed always produces the same file byte for byte (a test regenerates it
 Each note is assembled from facts: one sentence plus the label it implies. The expected value comes
 from the fact and the expected quote is that sentence, so labels are known by construction
 (`label_source: generated`). A test runs every label through the validators
-(`app/extraction/validators.py`) and requires it to pass unchanged. Not reviewed yet
-(`reviewed_by` is null); PLAN.md task 2 has the owner verify 20 hand-written cases and spot-check 20.
+(`app/extraction/validators.py`) and requires it to pass unchanged. Cases are not reviewed one by
+one (`reviewed_by` is null); the owner spot-checked 20 dev cases on 2026-12-26 and marked all 20
+labels OK (`review/spot_check.csv`).
 
 ### Notes
 
