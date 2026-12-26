@@ -26,10 +26,19 @@ What a run does, in order:
    markdown summary next to it. The file records the model identity (provider, deployment, the
    model name the API reported, the Ollama digest for a local model, temperature, seed), the prompt
    and retry prompt versions and SHA-256, the dataset and split hashes, the git commit, the date,
-   the gate (split, milestone), tokens, latency and cost (0 for a local model).
+   the gate (split, milestone), tokens, latency and cost (0 for a local model). For a local model
+   it also records the context length Ollama used (`context_length` from `GET /api/ps`, read after
+   the run; set with OLLAMA_CONTEXT_LENGTH, see the ai-service README).
 
-Not done yet: PLAN.md task 4 also asks the runner to refuse a test run whose milestone has no
-committed targets in `evals/targets.yaml`; there is no targets file yet.
+Targets: a run with `--milestone` is refused unless `evals/targets.yaml` lists targets for that
+milestone (PLAN.md task 4, P-E2); the result records the targets file's SHA-256. Format:
+
+    milestones:
+      phase1-v2-qwen:
+        - metric: accuracy_normalized
+          stage: validated
+          threshold: 0.80
+          reason: why this threshold
 """
 
 from __future__ import annotations
@@ -45,6 +54,7 @@ from pathlib import Path
 from typing import Any
 
 import httpx2
+import yaml
 
 from app.config import Settings
 from app.extraction.prompts import load_prompt
@@ -69,10 +79,32 @@ from evals.splits import Split, open_test_run, verify
 RESULTS = Path("evals/results")
 CACHE = Path("evals/.cache/llm")
 GENERATED = Path("evals/datasets/extraction/generated.jsonl")
+TARGETS = Path("evals/targets.yaml")
 # one 100-note run: at most 2 attempts per note, about 2,500 tokens per attempt
 MAX_CALLS = 250
 MAX_TOKENS = 1_000_000
 WORST = 10
+
+
+class TargetsError(RuntimeError):
+    """A milestone run without committed targets."""
+
+
+def milestone_targets(path: Path, milestone: str) -> dict[str, Any]:
+    """The targets for `milestone` and the file's SHA-256; TargetsError if there are none."""
+    if not path.exists():
+        raise TargetsError(f"a --milestone run needs targets in {path} (none found)")
+    text = path.read_text(encoding="utf-8")
+    loaded = yaml.safe_load(text) or {}
+    milestones = loaded.get("milestones") if isinstance(loaded, dict) else None
+    targets = milestones.get(milestone) if isinstance(milestones, dict) else None
+    if not isinstance(targets, list) or not targets:
+        raise TargetsError(f"{path} has no targets for milestone {milestone!r}")
+    return {
+        "file": path.name,
+        "sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
+        "targets": targets,
+    }
 
 
 class CapReached(RuntimeError):
@@ -145,6 +177,18 @@ def ollama_digest(base_url: str, model: str) -> str | None:
         if model in (entry.get("name"), entry.get("model")):
             digest = entry.get("digest")
             return str(digest) if digest else None
+    return None
+
+
+def ollama_context_length(base_url: str, model: str) -> int | None:
+    """The context length of the loaded model, from Ollama's running-models endpoint."""
+    root = re.sub(r"/v1/?$", "", base_url.rstrip("/"))
+    response = httpx2.get(f"{root}/api/ps", timeout=10)
+    response.raise_for_status()
+    for entry in response.json().get("models", []):
+        if model in (entry.get("name"), entry.get("model")):
+            length = entry.get("context_length")
+            return int(length) if length else None
     return None
 
 
@@ -245,11 +289,13 @@ def run(
     max_tokens: int = MAX_TOKENS,
     cache_dir: Path = CACHE,
     majority_data: Path = GENERATED,
+    targets_file: Path = TARGETS,
     identity: dict[str, Any] | None = None,
     now: datetime | None = None,
     progress: bool = False,
 ) -> dict[str, Any]:
     """Run, score and return the result-file content (nothing is written here)."""
+    targets = milestone_targets(targets_file, milestone) if milestone else None
     open_test_run(data, split, milestone)  # before any model call
     manifest = verify(data)
     cases = sorted((c for c in load_cases(data) if c.split == split), key=lambda c: c.id)
@@ -257,6 +303,7 @@ def run(
         raise ValueError(f"{data.name} has no {split} cases")
     prompt = load_prompt(settings.prompts_dir, prompt_version or settings.extract_prompt_version)
     retry = load_prompt(settings.prompts_dir, RETRY_PROMPT_VERSION)
+    injected = identity is not None
     identity = identity if identity is not None else model_identity(settings, model)
     guarded = GuardedCachedModel(
         model,
@@ -334,6 +381,9 @@ def run(
         "cases_scored": len(preds),
         "cases_not_run": [c.id for c in cases[len(preds) :]],
     }
+    context = identity.get("context_length")
+    if settings.llm_provider == "local" and not injected and preds:
+        context = ollama_context_length(settings.local_llm_base_url, model.deployment)
     report["run"] = {
         "date": (now or datetime.now(UTC)).isoformat(timespec="seconds"),
         "git": git_commit(),
@@ -343,8 +393,9 @@ def run(
             "retry_version": retry.version,
             "retry_sha256": retry.sha256,
         },
-        "model": {**identity, "reported_by_api": sorted(reported)},
+        "model": {**identity, "reported_by_api": sorted(reported), "context_length": context},
         "gate": {"split": split, "milestone": milestone, "test_split_run": split == "test"},
+        "targets": targets,
         "caps": {
             "max_calls": max_calls,
             "max_tokens": max_tokens,
@@ -382,14 +433,20 @@ def render(report: dict[str, Any]) -> str:
         + (" (uncommitted changes)" if run_info["git"]["dirty"] else ""),
         f"- model: {model['provider']} `{model['deployment']}`, reported "
         f"{', '.join(model['reported_by_api']) or 'n/a'}, digest {model.get('digest', 'n/a')}, "
-        f"temperature {model['temperature']}, seed {model['seed']}",
+        f"temperature {model['temperature']}, seed {model['seed']}, context length "
+        f"{model.get('context_length') or 'n/a'}",
         f"- prompt `{run_info['prompt']['version']}` sha256 {run_info['prompt']['sha256'][:12]}, "
         f"retry `{run_info['prompt']['retry_version']}`",
         f"- dataset `{ds['file']}` sha256 {ds['sha256'][:12]}, {ds['split']} labels "
         f"{ds['split_labels_sha256'][:12]}; {ds['cases_scored']} of {ds['cases_in_split']} cases "
         "scored",
         f"- gate: split {run_info['gate']['split']}, milestone "
-        f"{run_info['gate']['milestone'] or 'none'}",
+        f"{run_info['gate']['milestone'] or 'none'}"
+        + (
+            f", targets `{run_info['targets']['file']}` sha256 {run_info['targets']['sha256'][:12]}"
+            if run_info.get("targets")
+            else ""
+        ),
         f"- tokens {run_info['tokens']['total']} (prompt {run_info['tokens']['prompt']}, "
         f"completion {run_info['tokens']['completion']}; {run_info['tokens']['from_cache']} from "
         f"cache); calls {run_info['caps']['calls_made']} of max {run_info['caps']['max_calls']}; "

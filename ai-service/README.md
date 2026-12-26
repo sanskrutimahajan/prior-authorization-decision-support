@@ -43,7 +43,12 @@ from `.env.example`. `LLM_PROVIDER` picks one of two:
   `qwen2.5:7b-instruct` served by [Ollama](https://docs.ollama.com/api/openai-compatibility)
   (`LOCAL_LLM_BASE_URL` defaults to `http://localhost:11434/v1/`). The same client, prompt,
   strict schema and validators are used; cost is reported as null. Set `LLM_TIMEOUT_S=300` on a
-  laptop.
+  laptop. Ollama's [default context](https://docs.ollama.com/context-length) is 4096 tokens on a
+  machine with less than 24 GiB of VRAM, and the OpenAI-compatible endpoint cannot change it. Eval
+  runs use 8192, set on the Ollama server: on macOS, `launchctl setenv OLLAMA_CONTEXT_LENGTH 8192`,
+  then quit and reopen the Ollama app (`launchctl` settings last until a restart). Check it with
+  `ollama ps` (CONTEXT column). The runner records the context Ollama used
+  (`run.model.context_length`). The first Qwen dev run used 4096; its largest call was 2,016 tokens.
 
 Every result records which provider and model produced it (`run.provider`, `run.model`). Without
 the chosen provider configured, `/extract` answers 503.

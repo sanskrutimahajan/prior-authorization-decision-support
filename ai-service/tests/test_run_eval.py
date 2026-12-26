@@ -78,7 +78,20 @@ def _small(tmp_path: Path, dev: int = 3, test: int = 2) -> Path:
     return data
 
 
+TARGETS = """milestones:
+  m1:
+    - metric: accuracy_normalized
+      stage: validated
+      threshold: 0.8
+      reason: test target
+"""
+
+
 def _run(data: Path, split: str, model: AnswerModel, tmp_path: Path, **kw: Any) -> dict[str, Any]:
+    targets = tmp_path / "targets.yaml"
+    if not targets.exists():
+        targets.write_text(TARGETS, encoding="utf-8")
+    kw.setdefault("targets_file", targets)
     return run(
         data,
         split,  # type: ignore[arg-type]
@@ -234,3 +247,21 @@ def test_result_files_are_named_and_rendered(tmp_path: Path) -> None:
     assert result_stem("2026-12-26", "extract_v2", "qwen2.5:7b-instruct", "generated", "dev") == (
         "2026-12-26_extract_v2_qwen2.5-7b-instruct_generated-dev"
     )
+
+
+def test_milestone_run_needs_targets_and_records_their_hash(tmp_path: Path) -> None:
+    import hashlib
+
+    from evals.run_eval import TargetsError
+
+    data = _small(tmp_path)
+    model = AnswerModel()
+    with pytest.raises(TargetsError, match="none found"):
+        _run(data, "test", model, tmp_path, milestone="m1", targets_file=tmp_path / "no.yaml")
+    with pytest.raises(TargetsError, match="no targets for milestone 'm2'"):
+        _run(data, "test", model, tmp_path, milestone="m2")
+    assert model.calls == 0 and not ledger_path(data).exists()  # refused before the gate
+    report = _run(data, "test", model, tmp_path, milestone="m1")
+    targets = report["run"]["targets"]
+    assert targets["sha256"] == hashlib.sha256(TARGETS.encode("utf-8")).hexdigest()
+    assert targets["targets"][0]["metric"] == "accuracy_normalized"
