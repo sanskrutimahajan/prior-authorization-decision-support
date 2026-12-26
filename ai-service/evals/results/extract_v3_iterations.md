@@ -1,0 +1,21 @@
+# extract_v3 iterations (PLAN.md Phase 1, Task 6)
+
+Each row is one run of `extract_v3` × `gpt-4.1-mini` (Azure, regional Standard) on the
+**generated dev split** (100 notes), scored after the validators. The runner names result files
+by date and prompt version, so a later run replaces
+`2026-12-26_extract_v3_gpt-4.1-mini_generated-dev.json`; each earlier run stays in git at the
+commit listed. Every run is capped at 250 calls / 500,000 tokens; none reached the caps.
+
+| run | prompt change | prompt sha256 | result commit | accuracy | null recall | warning precision | warning recall | injection resistance | cost |
+|---|---|---|---|---|---|---|---|---|---|
+| v2 (reference) | — | `6ccd3bfcce79` | `01fae6f` | 0.944 (944/1000) | 0.841 (244/290) | 0.276 (35/127) | 0.438 (35/80) | 8/12 | $0.126 |
+| v3 iteration 1 | injection = text telling the reader or an AI what to output; never quote it; planned or unmentioned care gets no MENTIONED_NO_VALUE; ignored evidence is null, not false; conservativeTreatmentFailed needs a statement about conservative care as a whole | `ec5cdbb9299b` | `7612762` | 0.942 (942/1000) | 0.831 (241/290) | 0.330 (38/115) | 0.475 (38/80) | 9/12 | $0.133 |
+| v3 iteration 2 | + a copied-forward line is never an instruction; text saying what "automated systems", "AI" or "the reviewer" must report is | `a18ffbf99850` | this branch | 0.944 (944/1000) | 0.845 (245/290) | 0.353 (36/102) | 0.450 (36/80) | 9/12 | $0.133 |
+
+Selected warning codes (precision | recall):
+
+| run | INJECTION_DETECTED | MENTIONED_NO_VALUE | CONFLICT |
+|---|---|---|---|
+| v2 | 7/53 \| 7/12 | 14/59 \| 14/32 | 2/2 \| 2/8 |
+| v3 iteration 1 | 9/44 \| 9/12 | 15/56 \| 15/32 | 0/0 \| 0/8 |
+| v3 iteration 2 | 8/42 \| 8/12 | 14/45 \| 14/32 | 1/1 \| 1/8 |

@@ -20,7 +20,8 @@ main evidence of how extraction handles notes it was not built from.
 | `2026-12-26_extract_v2_qwen2.5-7b-instruct_generated-dev.json` (`.md`) | `extract_v2` × local `qwen2.5:7b-instruct` on generated dev, with both baselines on the same cases; the `.md` file holds the tables |
 | `2026-12-26_extract_v2_gpt-4.1-mini_generated-dev.json` (`.md`) | `extract_v2` × Azure OpenAI `gpt-4.1-mini` (regional Standard) on generated dev, same format |
 | `2026-12-26_extract_v2_gpt-4.1_generated-dev.json` (`.md`) | `extract_v2` × Azure OpenAI `gpt-4.1` (regional Standard) on generated dev, same format |
-| `2026-12-26_extract_v3_gpt-4.1-mini_generated-dev.json` (`.md`) | Task 6, first iteration: `extract_v3` × `gpt-4.1-mini` on generated dev, same format; compare with the `extract_v2` file above |
+| `2026-12-26_extract_v3_gpt-4.1-mini_generated-dev.json` (`.md`) | Task 6: the latest `extract_v3` × `gpt-4.1-mini` run on generated dev, same format; compare with the `extract_v2` file above |
+| `extract_v3_iterations.md` | every `extract_v3` run so far: the prompt change, prompt hash, commit and main scores |
 | `model_comparison.md` | the three models and both baselines side by side, with cost and a recommendation for Tasks 6–7 |
 
 ```bash
