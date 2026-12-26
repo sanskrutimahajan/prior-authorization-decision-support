@@ -28,8 +28,9 @@ counts and bootstrap intervals for every rate; a majority baseline and a rules-a
 are scored on dev (`evals/results/README.md`). A hand-written set (20 notes drafted by Claude from
 scenario cards and reviewed by the owner, who verifies every label; reported on its own) has
 instructions and a checker in
-`evals/datasets/extraction/handwritten/`; all 20 notes are written, reviewed and frozen. No model has been run on
-this data yet.
+`evals/datasets/extraction/handwritten/`; all 20 notes are written, reviewed and frozen. The runner (`evals/run_eval.py`) runs one prompt
+and model on one dataset split; the first run, `extract_v2` with a local `qwen2.5:7b-instruct`,
+is scored on generated dev (`evals/results/`). No model has been run on a test split.
 
 The model is configured through environment variables, or a git-ignored `ai-service/.env` copied
 from `.env.example`. `LLM_PROVIDER` picks one of two:
