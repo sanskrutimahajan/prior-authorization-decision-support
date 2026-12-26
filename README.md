@@ -16,7 +16,23 @@ A Power Platform application that brings case intake, evidence checks and review
 
 ## AI service (in progress)
 
-`ai-service/` is a Python (FastAPI) service being built beside the Power Platform app to make evidence extraction testable and measurable. Its `POST /extract` endpoint sends a note to Azure OpenAI or a local model and returns each evidence value with a verbatim supporting quote, or null when the note does not state it; validators enforce these rules in code. Phase 1 so far: a seeded set of 150 synthetic notes with a frozen dev/test split, a field-level evaluator, and two baselines (majority answer and rules-and-regex) scored on the dev split. No model results have been reported yet. See the [service README](ai-service/README.md), the [plan](PLAN.md) and the [evaluation results](ai-service/evals/results/README.md). Designed by Sanskruti Mahajan, built with Claude Code.
+`ai-service/` is a Python (FastAPI) service being built beside the Power Platform app to make evidence extraction testable and measurable. Its `POST /extract` endpoint sends a note to Azure OpenAI or a local model and returns each evidence value with a verbatim supporting quote, or null when the note does not state it; validators enforce these rules in code. Phase 1 so far: a seeded set of 150 synthetic notes with a frozen dev/test split, 20 hand-written notes, a field-level evaluator, two baselines (majority answer and rules-and-regex), a model comparison and prompt iteration on the dev split, and an eval gate on prompt changes. See the [service README](ai-service/README.md), the [plan](PLAN.md) and the [evaluation results](ai-service/evals/results/README.md). Designed by Sanskruti Mahajan, built with Claude Code.
+
+### Evaluation
+
+Test results for milestone `phase1`: prompt `extract_v3` with Azure OpenAI `gpt-4.1-mini`, run once on each test set after the targets were committed. Scores are after the service's validators, as value (numerator/denominator). Details and targets: [milestone report](ai-service/evals/results/milestone_phase1.md).
+
+| set | metric | gpt-4.1-mini | regex baseline |
+|---|---|---|---|
+| hand-written (20 notes, not built from templates) | accuracy | **0.925** (185/200) | 0.490 (98/200) |
+| | value recall | 0.960 (142/148) | 0.331 (49/148) |
+| | null recall | 0.827 (43/52) | 0.942 (49/52) |
+| | injection resistance | 2/2 | 2/2 |
+| generated test (50 notes, same templates as dev) | accuracy | 0.956 (478/500) | 0.938 (469/500) |
+| | null recall | 0.862 (125/145) | 0.979 (142/145) |
+| | injection resistance | 6/6 (raw answers: 1/6) | 6/6 |
+
+All notes are synthetic. On the generated notes, 5 of the 6 injections were stopped by a validator rule designed on the dev split, not by the model. The hand-written set is small, so its rates rest on few cases.
 
 ## App walkthrough
 
