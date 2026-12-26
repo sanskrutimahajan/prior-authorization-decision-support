@@ -219,6 +219,13 @@ normalization.
   distractors, copied-forward lines, number words or scope variants. Scored against these labels it
   is at a disadvantage by design; v1 results must be read with that in mind.
 
+### Known issues
+
+- A generated note can state a side in the diagnosis that differs from the side of the symptoms
+  (spot check S02, `gen-prompt_injection-10`: "Right L5 radiculopathy" with left-sided symptoms).
+  The labels are still correct, because scope ignores the side. Not fixed, because the set is
+  frozen.
+
 ### Open decisions
 
 - The synonym list and ignored words in `config/scopes.toml` are a proposal for review.

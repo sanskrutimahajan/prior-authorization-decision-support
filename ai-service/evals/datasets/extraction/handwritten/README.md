@@ -11,6 +11,8 @@ Status: all 20 notes written and reviewed (hw-001 to hw-020), and frozen on 2026
 evals/datasets/extraction/handwritten/handwritten.jsonl`; a contract test runs it). Any change to a
 note or label now needs a re-freeze with `--force` and `--reason`.
 
+The notes are 38 to 134 words, shorter than real charts.
+
 ## What to write
 
 - **20 notes**, each a fictional clinic note for a lumbar ESI request, covering the nine
