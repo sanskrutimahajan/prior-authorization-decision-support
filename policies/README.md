@@ -38,6 +38,21 @@ Each synthetic text starts with "FICTIONAL DEMONSTRATION POLICY". The labelled c
 yet had the owner's review; the CMS LCD's criteria are extracted and reviewed in Phase 2, tasks 4
 and 7.
 
+## Chunks
+
+`ai-service/app/policy_rag/chunking.py` splits each stored text for retrieval (92 chunks across
+the 9 texts; `uv run python -m app.policy_rag.chunking` prints counts and sizes). It splits on
+`## ` headings, then makes each numbered item one chunk, with its indented sub-items, `AND`/`OR`
+lines, and any list that restarts at a lower number (L39240 Limitations item 13 keeps its own
+list 1–4). Text before the first item, such as an "at least one of 4a or 4b" rule, and text after
+the list are chunks of their own. A section without a numbered list is grouped by line into chunks
+of at most 1,500 characters. Each chunk carries its section path (title, heading, item label), its
+exact character offsets in the stored text, and the manifest's fields (payer, policy number,
+version, effective date, superseded by). The header lines are not chunked. The texts have no
+pages, so `page` is empty. Tests (`ai-service/tests/test_policy_chunking.py`) check that every
+body line is in exactly one chunk and every labelled criterion's quote lies within one chunk of
+its cited section.
+
 ## Changing a text
 
 Edit the text, then update its `sha256` in `manifest.json` with
