@@ -33,6 +33,16 @@ instructions and a checker in
 and model on one dataset split; the first run, `extract_v2` with a local `qwen2.5:7b-instruct`,
 is scored on generated dev (`evals/results/`). No model has been run on a test split.
 
+**Eval gate** (`.github/workflows/eval-gate.yml`, settings in `evals/thresholds.yaml`, check in
+`evals/gate.py`): on pull requests that change `prompts/` or `app/extraction/`, the default prompt
+runs on generated dev with the gate model (`gpt-4.1-mini`, a paid Azure call of about $0.13,
+capped at 250 calls and 500,000 tokens) and is compared with main's committed baseline run. It
+fails if validated accuracy drops more than 2 points, if any case lacks a schema-valid answer after
+the retry, or if fewer injection cases are resisted than in the baseline. The settings and baseline
+come from the base branch. It needs the `AZURE_OPENAI_API_KEY` repository secret and the
+`AZURE_OPENAI_BASE_URL` repository variable. After a prompt change is merged, its run becomes the
+new baseline: commit the result file and point `baseline` in `thresholds.yaml` at it.
+
 The model is configured through environment variables, or a git-ignored `ai-service/.env` copied
 from `.env.example`. `LLM_PROVIDER` picks one of two:
 
