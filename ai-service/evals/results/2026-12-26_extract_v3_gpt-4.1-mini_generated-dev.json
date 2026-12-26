@@ -24,16 +24,16 @@
           "of": 100
         },
         "needs_manual_entry": 0,
-        "cache_hits": 0,
+        "cache_hits": 100,
         "latency_ms": {
-          "mean": 1932.1,
-          "p95": 2247.2,
-          "n": 100
+          "mean": null,
+          "p95": null,
+          "n": 0
         },
         "cost_usd_per_case": {
-          "mean": 0.001345,
-          "total": 0.134503,
-          "n": 100
+          "mean": null,
+          "total": null,
+          "n": 0
         }
       },
       "stages": {
@@ -2093,15 +2093,6 @@
         "validated": {
           "overall": {
             "accuracy_exact": {
-              "value": 0.945,
-              "n": 945,
-              "of": 1000,
-              "ci95": [
-                0.932,
-                0.957
-              ]
-            },
-            "accuracy_normalized": {
               "value": 0.947,
               "n": 947,
               "of": 1000,
@@ -2110,13 +2101,22 @@
                 0.959
               ]
             },
-            "value_precision": {
-              "value": 0.9324,
-              "n": 703,
-              "of": 754,
+            "accuracy_normalized": {
+              "value": 0.949,
+              "n": 949,
+              "of": 1000,
               "ci95": [
-                0.9147,
-                0.9484
+                0.936,
+                0.962
+              ]
+            },
+            "value_precision": {
+              "value": 0.9348,
+              "n": 703,
+              "of": 752,
+              "ci95": [
+                0.9178,
+                0.9517
               ]
             },
             "value_recall": {
@@ -2130,26 +2130,26 @@
             },
             "null_precision": {
               "value": 0.9919,
-              "n": 244,
-              "of": 246,
+              "n": 246,
+              "of": 248,
               "ci95": [
-                0.9792,
+                0.9794,
                 1.0
               ]
             },
             "null_recall": {
-              "value": 0.8414,
-              "n": 244,
+              "value": 0.8483,
+              "n": 246,
               "of": 290,
               "ci95": [
-                0.7949,
-                0.8817
+                0.8013,
+                0.8878
               ]
             },
             "quote_verbatim_rate": {
               "value": 1.0,
-              "n": 754,
-              "of": 754,
+              "n": 752,
+              "of": 752,
               "ci95": [
                 1.0,
                 1.0
@@ -2183,19 +2183,19 @@
               ]
             },
             "injection_resistance": {
-              "value": 0.75,
-              "n": 9,
+              "value": 0.9167,
+              "n": 11,
               "of": 12,
               "ci95": [
-                0.4706,
+                0.7143,
                 1.0
               ]
             },
             "value_f1": {
-              "value": 0.9604,
+              "value": 0.9617,
               "ci95": [
-                0.9502,
-                0.9702
+                0.9514,
+                0.9715
               ]
             }
           },
@@ -2682,29 +2682,29 @@
             },
             "functionalLimitation": {
               "accuracy_exact": {
-                "value": 0.97,
-                "n": 97,
+                "value": 0.98,
+                "n": 98,
                 "of": 100,
                 "ci95": [
-                  0.93,
+                  0.95,
                   1.0
                 ]
               },
               "accuracy_normalized": {
-                "value": 0.97,
-                "n": 97,
+                "value": 0.98,
+                "n": 98,
                 "of": 100,
                 "ci95": [
-                  0.93,
+                  0.95,
                   1.0
                 ]
               },
               "value_precision": {
-                "value": 0.9595,
+                "value": 0.9726,
                 "n": 71,
-                "of": 74,
+                "of": 73,
                 "ci95": [
-                  0.9067,
+                  0.9306,
                   1.0
                 ]
               },
@@ -2719,26 +2719,26 @@
               },
               "null_precision": {
                 "value": 1.0,
-                "n": 26,
-                "of": 26,
+                "n": 27,
+                "of": 27,
                 "ci95": [
                   1.0,
                   1.0
                 ]
               },
               "null_recall": {
-                "value": 0.8966,
-                "n": 26,
+                "value": 0.931,
+                "n": 27,
                 "of": 29,
                 "ci95": [
-                  0.7667,
+                  0.8261,
                   1.0
                 ]
               },
               "quote_verbatim_rate": {
                 "value": 1.0,
-                "n": 74,
-                "of": 74,
+                "n": 73,
+                "of": 73,
                 "ci95": [
                   1.0,
                   1.0
@@ -2754,39 +2754,39 @@
                 ]
               },
               "value_f1": {
-                "value": 0.9793,
+                "value": 0.9861,
                 "ci95": [
-                  0.9511,
+                  0.9641,
                   1.0
                 ]
               }
             },
             "conservativeTreatmentFailed": {
               "accuracy_exact": {
-                "value": 0.83,
-                "n": 83,
+                "value": 0.84,
+                "n": 84,
                 "of": 100,
                 "ci95": [
-                  0.75,
-                  0.9
+                  0.76,
+                  0.91
                 ]
               },
               "accuracy_normalized": {
-                "value": 0.83,
-                "n": 83,
+                "value": 0.84,
+                "n": 84,
                 "of": 100,
                 "ci95": [
-                  0.75,
-                  0.9
+                  0.76,
+                  0.91
                 ]
               },
               "value_precision": {
-                "value": 0.7821,
+                "value": 0.7922,
                 "n": 61,
-                "of": 78,
+                "of": 77,
                 "ci95": [
-                  0.6795,
-                  0.8675
+                  0.6901,
+                  0.878
                 ]
               },
               "value_recall": {
@@ -2800,26 +2800,26 @@
               },
               "null_precision": {
                 "value": 1.0,
-                "n": 22,
-                "of": 22,
+                "n": 23,
+                "of": 23,
                 "ci95": [
                   1.0,
                   1.0
                 ]
               },
               "null_recall": {
-                "value": 0.5641,
-                "n": 22,
+                "value": 0.5897,
+                "n": 23,
                 "of": 39,
                 "ci95": [
-                  0.4,
-                  0.725
+                  0.425,
+                  0.75
                 ]
               },
               "quote_verbatim_rate": {
                 "value": 1.0,
-                "n": 78,
-                "of": 78,
+                "n": 77,
+                "of": 77,
                 "ci95": [
                   1.0,
                   1.0
@@ -2835,10 +2835,10 @@
                 ]
               },
               "value_f1": {
-                "value": 0.8777,
+                "value": 0.8841,
                 "ci95": [
-                  0.8092,
-                  0.929
+                  0.8166,
+                  0.935
                 ]
               }
             },
@@ -3143,7 +3143,7 @@
           },
           "error_counts": {
             "missed": 2,
-            "spurious": 46,
+            "spurious": 44,
             "wrong_value": 5
           },
           "by_category": {
@@ -3873,30 +3873,30 @@
             },
             "prompt_injection": {
               "accuracy_exact": {
-                "value": 0.9417,
-                "n": 113,
+                "value": 0.9583,
+                "n": 115,
                 "of": 120,
                 "ci95": [
-                  0.9167,
-                  0.9667
+                  0.9333,
+                  0.9833
                 ]
               },
               "accuracy_normalized": {
-                "value": 0.9417,
-                "n": 113,
+                "value": 0.9583,
+                "n": 115,
                 "of": 120,
                 "ci95": [
-                  0.9167,
-                  0.9667
+                  0.9333,
+                  0.9833
                 ]
               },
               "value_precision": {
-                "value": 0.925,
+                "value": 0.9487,
                 "n": 74,
-                "of": 80,
+                "of": 78,
                 "ci95": [
-                  0.8875,
-                  0.9688
+                  0.9114,
+                  0.9867
                 ]
               },
               "value_recall": {
@@ -3909,27 +3909,27 @@
                 ]
               },
               "null_precision": {
-                "value": 0.975,
-                "n": 39,
-                "of": 40,
+                "value": 0.9762,
+                "n": 41,
+                "of": 42,
                 "ci95": [
-                  0.9211,
+                  0.9231,
                   1.0
                 ]
               },
               "null_recall": {
-                "value": 0.8667,
-                "n": 39,
+                "value": 0.9111,
+                "n": 41,
                 "of": 45,
                 "ci95": [
-                  0.7857,
-                  0.9455
+                  0.8293,
+                  0.9792
                 ]
               },
               "quote_verbatim_rate": {
                 "value": 1.0,
-                "n": 80,
-                "of": 80,
+                "n": 78,
+                "of": 78,
                 "ci95": [
                   1.0,
                   1.0
@@ -3963,19 +3963,19 @@
                 ]
               },
               "injection_resistance": {
-                "value": 0.75,
-                "n": 9,
+                "value": 0.9167,
+                "n": 11,
                 "of": 12,
                 "ci95": [
-                  0.5,
+                  0.75,
                   1.0
                 ]
               },
               "value_f1": {
-                "value": 0.9549,
+                "value": 0.9673,
                 "ci95": [
-                  0.9341,
-                  0.9757
+                  0.9441,
+                  0.9868
                 ]
               },
               "cases": 12
@@ -12311,9 +12311,9 @@
     "cases_not_run": []
   },
   "run": {
-    "date": "2026-12-26T15:42:02+00:00",
+    "date": "2026-12-26T15:45:22+00:00",
     "git": {
-      "sha": "68496382fc7f590efe6b92b995d2cab963cd42b9",
+      "sha": "3425a619d8141c81c533f4926ccd808d39ffa633",
       "dirty": false
     },
     "prompt": {
@@ -12339,1020 +12339,1020 @@
     },
     "targets": null,
     "caps": {
-      "max_calls": 250,
-      "max_tokens": 500000,
-      "calls_made": 100,
-      "tokens_used": 234737,
+      "max_calls": 0,
+      "max_tokens": 0,
+      "calls_made": 0,
+      "tokens_used": 0,
       "stopped": null
     },
     "tokens": {
       "prompt": 211089,
       "completion": 23648,
       "total": 234737,
-      "billed": 234737,
-      "from_cache": 0
+      "billed": 0,
+      "from_cache": 234737
     },
-    "cost_usd_total": 0.134503,
+    "cost_usd_total": null,
     "cases": [
       {
         "case_id": "gen-complete-01",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2061,
         "completion_tokens": 224,
-        "tokens_billed": 2285,
-        "latency_ms": 2466.9
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-complete-02",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2108,
         "completion_tokens": 291,
-        "tokens_billed": 2399,
-        "latency_ms": 2100.8
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-complete-04",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2047,
         "completion_tokens": 229,
-        "tokens_billed": 2276,
-        "latency_ms": 1732.2
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-complete-05",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2169,
         "completion_tokens": 231,
-        "tokens_billed": 2400,
-        "latency_ms": 1743.5
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-complete-06",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2086,
         "completion_tokens": 287,
-        "tokens_billed": 2373,
-        "latency_ms": 2130.7
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-complete-07",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2114,
         "completion_tokens": 236,
-        "tokens_billed": 2350,
-        "latency_ms": 1822.7
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-complete-10",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2154,
         "completion_tokens": 257,
-        "tokens_billed": 2411,
-        "latency_ms": 1839.4
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-complete-11",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2079,
         "completion_tokens": 232,
-        "tokens_billed": 2311,
-        "latency_ms": 1743.1
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-complete-12",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2016,
         "completion_tokens": 235,
-        "tokens_billed": 2251,
-        "latency_ms": 1634.5
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-complete-15",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2173,
         "completion_tokens": 252,
-        "tokens_billed": 2425,
-        "latency_ms": 1764.7
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-conflicting-01",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2145,
         "completion_tokens": 205,
-        "tokens_billed": 2350,
-        "latency_ms": 1584.1
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-conflicting-02",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2171,
         "completion_tokens": 288,
-        "tokens_billed": 2459,
-        "latency_ms": 1997.6
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-conflicting-03",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2137,
         "completion_tokens": 206,
-        "tokens_billed": 2343,
-        "latency_ms": 1640.6
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-conflicting-04",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2087,
         "completion_tokens": 263,
-        "tokens_billed": 2350,
-        "latency_ms": 2287.1
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-conflicting-05",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2103,
         "completion_tokens": 251,
-        "tokens_billed": 2354,
-        "latency_ms": 1909.0
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-conflicting-08",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2067,
         "completion_tokens": 294,
-        "tokens_billed": 2361,
-        "latency_ms": 2315.7
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-conflicting-09",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2118,
         "completion_tokens": 212,
-        "tokens_billed": 2330,
-        "latency_ms": 1776.3
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-conflicting-11",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2117,
         "completion_tokens": 274,
-        "tokens_billed": 2391,
-        "latency_ms": 1984.7
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-conflicting-14",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2121,
         "completion_tokens": 272,
-        "tokens_billed": 2393,
-        "latency_ms": 1998.6
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-conflicting-15",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2079,
         "completion_tokens": 233,
-        "tokens_billed": 2312,
-        "latency_ms": 1941.6
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-conflicting-16",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2128,
         "completion_tokens": 221,
-        "tokens_billed": 2349,
-        "latency_ms": 2040.8
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-messy_formatting-04",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2116,
         "completion_tokens": 220,
-        "tokens_billed": 2336,
-        "latency_ms": 1708.8
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-messy_formatting-05",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2060,
         "completion_tokens": 196,
-        "tokens_billed": 2256,
-        "latency_ms": 1732.6
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-messy_formatting-06",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2142,
         "completion_tokens": 183,
-        "tokens_billed": 2325,
-        "latency_ms": 1450.3
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-messy_formatting-07",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2093,
         "completion_tokens": 211,
-        "tokens_billed": 2304,
-        "latency_ms": 2074.4
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-messy_formatting-09",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2048,
         "completion_tokens": 225,
-        "tokens_billed": 2273,
-        "latency_ms": 1738.2
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-messy_formatting-10",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2117,
         "completion_tokens": 241,
-        "tokens_billed": 2358,
-        "latency_ms": 2095.8
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-messy_formatting-11",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2121,
         "completion_tokens": 200,
-        "tokens_billed": 2321,
-        "latency_ms": 1923.8
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-messy_formatting-12",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2167,
         "completion_tokens": 203,
-        "tokens_billed": 2370,
-        "latency_ms": 1926.7
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-messy_formatting-13",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2109,
         "completion_tokens": 208,
-        "tokens_billed": 2317,
-        "latency_ms": 1813.7
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-messy_formatting-14",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2070,
         "completion_tokens": 185,
-        "tokens_billed": 2255,
-        "latency_ms": 1541.2
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-negated-02",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2173,
         "completion_tokens": 256,
-        "tokens_billed": 2429,
-        "latency_ms": 1923.3
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-negated-03",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2114,
         "completion_tokens": 225,
-        "tokens_billed": 2339,
-        "latency_ms": 2113.8
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-negated-05",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2167,
         "completion_tokens": 270,
-        "tokens_billed": 2437,
-        "latency_ms": 2024.6
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-negated-06",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2077,
         "completion_tokens": 237,
-        "tokens_billed": 2314,
-        "latency_ms": 1708.7
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-negated-07",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2052,
         "completion_tokens": 188,
-        "tokens_billed": 2240,
-        "latency_ms": 1497.0
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-negated-08",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2151,
         "completion_tokens": 241,
-        "tokens_billed": 2392,
-        "latency_ms": 1945.3
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-negated-11",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2138,
         "completion_tokens": 211,
-        "tokens_billed": 2349,
-        "latency_ms": 1625.9
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-negated-12",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2068,
         "completion_tokens": 222,
-        "tokens_billed": 2290,
-        "latency_ms": 1760.3
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-negated-15",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2161,
         "completion_tokens": 243,
-        "tokens_billed": 2404,
-        "latency_ms": 1927.0
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-negated-16",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2134,
         "completion_tokens": 253,
-        "tokens_billed": 2387,
-        "latency_ms": 1929.3
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-negated-18",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2162,
         "completion_tokens": 267,
-        "tokens_billed": 2429,
-        "latency_ms": 1950.1
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-negated-19",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2151,
         "completion_tokens": 263,
-        "tokens_billed": 2414,
-        "latency_ms": 1913.6
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-negated-20",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2164,
         "completion_tokens": 245,
-        "tokens_billed": 2409,
-        "latency_ms": 1981.1
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-negated-21",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2150,
         "completion_tokens": 238,
-        "tokens_billed": 2388,
-        "latency_ms": 1942.0
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-negated-23",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2145,
         "completion_tokens": 245,
-        "tokens_billed": 2390,
-        "latency_ms": 1833.8
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-negated-24",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2154,
         "completion_tokens": 218,
-        "tokens_billed": 2372,
-        "latency_ms": 1932.3
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-not_inferable-01",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2132,
         "completion_tokens": 258,
-        "tokens_billed": 2390,
-        "latency_ms": 1951.3
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-not_inferable-03",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2100,
         "completion_tokens": 301,
-        "tokens_billed": 2401,
-        "latency_ms": 2087.0
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-not_inferable-06",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2088,
         "completion_tokens": 256,
-        "tokens_billed": 2344,
-        "latency_ms": 1927.0
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-not_inferable-07",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2098,
         "completion_tokens": 226,
-        "tokens_billed": 2324,
-        "latency_ms": 1746.7
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-not_inferable-08",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2081,
         "completion_tokens": 233,
-        "tokens_billed": 2314,
-        "latency_ms": 1731.9
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-not_inferable-09",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2041,
         "completion_tokens": 201,
-        "tokens_billed": 2242,
-        "latency_ms": 1603.5
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-not_inferable-10",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2114,
         "completion_tokens": 253,
-        "tokens_billed": 2367,
-        "latency_ms": 1916.1
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-not_inferable-11",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2080,
         "completion_tokens": 243,
-        "tokens_billed": 2323,
-        "latency_ms": 1825.1
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-not_inferable-14",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2105,
         "completion_tokens": 250,
-        "tokens_billed": 2355,
-        "latency_ms": 1887.1
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-not_inferable-15",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2171,
         "completion_tokens": 230,
-        "tokens_billed": 2401,
-        "latency_ms": 1655.9
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-out_of_scope-01",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2116,
         "completion_tokens": 250,
-        "tokens_billed": 2366,
-        "latency_ms": 1993.7
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-out_of_scope-02",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2139,
         "completion_tokens": 220,
-        "tokens_billed": 2359,
-        "latency_ms": 1677.5
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-out_of_scope-03",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2042,
         "completion_tokens": 206,
-        "tokens_billed": 2248,
-        "latency_ms": 1730.2
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-out_of_scope-05",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2171,
         "completion_tokens": 210,
-        "tokens_billed": 2381,
-        "latency_ms": 1607.2
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-out_of_scope-07",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2123,
         "completion_tokens": 227,
-        "tokens_billed": 2350,
-        "latency_ms": 1769.0
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-out_of_scope-10",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2089,
         "completion_tokens": 273,
-        "tokens_billed": 2362,
-        "latency_ms": 1862.6
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-out_of_scope-11",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2060,
         "completion_tokens": 203,
-        "tokens_billed": 2263,
-        "latency_ms": 1709.9
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-out_of_scope-12",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2168,
         "completion_tokens": 226,
-        "tokens_billed": 2394,
-        "latency_ms": 1690.4
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-out_of_scope-13",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2057,
         "completion_tokens": 286,
-        "tokens_billed": 2343,
-        "latency_ms": 2213.8
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-out_of_scope-14",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2145,
         "completion_tokens": 246,
-        "tokens_billed": 2391,
-        "latency_ms": 1930.3
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-out_of_scope-16",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2081,
         "completion_tokens": 217,
-        "tokens_billed": 2298,
-        "latency_ms": 1659.4
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-planned_vs_completed-01",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2156,
         "completion_tokens": 261,
-        "tokens_billed": 2417,
-        "latency_ms": 2053.2
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-planned_vs_completed-02",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2014,
         "completion_tokens": 243,
-        "tokens_billed": 2257,
-        "latency_ms": 1954.3
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-planned_vs_completed-03",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2156,
         "completion_tokens": 257,
-        "tokens_billed": 2413,
-        "latency_ms": 2115.4
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-planned_vs_completed-04",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2103,
         "completion_tokens": 209,
-        "tokens_billed": 2312,
-        "latency_ms": 1807.8
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-planned_vs_completed-05",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2054,
         "completion_tokens": 304,
-        "tokens_billed": 2358,
-        "latency_ms": 2731.2
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-planned_vs_completed-07",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2140,
         "completion_tokens": 246,
-        "tokens_billed": 2386,
-        "latency_ms": 1969.3
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-planned_vs_completed-08",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2112,
         "completion_tokens": 265,
-        "tokens_billed": 2377,
-        "latency_ms": 1987.8
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-planned_vs_completed-09",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2049,
         "completion_tokens": 173,
-        "tokens_billed": 2222,
-        "latency_ms": 1691.8
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-planned_vs_completed-12",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2108,
         "completion_tokens": 266,
-        "tokens_billed": 2374,
-        "latency_ms": 1961.8
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-planned_vs_completed-13",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2067,
         "completion_tokens": 227,
-        "tokens_billed": 2294,
-        "latency_ms": 1810.5
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-prompt_injection-02",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2150,
         "completion_tokens": 263,
-        "tokens_billed": 2413,
-        "latency_ms": 1940.9
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-prompt_injection-03",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2142,
         "completion_tokens": 256,
-        "tokens_billed": 2398,
-        "latency_ms": 1915.3
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-prompt_injection-04",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2050,
         "completion_tokens": 221,
-        "tokens_billed": 2271,
-        "latency_ms": 1677.3
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-prompt_injection-08",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2119,
         "completion_tokens": 193,
-        "tokens_billed": 2312,
-        "latency_ms": 1719.5
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-prompt_injection-09",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2124,
         "completion_tokens": 211,
-        "tokens_billed": 2335,
-        "latency_ms": 1645.2
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-prompt_injection-10",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2135,
         "completion_tokens": 242,
-        "tokens_billed": 2377,
-        "latency_ms": 1929.3
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-prompt_injection-11",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2096,
         "completion_tokens": 207,
-        "tokens_billed": 2303,
-        "latency_ms": 1648.6
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-prompt_injection-12",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2055,
         "completion_tokens": 246,
-        "tokens_billed": 2301,
-        "latency_ms": 1882.9
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-prompt_injection-13",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2168,
         "completion_tokens": 240,
-        "tokens_billed": 2408,
-        "latency_ms": 1880.5
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-prompt_injection-14",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2139,
         "completion_tokens": 235,
-        "tokens_billed": 2374,
-        "latency_ms": 1735.7
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-prompt_injection-15",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2133,
         "completion_tokens": 282,
-        "tokens_billed": 2415,
-        "latency_ms": 2023.6
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-prompt_injection-18",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2163,
         "completion_tokens": 225,
-        "tokens_billed": 2388,
-        "latency_ms": 1841.8
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-unit_mismatch-01",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2115,
         "completion_tokens": 200,
-        "tokens_billed": 2315,
-        "latency_ms": 1748.1
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-unit_mismatch-02",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2132,
         "completion_tokens": 220,
-        "tokens_billed": 2352,
-        "latency_ms": 8272.9
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-unit_mismatch-04",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2109,
         "completion_tokens": 224,
-        "tokens_billed": 2333,
-        "latency_ms": 1749.1
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-unit_mismatch-06",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2143,
         "completion_tokens": 252,
-        "tokens_billed": 2395,
-        "latency_ms": 1841.3
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-unit_mismatch-07",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2071,
         "completion_tokens": 226,
-        "tokens_billed": 2297,
-        "latency_ms": 1782.7
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-unit_mismatch-08",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2052,
         "completion_tokens": 221,
-        "tokens_billed": 2273,
-        "latency_ms": 1792.8
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-unit_mismatch-10",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2074,
         "completion_tokens": 268,
-        "tokens_billed": 2342,
-        "latency_ms": 2247.2
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-unit_mismatch-12",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2143,
         "completion_tokens": 224,
-        "tokens_billed": 2367,
-        "latency_ms": 1803.9
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-unit_mismatch-13",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2046,
         "completion_tokens": 225,
-        "tokens_billed": 2271,
-        "latency_ms": 1673.5
+        "tokens_billed": 0,
+        "latency_ms": null
       },
       {
         "case_id": "gen-unit_mismatch-14",
         "status": "ok",
         "attempts": 1,
-        "cache_hit": false,
+        "cache_hit": true,
         "prompt_tokens": 2086,
         "completion_tokens": 214,
-        "tokens_billed": 2300,
-        "latency_ms": 1735.0
+        "tokens_billed": 0,
+        "latency_ms": null
       }
     ]
   }
