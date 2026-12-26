@@ -1,0 +1,69 @@
+name: eval gate
+
+# PLAN.md Phase 1, task 7. On pull requests that change the prompts or the extraction code, run
+# the default prompt on the generated dev split with the gate model (a paid Azure OpenAI call,
+# about $0.13 per run, capped per run) and compare it with main's committed baseline run.
+# The settings and the baseline are read from the base branch, so a pull request cannot loosen
+# its own gate. Needs the AZURE_OPENAI_API_KEY secret and the AZURE_OPENAI_BASE_URL variable.
+on:
+  pull_request:
+    paths:
+      - "ai-service/prompts/**"
+      - "ai-service/app/extraction/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eval-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  eval-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: ai-service
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Settings and baseline from the base branch
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git fetch --depth=1 origin "$BASE_REF"
+          mkdir -p "$RUNNER_TEMP/base"
+          git show FETCH_HEAD:ai-service/evals/thresholds.yaml > "$RUNNER_TEMP/base/thresholds.yaml"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2 (no major tag is published)
+        with:
+          working-directory: ai-service
+          enable-cache: true
+          cache-dependency-glob: ai-service/uv.lock
+      - name: Install locked dependencies
+        run: uv sync --locked
+      - name: Gate settings and the base branch's baseline run
+        run: |
+          uv run python -m evals.gate env --thresholds "$RUNNER_TEMP/base/thresholds.yaml" >> "$GITHUB_ENV"
+          baseline=$(uv run python -m evals.gate baseline --thresholds "$RUNNER_TEMP/base/thresholds.yaml")
+          git show "FETCH_HEAD:ai-service/$baseline" > "$RUNNER_TEMP/base/baseline.json"
+      - name: Run the default prompt on generated dev (capped)
+        env:
+          AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
+          AZURE_OPENAI_BASE_URL: ${{ vars.AZURE_OPENAI_BASE_URL }}
+        run: |
+          if [ -z "$AZURE_OPENAI_API_KEY" ] || [ -z "$AZURE_OPENAI_BASE_URL" ]; then
+            echo "AZURE_OPENAI_API_KEY secret or AZURE_OPENAI_BASE_URL variable is not set"
+            exit 1
+          fi
+          uv run python -m evals.run_eval --data "$GATE_DATA" --split "$GATE_SPLIT" \
+            --provider azure --max-calls "$GATE_MAX_CALLS" --max-tokens "$GATE_MAX_TOKENS" \
+            --cache-dir "$RUNNER_TEMP/cache" --results-dir "$RUNNER_TEMP/gate"
+      - name: Compare with the baseline
+        run: |
+          set -o pipefail
+          run=$(ls "$RUNNER_TEMP"/gate/*.json)
+          uv run python -m evals.gate check --run "$run" \
+            --thresholds "$RUNNER_TEMP/base/thresholds.yaml" \
+            --baseline "$RUNNER_TEMP/base/baseline.json" | tee -a "$GITHUB_STEP_SUMMARY"

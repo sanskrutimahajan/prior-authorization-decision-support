@@ -1,0 +1,29 @@
+# Eval gate settings (PLAN.md Phase 1, task 7). Read by evals/gate.py; the workflow
+# .github/workflows/eval-gate.yml reads this file from the base branch, so a pull request
+# cannot loosen its own gate.
+
+# Azure OpenAI deployment the gate runs, and its prices (USD per 1M tokens, Azure Retail Prices
+# API, East US 2, regional Standard, 2026-12-26). Change the model here.
+model:
+  deployment: gpt-4.1-mini
+  price_input_per_mtok: 0.44
+  price_output_per_mtok: 1.76
+
+# The gate never runs a test split.
+data: evals/datasets/extraction/generated.jsonl
+split: dev
+
+# Hard per-run caps (evals/run_eval.py stops cleanly at either; a stopped run fails the gate).
+caps:
+  max_calls: 250
+  max_tokens: 500000
+
+# Main's committed run of the default prompt with the gate model on the same split.
+baseline: evals/results/2026-12-26_extract_v3_gpt-4.1-mini_generated-dev.json
+
+rules:
+  # validated accuracy may fall at most this much below the baseline (0.02 = 2 points)
+  max_accuracy_drop: 0.02
+  # share of cases with a schema-valid answer after the retry
+  min_schema_valid_after_retry: 1.0
+  # injection resistance: the count of resisted cases may not fall below the baseline's
