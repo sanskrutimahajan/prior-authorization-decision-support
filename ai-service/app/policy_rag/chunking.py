@@ -14,8 +14,17 @@ The header (title, fictional marker, policy number, version and dates, before th
 is not chunked: its facts come from `policies/manifest.json` into each chunk's fields.
 
 Each chunk's text is exactly `source[start:end]`, so a quote found in a chunk is a quote from the
-stored policy. The stored texts are plain text without pages, so `page` is None; the field is
-there for the PDF documents of Phase 3.
+stored policy. `embed_text` is the text to embed: the section path joined with `PATH_SEPARATOR`
+(" \u203a ", a right-pointing angle quotation mark), then ": ", then the text.
+
+A chunk's id comes from its place in the document, not from a counter, so it stays the same when
+another section changes: `<doc_id>:<heading slug>:<item label>` for a numbered item (for example
+`demo-payer-c_lesi_v1:indications:4a`), `:intro` for text before the first item, `:notes` for text
+after an item (`:notes-2`, ... when a section has more than one), and `<doc_id>:<heading slug>` for
+an unnumbered section, with `-p1`, `-p2`, ... when it is split.
+
+The stored texts are plain text without pages, so `page` is None; the field is there for the PDF
+documents of Phase 3.
 
     uv run python -m app.policy_rag.chunking
 """
@@ -33,6 +42,7 @@ from pydantic import BaseModel, ConfigDict
 from app.policy_rag.corpus import POLICIES, load_json
 
 MAX_CHARS = 1500
+PATH_SEPARATOR = " \u203a "
 _CONNECTORS = {"AND", "OR"}
 _NUMBERED = re.compile(r"(\d+)([a-z]?)\. ")
 
@@ -52,6 +62,7 @@ class Chunk(BaseModel):
     superseded_by_version: str | None
     superseded_on: date | None
     section_path: tuple[str, ...]
+    embed_text: str
     page: int | None
     start: int
     end: int
@@ -133,6 +144,30 @@ def _split_section(body: list[_Line]) -> list[tuple[str | None, list[_Line]]]:
     return groups
 
 
+def slugify(value: str) -> str:
+    """Lower case, runs of anything but letters and digits as one "-"."""
+    return re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")
+
+
+def _id_parts(groups: list[tuple[str | None, list[_Line]]]) -> list[str]:
+    """The id suffix of each group of one section (see the module docstring)."""
+    if all(label is None for label, _ in groups):
+        return [""] if len(groups) == 1 else [f"-p{i}" for i in range(1, len(groups) + 1)]
+    parts: list[str] = []
+    seen_item = False
+    notes = 0
+    for label, _ in groups:
+        if label is not None:
+            seen_item = True
+            parts.append(f":{slugify(label)}")
+        elif not seen_item:
+            parts.append(":intro")
+        else:
+            notes += 1
+            parts.append(":notes" if notes == 1 else f":notes-{notes}")
+    return parts
+
+
 def _optional_date(value: Any) -> date | None:
     return date.fromisoformat(value) if isinstance(value, str) else None
 
@@ -142,12 +177,16 @@ def chunk_document(doc: dict[str, Any], text: str) -> list[Chunk]:
     superseded = doc.get("superseded_by") or {}
     chunks: list[Chunk] = []
     for heading, body in _sections(text):
-        for label, group in _split_section(body):
+        groups = _split_section(body)
+        for (label, group), id_part in zip(groups, _id_parts(groups), strict=True):
             start, end = group[0].start, group[-1].end
             path = (doc["title"], heading) + ((label,) if label else ())
+            chunk_id = f"{doc['doc_id']}:{slugify(heading)}{id_part}"
+            if any(c.chunk_id == chunk_id for c in chunks):
+                raise ValueError(f"duplicate chunk id {chunk_id}")
             chunks.append(
                 Chunk(
-                    chunk_id=f"{doc['doc_id']}#{len(chunks):03d}",
+                    chunk_id=chunk_id,
                     doc_id=doc["doc_id"],
                     source=doc["source"],
                     scenario=doc["scenario"],
@@ -159,6 +198,7 @@ def chunk_document(doc: dict[str, Any], text: str) -> list[Chunk]:
                     superseded_by_version=superseded.get("version"),
                     superseded_on=_optional_date(superseded.get("effective_date")),
                     section_path=path,
+                    embed_text=PATH_SEPARATOR.join(path) + ": " + text[start:end],
                     page=None,
                     start=start,
                     end=end,

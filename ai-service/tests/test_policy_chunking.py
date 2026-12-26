@@ -7,7 +7,14 @@ from typing import Any
 
 import pytest
 
-from app.policy_rag.chunking import MAX_CHARS, Chunk, chunk_corpus, chunk_document
+from app.policy_rag.chunking import (
+    MAX_CHARS,
+    PATH_SEPARATOR,
+    Chunk,
+    chunk_corpus,
+    chunk_document,
+    slugify,
+)
 from app.policy_rag.corpus import POLICIES, load_json
 
 MANIFEST = {d["doc_id"]: d for d in load_json(POLICIES / "manifest.json")["documents"]}
@@ -142,3 +149,83 @@ def test_long_unnumbered_section_is_split() -> None:
     out = chunk_document(doc, text)
     assert [len(c.text.splitlines()) for c in out] == [3, 3, 1]
     assert all(len(c.text) <= MAX_CHARS for c in out)
+
+
+def test_embed_text_is_the_path_then_the_exact_text(chunks: list[Chunk]) -> None:
+    for c in chunks:
+        prefix = PATH_SEPARATOR.join(c.section_path) + ": "
+        assert c.embed_text.startswith(prefix)
+        assert c.embed_text.endswith(c.text)
+        assert c.embed_text == prefix + c.text
+    item = next(c for c in chunks if c.chunk_id == "demo-payer-c_lesi_v1:indications:4a")
+    path = ("Demo Payer C: Lumbar Epidural Steroid Injection Coverage", "Indications", "4a")
+    assert item.embed_text.startswith(PATH_SEPARATOR.join(path) + ": 4a. ")
+    assert PATH_SEPARATOR == " \u203a "
+
+
+def test_chunk_ids_name_the_heading_and_item(chunks: list[Chunk]) -> None:
+    ids = {c.chunk_id for c in chunks}
+    assert {
+        "demo-payer-c_lesi_v1:indications:intro",
+        "demo-payer-c_lesi_v1:indications:4a",
+        "demo-payer-c_lesi_v1:indications:4b",
+        "demo-payer-b_lesi_v1:medical-necessity-criteria:notes",
+        "demo-payer-b_lesi_v1:applicability",
+        "cms-L39240:limitations:13",
+        "cms-L39240:covered-indications:notes",
+        "cms-L39240:definitions-p1",
+        "cms-L39240:definitions-p2",
+    } <= ids
+    for c in chunks:
+        heading = slugify(c.section_path[1])
+        assert c.chunk_id.startswith(f"{c.doc_id}:{heading}")
+
+
+def test_chunk_ids_are_identical_across_runs(chunks: list[Chunk]) -> None:
+    assert [c.chunk_id for c in chunk_corpus()] == [c.chunk_id for c in chunks]
+
+
+def test_chunk_ids_survive_a_change_in_an_unrelated_section() -> None:
+    doc = MANIFEST["demo-payer-a_lesi_v1"]
+    text = _text(doc["doc_id"])
+    before = chunk_document(doc, text)
+    edited = text.replace(
+        "2. A predetermined series of injections is not covered.",
+        "2. A predetermined series of injections is not covered under any circumstances.\n"
+        "3. Injections at more than two levels in one session are not covered.",
+    )
+    assert edited != text
+    after = chunk_document(doc, edited)
+
+    def criteria_ids(cs: list[Chunk]) -> list[str]:
+        return [c.chunk_id for c in cs if c.section_path[1] != "Exclusions"]
+
+    assert criteria_ids(after) == criteria_ids(before)
+    assert {c.chunk_id for c in before} < {c.chunk_id for c in after}
+
+
+def test_more_than_one_note_in_a_section_gets_numbered_ids() -> None:
+    doc = {
+        "doc_id": "x",
+        "source": "synthetic",
+        "scenario": "lumbar_esi",
+        "title": "T",
+        "effective_date": "2026-01-01",
+    }
+    text = "# T\n## Criteria\nAll of:\n1. One.\nA note.\n2. Two.\nAnother note.\n"
+    assert [c.chunk_id for c in chunk_document(doc, text)] == [
+        "x:criteria:intro",
+        "x:criteria:1",
+        "x:criteria:notes",
+        "x:criteria:2",
+        "x:criteria:notes-2",
+    ]
+
+
+def test_slugify() -> None:
+    assert slugify("Contractor Advisory Committee Meeting 2/11/2021") == (
+        "contractor-advisory-committee-meeting-2-11-2021"
+    )
+    assert slugify("History/Background and/or General Information") == (
+        "history-background-and-or-general-information"
+    )

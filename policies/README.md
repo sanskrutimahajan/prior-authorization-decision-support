@@ -49,9 +49,26 @@ the list are chunks of their own. A section without a numbered list is grouped b
 of at most 1,500 characters. Each chunk carries its section path (title, heading, item label), its
 exact character offsets in the stored text, and the manifest's fields (payer, policy number,
 version, effective date, superseded by). The header lines are not chunked. The texts have no
-pages, so `page` is empty. Tests (`ai-service/tests/test_policy_chunking.py`) check that every
-body line is in exactly one chunk and every labelled criterion's quote lies within one chunk of
-its cited section.
+pages, so `page` is empty.
+
+`text` is exactly the stored text. `embed_text`, the text to embed, is the section path joined
+with " › ", then ": ", then `text`, for example
+`Demo Payer C: Lumbar Epidural Steroid Injection Coverage › Indications › 4a: 4a. At least 6 weeks…`.
+
+A chunk id comes from the chunk's place in the document, not from a counter, so an edit to one
+section leaves the ids of the others unchanged:
+
+| chunk | id |
+|---|---|
+| numbered item | `demo-payer-c_lesi_v1:indications:4a` (doc id, heading slug, item label) |
+| text before the first item | `demo-payer-c_lesi_v1:indications:intro` |
+| text after an item | `demo-payer-b_lesi_v1:medical-necessity-criteria:notes` (then `notes-2`, …) |
+| unnumbered section | `demo-payer-b_lesi_v1:applicability`; when split, `cms-L39240:definitions-p1`, `-p2`, … |
+
+Tests (`ai-service/tests/test_policy_chunking.py`) check that every body line is in exactly one
+chunk, every labelled criterion's quote lies within one chunk of its cited section, `embed_text`
+starts with the path and ends with the text, and ids are unique, the same across runs and
+unchanged when an unrelated section changes.
 
 ## Changing a text
 
