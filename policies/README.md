@@ -70,6 +70,28 @@ chunk, every labelled criterion's quote lies within one chunk of its cited secti
 starts with the path and ends with the text, and ids are unique, the same across runs and
 unchanged when an unrelated section changes.
 
+## Search index
+
+`ai-service/app/policy_rag/index.py` puts the chunks in Azure AI Search (Free tier; setup in
+[docs/azure-setup.md](../docs/azure-setup.md)). Each chunk's `embed_text` is embedded with
+text-embedding-3-small and is also the field keyword search reads; `text` is stored for citations
+and not searched. A search runs keyword and vector search together, re-ranked by the semantic
+ranker, over the policies in force on a given date (effective on or before it, not superseded by
+then). The document key is the chunk id in URL-safe Base64, because search keys may not contain
+`:`. Each document stores a SHA-256 of `embed_text` and its metadata, so a rebuild embeds and
+uploads only changed chunks and deletes removed ones.
+
+Sample searches on 2026-12-26 (top hit shown; retrieval is evaluated in Task 7):
+
+| query | filter | top hit |
+|---|---|---|
+| how many weeks of physical therapy are required | Demo Payer C | `demo-payer-c_lesi_v1:indications:4a` |
+| weeks of physical therapy | Demo Payer D, as of 2026-06-30 | `demo-payer-d_lesi_v1:criteria-for-coverage:1` (4 weeks) |
+| weeks of physical therapy | Demo Payer D, as of 2026-07-01 | `demo-payer-d_lesi_v2:criteria-for-coverage:1` (6 weeks) |
+| imaging requirement before injection | lumbar ESI | `demo-payer-b_lesi_v1:medical-necessity-criteria:notes` |
+| x-rays before knee MRI | knee MRI | `demo-payer-a_knee-mri_v1:coverage-criteria:1` |
+| maximum number of injection sessions per year | lumbar ESI | `demo-payer-c_lesi_v1:limitations:1` (then `cms-L39240:limitations:6`) |
+
 ## Changing a text
 
 Edit the text, then update its `sha256` in `manifest.json` with
