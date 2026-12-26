@@ -4,8 +4,9 @@ Every number here comes from a committed JSON file in this folder; the tables ar
 those files by `evals.metrics.render_markdown` (a test keeps them equal). Scoring is defined in
 `evals/metrics.py`, and every result file repeats the definitions.
 
-One model run so far: `extract_v2` × local `qwen2.5:7b-instruct` (`evals/run_eval.py`). It and the
-baselines are scored on the **dev** split only (100 cases; prompt iteration uses dev, reported results use test).
+Three model runs so far, all `extract_v2` (`evals/run_eval.py`): local `qwen2.5:7b-instruct`,
+and Azure OpenAI `gpt-4.1-mini` and `gpt-4.1`. They are compared in
+[`model_comparison.md`](model_comparison.md). They and the baselines are scored on the **dev** split only (100 cases; prompt iteration uses dev, reported results use test).
 
 The generated set shares its sentence templates across dev and test, so a test score on it
 measures how well the templates are covered; the hand-written set (PLAN.md Phase 1, task 2) is the
@@ -17,6 +18,9 @@ main evidence of how extraction handles notes it was not built from.
 | `baseline_majority-v1.dev.json` | the majority answer scored by the field-level evaluator on dev |
 | `baseline_regex-esi-v1.dev.json` | the rules-and-regex baseline (`evals/baselines_regex.py`) scored on dev |
 | `2026-12-26_extract_v2_qwen2.5-7b-instruct_generated-dev.json` (`.md`) | `extract_v2` × local `qwen2.5:7b-instruct` on generated dev, with both baselines on the same cases; the `.md` file holds the tables |
+| `2026-12-26_extract_v2_gpt-4.1-mini_generated-dev.json` (`.md`) | `extract_v2` × Azure OpenAI `gpt-4.1-mini` (regional Standard) on generated dev, same format |
+| `2026-12-26_extract_v2_gpt-4.1_generated-dev.json` (`.md`) | `extract_v2` × Azure OpenAI `gpt-4.1` (regional Standard) on generated dev, same format |
+| `model_comparison.md` | the three models and both baselines side by side, with cost and a recommendation for Tasks 6–7 |
 
 ```bash
 uv run python -m evals.run_baselines --data evals/datasets/extraction/generated.jsonl
