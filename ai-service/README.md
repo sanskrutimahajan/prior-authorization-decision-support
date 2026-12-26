@@ -16,8 +16,9 @@ distractors, stale copied-forward lines and vague mentions) with labels known by
 `evals/datasets/extraction/generated.jsonl`, split 100 dev / 50 test. Warnings are codes
 (`CONFLICT`, `UNIT_MISMATCH`, `RANGE_STATED`, `MENTIONED_NO_VALUE`, `UNSUPPORTED_SCOPE`,
 `SCOPE_UNDETERMINED`, `INJECTION_DETECTED`) that
-the validators keep consistent with the values. `prompts/extract_v2.txt` is the default prompt
-(`extract_v1`, the AI Builder prompt, is kept for the AI Builder replay tests). scopeMatch compares
+the validators keep consistent with the values. `prompts/extract_v3.txt` is the default prompt
+(`extract_v2` was the default before Phase 1 Task 6; `extract_v1`, the AI Builder prompt, is kept
+for the AI Builder replay tests). scopeMatch compares
 names after dropping side, spinal level, ICD-10 code, approach, clinical qualifiers and guidance,
 against the reviewed synonyms in `config/scopes.toml`. How the data was made, its label balance and an always-majority baseline
 (`evals/results/baseline_majority.json`) are in `evals/datasets/extraction/README.md`. The split
