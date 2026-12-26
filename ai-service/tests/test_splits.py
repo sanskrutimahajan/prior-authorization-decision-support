@@ -98,8 +98,10 @@ def test_model_results_are_runs_with_a_model_call_on_this_dataset(tmp_path: Path
     _result(tmp_path / "run.json", DATA.name, {"cache_hits": 0})
     (tmp_path / "notes.json").write_text("not json", encoding="utf-8")
     assert model_results(DATA, tmp_path) == [tmp_path / "run.json"]
-    # the committed results are baselines only, so no model has been scored on this dataset
-    assert model_results(DATA) == []
+    # the committed model run is found; the baseline files (no model call) are not
+    assert [p.name for p in model_results(DATA)] == [
+        "2026-12-26_extract_v2_qwen2.5-7b-instruct_generated-dev.json"
+    ]
 
 
 def test_refreeze_after_a_model_result_needs_force_and_a_reason(tmp_path: Path) -> None:

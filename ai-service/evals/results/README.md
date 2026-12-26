@@ -4,8 +4,8 @@ Every number here comes from a committed JSON file in this folder; the tables ar
 those files by `evals.metrics.render_markdown` (a test keeps them equal). Scoring is defined in
 `evals/metrics.py`, and every result file repeats the definitions.
 
-No model has been run on the extraction dataset yet. The files so far are the baselines, scored on
-the **dev** split only (100 cases; prompt iteration uses dev, reported results use test).
+One model run so far: `extract_v2` × local `qwen2.5:7b-instruct` (`evals/run_eval.py`). It and the
+baselines are scored on the **dev** split only (100 cases; prompt iteration uses dev, reported results use test).
 
 The generated set shares its sentence templates across dev and test, so a test score on it
 measures how well the templates are covered; the hand-written set (PLAN.md Phase 1, task 2) is the
@@ -16,6 +16,7 @@ main evidence of how extraction handles notes it was not built from.
 | `baseline_majority.json` | label balance and the majority answer per field, dev and test (no model, no quotes; `evals/baselines.py`) |
 | `baseline_majority-v1.dev.json` | the majority answer scored by the field-level evaluator on dev |
 | `baseline_regex-esi-v1.dev.json` | the rules-and-regex baseline (`evals/baselines_regex.py`) scored on dev |
+| `2026-12-26_extract_v2_qwen2.5-7b-instruct_generated-dev.json` (`.md`) | `extract_v2` × local `qwen2.5:7b-instruct` on generated dev, with both baselines on the same cases; the `.md` file holds the tables |
 
 ```bash
 uv run python -m evals.run_baselines --data evals/datasets/extraction/generated.jsonl
