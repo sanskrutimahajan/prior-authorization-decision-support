@@ -42,9 +42,28 @@ class Settings(BaseSettings):
     price_input_per_mtok: float | None = Field(default=None, ge=0)
     price_output_per_mtok: float | None = Field(default=None, ge=0)
 
+    # Policy RAG (Phase 2): Azure AI Search and the Azure OpenAI embedding deployment
+    azure_search_endpoint: str | None = None  # https://<service>.search.windows.net
+    azure_search_api_key: SecretStr | None = None
+    azure_search_index: str = "policy-chunks"
+    azure_search_semantic: bool = True  # False when the semantic ranker is not enabled
+    azure_openai_embedding_deployment: str | None = None
+    # USD per 1 million embedding tokens (Azure only); without it cost is reported as null
+    price_embedding_per_mtok: float | None = Field(default=None, ge=0)
+
     prompts_dir: Path = SERVICE_ROOT / "prompts"
     extract_prompt_version: str = "extract_v3"
     max_document_chars: int = Field(default=20_000, gt=0)
+
+    @property
+    def search_configured(self) -> bool:
+        return bool(
+            self.azure_search_endpoint
+            and self.azure_search_api_key
+            and self.azure_openai_base_url
+            and self.azure_openai_api_key
+            and self.azure_openai_embedding_deployment
+        )
 
     @property
     def model_configured(self) -> bool:

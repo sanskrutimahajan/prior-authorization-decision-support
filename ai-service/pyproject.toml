@@ -5,6 +5,7 @@ description = "AI service for the prior-authorization decision support app (see 
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "azure-search-documents>=12.1.0",
     "fastapi>=0.168.4",
     "httpx2>=2.18.2",
     "openai>=3.76.1",

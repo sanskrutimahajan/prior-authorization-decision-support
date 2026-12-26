@@ -106,9 +106,47 @@ AZURE_OPENAI_DEPLOYMENT=gpt-4.1 PRICE_INPUT_PER_MTOK=2.20 PRICE_OUTPUT_PER_MTOK=
   --provider azure --max-calls 250 --max-tokens 500000
 ```
 
+## Policy search (Phase 2, Task 3)
+
+Added 2026-12-26 for the policy RAG. Same subscription and resource group.
+
+| resource | details | cost |
+|---|---|---|
+| `srch-priorauth-payg` | Azure AI Search, **Free** tier, **East US** (East US 2 had no capacity for new search services that day: `InsufficientResourcesAvailable`); 50 MB, 3 indexes, one Free service per subscription; semantic ranker on its free plan | $0 |
+| `text-embedding-3-small` | deployment on `aoai-priorauth-payg` (East US 2), regional Standard, capacity 50 (50K tokens/min), version 1 (the only version; retires 2028-02-09); upgrade option left at the default `OnceNewDefaultVersionAvailable` | $0.022 per 1M tokens (Azure retail price, regional) |
+
+Regional Standard quota for `text-embedding-3-small` in East US 2 was checked first: limit 350
+(thousand tokens/min), 0 used.
+
+```bash
+az cognitiveservices usage list --subscription "$SUB" -l eastus2 \
+  --query "[?name.value=='OpenAI.Standard.text-embedding-3-small']"
+az provider register --subscription "$SUB" -n Microsoft.Search --wait
+az search service create --subscription "$SUB" -g rg-priorauth-payg -n srch-priorauth-payg \
+  -l eastus --sku free
+az search service update --subscription "$SUB" -g rg-priorauth-payg -n srch-priorauth-payg \
+  --semantic-search free
+az cognitiveservices account deployment create --subscription "$SUB" -g rg-priorauth-payg \
+  -n aoai-priorauth-payg --deployment-name text-embedding-3-small \
+  --model-name text-embedding-3-small --model-version 1 --model-format OpenAI \
+  --sku-name Standard --sku-capacity 50
+```
+
+`ai-service/.env` gets `AZURE_SEARCH_ENDPOINT`, `AZURE_SEARCH_API_KEY` (the admin key, written
+straight from `az search admin-key show` without printing it), `AZURE_OPENAI_EMBEDDING_DEPLOYMENT`
+and `PRICE_EMBEDDING_PER_MTOK=0.022`. A new deployment can answer 404 for a few minutes.
+
+```bash
+cd ai-service
+uv run python -m app.policy_rag.index build      # first run: 92 chunks embedded, 6,691 tokens, $0.000147
+uv run python -m app.policy_rag.index build      # second run: 0 embedded, 0 uploaded, 92 unchanged
+uv run python -m app.policy_rag.index search "weeks of physical therapy" --scenario lumbar_esi \
+  --payer "Demo Payer D" --as-of 2026-06-30
+```
+
 ## Tearing down
 
-Deleting the resource group removes the resource and both deployments. The budget is on the
+Deleting the resource group removes the OpenAI resource, its deployments and the search service. The budget is on the
 subscription and stays until deleted.
 
 ```bash
