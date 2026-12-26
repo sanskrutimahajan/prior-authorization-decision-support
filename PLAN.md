@@ -314,6 +314,12 @@ prior-authorization-decision-support/
 6. **Custom connector:** generate OpenAPI from FastAPI, import as a Power Apps custom connector. Wire the "Analyze" button and AI evidence screen to the service. Keep the AI Builder path behind a toggle as fallback.
 7. **Power BI:** add AIRuns and EvidenceProvenance to the model, new page "AI Quality & Cost": runs over time, cost per case, p95 latency, validation failure rate, reviewer override rate (AI value changed before confirm), slicers for prompt version and model.
 
+**Open decision**
+- Which Azure OpenAI endpoint and model the deployed service uses. Phase 1 used regional Standard
+  deployments of `gpt-4.1-mini` and `gpt-4.1` in a pay-as-you-go subscription
+  (`docs/azure-setup.md`) for evals only; both models retire on 2027-04-14. Decide before Task 2
+  (Infra), from the Phase 1 results and the models available then.
+
 **Acceptance criteria**
 - Live Power Apps calls the deployed service end to end.
 - Traces visible in Application Insights for a full case.
@@ -340,6 +346,11 @@ prior-authorization-decision-support/
 - Cache LLM responses in eval runs keyed by (prompt version, model, input hash) to avoid paying twice.
 - Run full evals manually or nightly; CI runs only the subset.
 - Tear down with `terraform destroy` when not demoing.
+- Phase 1 model runs use a separate **pay-as-you-go** subscription: the Azure for Students
+  subscription has no Azure OpenAI quota. It has a $15/month budget on the whole subscription with
+  email alerts at 50/80/100% of actual cost, set before any resource was created. Deployments are
+  pay-per-token Standard only (no provisioned capacity), and eval runs are capped with
+  `--max-calls` and `--max-tokens`. Resources and commands: `docs/azure-setup.md`.
 
 ---
 

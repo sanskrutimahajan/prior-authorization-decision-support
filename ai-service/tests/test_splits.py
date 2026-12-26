@@ -98,9 +98,11 @@ def test_model_results_are_runs_with_a_model_call_on_this_dataset(tmp_path: Path
     _result(tmp_path / "run.json", DATA.name, {"cache_hits": 0})
     (tmp_path / "notes.json").write_text("not json", encoding="utf-8")
     assert model_results(DATA, tmp_path) == [tmp_path / "run.json"]
-    # the committed model run is found; the baseline files (no model call) are not
+    # the committed model runs are found; the baseline files (no model call) are not
     assert [p.name for p in model_results(DATA)] == [
-        "2026-12-26_extract_v2_qwen2.5-7b-instruct_generated-dev.json"
+        "2026-12-26_extract_v2_gpt-4.1-mini_generated-dev.json",
+        "2026-12-26_extract_v2_gpt-4.1_generated-dev.json",
+        "2026-12-26_extract_v2_qwen2.5-7b-instruct_generated-dev.json",
     ]
 
 
