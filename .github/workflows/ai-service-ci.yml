@@ -7,7 +7,7 @@ on:
   pull_request:
   push:
     branches: [main]
-    paths: ["ai-service/**", ".github/workflows/ai-service-ci.yml"]
+    paths: ["ai-service/**", "policies/**", ".github/workflows/ai-service-ci.yml"]
 
 permissions:
   contents: read
@@ -37,7 +37,7 @@ jobs:
           if [ "$EVENT_NAME" != "pull_request" ]; then
             changed=true  # push to main is already path-filtered at the trigger
           elif git diff --name-only HEAD^1 HEAD \
-              | grep -qE '^(ai-service/|\.github/workflows/ai-service-ci\.yml$)'; then
+              | grep -qE '^(ai-service/|policies/|\.github/workflows/ai-service-ci\.yml$)'; then
             changed=true
           else
             changed=false
@@ -47,7 +47,7 @@ jobs:
       - name: Skip (no ai-service changes)
         if: steps.changes.outputs.changed != 'true'
         working-directory: .
-        run: echo "No files under ai-service/ changed; nothing to check."
+        run: echo "No files under ai-service/ or policies/ changed; nothing to check."
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2 (no major tag is published)
         if: steps.changes.outputs.changed == 'true'
         with:

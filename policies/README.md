@@ -1,0 +1,46 @@
+# Policy corpus
+
+Coverage policies the policy RAG (PLAN.md Phase 2) retrieves criteria from. Every stored text is
+listed in [`manifest.json`](manifest.json) with its source and SHA-256, and a contract test
+(`ai-service/tests/test_policy_corpus.py`, also `uv run python -m app.policy_rag.corpus check` in
+`ai-service/`) fails if a text no longer matches its hash, if a text is not listed, if a synthetic
+policy does not say it is fictional, or if a labelled criterion's quote is not found verbatim in
+the section it cites.
+
+## Contents
+
+| folder | what | how it was made |
+|---|---|---|
+| `cms/` | `L39240.txt`: the "Coverage Indications, Limitations, and/or Medical Necessity" section of CMS LCD L39240, *Epidural Steroid Injections for Pain Management* (contractor Noridian Healthcare Solutions), revision effective 04/16/2026, retrieved 2026-12-26 from the [Medicare Coverage Database](https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdid=39240) | `uv run python -m app.policy_rag.cms_lcd --lcd-id 39240 --out ../policies/cms/L39240.txt` (in `ai-service/`; `app/policy_rag/cms_lcd.py`) |
+| `synthetic/` | 5 lumbar epidural steroid injection policies (Demo Payers A–D; Payer D has version 1.0 and 2.0) and 3 knee MRI policies (Demo Payers A–C) | written by hand (drafted with Claude Code); fictional payers |
+| `criteria.json` | the criteria of each synthetic policy, labelled by hand: name, type (`boolean` or `min_number`), threshold, unit, section and verbatim quote; criteria sharing an `any_of_group` combine with OR | written by hand alongside the policies |
+
+Only the coverage section of the LCD is stored, converted from the page's HTML to plain text
+(headings as `## `, list items as `- ` or `1.`, reference markers as `[5]`). Billing and coding
+content, including AMA-licensed CPT code descriptions, is not part of that section and is not
+stored. There is no CMS LCD specifically for knee MRI, so the knee MRI scenario uses synthetic
+policies only.
+
+## Synthetic policies: what differs on purpose
+
+| policy | physical therapy | symptom duration | imaging | other |
+|---|---|---|---|---|
+| Demo Payer A, lumbar ESI 1.0 | ≥ 6 weeks | ≥ 3 months | required | medication trial, functional limitation |
+| Demo Payer B, lumbar ESI 1.0 | ≥ 4 weeks | ≥ 2 months | not required | specialist evaluation, conservative care failed |
+| Demo Payer C, lumbar ESI 1.0 | ≥ 6 weeks **or** a medication trial | ≥ 3 months | required | conservative care failed |
+| Demo Payer D, lumbar ESI 1.0 (2025-01-01) | ≥ 4 weeks | ≥ 2 months | not required | functional limitation; superseded by 2.0 |
+| Demo Payer D, lumbar ESI 2.0 (2026-07-01) | ≥ 6 weeks | ≥ 2 months | required | functional limitation |
+| Demo Payer A, knee MRI 1.0 | ≥ 4 weeks (or home exercise) | ≥ 6 weeks | X-rays within 6 months | exam finding of internal derangement |
+| Demo Payer B, knee MRI 1.0 | — | ≥ 3 months | X-rays | conservative care failed, mechanical symptoms |
+| Demo Payer C, knee MRI 1.0 | ≥ 6 weeks **or** specialist recommends MRI | ≥ 4 weeks | X-rays | — |
+
+Each synthetic text starts with "FICTIONAL DEMONSTRATION POLICY". The labelled criteria have not
+yet had the owner's review; the CMS LCD's criteria are extracted and reviewed in Phase 2, tasks 4
+and 7.
+
+## Changing a text
+
+Edit the text, then update its `sha256` in `manifest.json` with
+`uv run python -m app.policy_rag.corpus hash ../policies/<path>` and fix any criterion whose quote
+no longer matches. A changed policy is a new version: add a new file rather than editing an
+effective one.

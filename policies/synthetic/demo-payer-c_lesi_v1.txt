@@ -1,0 +1,15 @@
+# Demo Payer C: Lumbar Epidural Steroid Injection Coverage
+FICTIONAL DEMONSTRATION POLICY. Not a real payer or a real coverage policy.
+Policy number: DPC-MSK-077
+Version: 1.0
+Effective date: 2025-10-01
+## Indications
+A lumbar epidural steroid injection for lumbar radiculopathy is covered when criteria 1, 2 and 3 are met, and at least one of criteria 4a or 4b is met.
+1. MRI or CT of the lumbar spine is available and is concordant with the symptoms.
+2. Radicular pain has lasted at least 3 months.
+3. Conservative treatment has failed to provide adequate relief.
+4a. At least 6 weeks of physical therapy have been completed.
+4b. A trial of prescription pain medication has been completed.
+## Limitations
+1. No more than four injection sessions per lumbar region in a rolling 12-month period.
+2. Injections must be performed under fluoroscopic or CT guidance.
