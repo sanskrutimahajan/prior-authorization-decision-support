@@ -31,7 +31,9 @@ scenario cards and reviewed by the owner, who verifies every label; reported on 
 instructions and a checker in
 `evals/datasets/extraction/handwritten/`; all 20 notes are written, reviewed and frozen. The runner (`evals/run_eval.py`) runs one prompt
 and model on one dataset split; the first run, `extract_v2` with a local `qwen2.5:7b-instruct`,
-is scored on generated dev (`evals/results/`). No model has been run on a test split.
+is scored on generated dev (`evals/results/`). The test sets have been run once, for milestone
+`phase1` (`extract_v3` × `gpt-4.1-mini`, targets committed first): hand-written accuracy 0.925
+vs 0.490 for regex, generated test 0.956 vs 0.938 (`evals/results/milestone_phase1.md`).
 
 **Eval gate** (`.github/workflows/eval-gate.yml`, settings in `evals/thresholds.yaml`, check in
 `evals/gate.py`): on pull requests that change `prompts/` or `app/extraction/`, the default prompt

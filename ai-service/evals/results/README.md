@@ -6,7 +6,7 @@ those files by `evals.metrics.render_markdown` (a test keeps them equal). Scorin
 
 Three model runs so far, all `extract_v2` (`evals/run_eval.py`): local `qwen2.5:7b-instruct`,
 and Azure OpenAI `gpt-4.1-mini` and `gpt-4.1`. They are compared in
-[`model_comparison.md`](model_comparison.md). They and the baselines are scored on the **dev** split only (100 cases; prompt iteration uses dev, reported results use test).
+[`model_comparison.md`](model_comparison.md). They and the baselines are scored on the **dev** split (100 cases; prompt iteration uses dev, reported results use test). The test sets have been run once, for milestone `phase1` ([`milestone_phase1.md`](milestone_phase1.md)).
 
 The generated set shares its sentence templates across dev and test, so a test score on it
 measures how well the templates are covered; the hand-written set (PLAN.md Phase 1, task 2) is the
@@ -23,6 +23,9 @@ main evidence of how extraction handles notes it was not built from.
 | `2026-12-26_extract_v3_gpt-4.1-mini_generated-dev.json` (`.md`) | Task 6: the latest `extract_v3` × `gpt-4.1-mini` run on generated dev, same format; compare with the `extract_v2` file above |
 | `rescored/2026-12-26_extract_v2_gpt-4.1-mini_generated-dev.json` (`.md`) | the `extract_v2` × `gpt-4.1-mini` answers re-scored from the cache after the instruction-quote validator rule, to compare with v3 under the same validators |
 | `extract_v3_iterations.md` | every `extract_v3` run so far: the prompt change, prompt hash, commit and main scores |
+| `2026-12-26_extract_v3_gpt-4.1-mini_generated-test.json` (`.md`) | milestone `phase1`: `extract_v3` × `gpt-4.1-mini` on the generated **test** split, run once |
+| `2026-12-26_extract_v3_gpt-4.1-mini_handwritten-test.json` (`.md`) | milestone `phase1`: the same on the **hand-written** set, run once |
+| `milestone_phase1.md` | the `phase1` targets, met or not, and both test sets side by side with regex |
 | `model_comparison.md` | the three models and both baselines side by side, with cost and a recommendation for Tasks 6–7 |
 
 ```bash

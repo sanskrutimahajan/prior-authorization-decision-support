@@ -39,9 +39,13 @@ def test_committed_dataset_matches_its_frozen_split() -> None:
     assert not set(manifest["splits"]["dev"]["ids"]) & set(manifest["splits"]["test"]["ids"])
 
 
-def test_no_test_run_has_been_recorded_yet() -> None:
-    # Remove this test when the first milestone uses the test split.
-    assert not ledger_path(DATA).exists()
+def _milestones(data: Path) -> list[str]:
+    lines = ledger_path(data).read_text(encoding="utf-8").splitlines()
+    return [json.loads(line)["milestone"] for line in lines if line]
+
+
+def test_only_milestone_phase1_has_used_the_test_split() -> None:
+    assert _milestones(DATA) == ["phase1"]
 
 
 def test_committed_handwritten_set_matches_its_frozen_split() -> None:
@@ -49,7 +53,7 @@ def test_committed_handwritten_set_matches_its_frozen_split() -> None:
     assert manifest["frozen_on"] == "2026-12-25" and manifest["seed"] is None
     assert {s: manifest["splits"][s]["count"] for s in ("dev", "test")} == {"dev": 0, "test": 20}
     assert [h["reason"] for h in manifest["history"]] == ["initial freeze"]
-    assert not ledger_path(HANDWRITTEN).exists()  # remove when a milestone uses it
+    assert _milestones(HANDWRITTEN) == ["phase1"]
 
 
 def test_results_dir_is_the_same_for_nested_datasets() -> None:
@@ -104,6 +108,7 @@ def test_model_results_are_runs_with_a_model_call_on_this_dataset(tmp_path: Path
         "2026-12-26_extract_v2_gpt-4.1_generated-dev.json",
         "2026-12-26_extract_v2_qwen2.5-7b-instruct_generated-dev.json",
         "2026-12-26_extract_v3_gpt-4.1-mini_generated-dev.json",
+        "2026-12-26_extract_v3_gpt-4.1-mini_generated-test.json",
     ]
 
 
