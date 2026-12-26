@@ -177,7 +177,7 @@ def test_run_is_logged_without_document_text(caplog: pytest.LogCaptureFixture) -
             _settings(),
         )
     (line,) = [r.getMessage() for r in caplog.records if r.name == "app.extraction.service"]
-    assert "prompt=extract_v2" in line and "deployment=fake-deployment" in line
+    assert "prompt=extract_v3" in line and "deployment=fake-deployment" in line
     assert "tokens=100+20" in line and "issues=scope_match_malformed" in line
     assert "Radiculopathy" not in caplog.text and "physical therapy" not in caplog.text
 
@@ -202,7 +202,7 @@ def test_extract_endpoint_returns_validated_evidence(client: TestClient) -> None
     assert res.status_code == 200
     body = res.json()
     assert body["status"] == "ok" and body["evidence"]["scopeMatch"]["value"] is True
-    assert body["run"]["prompt_version"] == "extract_v2"
+    assert body["run"]["prompt_version"] == "extract_v3"
     EvidenceExtraction.model_validate(body["evidence"])
 
 
@@ -335,19 +335,24 @@ def test_local_runs_record_the_provider_and_no_cost() -> None:
     assert (out.run.provider, out.run.cost_usd) == ("local", None)
 
 
-def test_extract_v2_is_the_default_prompt() -> None:
-    assert Settings.model_fields["extract_prompt_version"].default == "extract_v2"
-    text = load_prompt(_settings().prompts_dir, "extract_v2").text.lower()
+def test_extract_v3_is_the_default_prompt() -> None:
+    assert Settings.model_fields["extract_prompt_version"].default == "extract_v3"
+
+
+@pytest.mark.parametrize("version", ["extract_v2", "extract_v3"])
+def test_extract_prompts_keep_the_v2_rules(version: str) -> None:
+    text = load_prompt(_settings().prompts_dir, version).text.lower()
     assert "copied forward" in text and "never a conflict" in text
     assert "six weeks" in text and "tfesi" in text
 
 
-def test_extract_v2_names_every_warning_code_and_renders() -> None:
+@pytest.mark.parametrize("version", ["extract_v2", "extract_v3"])
+def test_extract_prompt_names_every_warning_code_and_renders(version: str) -> None:
     from typing import get_args
 
     from app.schemas.evidence import WarningCode
 
-    prompt = load_prompt(_settings().prompts_dir, "extract_v2")
+    prompt = load_prompt(_settings().prompts_dir, version)
     assert all(code in prompt.text for code in get_args(WarningCode))
     assert "conservative care is providing adequate relief" in prompt.text.lower()
     rendered = render_extraction(prompt, "NOTE TEXT")

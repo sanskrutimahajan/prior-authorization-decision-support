@@ -112,7 +112,7 @@ def test_dev_run_records_identity_hashes_tokens_and_baselines(tmp_path: Path) ->
     assert model.calls == 3
     assert run_info["model"]["deployment"] == "fake-deployment"
     assert run_info["model"]["reported_by_api"] == ["fake-model-2026-01-01"]
-    assert len(run_info["prompt"]["sha256"]) == 64 and run_info["prompt"]["version"] == "extract_v2"
+    assert len(run_info["prompt"]["sha256"]) == 64 and run_info["prompt"]["version"] == "extract_v3"
     assert ds["set"] == "generated" and ds["split"] == "dev" and ds["cases_scored"] == 3
     assert len(ds["sha256"]) == 64 and len(ds["split_labels_sha256"]) == 64
     assert run_info["gate"] == {"split": "dev", "milestone": None, "test_split_run": False}
@@ -238,7 +238,7 @@ def test_worst_cases_list_wrong_fields_most_first(tmp_path: Path) -> None:
 def test_result_files_are_named_and_rendered(tmp_path: Path) -> None:
     report = _run(_small(tmp_path), "dev", AnswerModel(), tmp_path)
     path = write(report, tmp_path / "results")
-    assert path.name == "2026-12-26_extract_v2_fake-deployment_generated-dev.json"
+    assert path.name == "2026-12-26_extract_v3_fake-deployment_generated-dev.json"
     assert json.loads(path.read_text(encoding="utf-8")) == json.loads(json.dumps(report))
     md = path.with_suffix(".md").read_text(encoding="utf-8")
     for text in ("## generated", "model raw", "regex validated", "majority raw", "worst cases"):
