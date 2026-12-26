@@ -1,0 +1,121 @@
+{
+  "note": "Every stored policy text with its source and SHA-256. A contract test (ai-service/tests/test_policy_corpus.py) fails if a text no longer matches its hash. Synthetic policies are fictional, drafted with Claude Code for this project.",
+  "documents": [
+    {
+      "doc_id": "cms-L39240",
+      "path": "cms/L39240.txt",
+      "source": "cms",
+      "scenario": "lumbar_esi",
+      "title": "LCD L39240: Epidural Steroid Injections for Pain Management",
+      "publisher": "Centers for Medicare & Medicaid Services (contractor: Noridian Healthcare Solutions, LLC)",
+      "url": "https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdid=39240",
+      "retrieved": "2026-12-26",
+      "original_effective_date": "2022-06-19",
+      "effective_date": "2026-04-16",
+      "stored_section": "Coverage Indications, Limitations, and/or Medical Necessity",
+      "made_by": "uv run python -m app.policy_rag.cms_lcd --lcd-id 39240 --out ../policies/cms/L39240.txt",
+      "note": "Only the coverage section is stored, converted to plain text by the script; billing and coding content (CPT tables) is not stored.",
+      "sha256": "df859180a35fcc399bfd5f3750051206d82b43f51de58fae511822c1f07b9957"
+    },
+    {
+      "doc_id": "demo-payer-a_knee-mri_v1",
+      "path": "synthetic/demo-payer-a_knee-mri_v1.txt",
+      "source": "synthetic",
+      "scenario": "knee_mri",
+      "title": "Demo Payer A: MRI of the Knee",
+      "payer": "Demo Payer A",
+      "policy_number": "DPA-IMG-102",
+      "version": "1.0",
+      "effective_date": "2026-01-01",
+      "sha256": "66385874a168f5d7b83b77a2982fa3c9acbe12b554803b4551d0002ad1ceccb7"
+    },
+    {
+      "doc_id": "demo-payer-a_lesi_v1",
+      "path": "synthetic/demo-payer-a_lesi_v1.txt",
+      "source": "synthetic",
+      "scenario": "lumbar_esi",
+      "title": "Demo Payer A: Lumbar Epidural Steroid Injection",
+      "payer": "Demo Payer A",
+      "policy_number": "DPA-SPINE-014",
+      "version": "1.0",
+      "effective_date": "2026-01-01",
+      "sha256": "e5684d8974c52a486cead3cf7fbf5ecfc75c7412eed6fb3d485d079c456cec88"
+    },
+    {
+      "doc_id": "demo-payer-b_knee-mri_v1",
+      "path": "synthetic/demo-payer-b_knee-mri_v1.txt",
+      "source": "synthetic",
+      "scenario": "knee_mri",
+      "title": "Demo Payer B: Knee MRI (Non-Contrast)",
+      "payer": "Demo Payer B",
+      "policy_number": "DPB-RAD-044",
+      "version": "1.0",
+      "effective_date": "2026-03-01",
+      "sha256": "5a1adb6a28876c55de53a9a74cc76e524a2a724952416aff3558e5e0e6034aa0"
+    },
+    {
+      "doc_id": "demo-payer-b_lesi_v1",
+      "path": "synthetic/demo-payer-b_lesi_v1.txt",
+      "source": "synthetic",
+      "scenario": "lumbar_esi",
+      "title": "Demo Payer B: Epidural Steroid Injection, Lumbar Region",
+      "payer": "Demo Payer B",
+      "policy_number": "DPB-PAIN-203",
+      "version": "1.0",
+      "effective_date": "2026-03-01",
+      "sha256": "f38fd32432302104f9529c8113bce48a89a87b64a1e6e640c2006e2c300b3644"
+    },
+    {
+      "doc_id": "demo-payer-c_knee-mri_v1",
+      "path": "synthetic/demo-payer-c_knee-mri_v1.txt",
+      "source": "synthetic",
+      "scenario": "knee_mri",
+      "title": "Demo Payer C: Magnetic Resonance Imaging of the Knee",
+      "payer": "Demo Payer C",
+      "policy_number": "DPC-IMG-019",
+      "version": "1.0",
+      "effective_date": "2025-10-01",
+      "sha256": "599412d54ea0a919cce4e9e5ce59f0d5460a62e81c1e9c40ced36a110eca3b8d"
+    },
+    {
+      "doc_id": "demo-payer-c_lesi_v1",
+      "path": "synthetic/demo-payer-c_lesi_v1.txt",
+      "source": "synthetic",
+      "scenario": "lumbar_esi",
+      "title": "Demo Payer C: Lumbar Epidural Steroid Injection Coverage",
+      "payer": "Demo Payer C",
+      "policy_number": "DPC-MSK-077",
+      "version": "1.0",
+      "effective_date": "2025-10-01",
+      "sha256": "7c1de0fc8781849ca026fccc5e5421fe0917c20d97b00601fd5dcd07488f4b76"
+    },
+    {
+      "doc_id": "demo-payer-d_lesi_v1",
+      "path": "synthetic/demo-payer-d_lesi_v1.txt",
+      "source": "synthetic",
+      "scenario": "lumbar_esi",
+      "title": "Demo Payer D: Lumbar Epidural Steroid Injections",
+      "payer": "Demo Payer D",
+      "policy_number": "DPD-SPN-031",
+      "version": "1.0",
+      "effective_date": "2025-01-01",
+      "superseded_by": {
+        "version": "2.0",
+        "effective_date": "2026-07-01"
+      },
+      "sha256": "c3bb6e836b801f52665296f3c4c714f11723dd56cd443385543ad0388b54807b"
+    },
+    {
+      "doc_id": "demo-payer-d_lesi_v2",
+      "path": "synthetic/demo-payer-d_lesi_v2.txt",
+      "source": "synthetic",
+      "scenario": "lumbar_esi",
+      "title": "Demo Payer D: Lumbar Epidural Steroid Injections",
+      "payer": "Demo Payer D",
+      "policy_number": "DPD-SPN-031",
+      "version": "2.0",
+      "effective_date": "2026-07-01",
+      "sha256": "2af5c093a37f6dac932ab0d7c4524505c6ef6485b5fa73e6a318981b8403694d"
+    }
+  ]
+}

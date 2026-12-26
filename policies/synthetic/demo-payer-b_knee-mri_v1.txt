@@ -1,0 +1,13 @@
+# Demo Payer B: Knee MRI (Non-Contrast)
+FICTIONAL DEMONSTRATION POLICY. Not a real payer or a real coverage policy.
+Policy number: DPB-RAD-044
+Version: 1.0
+Effective date: 2026-03-01
+## Medical Necessity Criteria
+Approval requires each of the following:
+1. Plain radiographs of the knee have been obtained.
+2. Symptoms have persisted for at least 3 months.
+3. Conservative treatment has failed to provide adequate relief.
+4. The member reports mechanical symptoms such as locking, catching or giving way.
+## Not Medically Necessary
+1. MRI for knee osteoarthritis already confirmed on radiographs, when surgery is not being considered.

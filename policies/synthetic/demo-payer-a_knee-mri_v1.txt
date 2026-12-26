@@ -1,0 +1,15 @@
+# Demo Payer A: MRI of the Knee
+FICTIONAL DEMONSTRATION POLICY. Not a real payer or a real coverage policy.
+Policy number: DPA-IMG-102
+Version: 1.0
+Effective date: 2026-01-01
+## Scope
+This policy applies to MRI of the knee without contrast requested for knee pain or suspected internal derangement.
+## Coverage Criteria
+Knee MRI is considered medically necessary when all of the following are documented:
+1. Knee X-rays have been completed within the last 6 months.
+2. Knee pain has been present for at least 6 weeks.
+3. The member has completed at least 4 weeks of physical therapy or a supervised home exercise program.
+4. The physical examination documents a finding suggestive of internal derangement (for example joint line tenderness, effusion or a positive McMurray test).
+## Exceptions
+The 6-week duration and therapy requirements do not apply after acute trauma with suspected ligament rupture or when the knee is locked.

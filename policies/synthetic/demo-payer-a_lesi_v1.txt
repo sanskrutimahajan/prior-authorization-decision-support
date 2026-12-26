@@ -1,0 +1,19 @@
+# Demo Payer A: Lumbar Epidural Steroid Injection
+FICTIONAL DEMONSTRATION POLICY. Not a real payer or a real coverage policy.
+Policy number: DPA-SPINE-014
+Version: 1.0
+Effective date: 2026-01-01
+## Scope
+This policy applies to lumbar epidural steroid injections (interlaminar or transforaminal) requested for lumbar radiculopathy.
+## Coverage Criteria
+A lumbar epidural steroid injection is considered medically necessary when all of the following are documented:
+1. Advanced imaging of the lumbar spine (MRI or CT) has been completed and is available for review.
+2. The member has completed at least 6 weeks of physical therapy for the current episode.
+3. Radicular symptoms have been present for at least 3 months.
+4. The member has completed a trial of anti-inflammatory or neuropathic pain medication.
+5. The pain causes a documented functional limitation in walking, standing, sitting or daily activities.
+## Exclusions
+1. Injections for non-specific low back pain without radicular findings are not covered.
+2. A predetermined series of injections is not covered.
+## Documentation Requirements
+The request must include the treating clinician's note and the imaging report. Missing documentation results in a pended request.

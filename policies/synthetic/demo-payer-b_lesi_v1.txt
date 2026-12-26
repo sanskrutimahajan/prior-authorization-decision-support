@@ -1,0 +1,17 @@
+# Demo Payer B: Epidural Steroid Injection, Lumbar Region
+FICTIONAL DEMONSTRATION POLICY. Not a real payer or a real coverage policy.
+Policy number: DPB-PAIN-203
+Version: 1.0
+Effective date: 2026-03-01
+## Applicability
+Applies to requests for lumbar epidural steroid injection for lumbar radiculopathy in adult members.
+## Medical Necessity Criteria
+Approval requires each of the following:
+1. Physical therapy of at least 4 weeks has been completed without adequate relief.
+2. Symptoms have persisted for at least 2 months.
+3. The member has been evaluated by a spine, pain management or physiatry specialist.
+4. Conservative treatment has failed to provide adequate relief.
+Imaging is not required before a first injection unless red-flag symptoms are present.
+## Not Medically Necessary
+1. Injection at more than two lumbar levels in one session.
+2. Injection when the diagnosis is axial back pain without radicular symptoms.
