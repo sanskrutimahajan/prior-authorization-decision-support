@@ -103,6 +103,7 @@ def test_model_results_are_runs_with_a_model_call_on_this_dataset(tmp_path: Path
         "2026-12-26_extract_v2_gpt-4.1-mini_generated-dev.json",
         "2026-12-26_extract_v2_gpt-4.1_generated-dev.json",
         "2026-12-26_extract_v2_qwen2.5-7b-instruct_generated-dev.json",
+        "2026-12-26_extract_v3_gpt-4.1-mini_generated-dev.json",
     ]
 
 

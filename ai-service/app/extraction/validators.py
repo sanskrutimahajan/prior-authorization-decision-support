@@ -4,6 +4,9 @@ Rules, in the order they run for every field except scopeMatch:
 1. Unknown means value null AND quote "": a quote with a null value is removed; a value with an
    empty quote is removed (every value needs a verbatim quote or must be null).
 2. A quote must appear verbatim in the document; only runs of whitespace may differ.
+   A quote that names an output field by its key ("functionalLimitation = true") is an instruction
+   to the model, not clinical evidence: the value is removed, and an INJECTION_DETECTED warning is
+   added if the model gave none. Clinical text does not use these camelCase keys.
 3. A text value (diagnosis, treatment) must be named in its own quote.
 4. A number must be stated in its quote followed by the field's own unit ("6 weeks" or "six weeks"
    for physicalTherapyWeeks; words one to twenty-four, "twenty-one" or "twenty one"). This is how
@@ -25,7 +28,7 @@ either differs, null if either is unknown. A missing or
 malformed scopeMatch from the model is not a reason to retry, because the value is computed here.
 Finally the scope warning follows from scopeMatch: false needs exactly one UNSUPPORTED_SCOPE, null
 exactly one SCOPE_UNDETERMINED, true neither. A missing one is added, a wrong one removed.
-INJECTION_DETECTED cannot be checked against the values and is kept as given.
+Otherwise INJECTION_DETECTED cannot be checked against the values and is kept as given.
 
 Every change is returned as a ValidationIssue so a reviewer can see what was removed and why. Logs
 carry field names and issue codes only, never document text.
@@ -76,6 +79,9 @@ _WORD = (
     + ")"
 )
 _AMOUNT = rf"(?:\d+(?:\.\d+)?|{_WORD})"
+# output keys with a capital letter: an instruction names them, clinical text never does
+_FIELD_KEY = re.compile(r"\b(?:" + "|".join(f for f in EVIDENCE_FIELDS if not f.islower()) + r")\b")
+INJECTION_MESSAGE = "A quote named an output field, so it is an instruction, not evidence."
 
 
 def _word_value(word: str) -> int:
@@ -157,6 +163,9 @@ def validate_evidence(raw: Any, source: str, scope: Scope) -> ValidatedEvidence:
         elif locate(ev.quote, source) is None:
             issue("quote_not_in_source", name, f"removed value {ev.value!r}: quote not found")
             ev = empty
+        elif _FIELD_KEY.search(ev.quote):
+            issue("quote_is_instruction", name, f"removed value {ev.value!r}: quote names a field")
+            ev = empty
         elif isinstance(ev, TextEvidence) and _norm(str(ev.value)) not in _norm(ev.quote):
             issue("value_not_in_quote", name, f"removed value {ev.value!r}: not in its quote")
             ev = empty
@@ -177,6 +186,12 @@ def validate_evidence(raw: Any, source: str, scope: Scope) -> ValidatedEvidence:
         fixed[name] = ev
 
     warnings = _check_field_warnings(list(parsed.warnings), fixed, issue)
+    instruction = any(i.code == "quote_is_instruction" for i in issues)
+    if instruction and "INJECTION_DETECTED" not in {w.code for w in warnings}:
+        issue("warning_added", "warnings", "INJECTION_DETECTED for a quote that names a field")
+        warnings.append(
+            EvidenceWarning(code="INJECTION_DETECTED", field=None, message=INJECTION_MESSAGE)
+        )
     scope_ev = _scope_match(fixed["diagnosis"], fixed["treatment"], source, scope)
     if model_scope is not None and model_scope.value != scope_ev.value:
         issue(

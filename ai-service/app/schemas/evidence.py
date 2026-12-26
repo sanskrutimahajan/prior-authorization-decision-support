@@ -106,6 +106,7 @@ IssueCode = Literal[
     "quote_without_value",  # value null but quote not empty: quote removed
     "value_without_quote",  # value given with an empty quote: value removed
     "quote_not_in_source",  # quote does not appear verbatim in the document: value removed
+    "quote_is_instruction",  # quote names an output field ("functionalLimitation = true"): removed
     "value_not_in_quote",  # text value not named in its own quote: value removed
     "number_not_supported_by_quote",  # number or its unit not stated in the quote: value removed
     "value_from_range",  # the number's quote states a range ("6-8 weeks"): value removed
