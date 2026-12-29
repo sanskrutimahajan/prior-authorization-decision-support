@@ -144,6 +144,75 @@ uv run python -m app.policy_rag.index search "weeks of physical therapy" --scena
   --payer "Demo Payer D" --as-of 2026-06-30
 ```
 
+## Dataverse Draft rules (Phase 2, Task 5)
+
+Added 2026-12-29. `app/policy_rag/requirements.py` writes extracted criteria to the app's
+Requirements table (`cr36f_priorauthorizationrequirement`) as inactive Drafts. It signs in
+app-only (client credentials) as its own application user, so no person's account is used and
+its access is limited to one table. Everything below is free: app registrations and application
+users need no license.
+
+The Dataverse environment is a Developer environment in a university tenant. The account may be
+closed after graduation (risk note in PLAN.md).
+
+**1. App registration** `priorauth-ai-service`, single tenant, with a client secret that expires
+after 6 months. The Entra admin center refused app registration for this student account (401),
+so the Azure CLI was used, signed in to the university tenant:
+
+```bash
+az login --tenant <tenant-domain> --allow-no-subscriptions
+az ad app create --display-name priorauth-ai-service --sign-in-audience AzureADMyOrg
+az ad sp create --id <app-id>
+# the secret goes straight into ai-service/.env, never printed or committed
+az ad app credential reset --id <app-id> --display-name ai-service --years 0.5 --query password -o tsv
+```
+
+No API permission is added: app-only Dataverse access comes from the application user's
+security role, not from `user_impersonation`.
+
+**2. Security role** `AI Criteria Writer` (Power Platform admin center → environment → Settings →
+Users + permissions → Security roles), App Opener privileges off:
+
+| table | privileges |
+|---|---|
+| Prior Authorization Requirement | Create, Read, Write: Organization. Delete, Append, Append To, Assign, Share: None |
+| Entity, Entity Key, Attribute, Relationship, Option Set (Customization) | Read: Organization. Dataverse needs all of these to read a table's metadata; the writer checks columns, choices and key before planning |
+
+**3. Application user** for the app id (Settings → Users + permissions → Application users →
+New app user), business unit the root, role `AI Criteria Writer` only.
+
+**4. Columns** added to Prior Authorization Requirement (make.powerapps.com → Tables), all
+optional, so the app's own rows and forms are unaffected:
+
+| column | type |
+|---|---|
+| Criterion Key (`cr36f_criterionkey`) | text 100, **alternate key** `Criterion Key` |
+| Policy Version (`cr36f_policyversion`) | text 100 |
+| Effective Date (`cr36f_effectivedate`) | date only, time-zone independent |
+| Source Citation (`cr36f_sourcecitation`) | text (text area format) 4000 |
+| Status (`cr36f_status`) | choice: Draft, Active, Retired; no default |
+| Duration Unit (`cr36f_durationunit`) | text 100 |
+| Qualifier (`cr36f_qualifier`) | text 100 |
+| Any Of Group (`cr36f_anyofgroup`) | text 100 |
+| Source Run (`cr36f_sourcerun`) | text 100 |
+
+`ai-service/.env` gets `DATAVERSE_URL`, `DATAVERSE_TENANT_ID`, `DATAVERSE_CLIENT_ID` and
+`DATAVERSE_CLIENT_SECRET` (placeholders in `.env.example`).
+
+```bash
+cd ai-service
+# dry run (default): checks the table, prints each row and its action; writes nothing
+uv run python -m app.policy_rag.requirements evals/results/criteria/2026-12-29_criteria_v2_gpt-4.1-mini_dev.json
+# writes the Drafts
+uv run python -m app.policy_rag.requirements evals/results/criteria/2026-12-29_criteria_v2_gpt-4.1-mini_dev.json --write
+```
+
+First write on 2026-12-29: 22 created. Second run: 22 unchanged, nothing written. Creates use POST
+for keys that are missing; an upsert by alternate key with `If-None-Match: *` answered 404 in this
+environment, so it is not used. Metadata reads needed Read on Entity, Attribute and Relationship
+before they worked (Dataverse named each missing privilege in turn); Entity Key and Option Set
+were added at the same time.
+
 ## Tearing down
 
 Deleting the resource group removes the OpenAI resource, its deployments and the search service. The budget is on the

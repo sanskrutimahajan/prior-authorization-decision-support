@@ -8,6 +8,7 @@ dependencies = [
     "azure-search-documents>=12.1.0",
     "fastapi>=0.168.4",
     "httpx2>=2.18.2",
+    "msal>=1.40.0",
     "openai>=3.76.1",
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.4",

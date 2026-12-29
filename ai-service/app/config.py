@@ -51,6 +51,13 @@ class Settings(BaseSettings):
     # USD per 1 million embedding tokens (Azure only); without it cost is reported as null
     price_embedding_per_mtok: float | None = Field(default=None, ge=0)
 
+    # Dataverse (Phase 2 Task 5): app-only sign-in of the priorauth-ai-service app registration,
+    # which has only the "AI Criteria Writer" role (docs/azure-setup.md)
+    dataverse_url: str | None = None  # https://<org>.crm.dynamics.com
+    dataverse_tenant_id: str | None = None
+    dataverse_client_id: str | None = None
+    dataverse_client_secret: SecretStr | None = None
+
     prompts_dir: Path = SERVICE_ROOT / "prompts"
     extract_prompt_version: str = "extract_v3"
     max_document_chars: int = Field(default=20_000, gt=0)
@@ -63,6 +70,15 @@ class Settings(BaseSettings):
             and self.azure_openai_base_url
             and self.azure_openai_api_key
             and self.azure_openai_embedding_deployment
+        )
+
+    @property
+    def dataverse_configured(self) -> bool:
+        return bool(
+            self.dataverse_url
+            and self.dataverse_tenant_id
+            and self.dataverse_client_id
+            and self.dataverse_client_secret
         )
 
     @property
