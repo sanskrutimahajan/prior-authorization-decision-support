@@ -1,0 +1,108 @@
+{
+  "status": "ok",
+  "policy": {
+    "doc_id": "cms-L39240",
+    "payer": "CMS",
+    "scenario": "lumbar_esi",
+    "version": null,
+    "effective_date": "2026-04-16"
+  },
+  "retrieved": [
+    "cms-L39240:covered-indications:1",
+    "cms-L39240:covered-indications:3",
+    "cms-L39240:covered-indications:6",
+    "cms-L39240:covered-indications:notes",
+    "cms-L39240:covered-indications:5",
+    "cms-L39240:covered-indications:4",
+    "cms-L39240:covered-indications:7",
+    "cms-L39240:limitations:7",
+    "cms-L39240:covered-indications:9",
+    "cms-L39240:covered-indications:2"
+  ],
+  "criteria": [
+    {
+      "name": "imagingAvailable",
+      "type": "boolean",
+      "threshold": null,
+      "unit": null,
+      "any_of_group": null,
+      "qualifier": null,
+      "citation": {
+        "doc_id": "cms-L39240",
+        "chunk_id": "cms-L39240:covered-indications:1",
+        "section": "Covered Indications",
+        "quote": "History, physical examination, and concordant radiological image-based diagnostic testing supporting one of the following[5]:"
+      },
+      "effective_date": "2026-04-16",
+      "policy_version": null
+    },
+    {
+      "name": "conservativeTreatmentFailed",
+      "type": "boolean",
+      "threshold": null,
+      "unit": null,
+      "any_of_group": null,
+      "qualifier": "inability to tolerate noninvasive conservative care or medical documentation of failure to respond to four (4) weeks of noninvasive conservative care",
+      "citation": {
+        "doc_id": "cms-L39240",
+        "chunk_id": "cms-L39240:covered-indications:1",
+        "section": "Covered Indications",
+        "quote": "Pain duration of at least four (4) weeks, and the inability to tolerate noninvasive conservative care or medical documentation of failure to respond to four (4) weeks of noninvasive conservative care or acute herpes zoster refractory to conservative management where a four (4) week wait is not required.[9]"
+      },
+      "effective_date": "2026-04-16",
+      "policy_version": null
+    },
+    {
+      "name": "functionalLimitation",
+      "type": "boolean",
+      "threshold": null,
+      "unit": null,
+      "any_of_group": null,
+      "qualifier": "Radiculopathy, radicular pain and/or neurogenic claudication is severe enough to greatly impact quality of life or function",
+      "citation": {
+        "doc_id": "cms-L39240",
+        "chunk_id": "cms-L39240:covered-indications:1",
+        "section": "Covered Indications",
+        "quote": "Radiculopathy, radicular pain and/or neurogenic claudication is severe enough to greatly impact quality of life or function. An objective pain scale or functional assessment must be performed at baseline (prior to interventions). The same scale* must be repeated at each follow-up for assessment of response."
+      },
+      "effective_date": "2026-04-16",
+      "policy_version": null
+    }
+  ],
+  "unmapped": [
+    {
+      "summary": "Active rehabilitation or exercise program participation",
+      "citation": {
+        "doc_id": "cms-L39240",
+        "chunk_id": "cms-L39240:covered-indications:9",
+        "section": "Covered Indications",
+        "quote": "Patient’s should be part of an active rehabilitation program, home exercise program or functional restoration program.[10,12]"
+      }
+    }
+  ],
+  "issues": [
+    {
+      "code": "qualifier_not_in_quote",
+      "name": "imagingAvailable",
+      "message": "lumbar MRI or CT has been done or is available"
+    },
+    {
+      "code": "threshold_not_in_quote",
+      "name": "symptomsDurationMonths",
+      "message": "1.0"
+    }
+  ],
+  "errors": [],
+  "run": {
+    "provider": "azure",
+    "prompt_version": "criteria_v2",
+    "prompt_sha256": "a7a90fae913a82ba6da889674ead92421748e46e31ef0b86e8ae00d402654fb7",
+    "model": "gpt-4.1-mini-2025-04-14",
+    "deployment": "gpt-4.1-mini",
+    "attempts": 1,
+    "prompt_tokens": 2275,
+    "completion_tokens": 524,
+    "latency_ms": 4228.7,
+    "cost_usd": 0.001923
+  }
+}

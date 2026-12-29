@@ -92,6 +92,31 @@ Sample searches on 2026-12-26 (top hit shown; retrieval is evaluated in Task 7):
 | x-rays before knee MRI | knee MRI | `demo-payer-a_knee-mri_v1:coverage-criteria:1` |
 | maximum number of injection sessions per year | lumbar ESI | `demo-payer-c_lesi_v1:limitations:1` (then `cms-L39240:limitations:6`) |
 
+## Criteria extraction
+
+`ai-service/app/policy_rag/criteria.py` turns a policy into criteria with citations. Given a payer
+("CMS" for the LCD), a scenario, a diagnosis and a date, it picks the one policy in force, retrieves
+its 10 most relevant chunks, and asks gpt-4.1-mini (`prompts/criteria_v2.txt`) for criteria: a name
+from the scenario's fixed list, a type, a threshold and unit, an optional OR group and qualifier,
+the cited chunk and a verbatim quote. Validation drops an entry whose name is not in the list,
+whose chunk was not retrieved, whose quote is not in that chunk, or whose threshold is missing or
+not in the quote; a qualifier that is not part of the quote is removed. The document, section,
+effective date and version come from the cited chunk.
+
+```bash
+cd ai-service
+AZURE_OPENAI_DEPLOYMENT=gpt-4.1-mini uv run python -m app.policy_rag.criteria \
+  --payer "Demo Payer C" --scenario lumbar_esi --diagnosis "lumbar radiculopathy"
+```
+
+Dev results (tuning only; `evals/datasets/criteria/splits.json` holds Payer C knee MRI and Payer D
+v1/v2 back for Task 7): `criteria_v2` found all 22 labelled criteria on the five dev policies with
+no extras, the right thresholds, citations and OR groups, and 6 of 6 qualifiers
+([iterations](../ai-service/evals/results/criteria/criteria_iterations.md)). One CMS L39240 run was
+reviewed by hand ([review](../ai-service/evals/results/criteria/2026-12-29_criteria_v2_gpt-4.1-mini_cms-L39240.md)):
+three criteria and one unmapped requirement kept; validation dropped a 4-week duration the model
+had converted to 1 month.
+
 ## Labels: qualifiers, notes and known gaps
 
 The labelled criteria of the five dev policies were reviewed by the owner on 2026-12-29. Besides
