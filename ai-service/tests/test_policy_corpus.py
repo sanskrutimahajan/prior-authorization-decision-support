@@ -54,6 +54,23 @@ def test_a_quote_outside_its_section_fails(corpus: Path) -> None:
     assert any("quote not found in 'Exclusions'" in p for p in check_corpus(corpus))
 
 
+def test_a_qualifier_outside_its_quote_and_a_misquoted_gap_fail(corpus: Path) -> None:
+    labels = json.loads((corpus / "criteria.json").read_text(encoding="utf-8"))
+    pt = labels["criteria"]["demo-payer-a_lesi_v1"][1]
+    assert pt["qualifier"] == "for the current episode"
+    pt["qualifier"] = "for the last episode"
+    labels["known_gaps"]["demo-payer-a_knee-mri_v1"][0]["quote"] = "Trauma waives everything."
+    (corpus / "criteria.json").write_text(json.dumps(labels), encoding="utf-8")
+    problems = check_corpus(corpus)
+    assert "demo-payer-a_lesi_v1/physicalTherapyWeeks: qualifier not found in its quote" in problems
+    assert "demo-payer-a_knee-mri_v1/K3: gap quote not found in 'Exceptions'" in problems
+
+
+def test_known_gaps_are_recorded() -> None:
+    gaps = load_json(POLICIES / "criteria.json")["known_gaps"]
+    assert {g["id"] for items in gaps.values() for g in items} == {"B3", "K3"}
+
+
 def test_an_unlisted_text_and_a_missing_marker_fail(corpus: Path) -> None:
     (corpus / "synthetic" / "extra.txt").write_text("# Extra\n", encoding="utf-8")
     problems = check_corpus(corpus)

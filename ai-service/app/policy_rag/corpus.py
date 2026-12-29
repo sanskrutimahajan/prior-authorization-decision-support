@@ -6,7 +6,10 @@ snapshot: adapted from ai-layer ADR-002). `check_corpus` is the contract the tes
   listed;
 - every synthetic policy says it is fictional;
 - every labelled criterion in `policies/criteria.json` cites a listed document, and its quote is
-  found verbatim in the cited section (only runs of whitespace may differ).
+  found verbatim in the cited section (only runs of whitespace may differ); its optional
+  `qualifier` is found verbatim in its quote;
+- every known gap (a rule the criterion types cannot model) cites a listed document, and its quote
+  is found verbatim in the cited section.
 
 Sections are the `## ` headings of a stored text; text before the first heading belongs to the
 section named "" (the header).
@@ -45,7 +48,8 @@ def sections(text: str) -> dict[str, str]:
     return {name: "\n".join(lines) for name, lines in found.items()}
 
 
-def _contains(haystack: str, quote: str) -> bool:
+def contains_quote(haystack: str, quote: str) -> bool:
+    """`quote` appears in `haystack`; only runs of whitespace may differ."""
     tokens = quote.split()
     return bool(tokens) and re.search(r"\s+".join(map(re.escape, tokens)), haystack) is not None
 
@@ -77,7 +81,8 @@ def check_corpus(root: Path = POLICIES) -> list[str]:
         if path.relative_to(root).as_posix() not in listed:
             problems.append(f"{path.relative_to(root).as_posix()} is not in manifest.json")
 
-    criteria = load_json(root / "criteria.json")["criteria"]
+    labels = load_json(root / "criteria.json")
+    criteria = labels["criteria"]
     for doc_id, items in criteria.items():
         if doc_id not in texts:
             problems.append(f"criteria cite {doc_id}, which is not a stored document")
@@ -87,8 +92,20 @@ def check_corpus(root: Path = POLICIES) -> list[str]:
             section = by_section.get(c["section"])
             if section is None:
                 problems.append(f"{doc_id}/{c['name']}: no section {c['section']!r}")
-            elif not _contains(section, c["quote"]):
+            elif not contains_quote(section, c["quote"]):
                 problems.append(f"{doc_id}/{c['name']}: quote not found in {c['section']!r}")
+            qualifier = c.get("qualifier")
+            if qualifier is not None and not contains_quote(c["quote"], qualifier):
+                problems.append(f"{doc_id}/{c['name']}: qualifier not found in its quote")
+    for doc_id, gaps in labels.get("known_gaps", {}).items():
+        if doc_id not in texts:
+            problems.append(f"known gaps cite {doc_id}, which is not a stored document")
+            continue
+        by_section = sections(texts[doc_id])
+        for g in gaps:
+            section = by_section.get(g["section"])
+            if section is None or not contains_quote(section, g["quote"]):
+                problems.append(f"{doc_id}/{g['id']}: gap quote not found in {g['section']!r}")
     return problems
 
 

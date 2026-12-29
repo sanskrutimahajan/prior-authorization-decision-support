@@ -1,0 +1,22 @@
+{
+  "frozen_on": "2026-12-29",
+  "labels": "policies/criteria.json",
+  "splits": {
+    "dev": [
+      "demo-payer-a_lesi_v1",
+      "demo-payer-b_lesi_v1",
+      "demo-payer-c_lesi_v1",
+      "demo-payer-a_knee-mri_v1",
+      "demo-payer-b_knee-mri_v1"
+    ],
+    "test": [
+      "demo-payer-c_knee-mri_v1",
+      "demo-payer-d_lesi_v1",
+      "demo-payer-d_lesi_v2"
+    ]
+  },
+  "labels_sha256": {
+    "dev": "98b21606bdf497a8bb9a39c0d25ee78990d6b6edc1d19db98fce161c8b799387",
+    "test": "510aeb983d95c21177c73d69b5a1d6fdfeb3b5c2a364b03bba394e0f2b297782"
+  }
+}

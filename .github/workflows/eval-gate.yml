@@ -1,6 +1,6 @@
 name: eval gate
 
-# PLAN.md Phase 1, task 7. On pull requests that change the prompts or the extraction code, run
+# PLAN.md Phase 1, task 7. On pull requests that change the extraction prompts or code, run
 # the default prompt on the generated dev split with the gate model (a paid Azure OpenAI call,
 # about $0.13 per run, capped per run) and compare it with main's committed baseline run.
 # The settings and the baseline are read from the base branch, so a pull request cannot loosen
@@ -8,7 +8,8 @@ name: eval gate
 on:
   pull_request:
     paths:
-      - "ai-service/prompts/**"
+      - "ai-service/prompts/extract_*"
+      - "ai-service/prompts/retry_*"
       - "ai-service/app/extraction/**"
 
 permissions:
