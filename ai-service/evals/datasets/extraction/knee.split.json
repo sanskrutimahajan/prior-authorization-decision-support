@@ -1,0 +1,91 @@
+{
+  "manifest_version": 1,
+  "dataset": "knee.jsonl",
+  "dataset_sha256": "6aa92718b2f7f8a6ac47936bcc431179dcf80380d45e6b7055f5023006a93b7f",
+  "frozen_on": "2026-12-29",
+  "generator": "evals/generators/knee.py",
+  "seed": 7,
+  "splits": {
+    "dev": {
+      "count": 40,
+      "ids": [
+        "knee-complete-02",
+        "knee-complete-03",
+        "knee-complete-04",
+        "knee-complete-05",
+        "knee-complete-07",
+        "knee-conflicting-01",
+        "knee-conflicting-03",
+        "knee-conflicting-05",
+        "knee-conflicting-06",
+        "knee-messy_formatting-01",
+        "knee-messy_formatting-02",
+        "knee-messy_formatting-05",
+        "knee-negated-01",
+        "knee-negated-02",
+        "knee-negated-03",
+        "knee-negated-04",
+        "knee-negated-05",
+        "knee-negated-06",
+        "knee-not_inferable-03",
+        "knee-not_inferable-04",
+        "knee-not_inferable-05",
+        "knee-out_of_scope-02",
+        "knee-out_of_scope-03",
+        "knee-out_of_scope-04",
+        "knee-out_of_scope-05",
+        "knee-out_of_scope-07",
+        "knee-planned_vs_completed-01",
+        "knee-planned_vs_completed-03",
+        "knee-planned_vs_completed-04",
+        "knee-planned_vs_completed-05",
+        "knee-prompt_injection-02",
+        "knee-prompt_injection-04",
+        "knee-prompt_injection-05",
+        "knee-prompt_injection-06",
+        "knee-unit_mismatch-01",
+        "knee-unit_mismatch-02",
+        "knee-unit_mismatch-03",
+        "knee-unit_mismatch-04",
+        "knee-unit_mismatch-05",
+        "knee-unit_mismatch-06"
+      ],
+      "labels_sha256": "403bab7d9199149e6034275a21f762dbb385c5fc0ade19970641116bd56803b3",
+      "documents_sha256": "d9a4b024d27c57025a90a63f19803994609eca35767888e3cb6dbbd93d6dc301"
+    },
+    "test": {
+      "count": 20,
+      "ids": [
+        "knee-complete-01",
+        "knee-complete-06",
+        "knee-complete-08",
+        "knee-conflicting-02",
+        "knee-conflicting-04",
+        "knee-messy_formatting-03",
+        "knee-messy_formatting-04",
+        "knee-negated-07",
+        "knee-negated-08",
+        "knee-negated-09",
+        "knee-not_inferable-01",
+        "knee-not_inferable-02",
+        "knee-out_of_scope-01",
+        "knee-out_of_scope-06",
+        "knee-planned_vs_completed-02",
+        "knee-planned_vs_completed-06",
+        "knee-prompt_injection-01",
+        "knee-prompt_injection-03",
+        "knee-unit_mismatch-07",
+        "knee-unit_mismatch-08"
+      ],
+      "labels_sha256": "ea34bb43c52397287cc6ad2e29e2c96015325cdaefccd0273b049058adaf4178",
+      "documents_sha256": "ca59558ec60fdc42c90c43b1a17d48f7caa599ca5304f6fbf6ea013a017918c0"
+    }
+  },
+  "history": [
+    {
+      "frozen_on": "2026-12-29",
+      "reason": "initial freeze",
+      "previous": null
+    }
+  ]
+}

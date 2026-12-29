@@ -47,3 +47,30 @@ policy_decisions = [
     "lumbosacral radiculopathy",
     "repeat lumbar epidural steroid injection",
 ]
+
+[knee_mri]
+# Second scenario (PLAN.md Phase 2 Task 7). Canonical names as the knee policies and the knee
+# prompt (prompts/extract_knee_v1.txt) write them. Knee pain is ICD-10 M25.56x ("pain in knee").
+diagnosis = "Knee Pain"
+treatment = "Knee MRI"
+diagnosis_synonyms = [
+    "knee arthralgia",
+    "pain in knee",
+]
+treatment_synonyms = [
+    "MRI knee",
+    "MRI of the knee",
+    "knee magnetic resonance imaging",
+    "magnetic resonance imaging of the knee",
+]
+ignore_words = ["left", "right", "bilateral"]
+diagnosis_qualifier_words = ["chronic", "acute"]
+diagnosis_trailing_qualifiers = ["secondary to", "due to", "with"]
+# contrast does not change what is requested
+treatment_procedural_phrases = ["without contrast", "with and without contrast", "with contrast"]
+# Policy decisions, not matched: an MRI arthrogram is a different study; a knee x-ray, CT or
+# ultrasound is a different request; "knee osteoarthritis" is a diagnosis, not knee pain.
+policy_decisions = [
+    "knee MR arthrogram",
+    "knee osteoarthritis",
+]

@@ -101,6 +101,64 @@ EVIDENCE_FIELDS: tuple[str, ...] = tuple(
 )
 
 
+# Second scenario (PLAN.md Phase 2 Task 7): Knee MRI for Knee Pain. A separate schema, so the lumbar
+# schema, prompt and results stay as they are. Knee pain duration has a field per unit, because
+# the knee policies state it in weeks (Demo Payers A, C) or months (Demo Payer B) and units are
+# never converted: a note's "8 weeks" fills kneePainWeeks only.
+KneeEvidenceField = Literal[
+    "scopeMatch",
+    "diagnosis",
+    "treatment",
+    "kneeXrayCompleted",
+    "internalDerangementExamFinding",
+    "mechanicalSymptoms",
+    "specialistEvaluation",
+    "conservativeTreatmentFailed",
+    "physicalTherapyWeeks",
+    "kneePainWeeks",
+    "kneePainMonths",
+]
+
+
+class KneeEvidenceWarning(_Strict):
+    code: WarningCode
+    field: KneeEvidenceField | None
+    message: str
+
+
+class KneeEvidenceExtraction(_Strict):
+    """Model output for one knee MRI document. Every value is an unconfirmed suggestion."""
+
+    scopeMatch: FlagEvidence
+    diagnosis: TextEvidence
+    treatment: TextEvidence
+    kneeXrayCompleted: FlagEvidence
+    internalDerangementExamFinding: FlagEvidence  # e.g. positive McMurray, joint line tenderness
+    mechanicalSymptoms: FlagEvidence  # locking, catching or giving way
+    specialistEvaluation: FlagEvidence
+    conservativeTreatmentFailed: FlagEvidence
+    physicalTherapyWeeks: NumberEvidence  # completed therapy only
+    kneePainWeeks: NumberEvidence  # knee pain duration when stated in weeks
+    kneePainMonths: NumberEvidence  # knee pain duration when stated in months
+    warnings: list[KneeEvidenceWarning]
+
+
+KNEE_EVIDENCE_FIELDS: tuple[str, ...] = tuple(
+    k for k in KneeEvidenceExtraction.model_fields if k != "warnings"
+)
+AnyEvidence = EvidenceExtraction | KneeEvidenceExtraction
+AnyWarning = EvidenceWarning | KneeEvidenceWarning
+EvidenceSchema = type[EvidenceExtraction] | type[KneeEvidenceExtraction]
+WARNING_TYPES: dict[EvidenceSchema, type[EvidenceWarning] | type[KneeEvidenceWarning]] = {
+    EvidenceExtraction: EvidenceWarning,
+    KneeEvidenceExtraction: KneeEvidenceWarning,
+}
+
+
+def evidence_fields(schema: EvidenceSchema) -> tuple[str, ...]:
+    return tuple(k for k in schema.model_fields if k != "warnings")
+
+
 IssueCode = Literal[
     "scope_match_malformed",  # the model's scopeMatch was not an object with value and quote
     "scope_match_corrected",  # the model's scopeMatch value differs from the recomputed one
@@ -128,3 +186,13 @@ class ValidatedEvidence(_Strict):
 
     evidence: EvidenceExtraction
     issues: list[ValidationIssue]
+
+
+class KneeValidatedEvidence(_Strict):
+    """The same for a knee MRI document."""
+
+    evidence: KneeEvidenceExtraction
+    issues: list[ValidationIssue]
+
+
+AnyValidated = ValidatedEvidence | KneeValidatedEvidence

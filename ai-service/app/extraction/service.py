@@ -17,14 +17,13 @@ from app.extraction.scope import LUMBAR_ESI, Scope
 from app.extraction.strict_schema import strict_schema
 from app.extraction.validators import EvidenceSchemaError, validate_evidence
 from app.llm import ChatModel, LLMReply
-from app.schemas.evidence import EvidenceExtraction, ValidatedEvidence
+from app.schemas.evidence import AnyValidated, EvidenceExtraction, EvidenceSchema
 from app.schemas.extraction import ExtractResult, RunInfo
 
 log = logging.getLogger(__name__)
 
 MAX_ATTEMPTS = 2  # the first answer plus one retry
 RETRY_PROMPT_VERSION = "retry_v1"
-SCHEMA_NAME = "EvidenceExtraction"
 _ERROR_CHARS = 1500
 
 
@@ -40,7 +39,7 @@ def _cost(settings: Settings, prompt_tokens: int, completion_tokens: int) -> flo
     return round(usd, 6)
 
 
-def _check(reply: LLMReply, document: str, scope: Scope) -> ValidatedEvidence:
+def _check(reply: LLMReply, document: str, scope: Scope, schema: EvidenceSchema) -> AnyValidated:
     if reply.refusal:
         raise EvidenceSchemaError(f"the model refused: {reply.refusal}")
     if not reply.content:
@@ -49,7 +48,7 @@ def _check(reply: LLMReply, document: str, scope: Scope) -> ValidatedEvidence:
         raw = json.loads(reply.content)
     except json.JSONDecodeError as e:
         raise EvidenceSchemaError(f"the answer is not valid JSON ({e.msg})") from e
-    return validate_evidence(raw, document, scope)
+    return validate_evidence(raw, document, scope, schema)
 
 
 def extract_evidence(
@@ -58,19 +57,21 @@ def extract_evidence(
     settings: Settings,
     scope: Scope = LUMBAR_ESI,
     prompt: Prompt | None = None,
+    schema: EvidenceSchema = EvidenceExtraction,
 ) -> ExtractResult:
+    """`scope`, `prompt` and `schema` default to the lumbar scenario (`app.extraction.profiles`)."""
     prompt = prompt or load_prompt(settings.prompts_dir, settings.extract_prompt_version)
     retry = load_prompt(settings.prompts_dir, RETRY_PROMPT_VERSION)
-    schema = strict_schema(EvidenceExtraction)
+    json_schema = strict_schema(schema)
     messages = [{"role": "user", "content": render_extraction(prompt, document)}]
     errors: list[str] = []
     replies: list[LLMReply] = []
-    result: ValidatedEvidence | None = None
+    result: AnyValidated | None = None
     for _ in range(MAX_ATTEMPTS):
-        reply = model.complete_json(messages, schema, SCHEMA_NAME)
+        reply = model.complete_json(messages, json_schema, schema.__name__)
         replies.append(reply)
         try:
-            result = _check(reply, document, scope)
+            result = _check(reply, document, scope, schema)
             break
         except EvidenceSchemaError as e:
             error = str(e)[:_ERROR_CHARS]

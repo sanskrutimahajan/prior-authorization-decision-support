@@ -147,7 +147,8 @@ def test_units_are_never_converted() -> None:
     assert out.criteria[0].status == "Unclear" and "weeks" in out.criteria[0].reason
 
 
-def test_knee_criteria_have_no_evidence_field_yet() -> None:
+def test_a_criterion_outside_the_evidence_schema_is_unclear() -> None:
+    # a knee criterion against lumbar evidence: the field is not in the schema
     out = evaluate([_crit("kneeXrayCompleted")], _evidence({"imagingAvailable": True}))
     assert out.criteria[0].status == "Unclear" and out.status == "not_ready"
 

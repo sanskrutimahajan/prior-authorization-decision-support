@@ -415,7 +415,8 @@ def test_distractors_are_listed_present_and_never_quoted() -> None:
             lines = [ln for ln in case.document_text.splitlines() if re.search(marker, ln)]
             assert bool(lines) == (kind in listed), (case.id, kind)
             assert not set(lines) & set(_quotes(case)), (case.id, kind)
-    assert {d for c in CASES for d in c.distractors} == set(get_args(Distractor))
+    knee_only = {"other_side"}  # the other knee: knee MRI notes only
+    assert {d for c in CASES for d in c.distractors} == set(get_args(Distractor)) - knee_only
 
 
 COPIED = re.compile(r"^Copied forward from [^:]+: (.*)$", re.M)

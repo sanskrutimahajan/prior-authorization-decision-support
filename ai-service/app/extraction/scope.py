@@ -105,3 +105,4 @@ def load_scope(key: str, path: Path = SCOPES_FILE) -> Scope:
 
 
 LUMBAR_ESI = load_scope("lumbar_esi")
+KNEE_MRI = load_scope("knee_mri")

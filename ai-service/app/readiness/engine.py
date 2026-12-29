@@ -8,7 +8,12 @@ Each criterion is Met, Missing or Unclear:
 - A rejected or invalid value never counts as Met (PLAN.md, adapted from ai-layer ADR-028): a value
   the validators removed, or a field carrying CONFLICT, UNIT_MISMATCH, RANGE_STATED or
   MENTIONED_NO_VALUE, is Unclear; a plain null is Missing.
-- A criterion with no evidence field yet (the knee MRI fields come with Phase 2 Task 7) is Unclear.
+- Knee MRI evidence (`KneeEvidenceExtraction`) states knee pain duration in two fields, weeks and
+  months. A kneePainDuration criterion reads the field in its own unit (kneePainWeeks for a
+  criterion in weeks, kneePainMonths for one in months), so it is never converted either. When
+  that field is null but the other unit's field has a value, the criterion is Unclear (stated in
+  another unit), not Missing.
+- A criterion with no evidence field in the case's schema is Unclear.
 
 Criteria in the same any_of_group combine with OR (Met if any member is Met, else Unclear if any
 is Unclear, else Missing); everything else combines with AND. A group counts as one item in the
@@ -32,7 +37,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict
 
 from app.policy_rag.corpus import POLICIES, load_json
-from app.schemas.evidence import ValidatedEvidence
+from app.schemas.evidence import AnyValidated, KneeValidatedEvidence, ValidatedEvidence
 
 Status = Literal["Met", "Missing", "Unclear"]
 REVIEWER_CHECK = "policy has unmodelled exceptions; reviewer check"
@@ -43,8 +48,18 @@ BOOLEAN_FIELDS = {
     "specialistEvaluation",
     "functionalLimitation",
     "conservativeTreatmentFailed",
+    "kneeXrayCompleted",
+    "internalDerangementExamFinding",
+    "mechanicalSymptoms",
 }
-NUMBER_FIELDS = {"physicalTherapyWeeks": "weeks", "symptomsDurationMonths": "months"}
+NUMBER_FIELDS = {
+    "physicalTherapyWeeks": "weeks",
+    "symptomsDurationMonths": "months",
+    "kneePainWeeks": "weeks",
+    "kneePainMonths": "months",
+}
+# a criterion whose evidence field depends on the criterion's unit
+BY_UNIT = {"kneePainDuration": {"weeks": "kneePainWeeks", "months": "kneePainMonths"}}
 UNCLEAR_WARNINGS = {"CONFLICT", "UNIT_MISMATCH", "RANGE_STATED", "MENTIONED_NO_VALUE"}
 # validation issues that mean a value was given and then removed
 REMOVED_VALUE = {
@@ -105,7 +120,12 @@ class Readiness(_Strict):
     reviewer_checks: list[str]
 
 
-def criterion_status(c: RuleCriterion, validated: ValidatedEvidence) -> CriterionResult:
+def evidence_field(c: RuleCriterion) -> str:
+    """The evidence field a criterion reads (its own name unless it depends on the unit)."""
+    return BY_UNIT.get(c.name, {}).get(c.unit or "", c.name)
+
+
+def criterion_status(c: RuleCriterion, validated: AnyValidated) -> CriterionResult:
     def result(status: Status, reason: str, value: Any = None, quote: str = "") -> CriterionResult:
         return CriterionResult(
             name=c.name,
@@ -117,24 +137,30 @@ def criterion_status(c: RuleCriterion, validated: ValidatedEvidence) -> Criterio
             any_of_group=c.any_of_group,
         )
 
-    if c.name not in BOOLEAN_FIELDS and c.name not in NUMBER_FIELDS:
-        return result("Unclear", "no evidence field for this criterion yet")
-    ev = getattr(validated.evidence, c.name)
-    warnings = {w.code for w in validated.evidence.warnings if w.field == c.name}
+    field = evidence_field(c)
+    known = field in BOOLEAN_FIELDS or field in NUMBER_FIELDS
+    if not known or field not in type(validated.evidence).model_fields:
+        return result("Unclear", "no evidence field for this criterion")
+    ev = getattr(validated.evidence, field)
+    warnings = {w.code for w in validated.evidence.warnings if w.field == field}
     if warnings & UNCLEAR_WARNINGS:
         return result("Unclear", "evidence warning: " + ", ".join(sorted(warnings)))
-    removed = sorted({i.code for i in validated.issues if i.field == c.name} & REMOVED_VALUE)
+    removed = sorted({i.code for i in validated.issues if i.field == field} & REMOVED_VALUE)
     if removed:
         return result("Unclear", "value removed by validation: " + ", ".join(removed))
     if ev.value is None:
+        for unit, other in BY_UNIT.get(c.name, {}).items():
+            stated = getattr(validated.evidence, other, None)
+            if other != field and stated is not None and stated.value is not None:
+                return result("Unclear", f"stated in {unit}, criterion in {c.unit}; not converted")
         return result("Missing", "not stated")
     if c.type == "boolean":
         status: Status = "Met" if ev.value is True else "Missing"
         return result(status, "stated" if ev.value else "stated as not done", ev.value, ev.quote)
-    if c.name not in NUMBER_FIELDS or c.threshold is None:
+    if field not in NUMBER_FIELDS or c.threshold is None:
         return result("Unclear", "a minimum needs a number field and a threshold")
-    if c.unit != NUMBER_FIELDS[c.name]:
-        return result("Unclear", f"criterion is in {c.unit}, evidence in {NUMBER_FIELDS[c.name]}")
+    if c.unit != NUMBER_FIELDS[field]:
+        return result("Unclear", f"criterion is in {c.unit}, evidence in {NUMBER_FIELDS[field]}")
     met = ev.value >= c.threshold
     reason = f"{ev.value:g} {c.unit} {'>=' if met else '<'} {c.threshold:g}"
     return result("Met" if met else "Missing", reason, ev.value, ev.quote)
@@ -147,7 +173,7 @@ def _combine(statuses: Iterable[Status]) -> Status:
 
 def evaluate(
     criteria: list[RuleCriterion],
-    validated: ValidatedEvidence,
+    validated: AnyValidated,
     known_gaps: list[KnownGap] | None = None,
 ) -> Readiness:
     results = [criterion_status(c, validated) for c in criteria]
@@ -203,7 +229,12 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--evidence", type=Path, required=True, help="ValidatedEvidence JSON")
     args = parser.parse_args(argv)
     criteria, gaps = labelled_policy(args.doc_id)
-    validated = ValidatedEvidence.model_validate_json(args.evidence.read_text())
+    text = args.evidence.read_text()
+    validated: AnyValidated
+    if "knee" in args.doc_id:
+        validated = KneeValidatedEvidence.model_validate_json(text)
+    else:
+        validated = ValidatedEvidence.model_validate_json(text)
     print(evaluate(criteria, validated, gaps).model_dump_json(indent=2))
 
 

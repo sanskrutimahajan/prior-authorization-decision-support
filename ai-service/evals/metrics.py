@@ -3,7 +3,8 @@
 Ported from the archived ai-layer evaluator (`priorauth_evals/field_eval.py`, tag
 `archive/ai-layer-snapshot`): value precision/recall/F1, exact vs normalized matching, quote
 checks, correct "not found", error categories with examples, and a bootstrap over cases. It is
-re-targeted to `ExpectedEvidence` (ten fields per note, one note per case) and extended with
+re-targeted to `ExpectedEvidence` (ten fields per note, one note per case; eleven for a knee MRI
+case, `KneeExpectedEvidence`) and extended with
 ai-service's metrics.
 
 Each case is scored twice, as two stages:
@@ -62,9 +63,13 @@ from app.extraction.scope import normalize_name
 from app.extraction.validators import locate
 from app.schemas.evidence import (
     EVIDENCE_FIELDS,
+    KNEE_EVIDENCE_FIELDS,
+    AnyWarning,
     EvidenceExtraction,
     EvidenceWarning,
     FlagEvidence,
+    KneeEvidenceExtraction,
+    KneeEvidenceWarning,
     NumberEvidence,
     TextEvidence,
 )
@@ -76,14 +81,19 @@ TEXT_FIELDS = ("diagnosis", "treatment")
 RESAMPLES = 1000
 SEED = 20261225
 EXAMPLES = 3
-NUMBER_FIELDS = ("physicalTherapyWeeks", "symptomsDurationMonths")
+NUMBER_FIELDS = (
+    "physicalTherapyWeeks",
+    "symptomsDurationMonths",
+    "kneePainWeeks",
+    "kneePainMonths",
+)
 _EVIDENCE_TYPES: dict[str, type[TextEvidence | FlagEvidence | NumberEvidence]] = {
     name: TextEvidence
     if name in TEXT_FIELDS
     else NumberEvidence
     if name in NUMBER_FIELDS
     else FlagEvidence
-    for name in EVIDENCE_FIELDS
+    for name in (*EVIDENCE_FIELDS, *KNEE_EVIDENCE_FIELDS)
 }
 
 
@@ -95,7 +105,8 @@ class CasePrediction(BaseModel):
     case_id: str
     status: Literal["ok", "needs_manual_entry"]
     raw: dict[str, Any] | None  # parsed final answer before the validators; None if unparseable
-    validated: EvidenceExtraction | None  # None when status is needs_manual_entry
+    # None when status is needs_manual_entry
+    validated: EvidenceExtraction | KneeEvidenceExtraction | None
     model_call: bool = True  # False for baselines
     first_answer_schema_valid: bool = True
     attempts: int = Field(default=1, ge=0)
@@ -107,31 +118,42 @@ class CasePrediction(BaseModel):
 Answer = dict[str, TextEvidence | FlagEvidence | NumberEvidence | None]
 
 
-def read_raw(raw: Mapping[str, Any] | None) -> tuple[Answer, list[EvidenceWarning]]:
+def _warning(item: Any) -> AnyWarning | None:
+    for kind in (EvidenceWarning, KneeEvidenceWarning):
+        try:
+            return kind.model_validate(item)
+        except ValidationError:
+            continue
+    return None
+
+
+def read_raw(
+    raw: Mapping[str, Any] | None, names: tuple[str, ...] = EVIDENCE_FIELDS
+) -> tuple[Answer, list[AnyWarning]]:
     """Read a raw answer field by field; anything malformed counts as missing."""
     fields: Answer = {}
-    warnings: list[EvidenceWarning] = []
-    for name in EVIDENCE_FIELDS:
+    warnings: list[AnyWarning] = []
+    for name in names:
         try:
             fields[name] = _EVIDENCE_TYPES[name].model_validate((raw or {}).get(name))
         except ValidationError:
             fields[name] = None
     items = (raw or {}).get("warnings")
     for item in items if isinstance(items, list) else []:
-        try:
-            warnings.append(EvidenceWarning.model_validate(item))
-        except ValidationError:
-            continue
+        if (w := _warning(item)) is not None:
+            warnings.append(w)
     return fields, warnings
 
 
-def _answer(pred: CasePrediction, stage: Stage) -> tuple[Answer, list[EvidenceWarning]]:
+def _answer(
+    pred: CasePrediction, stage: Stage, names: tuple[str, ...]
+) -> tuple[Answer, list[AnyWarning]]:
     if stage == "raw":
-        return read_raw(pred.raw)
+        return read_raw(pred.raw, names)
     if pred.validated is None:
-        return {name: None for name in EVIDENCE_FIELDS}, []
+        return {name: None for name in names}, []
     v = pred.validated
-    return {name: getattr(v, name) for name in EVIDENCE_FIELDS}, list(v.warnings)
+    return {name: getattr(v, name, None) for name in names}, list(v.warnings)
 
 
 def _same(a: Any, b: Any, normalized: bool) -> bool:
@@ -154,7 +176,8 @@ def score_case(
     case: ExtractionCase, pred: CasePrediction, stage: Stage
 ) -> tuple[Counter[str], list[dict[str, Any]]]:
     """Counts for one case and stage (keys `name` overall and `name@field` per field)."""
-    fields, warnings = _answer(pred, stage)
+    names = tuple(type(case.expected).model_fields)
+    fields, warnings = _answer(pred, stage, names)
     c: Counter[str] = Counter()
     errors: list[dict[str, Any]] = []
 
@@ -162,7 +185,7 @@ def score_case(
         c[key] += n
         c[f"{key}@{field}"] += n
 
-    for name in EVIDENCE_FIELDS:
+    for name in names:
         gold = getattr(case.expected, name)
         ev = fields[name]
         value = ev.value if ev is not None else None
@@ -319,7 +342,8 @@ def _stage_report(per_case: list[Counter[str]], boot: _Boot) -> dict[str, Any]:
     overall = {name: _rate(total, boots, name) for name in RATES}
     overall["value_f1"] = _f1_entry(total, boots)
     by_field = {}
-    for name in EVIDENCE_FIELDS:
+    # the dataset's fields, in schema order (each case counts a pair for every field)
+    for name in [k.split("@", 1)[1] for k in total if k.startswith("pairs@")]:
         entry = {m: _rate(total, boots, m, f"@{name}") for m in FIELD_RATES}
         entry["value_f1"] = _f1_entry(total, boots, f"@{name}")
         by_field[name] = entry

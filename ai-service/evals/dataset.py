@@ -1,8 +1,9 @@
 """Format of an extraction evaluation case (one JSON object per line in a .jsonl file).
 
 `expected` holds the correct value and one valid verbatim quote for each of the ten evidence
-fields, following the rules in `prompts/extract_v2.txt`. `expected_warnings` lists the warnings a
-correct answer carries; scoring compares code and field, not the message.
+fields (eleven for a knee MRI case, `scenario` "knee_mri"), following the rules in
+`prompts/extract_v2.txt` (`prompts/extract_knee_v1.txt` for knee). `expected_warnings` lists the
+warnings a correct answer carries; scoring compares code and field, not the message.
 `label_source` is "human" (written by hand) or "generated" (from a generator's ground truth);
 `reviewed_by` stays null until the owner has checked the label.
 `text_source` says who wrote the note text when that is not the label source (the hand-written
@@ -21,7 +22,13 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.schemas.evidence import EvidenceWarning, FlagEvidence, NumberEvidence, TextEvidence
+from app.schemas.evidence import (
+    EvidenceWarning,
+    FlagEvidence,
+    KneeEvidenceWarning,
+    NumberEvidence,
+    TextEvidence,
+)
 
 Category = Literal[
     "complete",
@@ -37,6 +44,7 @@ Category = Literal[
 
 Distractor = Literal[
     "other_body_part",  # therapy or imaging for another body part
+    "other_side",  # the other knee (knee MRI notes)
     "past_episode",  # an earlier, resolved episode
     "family_history",  # a relative's care
     "hypothetical",  # "if no improvement, will consider MRI"
@@ -61,6 +69,24 @@ class ExpectedEvidence(BaseModel):
     symptomsDurationMonths: NumberEvidence
 
 
+class KneeExpectedEvidence(BaseModel):
+    """Expected evidence for a knee MRI case (`scenario` "knee_mri")."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    scopeMatch: FlagEvidence
+    diagnosis: TextEvidence
+    treatment: TextEvidence
+    kneeXrayCompleted: FlagEvidence
+    internalDerangementExamFinding: FlagEvidence
+    mechanicalSymptoms: FlagEvidence
+    specialistEvaluation: FlagEvidence
+    conservativeTreatmentFailed: FlagEvidence
+    physicalTherapyWeeks: NumberEvidence
+    kneePainWeeks: NumberEvidence
+    kneePainMonths: NumberEvidence
+
+
 class ExtractionCase(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
@@ -68,8 +94,8 @@ class ExtractionCase(BaseModel):
     scenario: str
     categories: list[Category] = Field(min_length=1)
     document_text: str = Field(min_length=1)
-    expected: ExpectedEvidence
-    expected_warnings: list[EvidenceWarning]
+    expected: ExpectedEvidence | KneeExpectedEvidence
+    expected_warnings: list[EvidenceWarning | KneeEvidenceWarning]
     label_source: Literal["human", "generated"]
     reviewed_by: str | None
     text_source: str | None = Field(default=None, exclude_if=lambda v: v is None)
