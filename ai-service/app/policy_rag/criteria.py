@@ -4,9 +4,10 @@
 1. picks the one policy of `payer` for `scenario` in force on `as_of` from `policies/manifest.json`
    ("CMS" names the CMS LCD);
 2. retrieves its most relevant chunks with the hybrid search of `index.py`;
-3. asks the model (`prompts/criteria_v<n>.txt; default criteria_v2`, strict structured output) for criteria, each with a
-   name from the scenario's fixed list, a type, a threshold and unit, an optional OR group, the
-   chunk it is stated in and a verbatim quote, plus requirements no name fits ("unmapped");
+3. asks the model (`prompts/criteria_v<n>.txt`, default `criteria_v2`; strict structured output)
+   for criteria, each with a name from the scenario's fixed list, a type, a threshold and unit, an
+   optional OR group, an optional qualifier, the chunk it is stated in and a verbatim quote, plus
+   requirements no name fits ("unmapped");
 4. validates every entry. The document, section, effective date and policy version come from the
    cited chunk, never from the model. An entry that breaks a rule is dropped and listed as an issue;
    nothing is repaired by guessing:
