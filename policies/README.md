@@ -117,6 +117,23 @@ reviewed by hand ([review](../ai-service/evals/results/criteria/2026-12-29_crite
 three criteria and one unmapped requirement kept; validation dropped a 4-week duration the model
 had converted to 1 month.
 
+## Retrieval eval
+
+`ai-service/evals/run_retrieval.py` asks 40 labelled questions
+(`ai-service/evals/datasets/retrieval/`) through the same hybrid + semantic search, filtered as
+criteria extraction filters, and reports recall@5 and MRR@10. Results, nothing tuned between runs:
+
+| split | questions | recall@5 | MRR@10 | cost |
+|---|---|---|---|---|
+| dev | 22 | 0.985 | 0.970 | $0.000005 |
+| test | 18 | 1.000 | 1.000 | $0.000004 |
+
+Test targets were recall@5 ≥ 0.90 and MRR@10 ≥ 0.85 (`ai-service/evals/targets.yaml`); both met.
+On dev, Payer C's OR-rule lead-in ranked 6th behind both options, and the over-the-counter
+question found the prescription criterion 3rd. Each question is filtered to a single short
+policy, so these scores measure ranking within a policy, not choosing among policies
+(`ai-service/evals/results/retrieval/`).
+
 ## Labels: qualifiers, notes and known gaps
 
 The labelled criteria of the five dev policies were reviewed by the owner on 2026-12-29. Besides

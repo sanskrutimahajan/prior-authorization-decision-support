@@ -253,6 +253,7 @@ prior-authorization-decision-support/
    - **A rejected or invalid value never counts as met** (adapted from ai-layer ADR-028): a value the validators rejected, a null value, or a value carrying CONFLICT, UNIT_MISMATCH, RANGE_STATED or MENTIONED_NO_VALUE is never Met. Tests cover each case.
 7. **Evals:**
    - retrieval: 40 labeled questions → recall@5 and MRR
+     *Status (2026-12-29): done.* 40 questions (owner-reviewed labels, no 6-word overlap with the policies), split 22 dev / 18 test, frozen before any run; `evals/run_retrieval.py`. Dev recall@5 0.985, MRR@10 0.970; test 1.000 / 1.000 against targets 0.90 / 0.85 committed first (`evals/targets.yaml`). Each question is filtered to one policy, so this measures ranking within a policy. Cost under $0.00001. Tests: `tests/test_run_retrieval.py` (4).
    - criteria extraction: hand-labeled criteria for each policy → precision, recall, threshold accuracy, citation accuracy
    - extraction dataset extended with 60 notes for the second scenario
 

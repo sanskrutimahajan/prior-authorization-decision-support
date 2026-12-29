@@ -1,0 +1,487 @@
+{
+  "date": "2026-12-29",
+  "split": "dev",
+  "semantic": true,
+  "k": 5,
+  "top": 10,
+  "splits_sha256": "f3869deef9a3e9fc93c70d8540ef169abb44a25bbaa922434d94e1c9622beab5",
+  "embedding_calls": 22,
+  "embedding_tokens": 241,
+  "cost_usd": 5e-06,
+  "summary": {
+    "questions": 22,
+    "recall_at_5": 0.9848,
+    "mrr_at_10": 0.9697
+  },
+  "by_category": {
+    "admin": {
+      "questions": 1,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0
+    },
+    "cms": {
+      "questions": 4,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0
+    },
+    "criterion": {
+      "questions": 5,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.8667
+    },
+    "exclusion": {
+      "questions": 4,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0
+    },
+    "known_gap": {
+      "questions": 1,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0
+    },
+    "or_rule": {
+      "questions": 1,
+      "recall_at_5": 0.6667,
+      "mrr_at_10": 1.0
+    },
+    "threshold": {
+      "questions": 4,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0
+    },
+    "version": {
+      "questions": 2,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0
+    }
+  },
+  "questions": [
+    {
+      "id": "r01",
+      "category": "threshold",
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "relevant": [
+        "demo-payer-a_lesi_v1:coverage-criteria:2"
+      ],
+      "top": [
+        "demo-payer-a_lesi_v1:coverage-criteria:2",
+        "demo-payer-a_lesi_v1:coverage-criteria:3",
+        "demo-payer-a_lesi_v1:coverage-criteria:5",
+        "demo-payer-a_lesi_v1:coverage-criteria:4",
+        "demo-payer-a_lesi_v1:scope",
+        "demo-payer-a_lesi_v1:coverage-criteria:intro",
+        "demo-payer-a_lesi_v1:coverage-criteria:1",
+        "demo-payer-a_lesi_v1:exclusions:1",
+        "demo-payer-a_lesi_v1:exclusions:2",
+        "demo-payer-a_lesi_v1:documentation-requirements"
+      ]
+    },
+    {
+      "id": "r02",
+      "category": "criterion",
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "relevant": [
+        "demo-payer-a_lesi_v1:coverage-criteria:1"
+      ],
+      "top": [
+        "demo-payer-a_lesi_v1:coverage-criteria:1",
+        "demo-payer-a_lesi_v1:documentation-requirements",
+        "demo-payer-a_lesi_v1:scope",
+        "demo-payer-a_lesi_v1:exclusions:1",
+        "demo-payer-a_lesi_v1:coverage-criteria:intro",
+        "demo-payer-a_lesi_v1:coverage-criteria:3",
+        "demo-payer-a_lesi_v1:coverage-criteria:4",
+        "demo-payer-a_lesi_v1:coverage-criteria:5",
+        "demo-payer-a_lesi_v1:coverage-criteria:2",
+        "demo-payer-a_lesi_v1:exclusions:2"
+      ]
+    },
+    {
+      "id": "r04",
+      "category": "exclusion",
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "relevant": [
+        "demo-payer-a_lesi_v1:exclusions:1"
+      ],
+      "top": [
+        "demo-payer-a_lesi_v1:exclusions:1",
+        "demo-payer-a_lesi_v1:coverage-criteria:4",
+        "demo-payer-a_lesi_v1:coverage-criteria:3",
+        "demo-payer-a_lesi_v1:scope",
+        "demo-payer-a_lesi_v1:coverage-criteria:5",
+        "demo-payer-a_lesi_v1:coverage-criteria:intro",
+        "demo-payer-a_lesi_v1:exclusions:2",
+        "demo-payer-a_lesi_v1:coverage-criteria:1",
+        "demo-payer-a_lesi_v1:coverage-criteria:2",
+        "demo-payer-a_lesi_v1:documentation-requirements"
+      ]
+    },
+    {
+      "id": "r05",
+      "category": "admin",
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "relevant": [
+        "demo-payer-a_lesi_v1:documentation-requirements"
+      ],
+      "top": [
+        "demo-payer-a_lesi_v1:documentation-requirements",
+        "demo-payer-a_lesi_v1:scope",
+        "demo-payer-a_lesi_v1:coverage-criteria:intro",
+        "demo-payer-a_lesi_v1:coverage-criteria:1",
+        "demo-payer-a_lesi_v1:coverage-criteria:4",
+        "demo-payer-a_lesi_v1:coverage-criteria:2",
+        "demo-payer-a_lesi_v1:coverage-criteria:3",
+        "demo-payer-a_lesi_v1:coverage-criteria:5",
+        "demo-payer-a_lesi_v1:exclusions:1",
+        "demo-payer-a_lesi_v1:exclusions:2"
+      ]
+    },
+    {
+      "id": "r07",
+      "category": "known_gap",
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "relevant": [
+        "demo-payer-b_lesi_v1:medical-necessity-criteria:notes"
+      ],
+      "top": [
+        "demo-payer-b_lesi_v1:medical-necessity-criteria:notes",
+        "demo-payer-b_lesi_v1:medical-necessity-criteria:intro",
+        "demo-payer-b_lesi_v1:medical-necessity-criteria:2",
+        "demo-payer-b_lesi_v1:not-medically-necessary:2",
+        "demo-payer-b_lesi_v1:medical-necessity-criteria:4",
+        "demo-payer-b_lesi_v1:medical-necessity-criteria:3",
+        "demo-payer-b_lesi_v1:medical-necessity-criteria:1",
+        "demo-payer-b_lesi_v1:not-medically-necessary:1",
+        "demo-payer-b_lesi_v1:applicability"
+      ]
+    },
+    {
+      "id": "r08",
+      "category": "criterion",
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "relevant": [
+        "demo-payer-b_lesi_v1:medical-necessity-criteria:3"
+      ],
+      "top": [
+        "demo-payer-b_lesi_v1:medical-necessity-criteria:3",
+        "demo-payer-b_lesi_v1:medical-necessity-criteria:intro",
+        "demo-payer-b_lesi_v1:applicability",
+        "demo-payer-b_lesi_v1:not-medically-necessary:2",
+        "demo-payer-b_lesi_v1:medical-necessity-criteria:notes",
+        "demo-payer-b_lesi_v1:medical-necessity-criteria:1",
+        "demo-payer-b_lesi_v1:medical-necessity-criteria:4",
+        "demo-payer-b_lesi_v1:not-medically-necessary:1",
+        "demo-payer-b_lesi_v1:medical-necessity-criteria:2"
+      ]
+    },
+    {
+      "id": "r09",
+      "category": "threshold",
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "relevant": [
+        "demo-payer-b_lesi_v1:medical-necessity-criteria:2"
+      ],
+      "top": [
+        "demo-payer-b_lesi_v1:medical-necessity-criteria:2",
+        "demo-payer-b_lesi_v1:medical-necessity-criteria:notes",
+        "demo-payer-b_lesi_v1:medical-necessity-criteria:1",
+        "demo-payer-b_lesi_v1:medical-necessity-criteria:intro",
+        "demo-payer-b_lesi_v1:medical-necessity-criteria:3",
+        "demo-payer-b_lesi_v1:applicability",
+        "demo-payer-b_lesi_v1:not-medically-necessary:2",
+        "demo-payer-b_lesi_v1:not-medically-necessary:1",
+        "demo-payer-b_lesi_v1:medical-necessity-criteria:4"
+      ]
+    },
+    {
+      "id": "r11",
+      "category": "exclusion",
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "relevant": [
+        "demo-payer-b_lesi_v1:not-medically-necessary:2"
+      ],
+      "top": [
+        "demo-payer-b_lesi_v1:not-medically-necessary:2",
+        "demo-payer-b_lesi_v1:medical-necessity-criteria:3",
+        "demo-payer-b_lesi_v1:applicability",
+        "demo-payer-b_lesi_v1:not-medically-necessary:1",
+        "demo-payer-b_lesi_v1:medical-necessity-criteria:4",
+        "demo-payer-b_lesi_v1:medical-necessity-criteria:1",
+        "demo-payer-b_lesi_v1:medical-necessity-criteria:2",
+        "demo-payer-b_lesi_v1:medical-necessity-criteria:notes",
+        "demo-payer-b_lesi_v1:medical-necessity-criteria:intro"
+      ]
+    },
+    {
+      "id": "r13",
+      "category": "or_rule",
+      "recall_at_5": 0.6666666666666666,
+      "reciprocal_rank": 1.0,
+      "relevant": [
+        "demo-payer-c_lesi_v1:indications:intro",
+        "demo-payer-c_lesi_v1:indications:4a",
+        "demo-payer-c_lesi_v1:indications:4b"
+      ],
+      "top": [
+        "demo-payer-c_lesi_v1:indications:4b",
+        "demo-payer-c_lesi_v1:indications:4a",
+        "demo-payer-c_lesi_v1:indications:1",
+        "demo-payer-c_lesi_v1:indications:2",
+        "demo-payer-c_lesi_v1:indications:3",
+        "demo-payer-c_lesi_v1:indications:intro",
+        "demo-payer-c_lesi_v1:limitations:1",
+        "demo-payer-c_lesi_v1:limitations:2"
+      ]
+    },
+    {
+      "id": "r16",
+      "category": "exclusion",
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "relevant": [
+        "demo-payer-c_lesi_v1:limitations:2"
+      ],
+      "top": [
+        "demo-payer-c_lesi_v1:limitations:2",
+        "demo-payer-c_lesi_v1:indications:1",
+        "demo-payer-c_lesi_v1:indications:2",
+        "demo-payer-c_lesi_v1:indications:intro",
+        "demo-payer-c_lesi_v1:limitations:1",
+        "demo-payer-c_lesi_v1:indications:4a",
+        "demo-payer-c_lesi_v1:indications:3",
+        "demo-payer-c_lesi_v1:indications:4b"
+      ]
+    },
+    {
+      "id": "r17",
+      "category": "criterion",
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.3333333333333333,
+      "relevant": [
+        "demo-payer-c_lesi_v1:indications:4b"
+      ],
+      "top": [
+        "demo-payer-c_lesi_v1:indications:3",
+        "demo-payer-c_lesi_v1:indications:1",
+        "demo-payer-c_lesi_v1:indications:4b",
+        "demo-payer-c_lesi_v1:limitations:1",
+        "demo-payer-c_lesi_v1:indications:2",
+        "demo-payer-c_lesi_v1:indications:4a",
+        "demo-payer-c_lesi_v1:limitations:2",
+        "demo-payer-c_lesi_v1:indications:intro"
+      ]
+    },
+    {
+      "id": "r18",
+      "category": "version",
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "relevant": [
+        "demo-payer-d_lesi_v1:criteria-for-coverage:1"
+      ],
+      "top": [
+        "demo-payer-d_lesi_v1:criteria-for-coverage:1",
+        "demo-payer-d_lesi_v1:criteria-for-coverage:2",
+        "demo-payer-d_lesi_v1:criteria-for-coverage:intro",
+        "demo-payer-d_lesi_v1:criteria-for-coverage:3",
+        "demo-payer-d_lesi_v1:exclusions:1"
+      ]
+    },
+    {
+      "id": "r20",
+      "category": "version",
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "relevant": [
+        "demo-payer-d_lesi_v2:criteria-for-coverage:4"
+      ],
+      "top": [
+        "demo-payer-d_lesi_v2:criteria-for-coverage:4",
+        "demo-payer-d_lesi_v2:criteria-for-coverage:2",
+        "demo-payer-d_lesi_v2:criteria-for-coverage:intro",
+        "demo-payer-d_lesi_v2:criteria-for-coverage:1",
+        "demo-payer-d_lesi_v2:criteria-for-coverage:3",
+        "demo-payer-d_lesi_v2:exclusions:1"
+      ]
+    },
+    {
+      "id": "r23",
+      "category": "threshold",
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "relevant": [
+        "demo-payer-a_knee-mri_v1:coverage-criteria:1"
+      ],
+      "top": [
+        "demo-payer-a_knee-mri_v1:coverage-criteria:1",
+        "demo-payer-a_knee-mri_v1:coverage-criteria:2",
+        "demo-payer-a_knee-mri_v1:exceptions",
+        "demo-payer-a_knee-mri_v1:coverage-criteria:3",
+        "demo-payer-a_knee-mri_v1:coverage-criteria:intro",
+        "demo-payer-a_knee-mri_v1:coverage-criteria:4",
+        "demo-payer-a_knee-mri_v1:scope"
+      ]
+    },
+    {
+      "id": "r24",
+      "category": "criterion",
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "relevant": [
+        "demo-payer-a_knee-mri_v1:coverage-criteria:3"
+      ],
+      "top": [
+        "demo-payer-a_knee-mri_v1:coverage-criteria:3",
+        "demo-payer-a_knee-mri_v1:exceptions",
+        "demo-payer-a_knee-mri_v1:coverage-criteria:4",
+        "demo-payer-a_knee-mri_v1:coverage-criteria:2",
+        "demo-payer-a_knee-mri_v1:coverage-criteria:intro",
+        "demo-payer-a_knee-mri_v1:coverage-criteria:1",
+        "demo-payer-a_knee-mri_v1:scope"
+      ]
+    },
+    {
+      "id": "r28",
+      "category": "criterion",
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "relevant": [
+        "demo-payer-b_knee-mri_v1:medical-necessity-criteria:4"
+      ],
+      "top": [
+        "demo-payer-b_knee-mri_v1:medical-necessity-criteria:4",
+        "demo-payer-b_knee-mri_v1:medical-necessity-criteria:2",
+        "demo-payer-b_knee-mri_v1:not-medically-necessary:1",
+        "demo-payer-b_knee-mri_v1:medical-necessity-criteria:3",
+        "demo-payer-b_knee-mri_v1:medical-necessity-criteria:1",
+        "demo-payer-b_knee-mri_v1:medical-necessity-criteria:intro"
+      ]
+    },
+    {
+      "id": "r29",
+      "category": "exclusion",
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "relevant": [
+        "demo-payer-b_knee-mri_v1:not-medically-necessary:1"
+      ],
+      "top": [
+        "demo-payer-b_knee-mri_v1:not-medically-necessary:1",
+        "demo-payer-b_knee-mri_v1:medical-necessity-criteria:2",
+        "demo-payer-b_knee-mri_v1:medical-necessity-criteria:1",
+        "demo-payer-b_knee-mri_v1:medical-necessity-criteria:4",
+        "demo-payer-b_knee-mri_v1:medical-necessity-criteria:3",
+        "demo-payer-b_knee-mri_v1:medical-necessity-criteria:intro"
+      ]
+    },
+    {
+      "id": "r30",
+      "category": "threshold",
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "relevant": [
+        "demo-payer-b_knee-mri_v1:medical-necessity-criteria:2"
+      ],
+      "top": [
+        "demo-payer-b_knee-mri_v1:medical-necessity-criteria:2",
+        "demo-payer-b_knee-mri_v1:medical-necessity-criteria:4",
+        "demo-payer-b_knee-mri_v1:medical-necessity-criteria:intro",
+        "demo-payer-b_knee-mri_v1:medical-necessity-criteria:3",
+        "demo-payer-b_knee-mri_v1:medical-necessity-criteria:1",
+        "demo-payer-b_knee-mri_v1:not-medically-necessary:1"
+      ]
+    },
+    {
+      "id": "r34",
+      "category": "cms",
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "relevant": [
+        "cms-L39240:limitations:6"
+      ],
+      "top": [
+        "cms-L39240:limitations:6",
+        "cms-L39240:limitations:7",
+        "cms-L39240:limitations:9",
+        "cms-L39240:covered-indications:3",
+        "cms-L39240:limitations:8",
+        "cms-L39240:limitations:12",
+        "cms-L39240:covered-indications:1",
+        "cms-L39240:limitations:10",
+        "cms-L39240:limitations:11",
+        "cms-L39240:covered-indications:6"
+      ]
+    },
+    {
+      "id": "r36",
+      "category": "cms",
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "relevant": [
+        "cms-L39240:covered-indications:notes"
+      ],
+      "top": [
+        "cms-L39240:covered-indications:notes",
+        "cms-L39240:covered-indications:1",
+        "cms-L39240:definitions-p1",
+        "cms-L39240:definitions-p2",
+        "cms-L39240:definitions-p3",
+        "cms-L39240:limitations:13",
+        "cms-L39240:history-background-and-or-general-information-p1",
+        "cms-L39240:covered-indications:6",
+        "cms-L39240:limitations:5",
+        "cms-L39240:covered-indications:9"
+      ]
+    },
+    {
+      "id": "r38",
+      "category": "cms",
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "relevant": [
+        "cms-L39240:covered-indications:1"
+      ],
+      "top": [
+        "cms-L39240:covered-indications:1",
+        "cms-L39240:covered-indications:9",
+        "cms-L39240:covered-indications:5",
+        "cms-L39240:covered-indications:6",
+        "cms-L39240:covered-indications:2",
+        "cms-L39240:limitations:9",
+        "cms-L39240:covered-indications:8",
+        "cms-L39240:limitations:12",
+        "cms-L39240:covered-indications:7",
+        "cms-L39240:limitations:10"
+      ]
+    },
+    {
+      "id": "r40",
+      "category": "cms",
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "relevant": [
+        "cms-L39240:limitations:14"
+      ],
+      "top": [
+        "cms-L39240:limitations:14",
+        "cms-L39240:limitations:1",
+        "cms-L39240:history-background-and-or-general-information-p2",
+        "cms-L39240:covered-indications:1",
+        "cms-L39240:limitations:4",
+        "cms-L39240:covered-indications:2",
+        "cms-L39240:covered-indications:7",
+        "cms-L39240:limitations:3",
+        "cms-L39240:limitations:9",
+        "cms-L39240:limitations:10"
+      ]
+    }
+  ]
+}
