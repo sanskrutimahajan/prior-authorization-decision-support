@@ -18,7 +18,7 @@ criteria with the labels by name:
 These are tuning numbers, not reported results. The label hashes cover each policy's criteria and
 known gaps.
 
-    uv run python -m evals.run_criteria run --max-calls 12
+    uv run python -m evals.run_criteria run --prompt criteria_v2 --max-calls 12
     uv run python -m evals.run_criteria freeze --frozen-on 2026-12-27
 """
 
@@ -216,11 +216,16 @@ def _markdown(record: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
-def run(max_calls: int, max_tokens: int, results_dir: Path = RESULTS) -> dict[str, Any]:
+def run(
+    max_calls: int,
+    max_tokens: int,
+    prompt_version: str = CRITERIA_PROMPT_VERSION,
+    results_dir: Path = RESULTS,
+) -> dict[str, Any]:
     settings = get_settings()
     dev, labels = dev_policies()
     manifest = {d["doc_id"]: d for d in load_json(POLICIES / "manifest.json")["documents"]}
-    prompt = load_prompt(settings.prompts_dir, CRITERIA_PROMPT_VERSION)
+    prompt = load_prompt(settings.prompts_dir, prompt_version)
     inner = make_model(settings)
     identity = model_identity(settings, inner)
     model = GuardedCachedModel(
@@ -291,6 +296,7 @@ def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Criteria extraction on the dev policies.")
     sub = parser.add_subparsers(dest="command", required=True)
     r = sub.add_parser("run", help="extract and score the dev policies (paid model calls)")
+    r.add_argument("--prompt", default=CRITERIA_PROMPT_VERSION, help="prompt version")
     r.add_argument("--max-calls", type=int, default=12)
     r.add_argument("--max-tokens", type=int, default=60_000)
     f = sub.add_parser("freeze", help="record the label hashes of both splits again")
@@ -299,7 +305,7 @@ def main(argv: list[str] | None = None) -> None:
     if args.command == "freeze":
         freeze(args.frozen_on)
         return
-    record = run(args.max_calls, args.max_tokens)
+    record = run(args.max_calls, args.max_tokens, args.prompt)
     print(_markdown(record))
 
 

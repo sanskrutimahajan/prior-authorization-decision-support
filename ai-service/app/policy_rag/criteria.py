@@ -4,7 +4,7 @@
 1. picks the one policy of `payer` for `scenario` in force on `as_of` from `policies/manifest.json`
    ("CMS" names the CMS LCD);
 2. retrieves its most relevant chunks with the hybrid search of `index.py`;
-3. asks the model (`prompts/criteria_v<n>.txt`, strict structured output) for criteria, each with a
+3. asks the model (`prompts/criteria_v<n>.txt; default criteria_v2`, strict structured output) for criteria, each with a
    name from the scenario's fixed list, a type, a threshold and unit, an optional OR group, the
    chunk it is stated in and a verbatim quote, plus requirements no name fits ("unmapped");
 4. validates every entry. The document, section, effective date and policy version come from the
@@ -58,7 +58,7 @@ log = logging.getLogger(__name__)
 Scenario = Literal["lumbar_esi", "knee_mri"]
 Unit = Literal["weeks", "months"]
 CMS = "CMS"
-CRITERIA_PROMPT_VERSION = "criteria_v1"
+CRITERIA_PROMPT_VERSION = "criteria_v2"
 RETRY_PROMPT_VERSION = "retry_v1"
 SCHEMA_NAME = "CriteriaAnswer"
 MAX_ATTEMPTS = 2
