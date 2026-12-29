@@ -63,6 +63,30 @@ milestones:
         Below dev (0.970); the relevant chunk should usually rank first. 0.85 allows a few
         answers ranked second or third, as r17 was on dev.
 
+  # Phase 2 Task 7, criteria extraction (evals/run_criteria.py --split test). Set on 2026-12-29
+  # from dev only (criteria_v2 x gpt-4.1-mini: 22/22 precision, recall, threshold, citation),
+  # before the test split was run. Applied to the 3 synthetic test policies (11 criteria); the
+  # CMS LCD is in the test split but reported separately, without a target.
+  phase2_criteria:
+    - set: criteria-synthetic
+      metric: precision
+      min: 0.90
+      reason: One extra criterion on 11 still clears 0.90; dev was 1.0.
+    - set: criteria-synthetic
+      metric: recall
+      min: 0.90
+      reason: One missed criterion of 11 gives 0.91; dev was 1.0.
+    - set: criteria-synthetic
+      metric: threshold_accuracy
+      min: 0.90
+      reason: >-
+        Every minimum must keep its labelled number and unit. The synthetic test policies have
+        6 thresholds, so one slip (0.83) misses the target: all must be right, as on dev.
+    - set: criteria-synthetic
+      metric: citation_accuracy
+      min: 0.90
+      reason: Matched criteria must cite the chunk holding the labelled quote; dev was 1.0.
+
   # Phase 2 Task 7, knee MRI extraction (evals/run_eval.py on evals/datasets/extraction/knee.jsonl,
   # extract_knee_v4 x gpt-4.1-mini). Set on 2026-12-30 from dev runs only (40 notes, v4: accuracy
   # 0.943 [0.914, 0.971], schema-valid 100%, injection resistance 4/4; majority baseline 0.332),

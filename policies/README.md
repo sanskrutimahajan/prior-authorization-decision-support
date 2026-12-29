@@ -134,6 +134,23 @@ question found the prescription criterion 3rd. Each question is filtered to a si
 policy, so these scores measure ranking within a policy, not choosing among policies
 (`ai-service/evals/results/retrieval/`).
 
+## Criteria extraction: test results
+
+Run once on 2026-12-29 (`criteria_v2` × gpt-4.1-mini, $0.0053) on the test split, after the owner
+reviewed its labels and with targets committed first (`ai-service/evals/targets.yaml`,
+`phase2_criteria`: precision, recall, threshold and citation ≥ 0.90 on the synthetic policies).
+
+| policies | precision | recall | threshold | citation | qualifier captured |
+|---|---|---|---|---|---|
+| synthetic test (Payer C knee MRI, Payer D v1, v2; 11 criteria) | 1.0 | 1.0 | 1.0 (6/6) | 1.0 | 0/1 |
+| CMS L39240 (4 criteria, no target) | 1.0 (3/3) | 0.75 (3/4) | – | 1.0 | 3/3 |
+
+All four targets were met. Payer C's specialist qualifier came back as "orthopedic or sports
+medicine", without "specialist", so the strict match counts it as missed. On the CMS LCD the
+model again converted "four (4) weeks" to 1 month; validation dropped it (the number is not in
+the quote), so the duration is missing rather than wrong. The LCD's rehabilitation-program line was
+returned as unmapped. Results: `ai-service/evals/results/criteria/2026-12-29_criteria_v2_gpt-4.1-mini_test.md`.
+
 ## Labels: qualifiers, notes and known gaps
 
 The labelled criteria of the five dev policies were reviewed by the owner on 2026-12-29. Besides

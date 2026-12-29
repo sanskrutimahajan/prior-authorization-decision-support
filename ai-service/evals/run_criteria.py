@@ -1,7 +1,10 @@
-"""Criteria extraction on the dev policies, scored against the hand labels (Phase 2, Task 4).
+"""Criteria extraction scored against the hand labels (Phase 2, tasks 4 and 7).
 
-Dev only: prompt iteration uses dev only; reported results use test only, and the test policies
-are scored in Task 7. `evals/datasets/criteria/splits.json` names the dev and test policies and
+Prompt iteration uses dev only; reported results use test only. The test split (Payer C knee MRI,
+Payer D v1 and v2, and the CMS LCD) is run once (`--split test`; a second run needs --force),
+against targets committed first in `evals/targets.yaml` (milestone `phase2_criteria`), which
+apply to the synthetic test policies; the CMS LCD is reported separately, without a target.
+`evals/datasets/criteria/splits.json` names the dev and test policies and
 holds a SHA-256 of each split's labels in `policies/criteria.json`; a run stops if the labels
 changed since the split was frozen (`freeze` records them again, for example after a label review).
 
@@ -15,10 +18,11 @@ criteria with the labels by name:
 - group: matched criteria where both or neither are in an OR group
 - qualifier captured: matched criteria with a labelled qualifier whose extracted qualifier contains
   it (case and runs of whitespace ignored); reported, never gated on
-These are tuning numbers, not reported results. The label hashes cover each policy's criteria and
-known gaps.
+Dev numbers are tuning numbers, not reported results. The label hashes cover each policy's
+criteria and known gaps.
 
     uv run python -m evals.run_criteria run --prompt criteria_v2 --max-calls 12
+    uv run python -m evals.run_criteria run --split test --max-calls 12
     uv run python -m evals.run_criteria freeze --frozen-on 2026-12-27
 """
 
@@ -42,11 +46,19 @@ from app.policy_rag.criteria import (
     extract_criteria,
 )
 from app.policy_rag.index import AzureSearchBackend, OpenAIEmbedder
-from evals.run_eval import GuardedCachedModel, git_commit, model_identity, slug
+from evals.run_eval import (
+    TARGETS,
+    GuardedCachedModel,
+    git_commit,
+    milestone_targets,
+    model_identity,
+    slug,
+)
 
 SPLITS = SERVICE_ROOT / "evals" / "datasets" / "criteria" / "splits.json"
 RESULTS = SERVICE_ROOT / "evals" / "results" / "criteria"
 CACHE = SERVICE_ROOT / "evals" / ".cache" / "llm"
+MILESTONE = "phase2_criteria"
 DIAGNOSES = {"lumbar_esi": "lumbar radiculopathy", "knee_mri": "knee pain"}
 
 
@@ -69,17 +81,26 @@ def labels_sha256(labels: dict[str, Any], doc_ids: list[str]) -> str:
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
+def split_policies(
+    split: str = "dev", splits_path: Path = SPLITS, root: Path = POLICIES
+) -> tuple[list[str], dict[str, Any]]:
+    """The split's doc ids and all labels; `LabelsChanged` if its labels changed since freezing."""
+    splits = load_json(splits_path)
+    labels: dict[str, Any] = load_json(root / "criteria.json")
+    ids: list[str] = splits["splits"][split]
+    if labels_sha256(labels, ids) != splits["labels_sha256"][split]:
+        raise LabelsChanged(
+            f"{split} labels changed since the split was frozen; run `freeze` again"
+        )
+    criteria: dict[str, Any] = labels["criteria"]
+    return ids, criteria
+
+
 def dev_policies(
     splits_path: Path = SPLITS, root: Path = POLICIES
 ) -> tuple[list[str], dict[str, Any]]:
     """The dev doc ids and all labels; `LabelsChanged` if the dev labels changed since freezing."""
-    splits = load_json(splits_path)
-    labels: dict[str, Any] = load_json(root / "criteria.json")
-    dev: list[str] = splits["splits"]["dev"]
-    if labels_sha256(labels, dev) != splits["labels_sha256"]["dev"]:
-        raise LabelsChanged("dev labels changed since the split was frozen; run `freeze` again")
-    criteria: dict[str, Any] = labels["criteria"]
-    return dev, criteria
+    return split_policies("dev", splits_path, root)
 
 
 def freeze(frozen_on: str, splits_path: Path = SPLITS, root: Path = POLICIES) -> None:
@@ -163,10 +184,16 @@ def summarize(per_doc: dict[str, dict[str, int]]) -> dict[str, Any]:
 def _markdown(record: dict[str, Any]) -> str:
     s = record["summary"]
     lines = [
-        f"# Criteria extraction, dev: {record['prompt']['version']} x {record['deployment']}",
+        f"# Criteria extraction, {record['split']}: {record['prompt']['version']} x "
+        f"{record['deployment']}",
         "",
-        f"Run on {record['date']} (commit {record['git']['sha']}). Dev policies only; tuning "
-        "numbers, not reported results. Cost: "
+        f"Run on {record['date']} (commit {record['git']['sha']}). "
+        + (
+            "Dev policies only; tuning numbers, not reported results. "
+            if record["split"] == "dev"
+            else "Test split, run once; all four policies below, targets on the synthetic ones. "
+        )
+        + "Cost: "
         f"${record['cost_usd']:.6f} ({record['calls']} model calls, "
         f"{record['cache_hits']} cached).",
         "",
@@ -182,6 +209,21 @@ def _markdown(record: dict[str, Any]) -> str:
         f"({s['qualifier_captured']}/{s['qualifier_total']}) |",
         "",
     ]
+    if record.get("targets"):
+        syn = record["summary_synthetic"]
+        lines += [
+            "Synthetic test policies only ("
+            + ", ".join(record["targets"]["applies_to"])
+            + f"): precision {syn['precision']}, recall {syn['recall']}, "
+            f"threshold {syn['threshold_accuracy']}, citation {syn['citation_accuracy']}.",
+            "",
+        ]
+        lines += [
+            f"- Target {t['metric']} >= {t['min']}: {t['value']}, "
+            f"{'met' if t['met'] else 'NOT met'}."
+            for t in record["targets"]["results"]
+        ]
+        lines.append("")
     for doc_id, doc in record["policies"].items():
         lines += [
             f"## {doc_id}",
@@ -221,9 +263,15 @@ def run(
     max_tokens: int,
     prompt_version: str = CRITERIA_PROMPT_VERSION,
     results_dir: Path = RESULTS,
+    split: str = "dev",
+    force: bool = False,
+    targets_file: Path = TARGETS,
 ) -> dict[str, Any]:
+    targets = milestone_targets(targets_file, MILESTONE) if split == "test" else None
+    if split == "test" and any(results_dir.glob("*_test.json")) and not force:
+        raise SystemExit("the test split has been run already; a second run needs --force")
     settings = get_settings()
-    dev, labels = dev_policies()
+    dev, labels = split_policies(split)
     manifest = {d["doc_id"]: d for d in load_json(POLICIES / "manifest.json")["documents"]}
     prompt = load_prompt(settings.prompts_dir, prompt_version)
     inner = make_model(settings)
@@ -270,9 +318,27 @@ def run(
             "criteria": [c.model_dump(mode="json") for c in result.criteria],
             "retrieved": result.retrieved,
         }
+    summary = summarize({d: v["counts"] for d, v in per_doc.items()})
+    synthetic = {d: v["counts"] for d, v in per_doc.items() if manifest[d]["source"] != "cms"}
+    checked = None
+    if targets is not None:
+        reported = summarize(synthetic)
+        checked = {
+            "file": targets["file"],
+            "sha256": targets["sha256"],
+            "applies_to": sorted(synthetic),
+            "results": [
+                {
+                    **t,
+                    "value": reported[t["metric"]],
+                    "met": reported[t["metric"]] is not None and reported[t["metric"]] >= t["min"],
+                }
+                for t in targets["targets"]
+            ],
+        }
     record = {
         "date": date.today().isoformat(),
-        "split": "dev",
+        "split": split,
         "prompt": {"version": prompt.version, "sha256": prompt.sha256},
         "deployment": inner.deployment,
         "model_identity": identity,
@@ -282,30 +348,34 @@ def run(
         "cache_hits": cache_hits,
         "tokens": model.tokens,
         "cost_usd": round(cost, 6),
-        "summary": summarize({d: v["counts"] for d, v in per_doc.items()}),
+        "summary": summary,
+        "summary_synthetic": summarize(synthetic) if synthetic else None,
+        "targets": checked,
         "policies": per_doc,
     }
     results_dir.mkdir(parents=True, exist_ok=True)
-    stem = f"{record['date']}_{prompt.version}_{slug(inner.deployment)}_dev"
+    stem = f"{record['date']}_{prompt.version}_{slug(inner.deployment)}_{split}"
     (results_dir / f"{stem}.json").write_text(json.dumps(record, indent=2) + "\n", "utf-8")
     (results_dir / f"{stem}.md").write_text(_markdown(record), "utf-8")
     return record
 
 
 def main(argv: list[str] | None = None) -> None:
-    parser = argparse.ArgumentParser(description="Criteria extraction on the dev policies.")
+    parser = argparse.ArgumentParser(description="Criteria extraction scored against the labels.")
     sub = parser.add_subparsers(dest="command", required=True)
     r = sub.add_parser("run", help="extract and score the dev policies (paid model calls)")
     r.add_argument("--prompt", default=CRITERIA_PROMPT_VERSION, help="prompt version")
     r.add_argument("--max-calls", type=int, default=12)
     r.add_argument("--max-tokens", type=int, default=60_000)
+    r.add_argument("--split", choices=["dev", "test"], default="dev")
+    r.add_argument("--force", action="store_true", help="allow a second test run")
     f = sub.add_parser("freeze", help="record the label hashes of both splits again")
     f.add_argument("--frozen-on", required=True)
     args = parser.parse_args(argv)
     if args.command == "freeze":
         freeze(args.frozen_on)
         return
-    record = run(args.max_calls, args.max_tokens, args.prompt)
+    record = run(args.max_calls, args.max_tokens, args.prompt, split=args.split, force=args.force)
     print(_markdown(record))
 
 
