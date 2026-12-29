@@ -77,3 +77,15 @@ uv run ruff check . && uv run ruff format --check . && uv run mypy
 
 CI (`.github/workflows/ai-service-ci.yml`) runs ruff, the format check, mypy and the unit tests on
 every pull request that touches `ai-service/`. It needs no secrets.
+
+**Readiness** (Phase 2 Task 6, `app/readiness/`): `app_parity.py` is the Power Apps readiness
+formula ported as is (Active rules matched on payer, treatment and diagnosis; Met or Missing by
+Requirement Name; "X of Y met" with the percentage rounded like `Text(…,"0")`; approval only when
+every matched rule is Met), tested on the README examples (6/8 → 75%, 7/8 → 88%, 8/8 → 100%) and
+every payer combination in `data/demo-requirements.csv`. `engine.py` scores a policy's criteria
+against validated evidence: Met, Missing or Unclear per criterion, any_of_group as OR, qualifiers
+passed to the reviewer, units never converted, and a rejected value, a removed value or a field
+with CONFLICT, UNIT_MISMATCH, RANGE_STATED or MENTIONED_NO_VALUE never Met. A policy with a known
+gap (`policies/criteria.json`) is always `reviewer_check`, because the evidence cannot show whether
+the exception applies. Knee MRI criteria are Unclear until the evidence has knee fields (Task 7).
+`uv run python -m app.readiness.engine --doc-id <policy> --evidence <ValidatedEvidence.json>`.
