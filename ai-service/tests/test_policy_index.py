@@ -154,6 +154,9 @@ def test_in_force_filter() -> None:
     assert in_force_filter("knee_mri", date(2026, 1, 1), payer="O'Brien Health").endswith(
         "and payer eq 'O''Brien Health'"
     )
+    assert in_force_filter("lumbar_esi", date(2026, 1, 1), doc_id="cms-L39240").endswith(
+        "and doc_id eq 'cms-L39240'"
+    )
 
 
 @pytest.mark.parametrize(

@@ -220,8 +220,10 @@ def _quote(value: str) -> str:
     return "'" + value.replace("'", "''") + "'"
 
 
-def in_force_filter(scenario: str, as_of: date, payer: str | None = None) -> str:
-    """OData filter: the scenario's policies in force on `as_of` (and of `payer`, if given)."""
+def in_force_filter(
+    scenario: str, as_of: date, payer: str | None = None, doc_id: str | None = None
+) -> str:
+    """OData filter: the scenario's policies in force on `as_of`, of `payer` and `doc_id` if set."""
     day = _odata_date(as_of)
     parts = [
         f"scenario eq {_quote(scenario)}",
@@ -230,6 +232,8 @@ def in_force_filter(scenario: str, as_of: date, payer: str | None = None) -> str
     ]
     if payer is not None:
         parts.append(f"payer eq {_quote(payer)}")
+    if doc_id is not None:
+        parts.append(f"doc_id eq {_quote(doc_id)}")
     return " and ".join(parts)
 
 
@@ -241,6 +245,7 @@ def search(
     scenario: str,
     as_of: date,
     payer: str | None = None,
+    doc_id: str | None = None,
     top: int = 5,
     semantic: bool = True,
 ) -> list[Hit]:
@@ -251,7 +256,7 @@ def search(
     kwargs: dict[str, Any] = {
         "search_text": query,
         "search_fields": ["embed_text"],
-        "filter": in_force_filter(scenario, as_of, payer),
+        "filter": in_force_filter(scenario, as_of, payer, doc_id),
         "vector_queries": [
             VectorizedQuery(
                 vector=vector,

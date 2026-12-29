@@ -45,7 +45,8 @@ def sections(text: str) -> dict[str, str]:
     return {name: "\n".join(lines) for name, lines in found.items()}
 
 
-def _contains(haystack: str, quote: str) -> bool:
+def contains_quote(haystack: str, quote: str) -> bool:
+    """`quote` appears in `haystack`; only runs of whitespace may differ."""
     tokens = quote.split()
     return bool(tokens) and re.search(r"\s+".join(map(re.escape, tokens)), haystack) is not None
 
@@ -87,7 +88,7 @@ def check_corpus(root: Path = POLICIES) -> list[str]:
             section = by_section.get(c["section"])
             if section is None:
                 problems.append(f"{doc_id}/{c['name']}: no section {c['section']!r}")
-            elif not _contains(section, c["quote"]):
+            elif not contains_quote(section, c["quote"]):
                 problems.append(f"{doc_id}/{c['name']}: quote not found in {c['section']!r}")
     return problems
 

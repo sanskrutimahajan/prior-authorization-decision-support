@@ -36,7 +36,7 @@ is scored on generated dev (`evals/results/`). The test sets have been run once,
 vs 0.490 for regex, generated test 0.956 vs 0.938 (`evals/results/milestone_phase1.md`).
 
 **Eval gate** (`.github/workflows/eval-gate.yml`, settings in `evals/thresholds.yaml`, check in
-`evals/gate.py`): on pull requests that change `prompts/` or `app/extraction/`, the default prompt
+`evals/gate.py`): on pull requests that change the extraction prompts (`prompts/extract_*`, `prompts/retry_*`) or `app/extraction/`, the default prompt
 runs on generated dev with the gate model (`gpt-4.1-mini`, a paid Azure call of about $0.13,
 capped at 250 calls and 500,000 tokens) and is compared with main's committed baseline run. It
 fails if validated accuracy drops more than 2 points, if any case lacks a schema-valid answer after
