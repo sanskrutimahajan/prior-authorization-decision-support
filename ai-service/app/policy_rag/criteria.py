@@ -17,6 +17,8 @@
    - `missing_threshold`: a min_number criterion without a threshold or unit, or a negative one
    - `threshold_not_in_quote`: the threshold is not in the quote, as digits or as a number word
    - `single_member_group`: an OR group with one member; the group is removed, the criterion kept
+   - `qualifier_not_in_quote`: the qualifier (a part of the quote that narrows the criterion, such
+     as which kind or how recent) is not in the quote; the qualifier is removed, the criterion kept
    An answer that is not JSON or does not fit the schema is retried once; if the retry fails too,
    the result is `needs_manual_entry` with no criteria.
 
@@ -104,6 +106,7 @@ IssueCode = Literal[
     "missing_threshold",
     "threshold_not_in_quote",
     "single_member_group",
+    "qualifier_not_in_quote",
 ]
 
 
@@ -118,6 +121,7 @@ class CriterionDraft(_Strict):
     threshold: float | None
     unit: Unit | None
     any_of_group: str | None
+    qualifier: str | None
     chunk_id: str
     quote: str
 
@@ -147,6 +151,7 @@ class Criterion(_Strict):
     threshold: float | None
     unit: Unit | None
     any_of_group: str | None
+    qualifier: str | None
     citation: Citation
     effective_date: date
     policy_version: str | None
@@ -293,6 +298,12 @@ def validate_answer(
         if cited is None:
             continue
         citation, hit = cited
+        qualifier = c.qualifier or None
+        if qualifier is not None and not contains_quote(c.quote, qualifier):
+            issues.append(
+                CriteriaIssue(code="qualifier_not_in_quote", name=c.name, message=qualifier)
+            )
+            qualifier = None
         kept.append(
             Criterion(
                 name=c.name,
@@ -300,6 +311,7 @@ def validate_answer(
                 threshold=c.threshold,
                 unit=c.unit,
                 any_of_group=c.any_of_group,
+                qualifier=qualifier,
                 citation=citation,
                 effective_date=hit.effective_date,
                 policy_version=hit.version,

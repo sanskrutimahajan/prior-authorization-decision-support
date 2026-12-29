@@ -58,6 +58,7 @@ def _entry(chunk_id: str, name: str, **kw: Any) -> dict[str, Any]:
         "threshold": kw.get("threshold"),
         "unit": kw.get("unit"),
         "any_of_group": kw.get("any_of_group"),
+        "qualifier": kw.get("qualifier"),
         "chunk_id": chunk_id,
         "quote": kw.get("quote", text),
     }
@@ -146,6 +147,7 @@ def test_threshold_as_a_number_word_is_found() -> None:
         "threshold": 4,
         "unit": "weeks",
         "any_of_group": None,
+        "qualifier": None,
         "chunk_id": "cms-L39240:covered-indications:1",
         "quote": "Pain duration of at least four (4) weeks",
     }
@@ -162,6 +164,19 @@ def test_threshold_as_a_number_word_is_found() -> None:
         _hits(cms),
     )
     assert issues == [] and len(criteria) == 1
+
+
+def test_qualifier_is_kept_when_it_is_part_of_the_quote() -> None:
+    entry = {**GOOD["criteria"][0], "qualifier": "concordant with  the symptoms"}
+    criteria, codes = _one(entry)
+    assert codes == [] and criteria[0].qualifier == "concordant with  the symptoms"
+
+
+def test_qualifier_outside_the_quote_is_removed_and_the_criterion_kept() -> None:
+    entry = {**GOOD["criteria"][0], "qualifier": "within the last 6 months"}
+    criteria, codes = _one(entry)
+    assert codes == ["qualifier_not_in_quote"]
+    assert len(criteria) == 1 and criteria[0].qualifier is None
 
 
 def test_single_member_group_is_removed() -> None:

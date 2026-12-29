@@ -243,6 +243,8 @@ prior-authorization-decision-support/
 5. **Versioned rules:** write extracted criteria to the Dataverse Requirements table with `policy_version`, `effective_date`, `source_citation`, `status = Draft`. A human marks them Active. The app only matches Active rules (existing behavior).
 6. **Readiness engine in Python** (`app/readiness/`): port the Power Fx matching and readiness logic, with unit tests that reproduce the README examples (6/8 → 75%, 8/8 → 100%).
    - **Case logic** (ported from ai-layer `rules/case_logic.py`): criteria combine with AND/OR groups; each criterion is Met, Missing or Unclear.
+   - **Known gaps** (decided 2026-12-29): `policies/criteria.json` lists, per policy, `known_gaps`: rules the criterion types cannot model (B3: Demo Payer B lumbar ESI requires imaging only with red-flag symptoms; K3: Demo Payer A knee MRI waives the duration and therapy requirements after acute trauma or a locked knee), each with its verbatim quote. When a case's policy has a known gap that applies, readiness shows "policy has unmodelled exceptions; reviewer check" instead of a silent Met/Missing.
+   - **Qualifiers** (decided 2026-12-29): a criterion's optional `qualifier` (a verbatim part of its quote, such as "within the last 6 months" or "prescription") narrows what counts; readiness shows it to the reviewer next to the criterion.
    - **A rejected or invalid value never counts as met** (adapted from ai-layer ADR-028): a value the validators rejected, a null value, or a value carrying CONFLICT, UNIT_MISMATCH, RANGE_STATED or MENTIONED_NO_VALUE is never Met. Tests cover each case.
 7. **Evals:**
    - retrieval: 40 labeled questions → recall@5 and MRR

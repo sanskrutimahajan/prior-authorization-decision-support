@@ -1,5 +1,5 @@
 {
-  "frozen_on": "2026-12-27",
+  "frozen_on": "2026-12-29",
   "labels": "policies/criteria.json",
   "splits": {
     "dev": [
@@ -16,7 +16,7 @@
     ]
   },
   "labels_sha256": {
-    "dev": "acbe510b56a8d6683a099d91bcd860ae2d790c00dc31778f2af375183315d154",
-    "test": "d73bf49101950d3709fcf1c203f5f0297a3103d2adb04a6a417b5358f95abbb3"
+    "dev": "98b21606bdf497a8bb9a39c0d25ee78990d6b6edc1d19db98fce161c8b799387",
+    "test": "510aeb983d95c21177c73d69b5a1d6fdfeb3b5c2a364b03bba394e0f2b297782"
   }
 }

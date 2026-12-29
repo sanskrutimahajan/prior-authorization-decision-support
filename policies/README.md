@@ -92,6 +92,24 @@ Sample searches on 2026-12-26 (top hit shown; retrieval is evaluated in Task 7):
 | x-rays before knee MRI | knee MRI | `demo-payer-a_knee-mri_v1:coverage-criteria:1` |
 | maximum number of injection sessions per year | lumbar ESI | `demo-payer-c_lesi_v1:limitations:1` (then `cms-L39240:limitations:6`) |
 
+## Labels: qualifiers, notes and known gaps
+
+The labelled criteria of the five dev policies were reviewed by the owner on 2026-12-29. Besides
+name, type, threshold, unit, section and quote, a criterion may have:
+- `qualifier`: a verbatim part of the quote that narrows what counts and that the type cannot
+  express: "for the current episode" and "anti-inflammatory or neuropathic" (Payer A lumbar ESI),
+  "spine, pain management or physiatry specialist" (Payer B lumbar ESI), "concordant with the
+  symptoms" and "prescription" (Payer C lumbar ESI), "within the last 6 months" (Payer A knee MRI).
+- `note`: how an ambiguous line was read (Payer A knee MRI: the 4-week minimum applies to physical
+  therapy and to a supervised home exercise program alike; Payer B knee MRI: "symptoms" labelled as
+  `kneePainDuration`, in months).
+
+`known_gaps` lists rules the criterion types cannot model, with verbatim quotes: B3 (Payer B lumbar
+ESI: imaging is required only with red-flag symptoms) and K3 (Payer A knee MRI: the duration and
+therapy requirements are waived after acute trauma or a locked knee). Readiness flags them for a
+reviewer (PLAN.md Phase 2, Task 6). The corpus check verifies that every qualifier is part of its
+quote and every gap quote is in its cited section.
+
 ## Changing a text
 
 Edit the text, then update its `sha256` in `manifest.json` with

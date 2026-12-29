@@ -28,6 +28,7 @@ def _criterion(name: str, chunk_id: str, **kw: object) -> Criterion:
         threshold=kw.get("threshold"),  # type: ignore[arg-type]
         unit=kw.get("unit"),  # type: ignore[arg-type]
         any_of_group=kw.get("group"),  # type: ignore[arg-type]
+        qualifier=kw.get("qualifier"),  # type: ignore[arg-type]
         citation=Citation(
             doc_id="demo-payer-c_lesi_v1", chunk_id=chunk_id, section="Indications", quote="q"
         ),
@@ -70,7 +71,8 @@ def test_score_counts_matches_thresholds_citations_and_groups() -> None:
     prefix = "demo-payer-c_lesi_v1:indications:"
     result = _result(
         [
-            _criterion("imagingAvailable", prefix + "1"),
+            _criterion("imagingAvailable", prefix + "1",
+                       qualifier="is concordant with the symptoms"),
             _criterion("symptomsDurationMonths", prefix + "2", type="min_number", threshold=2,
                        unit="months"),  # wrong threshold
             _criterion("conservativeTreatmentFailed", prefix + "1"),  # wrong chunk
@@ -88,6 +90,8 @@ def test_score_counts_matches_thresholds_citations_and_groups() -> None:
         "threshold_ok": 1,
         "citation_ok": 3,
         "group_ok": 4,
+        "qualifier_total": 1,
+        "qualifier_captured": 1,
     }
     by_name = {r["name"]: r for r in rows}
     assert by_name["medicationTrial"]["extracted"] is False
@@ -113,6 +117,7 @@ def test_changed_labels_stop_the_run_until_frozen_again(tmp_path: Path) -> None:
     shutil.copy(POLICIES / "manifest.json", root)
     data = load_json(POLICIES / "criteria.json")
     data["criteria"]["demo-payer-a_lesi_v1"][0]["threshold"] = 99
+    data["known_gaps"]["demo-payer-b_lesi_v1"][0]["description"] = "edited"
     (root / "criteria.json").write_text(json.dumps(data), encoding="utf-8")
     splits = tmp_path / "splits.json"
     shutil.copy(SPLITS, splits)

@@ -13,7 +13,10 @@ criteria with the labels by name:
 - threshold: matched min_number criteria with the labelled threshold and unit
 - citation: matched criteria whose cited chunk contains the labelled quote
 - group: matched criteria where both or neither are in an OR group
-These are tuning numbers, not reported results.
+- qualifier captured: matched criteria with a labelled qualifier whose extracted qualifier contains
+  it (case and runs of whitespace ignored); reported, never gated on
+These are tuning numbers, not reported results. The label hashes cover each policy's criteria and
+known gaps.
 
     uv run python -m evals.run_criteria run --max-calls 12
     uv run python -m evals.run_criteria freeze --frozen-on 2026-12-27
@@ -52,7 +55,17 @@ class LabelsChanged(RuntimeError):
 
 
 def labels_sha256(labels: dict[str, Any], doc_ids: list[str]) -> str:
-    payload = json.dumps({d: labels[d] for d in doc_ids}, sort_keys=True)
+    """SHA-256 of the named policies' criteria and known gaps (`labels` is criteria.json)."""
+    payload = json.dumps(
+        {
+            d: {
+                "criteria": labels["criteria"][d],
+                "known_gaps": labels.get("known_gaps", {}).get(d),
+            }
+            for d in doc_ids
+        },
+        sort_keys=True,
+    )
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
@@ -61,16 +74,17 @@ def dev_policies(
 ) -> tuple[list[str], dict[str, Any]]:
     """The dev doc ids and all labels; `LabelsChanged` if the dev labels changed since freezing."""
     splits = load_json(splits_path)
-    labels: dict[str, Any] = load_json(root / "criteria.json")["criteria"]
+    labels: dict[str, Any] = load_json(root / "criteria.json")
     dev: list[str] = splits["splits"]["dev"]
     if labels_sha256(labels, dev) != splits["labels_sha256"]["dev"]:
         raise LabelsChanged("dev labels changed since the split was frozen; run `freeze` again")
-    return dev, labels
+    criteria: dict[str, Any] = labels["criteria"]
+    return dev, criteria
 
 
 def freeze(frozen_on: str, splits_path: Path = SPLITS, root: Path = POLICIES) -> None:
     splits = load_json(splits_path)
-    labels = load_json(root / "criteria.json")["criteria"]
+    labels = load_json(root / "criteria.json")
     splits["frozen_on"] = frozen_on
     splits["labels_sha256"] = {
         name: labels_sha256(labels, ids) for name, ids in splits["splits"].items()
@@ -100,7 +114,10 @@ def score(result: CriteriaResult, labels: list[dict[str, Any]], chunk_text: dict
             )
             row["citation_ok"] = contains_quote(chunk_text[c.citation.chunk_id], lab["quote"])
             row["group_ok"] = (c.any_of_group is None) == (lab.get("any_of_group") is None)
+            if lab.get("qualifier"):
+                row["qualifier_ok"] = _norm(lab["qualifier"]) in _norm(c.qualifier or "")
         if c:
+            row["extracted_qualifier"] = c.qualifier
             row["extracted_threshold"] = c.threshold
             row["extracted_unit"] = c.unit
             row["chunk_id"] = c.citation.chunk_id
@@ -116,8 +133,14 @@ def score(result: CriteriaResult, labels: list[dict[str, Any]], chunk_text: dict
         ),
         "citation_ok": sum(r.get("citation_ok", False) for r in rows),
         "group_ok": sum(r.get("group_ok", False) for r in rows),
+        "qualifier_total": sum("qualifier_ok" in r for r in rows),
+        "qualifier_captured": sum(r.get("qualifier_ok", False) for r in rows),
     }
     return counts, rows
+
+
+def _norm(text: str) -> str:
+    return " ".join(text.casefold().split())
 
 
 def _ratio(num: int, den: int) -> float | None:
@@ -133,6 +156,7 @@ def summarize(per_doc: dict[str, dict[str, int]]) -> dict[str, Any]:
         "threshold_accuracy": _ratio(total["threshold_ok"], total["threshold_total"]),
         "citation_accuracy": _ratio(total["citation_ok"], total["matched"]),
         "group_agreement": _ratio(total["group_ok"], total["matched"]),
+        "qualifier_captured_rate": _ratio(total["qualifier_captured"], total["qualifier_total"]),
     }
 
 
@@ -154,14 +178,16 @@ def _markdown(record: dict[str, Any]) -> str:
         f"({s['threshold_ok']}/{s['threshold_total']}) |",
         f"| citation accuracy | {s['citation_accuracy']} ({s['citation_ok']}/{s['matched']}) |",
         f"| OR-group agreement | {s['group_agreement']} ({s['group_ok']}/{s['matched']}) |",
+        f"| qualifier captured (reported, not gated) | {s['qualifier_captured_rate']} "
+        f"({s['qualifier_captured']}/{s['qualifier_total']}) |",
         "",
     ]
     for doc_id, doc in record["policies"].items():
         lines += [
             f"## {doc_id}",
             "",
-            "| name | labelled | extracted | threshold | citation | group |",
-            "|---|---|---|---|---|---|",
+            "| name | labelled | extracted | threshold | citation | group | qualifier |",
+            "|---|---|---|---|---|---|---|",
         ]
         for r in doc["rows"]:
 
@@ -178,7 +204,8 @@ def _markdown(record: dict[str, Any]) -> str:
                 )
             lines.append(
                 f"| {r['name']} | {'yes' if r['labelled'] else '**no**'} | {got or '**no**'} | "
-                f"{mark('threshold_ok')} | {mark('citation_ok')} | {mark('group_ok')} |"
+                f"{mark('threshold_ok')} | {mark('citation_ok')} | {mark('group_ok')} | "
+                f"{mark('qualifier_ok')} |"
             )
         if doc["issues"]:
             dropped = ", ".join(f"{i['code']} ({i['name']})" for i in doc["issues"])
