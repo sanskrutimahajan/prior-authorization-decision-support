@@ -230,9 +230,63 @@ AZURE_DOCUMENT_INTELLIGENCE_KEY=<KEY 1>
 
 Pages used on 2026-12-30: 10 (the live test's page, then the 9 scanned chart documents once).
 
+## Provenance tables (Phase 3, Task 6)
+
+Two Dataverse tables record each AI run and where every suggested value came from. Free in the
+Developer environment. They are new tables with optional columns, so the app is unaffected.
+
+> **PHI.** Evidence Provenance stores the original document text of each quote (mapped back from
+> the redacted text by position, never placeholders), and a quote can contain names, dates or
+> identifiers. In production both tables hold PHI and need the same access control, retention
+> and audit as the case records. In this project all data is synthetic.
+
+| table | rows | columns |
+|---|---|---|
+| AI Run (`cr36f_airun`) | one per chart run | Run Id (primary name, alternate key), Case (lookup), Endpoint, Prompt Version, Model, Prompt Tokens, Completion Tokens, Cost USD, Latency ms, Run At, Status (OK, Needs manual entry, Failed) |
+| Evidence Provenance (`cr36f_evidenceprovenance`) | one per supporting quote | Provenance Key (primary name, alternate key: run id, field, number), Case and AI Run (lookups), Field, Value, Quote (4,000), Document Id, Source File Hash (SHA-256 of the PDF), Page, Line, Approximate, Conflict, Confirmed By (lookup to User), Confirmed At |
+
+Deleting a case or run unlinks its provenance rows (cascade "remove link"); it never deletes them.
+
+**1. Create the tables, inside the app's solution** (`app/provenance_schema.py`, run once by the
+owner, signed in as themself; the service's application user cannot change the schema). Every
+request names the solution, then the tables (with columns and keys) and the four relationships
+are added to it with `AddSolutionComponent`, so a solution export includes them. It refuses a
+solution whose publisher prefix is not `cr36f`, skips anything that exists, and publishes at the end.
+It asks the Azure CLI for a token from the signed-in account in `DATAVERSE_TENANT_ID`, so a
+different default account (for example a personal one) does not matter.
+
+```bash
+cd ai-service
+az login --tenant <tenant-domain> --allow-no-subscriptions
+uv run python -m app.provenance_schema solutions                       # unique names and prefixes
+uv run python -m app.provenance_schema plan --solution <unique name>   # prints the steps, changes nothing
+uv run python -m app.provenance_schema create --solution <unique name>
+```
+
+**2. Role permissions** for the service's application user: add to the `AI Criteria Writer` role
+(Power Platform admin center → Environments → the environment → Settings → Users + permissions →
+Security roles → AI Criteria Writer), all at Organization level, everything else None:
+
+| table | privileges |
+|---|---|
+| AI Run | Create, Read, Append, Append To |
+| Evidence Provenance | Create, Read, Append |
+| Prior Authorization Case | Read, Append To |
+
+No Write or Delete: the service only adds rows and never changes or removes them.
+
+**3. Record a chart** (`app/provenance.py`): ingest the PDFs, extract per document, merge, and
+write one AI Run row and one Evidence Provenance row per quote. Dry run by default; model replies
+go through the eval cache with a call cap (`--max-calls`, default 0).
+
+```bash
+uv run python -m app.provenance --case CA001 --doc progress_note=<pdf> --doc referral=<pdf>          # dry run
+uv run python -m app.provenance --case CA001 --doc progress_note=<pdf> --doc referral=<pdf> --write
+```
+
 ## Tearing down
 
-Deleting the resource group removes the OpenAI resource, its deployments, the search service and the Document Intelligence resource. The budget is on the
+Deleting the resource group removes the OpenAI resource, its deployments, the search service and the Document Intelligence resource. The Dataverse tables are in the Power Platform environment, not the resource group. The budget is on the
 subscription and stays until deleted.
 
 ```bash

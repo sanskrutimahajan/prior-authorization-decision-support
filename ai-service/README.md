@@ -70,6 +70,11 @@ and merged: agreement keeps every quote, different values give null with a CONFL
 listing each document and page. `uv run python -m evals.run_charts --split dev --estimate`
 counts the calls of the PDF eval (per-document PDF path vs the chart pasted as one note). The synthetic PDF charts are in `evals/datasets/charts/README.md`.
 
+**Provenance** (`app/provenance.py`): writes one AI Run row and an Evidence Provenance row per
+quote to Dataverse (original-text quote, document, file hash, page, line). Without `--write` it is
+a dry run. The tables are created by `app/provenance_schema.py`; see
+[`docs/azure-setup.md`](../docs/azure-setup.md).
+
 The model is configured through environment variables, or a git-ignored `ai-service/.env` copied
 from `.env.example`. `LLM_PROVIDER` picks one of two:
 

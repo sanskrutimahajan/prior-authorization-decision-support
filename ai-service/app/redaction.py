@@ -112,6 +112,23 @@ class Redaction:
     # placeholder -> original value; in memory for the request only, never logged or stored
     mapping: dict[str, str] = field(repr=False)
 
+    def to_original(self, start: int, end: int) -> tuple[int, int]:
+        """Offsets in the original text for [start, end) in the redacted text. A position inside
+        a placeholder widens to the whole original value it replaced."""
+        return self._map(start, is_end=False), self._map(end, is_end=True)
+
+    def _map(self, pos: int, *, is_end: bool) -> int:
+        shift = 0  # original minus redacted offset, from the placeholders before `pos`
+        for span in self.spans:  # in text order
+            red_start = span.start - shift
+            red_end = red_start + len(span.placeholder)
+            if pos < red_start or (is_end and pos == red_start):
+                break
+            if pos < red_end or (is_end and pos == red_end):
+                return span.end if is_end else span.start
+            shift += (span.end - span.start) - len(span.placeholder)
+        return pos + shift
+
     def restore(self, text: str) -> str:
         """Put the original values back in place of the placeholders."""
         if not self.mapping:
