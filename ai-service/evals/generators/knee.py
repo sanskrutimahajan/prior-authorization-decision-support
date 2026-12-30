@@ -170,8 +170,8 @@ OUT_OF_SCOPE = [
     ("{Side} knee pain", "CT of the {side} knee", True),
 ]
 CLINICS = [
-    "Orthopedic Clinic (fictional)",
-    "Sports Medicine Clinic (fictional)",
+    "Urgent Care Clinic (fictional)",
+    "Community Health Clinic (fictional)",
     "Family Medicine Clinic (fictional)",
     "Primary Care Clinic (fictional)",
 ]
@@ -186,7 +186,8 @@ MEDICINES = [
     "Atorvastatin 20 mg nightly.",
 ]
 JOBS = ["a teacher", "a warehouse worker", "an accountant", "a nurse", "a delivery driver"]
-SOURCES = ["Referral letter", "Progress note", "Intake form", "Prior clinic note"]
+# same-visit or undated sources: none is marked as an earlier visit, so two that disagree conflict
+SOURCES = ["Referral letter", "Progress note", "Intake form", "Nursing note"]
 
 
 def _fillers(rng: random.Random, side: str) -> dict[str, list[str]]:

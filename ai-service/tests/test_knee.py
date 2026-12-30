@@ -47,7 +47,8 @@ def _gold(case: ExtractionCase) -> dict[str, Any]:
 def test_dataset_is_reproducible_and_frozen_before_any_run() -> None:
     assert [c.model_dump() for c in generate(DEFAULT_SEED)] == [c.model_dump() for c in CASES]
     manifest = verify(DATA)
-    assert manifest["seed"] == DEFAULT_SEED and manifest["frozen_on"] == "2026-12-29"
+    assert manifest["seed"] == DEFAULT_SEED and manifest["frozen_on"] == "2026-12-30"
+    assert [h["frozen_on"] for h in manifest["history"]] == ["2026-12-29", "2026-12-30"]
     assert {s: manifest["splits"][s]["count"] for s in ("dev", "test")} == {"dev": 40, "test": 20}
     assert len(CASES) == sum(COUNTS.values()) == 60
     assert all(c.scenario == "knee_mri" and isinstance(c.expected, KneeExpectedEvidence)

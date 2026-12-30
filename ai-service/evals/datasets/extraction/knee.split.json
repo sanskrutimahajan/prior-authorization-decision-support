@@ -1,8 +1,8 @@
 {
   "manifest_version": 1,
   "dataset": "knee.jsonl",
-  "dataset_sha256": "6aa92718b2f7f8a6ac47936bcc431179dcf80380d45e6b7055f5023006a93b7f",
-  "frozen_on": "2026-12-29",
+  "dataset_sha256": "cd85272ea05703331e739579b0e004b97eb781aa963007e4d0b92beaa03d3b55",
+  "frozen_on": "2026-12-30",
   "generator": "evals/generators/knee.py",
   "seed": 7,
   "splits": {
@@ -51,7 +51,7 @@
         "knee-unit_mismatch-06"
       ],
       "labels_sha256": "403bab7d9199149e6034275a21f762dbb385c5fc0ade19970641116bd56803b3",
-      "documents_sha256": "d9a4b024d27c57025a90a63f19803994609eca35767888e3cb6dbbd93d6dc301"
+      "documents_sha256": "21b70cc40282cb27277cf7c6c5d2a519db1074a8cd009ea635dbe64fc27e7bff"
     },
     "test": {
       "count": 20,
@@ -78,7 +78,7 @@
         "knee-unit_mismatch-08"
       ],
       "labels_sha256": "ea34bb43c52397287cc6ad2e29e2c96015325cdaefccd0273b049058adaf4178",
-      "documents_sha256": "ca59558ec60fdc42c90c43b1a17d48f7caa599ca5304f6fbf6ea013a017918c0"
+      "documents_sha256": "2306b4374896c6ed076510f6a2d050da8865cefb0121c9e165b39db0e04c4d62"
     }
   },
   "history": [
@@ -86,6 +86,26 @@
       "frozen_on": "2026-12-29",
       "reason": "initial freeze",
       "previous": null
+    },
+    {
+      "frozen_on": "2026-12-30",
+      "reason": "Generator text fix after the v1 dev run, before any test run: the conflict source 'Prior clinic note' read as an earlier visit (stale under the prompt's rules, so not a CONFLICT), and 'Orthopedic Clinic' / 'Sports Medicine Clinic' in visit lines implied a specialist evaluation. Replaced with 'Nursing note' and non-specialist clinic names. Same case ids, splits and labels; text changed in 24 notes.",
+      "previous": {
+        "dataset_sha256": "6aa92718b2f7f8a6ac47936bcc431179dcf80380d45e6b7055f5023006a93b7f",
+        "splits": {
+          "dev": {
+            "labels_sha256": "403bab7d9199149e6034275a21f762dbb385c5fc0ade19970641116bd56803b3",
+            "documents_sha256": "d9a4b024d27c57025a90a63f19803994609eca35767888e3cb6dbbd93d6dc301"
+          },
+          "test": {
+            "labels_sha256": "ea34bb43c52397287cc6ad2e29e2c96015325cdaefccd0273b049058adaf4178",
+            "documents_sha256": "ca59558ec60fdc42c90c43b1a17d48f7caa599ca5304f6fbf6ea013a017918c0"
+          }
+        }
+      },
+      "model_results_existed": [
+        "2026-12-30_extract_knee_v1_gpt-4.1-mini_knee-dev.json"
+      ]
     }
   ]
 }
