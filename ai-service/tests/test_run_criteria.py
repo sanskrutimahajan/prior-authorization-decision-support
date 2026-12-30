@@ -14,7 +14,17 @@ from app.policy_rag.chunking import chunk_corpus
 from app.policy_rag.corpus import POLICIES, load_json
 from app.policy_rag.criteria import Citation, CriteriaResult, Criterion, PolicyRef
 from app.schemas.extraction import RunInfo
-from evals.run_criteria import SPLITS, LabelsChanged, dev_policies, freeze, score, summarize
+from evals.run_criteria import (
+    SPLITS,
+    LabelsChanged,
+    dev_policies,
+    freeze,
+    run,
+    score,
+    split_policies,
+    summarize,
+)
+from evals.run_eval import TargetsError
 
 LABELS = load_json(POLICIES / "criteria.json")["criteria"]
 TEXT = {c.chunk_id: c.text for c in chunk_corpus()}
@@ -127,3 +137,18 @@ def test_changed_labels_stop_the_run_until_frozen_again(tmp_path: Path) -> None:
     dev, labels = dev_policies(splits, root)
     assert labels["demo-payer-a_lesi_v1"][0]["threshold"] == 99 and dev
     assert load_json(splits)["frozen_on"] == "2026-12-28"
+
+
+def test_test_split_verifies_and_includes_cms() -> None:
+    test, labels = split_policies("test")
+    assert "cms-L39240" in test and labels["cms-L39240"]
+
+
+def test_test_run_needs_targets_and_runs_once(tmp_path: Path) -> None:
+    no_targets = tmp_path / "targets.yaml"
+    no_targets.write_text("milestones: {}\n", encoding="utf-8")
+    with pytest.raises(TargetsError):
+        run(1, 1, split="test", results_dir=tmp_path, targets_file=no_targets)
+    (tmp_path / "2026-12-29_criteria_v2_x_test.json").write_text("{}", encoding="utf-8")
+    with pytest.raises(SystemExit, match="already"):
+        run(1, 1, split="test", results_dir=tmp_path)  # refused before any model call

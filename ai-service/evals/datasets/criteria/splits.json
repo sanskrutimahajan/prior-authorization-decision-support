@@ -12,11 +12,12 @@
     "test": [
       "demo-payer-c_knee-mri_v1",
       "demo-payer-d_lesi_v1",
-      "demo-payer-d_lesi_v2"
+      "demo-payer-d_lesi_v2",
+      "cms-L39240"
     ]
   },
   "labels_sha256": {
     "dev": "98b21606bdf497a8bb9a39c0d25ee78990d6b6edc1d19db98fce161c8b799387",
-    "test": "510aeb983d95c21177c73d69b5a1d6fdfeb3b5c2a364b03bba394e0f2b297782"
+    "test": "b8985080f46be929643515ffb72cf24dc6b7a186d921cfb615405b2b6f5acd66"
   }
 }

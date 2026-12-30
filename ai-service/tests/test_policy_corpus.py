@@ -68,7 +68,7 @@ def test_a_qualifier_outside_its_quote_and_a_misquoted_gap_fail(corpus: Path) ->
 
 def test_known_gaps_are_recorded() -> None:
     gaps = load_json(POLICIES / "criteria.json")["known_gaps"]
-    assert {g["id"] for items in gaps.values() for g in items} == {"B3", "K3"}
+    assert {g["id"] for items in gaps.values() for g in items} == {"B3", "K3", "C-HZ", "C-SCALE"}
 
 
 def test_an_unlisted_text_and_a_missing_marker_fail(corpus: Path) -> None:

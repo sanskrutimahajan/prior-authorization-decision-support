@@ -1,5 +1,5 @@
 {
-  "note": "Criteria labelled by hand for the synthetic policies (drafted with Claude Code; dev policies reviewed by the owner on 2026-12-29). Each quote is verbatim from the cited section of the stored policy text. Criteria in the same any_of_group combine with OR; all other criteria combine with AND. An optional qualifier is a verbatim part of the quote that narrows the criterion (which kind, how recent) and that the type cannot express. An optional note records how an ambiguous line was read. known_gaps lists policy rules the criterion types cannot model (conditional requirements, exceptions), each with its verbatim quote; readiness must flag them for a reviewer (PLAN.md Phase 2, Task 6). The CMS LCD is not labelled here yet (PLAN.md Phase 2, tasks 4 and 7).",
+  "note": "Criteria labelled by hand for the synthetic policies (drafted with Claude Code; dev policies reviewed by the owner on 2026-12-29). Each quote is verbatim from the cited section of the stored policy text. Criteria in the same any_of_group combine with OR; all other criteria combine with AND. An optional qualifier is a verbatim part of the quote that narrows the criterion (which kind, how recent) and that the type cannot express. An optional note records how an ambiguous line was read. known_gaps lists policy rules the criterion types cannot model (conditional requirements, exceptions), each with its verbatim quote; readiness must flag them for a reviewer (PLAN.md Phase 2, Task 6). The CMS LCD (cms-L39240) was labelled and the test policies reviewed by the owner on 2026-12-29 (PLAN.md Phase 2, Task 7).",
   "criteria": {
     "demo-payer-a_lesi_v1": [
       {
@@ -290,7 +290,47 @@
         "unit": null,
         "section": "Indications",
         "quote": "An orthopedic or sports medicine specialist has evaluated the knee and recommends MRI.",
-        "any_of_group": "3"
+        "any_of_group": "3",
+        "qualifier": "orthopedic or sports medicine specialist"
+      }
+    ],
+    "cms-L39240": [
+      {
+        "name": "imagingAvailable",
+        "type": "boolean",
+        "threshold": null,
+        "unit": null,
+        "section": "Covered Indications",
+        "quote": "History, physical examination, and concordant radiological image-based diagnostic testing",
+        "qualifier": "concordant"
+      },
+      {
+        "name": "functionalLimitation",
+        "type": "boolean",
+        "threshold": null,
+        "unit": null,
+        "section": "Covered Indications",
+        "quote": "Radiculopathy, radicular pain and/or neurogenic claudication is severe enough to greatly impact quality of life or function.",
+        "qualifier": "severe enough to greatly impact quality of life or function"
+      },
+      {
+        "name": "symptomsDurationMonths",
+        "type": "min_number",
+        "threshold": 4,
+        "unit": "weeks",
+        "section": "Covered Indications",
+        "quote": "Pain duration of at least four (4) weeks",
+        "note": "The LCD states weeks; the name says months but the unit is kept as written, never converted (decided 2026-12-29)."
+      },
+      {
+        "name": "conservativeTreatmentFailed",
+        "type": "boolean",
+        "threshold": null,
+        "unit": null,
+        "section": "Covered Indications",
+        "quote": "the inability to tolerate noninvasive conservative care or medical documentation of failure to respond to four (4) weeks of noninvasive conservative care",
+        "qualifier": "noninvasive",
+        "note": "Boolean: the four weeks are one side of an either/or (cannot tolerate, or failed four weeks), so not a minimum (decided 2026-12-29)."
       }
     ]
   },
@@ -309,6 +349,20 @@
         "description": "The pain-duration and therapy requirements are waived after acute trauma with suspected ligament rupture or when the knee is locked.",
         "section": "Exceptions",
         "quote": "The 6-week duration and therapy requirements do not apply after acute trauma with suspected ligament rupture or when the knee is locked."
+      }
+    ],
+    "cms-L39240": [
+      {
+        "id": "C-HZ",
+        "description": "The four-week duration does not apply to acute herpes zoster pain refractory to conservative management.",
+        "section": "Covered Indications",
+        "quote": "acute herpes zoster refractory to conservative management where a four (4) week wait is not required"
+      },
+      {
+        "id": "C-SCALE",
+        "description": "An objective pain scale or functional assessment is required at baseline and repeated at follow-up.",
+        "section": "Covered Indications",
+        "quote": "An objective pain scale or functional assessment must be performed at baseline (prior to interventions)."
       }
     ]
   }
