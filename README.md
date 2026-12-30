@@ -150,14 +150,21 @@ Real-world adoption would require validated payer policies, authenticated access
 
 ## Future scope
 
+Planned next, in [PLAN.md](PLAN.md):
+
+- **Phase 3, document ingestion and provenance:** PDF and scanned charts read with Azure AI Document Intelligence (a local OCR backend for evals), PHI redaction with Presidio before any model call, merging evidence across several documents, and Dataverse tables that trace each confirmed value to its run, file, page and quote.
+- **Phase 4, agentic review workflow:** a fixed Microsoft Agent Framework workflow that computes readiness and drafts a provider request letter for missing items, paused for reviewer approval; it has no tool that can change a case status. An MCP server exposes the read-only tools.
+- **Phase 5, production and integration:** the service in Azure Container Apps (Terraform, deploy pipeline, API key, OpenTelemetry tracing), called from the Power App through a custom connector with AI Builder kept as a fallback, and a Power BI page on AI quality and cost.
+
+Not built and not yet planned:
+
+- **Rule activation in the app:** extracted criteria are written to Dataverse as inactive Draft rules. Rules with an "any of" group or a duration unit can be activated only once the app's readiness formula supports them.
 - **Access and reliability:** authenticated reviewer roles, atomic decision writes and concurrency handling.
-- **Evidence ingestion:** PDF/OCR support, broader AI extraction scenarios and retained source references.
-- **Policy management:** versioned rules with effective dates and a controlled update process.
 - **Automation:** notification deduplication, reminders and delivery-failure monitoring.
 - **Analytics:** scheduled refresh and reliable lifecycle timestamps for SLA and turnaround reporting.
-- **Deployment:** managed solutions, automated releases, accessibility improvements and testing at scale.
+- **Deployment of the app:** managed solutions, automated releases of the Power Platform solution, accessibility improvements and testing at scale.
 
-These enhancements are not implemented. Current demonstration histories do not support reliable SLA or turnaround analysis.
+Current demonstration histories do not support reliable SLA or turnaround analysis.
 
 ## Data disclaimer
 
