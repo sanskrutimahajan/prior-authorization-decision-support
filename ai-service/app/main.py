@@ -4,12 +4,15 @@ from __future__ import annotations
 
 from typing import Annotated, Literal
 
+import pypdfium2 as pdfium
 from fastapi import Depends, FastAPI, HTTPException, status
-from pydantic import BaseModel
+from pydantic import Base64Bytes, BaseModel, ConfigDict, Field
 
 from app import __version__
 from app.config import Settings, get_settings
 from app.extraction.service import extract_evidence
+from app.ingest import make_ocr
+from app.ingest.pdf import IngestedDocument, IngestError, OcrEngine, OcrUnavailable, ingest_pdf
 from app.llm import ChatModel, LLMUnavailable, make_model
 from app.schemas.extraction import ExtractRequest, ExtractResult
 
@@ -28,6 +31,21 @@ def get_model(settings: SettingsDep) -> ChatModel:
     if not settings.model_configured:
         raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "model is not configured")
     return make_model(settings)
+
+
+def get_ocr(settings: SettingsDep) -> OcrEngine:
+    if not settings.ocr_configured:
+        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "OCR is not configured")
+    return make_ocr(settings)
+
+
+class IngestRequest(BaseModel):
+    """One PDF document, base64-encoded (as in a FHIR R4 DocumentReference attachment)."""
+
+    model_config = ConfigDict(extra="forbid")
+    doc_id: str = Field(min_length=1, max_length=200)
+    doc_type: str = Field(min_length=1, max_length=100)
+    data: Base64Bytes
 
 
 @app.get("/health")
@@ -60,3 +78,42 @@ def extract(
         return extract_evidence(body.document_text, model, settings)
     except LLMUnavailable as e:
         raise HTTPException(status.HTTP_502_BAD_GATEWAY, str(e)) from e
+
+
+@app.post(
+    "/ingest",
+    responses={
+        413: {"description": "File larger, or with more pages, than the configured limits"},
+        422: {"description": "Not a readable PDF"},
+        502: {"description": "The OCR service could not be reached"},
+        503: {"description": "OCR is not configured"},
+    },
+)
+def ingest(
+    body: IngestRequest,
+    settings: SettingsDep,
+    ocr: Annotated[OcrEngine, Depends(get_ocr)],
+) -> IngestedDocument:
+    """Text of each page with its page number and how it was read (text layer or OCR)."""
+    if len(body.data) > settings.ingest_max_bytes:
+        raise HTTPException(
+            status.HTTP_413_CONTENT_TOO_LARGE,
+            f"file has {len(body.data)} bytes; the limit is {settings.ingest_max_bytes}",
+        )
+    try:
+        pdf = pdfium.PdfDocument(body.data)
+        pages = len(pdf)
+        pdf.close()
+    except pdfium.PdfiumError as e:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, f"cannot open PDF: {e}") from e
+    if pages > settings.ingest_max_pages:
+        raise HTTPException(
+            status.HTTP_413_CONTENT_TOO_LARGE,
+            f"PDF has {pages} pages; the limit is {settings.ingest_max_pages}",
+        )
+    try:
+        return ingest_pdf(body.doc_id, body.doc_type, body.data, settings, ocr)
+    except OcrUnavailable as e:
+        raise HTTPException(status.HTTP_502_BAD_GATEWAY, str(e)) from e
+    except IngestError as e:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(e)) from e

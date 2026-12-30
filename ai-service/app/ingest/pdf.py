@@ -27,6 +27,10 @@ class IngestError(Exception):
     """A document could not be read: corrupt PDF, or OCR failed or timed out on one of its pages."""
 
 
+class OcrUnavailable(IngestError):
+    """The OCR service could not be reached or refused the request (not the document's fault)."""
+
+
 class _Strict(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
