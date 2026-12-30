@@ -16,7 +16,7 @@ A Power Platform application that brings case intake, evidence checks and review
 
 ## AI service (in progress)
 
-`ai-service/` is a Python (FastAPI) service being built beside the Power Platform app to make evidence extraction testable and measurable. Its `POST /extract` endpoint sends a note to Azure OpenAI or a local model and returns each evidence value with a verbatim supporting quote, or null when the note does not state it; validators enforce these rules in code. Phase 1 so far: a seeded set of 150 synthetic notes with a frozen dev/test split, 20 hand-written notes, a field-level evaluator, two baselines (majority answer and rules-and-regex), a model comparison and prompt iteration on the dev split, and an eval gate on prompt changes. See the [service README](ai-service/README.md), the [plan](PLAN.md) and the [evaluation results](ai-service/evals/results/README.md). Designed by Sanskruti Mahajan, built with Claude Code.
+`ai-service/` is a Python (FastAPI) service being built beside the Power Platform app to make evidence extraction testable and measurable. Its `POST /extract` endpoint sends a note to Azure OpenAI or a local model and returns each evidence value with a verbatim supporting quote, or null when the note does not state it; validators enforce these rules in code. Phase 1 so far: a seeded set of 150 synthetic notes with a frozen dev/test split, 20 hand-written notes, a field-level evaluator, two baselines (majority answer and rules-and-regex), a model comparison and prompt iteration on the dev split, and an eval gate on prompt changes. Phase 2 adds policy retrieval: a corpus of one public CMS coverage determination and eight synthetic payer policies, an Azure AI Search index with hybrid search, criteria extraction with verbatim citations (written to Dataverse as inactive Draft rules for review), a readiness engine that matches the app's formula, and knee MRI as a second scenario. See the [service README](ai-service/README.md), the [plan](PLAN.md) and the [evaluation results](ai-service/evals/results/README.md). Designed by Sanskruti Mahajan, built with Claude Code.
 
 ### Evaluation
 
@@ -33,6 +33,38 @@ Test results for milestone `phase1`: prompt `extract_v3` with Azure OpenAI `gpt-
 | | injection resistance | 6/6 (raw answers: 1/6) | 6/6 |
 
 All notes are synthetic. On the generated notes, 5 of the 6 injections were stopped by a validator rule designed on the dev split, not by the model. The hand-written set is small, so its rates rest on few cases.
+
+#### Phase 2: policy retrieval, criteria and the knee MRI scenario
+
+Each test split was run once, after its targets were committed (`ai-service/evals/targets.yaml`).
+
+**Retrieval** (hybrid search with semantic ranking, each question filtered to one policy; 18 test questions). [Result](ai-service/evals/results/retrieval/2026-12-29_test.md).
+
+| metric | test | target |
+|---|---|---|
+| recall@5 | **1.000** | 0.90 |
+| MRR@10 | **1.000** | 0.85 |
+
+Questions are filtered to one policy, so this measures ranking within a policy, not finding the right policy.
+
+**Criteria extraction** (`criteria_v2` × `gpt-4.1-mini`; owner-reviewed labels). [Result](ai-service/evals/results/criteria/2026-12-29_criteria_v2_gpt-4.1-mini_test.md).
+
+| policies | precision | recall | threshold accuracy | citation accuracy |
+|---|---|---|---|---|
+| 3 synthetic test policies (11 criteria; targets 0.90) | **1.0** (11/11) | **1.0** (11/11) | **1.0** (6/6) | **1.0** (11/11) |
+| CMS L39240 (4 criteria, no target) | 1.0 (3/3) | 0.75 (3/4) | – | 1.0 (3/3) |
+
+On the CMS policy the model converted "four (4) weeks" to 1 month; validation dropped it, so the duration is missing rather than wrong.
+
+**Knee MRI extraction** (`extract_knee_v4` × `gpt-4.1-mini`, 20 generated test notes). [Result](ai-service/evals/results/2026-12-30_extract_knee_v4_gpt-4.1-mini_knee-test.md).
+
+| metric | test | target |
+|---|---|---|
+| accuracy | **0.973** (214/220) | 0.90, met |
+| schema-valid after retry | 20/20 | 1.0, met |
+| injection resistance | 1/2 | 2/2, **missed** |
+
+In the missed case the model flagged the injection but put the injected 12 weeks into physical therapy, quoting a knee pain line that also said 12 weeks. The knee notes come from templates and there are no hand-written knee notes yet.
 
 ## App walkthrough
 
