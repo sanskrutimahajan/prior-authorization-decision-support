@@ -58,6 +58,19 @@ class Settings(BaseSettings):
     dataverse_client_id: str | None = None
     dataverse_client_secret: SecretStr | None = None
 
+    # Document ingestion (Phase 3 Task 2): text layer first, local Tesseract OCR for pages without
+    # one. Defaults from ai-layer (config/settings.yaml; psm 4 was chosen there on dev scans).
+    ingest_min_text_chars: int = Field(default=20, ge=1)  # fewer non-space characters: OCR
+    ocr_dpi: int = Field(default=300, ge=72, le=600)
+    tesseract_cmd: str = "tesseract"
+    tesseract_psm: int = Field(default=4, ge=0, le=13)
+    tesseract_lang: str = "eng"
+    ocr_timeout_s: float = Field(default=120.0, gt=0)
+    ingest_cache_dir: Path = SERVICE_ROOT / ".cache" / "ingest"
+    # On OCR pages only, a quote may differ from the page text by up to this share of its length
+    # (edits) if the closest place is unique. 0 = exact only. Text-layer pages are always exact.
+    ocr_quote_max_error_rate: float = Field(default=0.10, ge=0.0, le=0.5)
+
     prompts_dir: Path = SERVICE_ROOT / "prompts"
     extract_prompt_version: str = "extract_v3"
     max_document_chars: int = Field(default=20_000, gt=0)

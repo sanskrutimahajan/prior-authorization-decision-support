@@ -45,6 +45,16 @@ come from the base branch. It needs the `AZURE_OPENAI_API_KEY` repository secret
 `AZURE_OPENAI_BASE_URL` repository variable. After a prompt change is merged, its run becomes the
 new baseline: commit the result file and point `baseline` in `thresholds.yaml` at it.
 
+**Document ingestion** (Phase 3, so far local only): `app/ingest/pdf.py` turns a PDF into page
+texts, each marked `text_layer` or `ocr`. A page with a text layer of at least 20 non-space
+characters uses it; other pages are rendered and read by Tesseract (`app/ingest/tesseract.py`;
+install it with `brew install tesseract` on macOS). `ingest_pdf_cached` caches the result by PDF
+bytes, ingestion settings and Tesseract version. `app/grounding/locate.py` `ground_quote` finds a
+quote in the pages: exact (whitespace-insensitive) first; on OCR pages only, within 10% edits if
+the closest place is unique (`OCR_QUOTE_MAX_ERROR_RATE`), flagged `approximate` and returned as the
+page's own text. Ported from ai-layer. Not yet wired into `/extract`; Document Intelligence and
+`/ingest` come next. The synthetic PDF charts are in `evals/datasets/charts/README.md`.
+
 The model is configured through environment variables, or a git-ignored `ai-service/.env` copied
 from `.env.example`. `LLM_PROVIDER` picks one of two:
 
