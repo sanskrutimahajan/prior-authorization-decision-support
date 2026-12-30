@@ -1,0 +1,47 @@
+{
+  "frozen_on": "2026-12-30",
+  "generator": "evals/generators/charts.py",
+  "seed": 11,
+  "held_out_formats": [
+    "pt_log",
+    "fax_referral"
+  ],
+  "splits": {
+    "dev": {
+      "count": 12,
+      "ids": [
+        "chart-01",
+        "chart-02",
+        "chart-03",
+        "chart-04",
+        "chart-05",
+        "chart-06",
+        "chart-07",
+        "chart-08",
+        "chart-09",
+        "chart-10",
+        "chart-11",
+        "chart-12"
+      ],
+      "pages": 45,
+      "labels_sha256": "4debcd9a3dbf3e01394d5921e5dcf6b67bec5eb7cd1ae5c6b17df9bccc2f5c65",
+      "texts_sha256": "d5f741e08d8b5fddf6f34ef2643a17a7153c9d39779d9ebf2b53a00cbf53adcc"
+    },
+    "test": {
+      "count": 8,
+      "ids": [
+        "chart-13",
+        "chart-14",
+        "chart-15",
+        "chart-16",
+        "chart-17",
+        "chart-18",
+        "chart-19",
+        "chart-20"
+      ],
+      "pages": 32,
+      "labels_sha256": "e157dbf0721003256f319c9511f70b3c5667e7410d400f28b05e58440b860c41",
+      "texts_sha256": "cf2cddd00d0babb83b9afedb0bcce1e3227ce2f7522b0ef2f3f0a7187cacb894"
+    }
+  }
+}
