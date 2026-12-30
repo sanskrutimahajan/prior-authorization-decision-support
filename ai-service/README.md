@@ -56,7 +56,13 @@ page's own text. Ported from ai-layer. `POST /ingest` takes a base64 PDF (`doc_i
 returns its pages; pages without a text layer are read by Azure AI Document Intelligence (layout
 model, one page per request; `AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT` and `_KEY`, see
 `docs/azure-setup.md`) or, with `OCR_BACKEND=tesseract`, locally. Limits: 4 MB and 20 pages per
-file. Not yet wired into `/extract`. The synthetic PDF charts are in `evals/datasets/charts/README.md`.
+file. Not yet wired into `/extract`.
+
+**PHI redaction** (`app/redaction.py`): before the model call, `/extract` replaces names, dates of
+birth, MRNs, member IDs, phone numbers, emails and SSNs with numbered placeholders (Presidio with
+spaCy `en_core_web_lg`, plus custom patterns for the synthetic formats), then puts the values back
+in the answer. The mapping stays in memory for the request. `REDACT_PHI=false` turns it off.
+Recall and precision on the synthetic charts: `uv run python -m evals.run_redaction --split dev`. The synthetic PDF charts are in `evals/datasets/charts/README.md`.
 
 The model is configured through environment variables, or a git-ignored `ai-service/.env` copied
 from `.env.example`. `LLM_PROVIDER` picks one of two:

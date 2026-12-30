@@ -14,6 +14,7 @@ from app.extraction.service import extract_evidence
 from app.ingest import make_ocr
 from app.ingest.pdf import IngestedDocument, IngestError, OcrEngine, OcrUnavailable, ingest_pdf
 from app.llm import ChatModel, LLMUnavailable, make_model
+from app.redaction import redact
 from app.schemas.extraction import ExtractRequest, ExtractResult
 
 
@@ -74,10 +75,19 @@ def extract(
             f"document has {len(body.document_text)} characters; the limit is "
             f"{settings.max_document_chars}",
         )
+    if not settings.redact_phi:
+        try:
+            return extract_evidence(body.document_text, model, settings)
+        except LLMUnavailable as e:
+            raise HTTPException(status.HTTP_502_BAD_GATEWAY, str(e)) from e
+    # PHI is replaced before the model sees the text; the mapping stays in this request only.
+    # Quotes are checked against the redacted text, then the original values are put back.
+    redaction = redact(body.document_text)
     try:
-        return extract_evidence(body.document_text, model, settings)
+        result = extract_evidence(redaction.text, model, settings)
     except LLMUnavailable as e:
-        raise HTTPException(status.HTTP_502_BAD_GATEWAY, str(e)) from e
+        raise HTTPException(status.HTTP_502_BAD_GATEWAY, redaction.restore(str(e))) from e
+    return ExtractResult.model_validate_json(redaction.restore_json(result.model_dump_json()))
 
 
 @app.post(

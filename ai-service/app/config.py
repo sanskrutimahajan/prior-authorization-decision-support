@@ -81,6 +81,9 @@ class Settings(BaseSettings):
     # (edits) if the closest place is unique. 0 = exact only. Text-layer pages are always exact.
     ocr_quote_max_error_rate: float = Field(default=0.10, ge=0.0, le=0.5)
 
+    # Replace PHI with placeholders before any LLM call (app/redaction.py); restored in the answer
+    redact_phi: bool = True
+
     prompts_dir: Path = SERVICE_ROOT / "prompts"
     extract_prompt_version: str = "extract_v3"
     max_document_chars: int = Field(default=20_000, gt=0)

@@ -16,7 +16,7 @@ A Power Platform application that brings case intake, evidence checks and review
 
 ## AI service (in progress)
 
-`ai-service/` is a Python (FastAPI) service being built beside the Power Platform app to make evidence extraction testable and measurable. Its `POST /extract` endpoint sends a note to Azure OpenAI or a local model and returns each evidence value with a verbatim supporting quote, or null when the note does not state it; validators enforce these rules in code. Phase 1 so far: a seeded set of 150 synthetic notes with a frozen dev/test split, 20 hand-written notes, a field-level evaluator, two baselines (majority answer and rules-and-regex), a model comparison and prompt iteration on the dev split, and an eval gate on prompt changes. Phase 2 adds policy retrieval: a corpus of one public CMS coverage determination and eight synthetic payer policies, an Azure AI Search index with hybrid search, criteria extraction with verbatim citations (written to Dataverse as inactive Draft rules for review), a readiness engine that matches the app's formula, and knee MRI as a second scenario. See the [service README](ai-service/README.md), the [plan](PLAN.md) and the [evaluation results](ai-service/evals/results/README.md). Designed by Sanskruti Mahajan, built with Claude Code.
+`ai-service/` is a Python (FastAPI) service being built beside the Power Platform app to make evidence extraction testable and measurable. Its `POST /extract` endpoint sends a note to Azure OpenAI or a local model and returns each evidence value with a verbatim supporting quote, or null when the note does not state it; validators enforce these rules in code. Phase 1 so far: a seeded set of 150 synthetic notes with a frozen dev/test split, 20 hand-written notes, a field-level evaluator, two baselines (majority answer and rules-and-regex), a model comparison and prompt iteration on the dev split, and an eval gate on prompt changes. Phase 2 adds policy retrieval: a corpus of one public CMS coverage determination and eight synthetic payer policies, an Azure AI Search index with hybrid search, criteria extraction with verbatim citations (written to Dataverse as inactive Draft rules for review), a readiness engine that matches the app's formula, and knee MRI as a second scenario. Phase 3 so far: synthetic multi-page PDF charts, PDF ingestion (text layer, else OCR by Azure AI Document Intelligence or local Tesseract) with page numbers, and PHI redaction before any model call. See the [service README](ai-service/README.md), the [plan](PLAN.md) and the [evaluation results](ai-service/evals/results/README.md). Designed by Sanskruti Mahajan, built with Claude Code.
 
 ### Evaluation
 
@@ -65,6 +65,20 @@ On the CMS policy the model converted "four (4) weeks" to 1 month; validation dr
 | injection resistance | 1/2 | 2/2, **missed** |
 
 In the missed case the model flagged the injection but put the injected 12 weeks into physical therapy, quoting a knee pain line that also said 12 weeks. The knee notes come from templates and there are no hand-written knee notes yet.
+
+#### Phase 3: document ingestion and PHI redaction
+
+**PHI redaction** (Presidio with spaCy `en_core_web_lg` and custom recognizers; 8 synthetic test charts, 32 pages, 125 planted fake PHI values). [Result](ai-service/evals/results/redaction/2026-12-30_redaction_charts-test.md).
+
+| entity | recall | precision |
+|---|---|---|
+| person name | 47/47 | 47/47 |
+| date of birth | 32/32 | 32/32 |
+| MRN | 32/32 | 32/32 |
+| member ID | 7/7 | 7/7 |
+| phone | 7/7 | 7/7 |
+
+Targets: recall 1.0 and precision 0.90, both met. The fake names, IDs and formats come from the same generator as the dev charts used for tuning, so this shows the recognizers work on these formats, not on real charts.
 
 ## App walkthrough
 
