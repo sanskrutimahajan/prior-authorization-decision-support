@@ -213,9 +213,26 @@ environment, so it is not used. Metadata reads needed Read on Entity, Attribute 
 before they worked (Dataverse named each missing privilege in turn); Entity Key and Option Set
 were added at the same time.
 
+## Document Intelligence (Phase 3, Task 3)
+
+| resource | details | cost |
+|---|---|---|
+| `di-priorauth-payg` | Azure AI Document Intelligence, **Free (F0)**, East US, in `rg-priorauth-payg`; created in the portal on 2026-12-30 | $0 (F0: 500 pages a month; only the first 2 pages of a request are analysed; 4 MB files; 1 request per second) |
+
+`/ingest` sends only pages without a text layer, one page per request, so F0's two-page limit
+does not cut documents short. Local settings in `ai-service/.env` (from **Keys and Endpoint** in the
+portal; the key is never printed or committed):
+
+```bash
+AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT=https://<resource>.cognitiveservices.azure.com/
+AZURE_DOCUMENT_INTELLIGENCE_KEY=<KEY 1>
+```
+
+Pages used on 2026-12-30: 10 (the live test's page, then the 9 scanned chart documents once).
+
 ## Tearing down
 
-Deleting the resource group removes the OpenAI resource, its deployments and the search service. The budget is on the
+Deleting the resource group removes the OpenAI resource, its deployments, the search service and the Document Intelligence resource. The budget is on the
 subscription and stays until deleted.
 
 ```bash

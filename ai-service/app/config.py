@@ -67,6 +67,16 @@ class Settings(BaseSettings):
     tesseract_lang: str = "eng"
     ocr_timeout_s: float = Field(default=120.0, gt=0)
     ingest_cache_dir: Path = SERVICE_ROOT / ".cache" / "ingest"
+    # /ingest: which OCR reads pages without a text layer, and limits per request
+    ocr_backend: Literal["document_intelligence", "tesseract"] = "document_intelligence"
+    ingest_max_bytes: int = Field(default=4_000_000, gt=0)  # the free tier's 4 MB file limit
+    ingest_max_pages: int = Field(default=20, gt=0)
+    # Azure AI Document Intelligence (layout model), the deployed OCR
+    azure_document_intelligence_endpoint: str | None = (
+        None  # https://<resource>.cognitiveservices.azure.com/
+    )
+    azure_document_intelligence_key: SecretStr | None = None
+    docintel_min_interval_s: float = Field(default=1.0, ge=0)  # free tier: 1 request per second
     # On OCR pages only, a quote may differ from the page text by up to this share of its length
     # (edits) if the closest place is unique. 0 = exact only. Text-layer pages are always exact.
     ocr_quote_max_error_rate: float = Field(default=0.10, ge=0.0, le=0.5)
@@ -74,6 +84,14 @@ class Settings(BaseSettings):
     prompts_dir: Path = SERVICE_ROOT / "prompts"
     extract_prompt_version: str = "extract_v3"
     max_document_chars: int = Field(default=20_000, gt=0)
+
+    @property
+    def ocr_configured(self) -> bool:
+        if self.ocr_backend == "tesseract":
+            return True
+        return bool(
+            self.azure_document_intelligence_endpoint and self.azure_document_intelligence_key
+        )
 
     @property
     def search_configured(self) -> bool:

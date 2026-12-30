@@ -52,8 +52,11 @@ install it with `brew install tesseract` on macOS). `ingest_pdf_cached` caches t
 bytes, ingestion settings and Tesseract version. `app/grounding/locate.py` `ground_quote` finds a
 quote in the pages: exact (whitespace-insensitive) first; on OCR pages only, within 10% edits if
 the closest place is unique (`OCR_QUOTE_MAX_ERROR_RATE`), flagged `approximate` and returned as the
-page's own text. Ported from ai-layer. Not yet wired into `/extract`; Document Intelligence and
-`/ingest` come next. The synthetic PDF charts are in `evals/datasets/charts/README.md`.
+page's own text. Ported from ai-layer. `POST /ingest` takes a base64 PDF (`doc_id`, `doc_type`, `data`) and
+returns its pages; pages without a text layer are read by Azure AI Document Intelligence (layout
+model, one page per request; `AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT` and `_KEY`, see
+`docs/azure-setup.md`) or, with `OCR_BACKEND=tesseract`, locally. Limits: 4 MB and 20 pages per
+file. Not yet wired into `/extract`. The synthetic PDF charts are in `evals/datasets/charts/README.md`.
 
 The model is configured through environment variables, or a git-ignored `ai-service/.env` copied
 from `.env.example`. `LLM_PROVIDER` picks one of two:
