@@ -6,7 +6,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.schemas.evidence import EvidenceExtraction, ValidationIssue
+from app.schemas.evidence import EvidenceExtraction, KneeEvidenceExtraction, ValidationIssue
 
 
 class _Strict(BaseModel):
@@ -40,7 +40,7 @@ class ExtractResult(_Strict):
     """
 
     status: Literal["ok", "needs_manual_entry"]
-    evidence: EvidenceExtraction | None
+    evidence: EvidenceExtraction | KneeEvidenceExtraction | None
     issues: list[ValidationIssue]
     errors: list[str]
     run: RunInfo

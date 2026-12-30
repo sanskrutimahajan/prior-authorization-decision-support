@@ -67,7 +67,8 @@ class Scope(BaseModel):
         lumbar_level = any(m.group(1).upper() == "L" for m in _LEVEL.finditer(text))
         text = f" {normalize_name(_LEVEL.sub(' ', text))} "
         if treatment:
-            for phrase in self.treatment_procedural_phrases:
+            # longest first: "with and without contrast" before "without contrast"
+            for phrase in sorted(self.treatment_procedural_phrases, key=len, reverse=True):
                 text = text.replace(f" {normalize_name(phrase)} ", " ")
         else:
             cuts = [text.find(f" {normalize_name(q)} ") for q in self.diagnosis_trailing_qualifiers]
@@ -105,3 +106,4 @@ def load_scope(key: str, path: Path = SCOPES_FILE) -> Scope:
 
 
 LUMBAR_ESI = load_scope("lumbar_esi")
+KNEE_MRI = load_scope("knee_mri")

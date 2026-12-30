@@ -19,11 +19,12 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-from app.extraction.scope import LUMBAR_ESI, normalize_name
+from app.extraction.profiles import PROFILES
+from app.extraction.scope import normalize_name
 from app.extraction.validators import validate_evidence
 from evals.baselines_regex import SYSTEM as REGEX_SYSTEM
 from evals.baselines_regex import predict as regex_predict
-from evals.dataset import ExpectedEvidence, ExtractionCase, load_cases
+from evals.dataset import ExtractionCase, load_cases
 from evals.metrics import CasePrediction, evaluate, render_markdown, write_report
 from evals.splits import open_test_run, verify
 
@@ -38,7 +39,7 @@ def _key(value: Any) -> Any:
 def majority_answer(dev: list[ExtractionCase]) -> dict[str, Any]:
     """Each field's most common dev label (text grouped after normalize_name), with no quote."""
     out: dict[str, Any] = {}
-    for name in ExpectedEvidence.model_fields:
+    for name in type(dev[0].expected).model_fields:
         values = [getattr(c.expected, name).value for c in dev]
         top = Counter(_key(v) for v in values).most_common(1)[0][0]
         written = Counter(v for v in values if _key(v) == top).most_common(1)[0][0]
@@ -52,7 +53,10 @@ def majority_predictions(
 ) -> list[CasePrediction]:
     preds = []
     for case in cases:
-        validated = validate_evidence(answer, case.document_text, LUMBAR_ESI).evidence
+        profile = PROFILES[case.scenario]
+        validated = validate_evidence(
+            answer, case.document_text, profile.scope, profile.schema
+        ).evidence
         preds.append(
             CasePrediction(
                 case_id=case.id,

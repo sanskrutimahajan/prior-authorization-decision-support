@@ -87,5 +87,7 @@ against validated evidence: Met, Missing or Unclear per criterion, any_of_group 
 passed to the reviewer, units never converted, and a rejected value, a removed value or a field
 with CONFLICT, UNIT_MISMATCH, RANGE_STATED or MENTIONED_NO_VALUE never Met. A policy with a known
 gap (`policies/criteria.json`) is always `reviewer_check`, because the evidence cannot show whether
-the exception applies. Knee MRI criteria are Unclear until the evidence has knee fields (Task 7).
+the exception applies. Knee MRI criteria read the knee evidence fields (`KneeEvidenceExtraction`);
+a knee pain duration rule reads the field in its own unit (weeks or months), and a duration stated
+only in the other unit is Unclear, never converted.
 `uv run python -m app.readiness.engine --doc-id <policy> --evidence <ValidatedEvidence.json>`.

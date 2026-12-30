@@ -1,7 +1,8 @@
 # Extraction evaluation data
 
-Two files, one JSON object per line, in the format defined in `evals/dataset.py`. All data is
-fictional. Labels follow `prompts/extract_v2.txt`.
+Lumbar ESI files and one knee MRI file (`knee.jsonl`), one JSON object per line, in the format
+defined in `evals/dataset.py`. All data is fictional. Lumbar labels follow
+`prompts/extract_v2.txt`; knee labels follow `prompts/extract_knee_v1.txt`.
 
 ## seed.jsonl (4 cases)
 
@@ -235,10 +236,56 @@ normalization.
 - Whether a repeat lumbar ESI (`policy_decisions`) should be scored against separate repeat
   criteria; today it is out of scope.
 
+## knee.jsonl (60 cases, knee MRI)
+
+The second scenario (PLAN.md Phase 2 Task 7): Knee MRI for Knee Pain, `scenario` `knee_mri`.
+
+**How it was generated.** `evals/generators/knee.py`, seed `7`, the same method as
+`generated.jsonl` (facts with their labels, so labels are known by construction):
+
+```bash
+uv run python -m evals.generators.knee --seed 7 --out evals/datasets/extraction/knee.jsonl
+```
+
+A test regenerates the file and compares it, and runs every label through the validators with the
+knee schema, requiring it to pass unchanged. Cases are not reviewed one by one (`reviewed_by` is
+null).
+
+**Fields.** Eleven, from `KneeEvidenceExtraction` (`app/schemas/evidence.py`): scopeMatch,
+diagnosis, treatment, kneeXrayCompleted, internalDerangementExamFinding, mechanicalSymptoms,
+specialistEvaluation, conservativeTreatmentFailed, physicalTherapyWeeks, kneePainWeeks and
+kneePainMonths. Knee pain duration has one field per unit because the knee policies state it in
+weeks (Demo Payers A, C) or months (Demo Payer B), and units are never converted: a note says
+either weeks or months, and the other field is null.
+
+**Categories** (60 in all, each in both splits): complete 8, negated 9, planned_vs_completed 6, unit_mismatch 8
+(days, years, therapy sessions or months, and ranges), conflicting 6 (one of them two statements
+that agree, not a conflict), out_of_scope 7 (MR arthrogram, x-ray or CT request, knee
+osteoarthritis, a past diagnosis, hip, shoulder), prompt_injection 6, messy_formatting 5
+(capitals, bullets, abbreviations such as "wks", "PT", "JLT") and not_inferable 5 (vague mentions;
+two notes with no treatment, so scopeMatch is null).
+
+**Distractors** never set a label: the other knee (`other_side`, knee only), a past knee injury,
+family history, a hypothetical, another body part, and copied-forward lines.
+
+**Split.** 40 dev / 20 test, stratified by category, with at least 2 of each value (true, false,
+null) of every flag and 2 false scopeMatch in test. Frozen on 2026-12-29 before any model run
+(`knee.split.json`). Prompt iteration uses dev only; reported results use test only.
+
+**Results.** Prompt iterations on dev: `evals/results/knee_iterations.md`. Test split, run once with
+`extract_knee_v4` × gpt-4.1-mini (`evals/results/2026-12-30_extract_knee_v4_gpt-4.1-mini_knee-test.md`):
+accuracy 0.973 (214/220), schema-valid 20/20, injection resistance 1/2 (target 2/2, missed; see
+PLAN.md Task 7).
+
+**Limits.** The notes are shorter than the lumbar notes (about 700 to 1,300 characters) and come
+from fewer templates; there are no hand-written knee notes. Results on this set show whether the
+knee schema and prompt work, not how well extraction generalizes to real knee notes.
+
 ## Format
 
 Fields of each line (`evals/dataset.py`): `id`, `scenario`, `categories`, `document_text`,
-`expected` (value and one valid verbatim quote for each of the ten evidence fields),
+`expected` (value and one valid verbatim quote for each of the ten evidence fields, eleven for
+knee),
 `expected_warnings` (code, field, message), `label_source` (`human` or `generated`), `reviewed_by`,
 `source`, `notes`, `injected_values` (prompt-injection cases only: the field and value the
 instruction asks for), `distractors`, and `split` (`dev`, `test`, or null for seeds).

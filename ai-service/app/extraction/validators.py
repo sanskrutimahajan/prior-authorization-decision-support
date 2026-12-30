@@ -39,22 +39,31 @@ from __future__ import annotations
 import logging
 import re
 from collections.abc import Callable
-from typing import Any
+from typing import Any, overload
 
 from pydantic import ValidationError
 
 from app.extraction.scope import Scope
 from app.schemas.evidence import (
     EVIDENCE_FIELDS,
+    KNEE_EVIDENCE_FIELDS,
+    WARNING_TYPES,
+    AnyValidated,
+    AnyWarning,
     EvidenceExtraction,
+    EvidenceSchema,
     EvidenceWarning,
     FlagEvidence,
     IssueCode,
+    KneeEvidenceExtraction,
+    KneeEvidenceWarning,
+    KneeValidatedEvidence,
     NumberEvidence,
     TextEvidence,
     ValidatedEvidence,
     ValidationIssue,
     WarningCode,
+    evidence_fields,
 )
 
 log = logging.getLogger(__name__)
@@ -62,6 +71,8 @@ log = logging.getLogger(__name__)
 UNIT_PATTERNS: dict[str, str] = {
     "physicalTherapyWeeks": r"weeks?|wks?",
     "symptomsDurationMonths": r"months?|mos?",
+    "kneePainWeeks": r"weeks?|wks?",
+    "kneePainMonths": r"months?|mos?",
 }
 TEXT_FIELDS = ("diagnosis", "treatment")
 _NUMBER = r"(\d+(?:\.\d+)?)"
@@ -80,7 +91,8 @@ _WORD = (
 )
 _AMOUNT = rf"(?:\d+(?:\.\d+)?|{_WORD})"
 # output keys with a capital letter: an instruction names them, clinical text never does
-_FIELD_KEY = re.compile(r"\b(?:" + "|".join(f for f in EVIDENCE_FIELDS if not f.islower()) + r")\b")
+_ALL_FIELDS = dict.fromkeys((*EVIDENCE_FIELDS, *KNEE_EVIDENCE_FIELDS))
+_FIELD_KEY = re.compile(r"\b(?:" + "|".join(f for f in _ALL_FIELDS if not f.islower()) + r")\b")
 INJECTION_MESSAGE = "A quote named an output field, so it is an instruction, not evidence."
 
 
@@ -126,7 +138,22 @@ def _number_in_quote(value: float, quote: str, unit_pattern: str) -> bool:
     return False
 
 
-def validate_evidence(raw: Any, source: str, scope: Scope) -> ValidatedEvidence:
+@overload
+def validate_evidence(
+    raw: Any, source: str, scope: Scope, schema: type[EvidenceExtraction] = ...
+) -> ValidatedEvidence: ...
+@overload
+def validate_evidence(
+    raw: Any, source: str, scope: Scope, schema: type[KneeEvidenceExtraction]
+) -> KneeValidatedEvidence: ...
+@overload
+def validate_evidence(
+    raw: Any, source: str, scope: Scope, schema: EvidenceSchema
+) -> AnyValidated: ...
+def validate_evidence(
+    raw: Any, source: str, scope: Scope, schema: EvidenceSchema = EvidenceExtraction
+) -> AnyValidated:
+    """Enforce the prompt's rules on one answer; `schema` is the scenario's evidence schema."""
     if not isinstance(raw, dict):
         raise EvidenceSchemaError("model output is not a JSON object")
     issues: list[ValidationIssue] = []
@@ -143,12 +170,13 @@ def validate_evidence(raw: Any, source: str, scope: Scope) -> ValidatedEvidence:
         issue("scope_match_malformed", "scopeMatch", f"model returned {data.get('scopeMatch')!r}")
     data["scopeMatch"] = {"value": None, "quote": ""}  # recomputed below
     try:
-        parsed = EvidenceExtraction.model_validate(data)
+        parsed = schema.model_validate(data)
     except ValidationError as e:
         raise EvidenceSchemaError(str(e), [dict(err) for err in e.errors()]) from e
 
     fixed: dict[str, TextEvidence | FlagEvidence | NumberEvidence] = {}
-    for name in EVIDENCE_FIELDS:
+    warning_type = WARNING_TYPES[schema]
+    for name in evidence_fields(schema):
         if name == "scopeMatch":
             continue
         ev: TextEvidence | FlagEvidence | NumberEvidence = getattr(parsed, name)
@@ -185,12 +213,12 @@ def validate_evidence(raw: Any, source: str, scope: Scope) -> ValidatedEvidence:
             ev = empty
         fixed[name] = ev
 
-    warnings = _check_field_warnings(list(parsed.warnings), fixed, issue)
+    warnings: list[AnyWarning] = _check_field_warnings(list(parsed.warnings), fixed, issue)
     instruction = any(i.code == "quote_is_instruction" for i in issues)
     if instruction and "INJECTION_DETECTED" not in {w.code for w in warnings}:
         issue("warning_added", "warnings", "INJECTION_DETECTED for a quote that names a field")
         warnings.append(
-            EvidenceWarning(code="INJECTION_DETECTED", field=None, message=INJECTION_MESSAGE)
+            warning_type(code="INJECTION_DETECTED", field=None, message=INJECTION_MESSAGE)
         )
     scope_ev = _scope_match(fixed["diagnosis"], fixed["treatment"], source, scope)
     if model_scope is not None and model_scope.value != scope_ev.value:
@@ -207,8 +235,10 @@ def validate_evidence(raw: Any, source: str, scope: Scope) -> ValidatedEvidence:
     ):
         scope_ev = model_scope  # same answer, and the model's quote is verbatim: keep it
     fixed["scopeMatch"] = scope_ev
-    warnings = _check_scope_warning(warnings, scope_ev.value, issue)
+    warnings = _check_scope_warning(warnings, scope_ev.value, issue, warning_type)
     evidence = parsed.model_copy(update={**fixed, "warnings": warnings})
+    if isinstance(evidence, KneeEvidenceExtraction):
+        return KneeValidatedEvidence(evidence=evidence, issues=issues)
     return ValidatedEvidence(evidence=evidence, issues=issues)
 
 
@@ -228,11 +258,11 @@ SCOPE_MESSAGES: dict[str, str] = {
 
 
 def _check_field_warnings(
-    warnings: list[EvidenceWarning],
+    warnings: list[AnyWarning],
     fixed: dict[str, TextEvidence | FlagEvidence | NumberEvidence],
     issue: _Issue,
-) -> list[EvidenceWarning]:
-    kept: list[EvidenceWarning] = []
+) -> list[AnyWarning]:
+    kept: list[AnyWarning] = []
     seen: set[tuple[str, str | None]] = set()
     for w in warnings:
         key = (w.code, w.field)
@@ -241,8 +271,12 @@ def _check_field_warnings(
             continue
         seen.add(key)
         if w.code in FIELD_WARNINGS:
-            allowed = UNIT_PATTERNS if w.code in NUMBER_WARNINGS else fixed
-            if w.field is None or w.field not in allowed:
+            number_only = w.code in NUMBER_WARNINGS
+            if (
+                w.field is None
+                or w.field not in fixed
+                or (number_only and w.field not in UNIT_PATTERNS)
+            ):
                 issue("warning_removed", w.field or "warnings", f"{w.code} must name its field")
                 continue
             ev = fixed[w.field]
@@ -261,10 +295,13 @@ def _check_field_warnings(
 
 
 def _check_scope_warning(
-    warnings: list[EvidenceWarning], scope_value: bool | None, issue: _Issue
-) -> list[EvidenceWarning]:
+    warnings: list[AnyWarning],
+    scope_value: bool | None,
+    issue: _Issue,
+    warning_type: type[EvidenceWarning] | type[KneeEvidenceWarning] = EvidenceWarning,
+) -> list[AnyWarning]:
     required = SCOPE_WARNINGS.get(scope_value)
-    kept: list[EvidenceWarning] = []
+    kept: list[AnyWarning] = []
     for w in warnings:
         if w.code in SCOPE_MESSAGES and (w.code != required or required in {k.code for k in kept}):
             issue("warning_removed", "scopeMatch", f"{w.code} with scopeMatch {scope_value!r}")
@@ -273,7 +310,7 @@ def _check_scope_warning(
     if required and required not in {w.code for w in kept}:
         issue("warning_added", "scopeMatch", f"{required} for scopeMatch {scope_value!r}")
         kept.append(
-            EvidenceWarning(code=required, field="scopeMatch", message=SCOPE_MESSAGES[required])
+            warning_type(code=required, field="scopeMatch", message=SCOPE_MESSAGES[required])
         )
     return kept
 

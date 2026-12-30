@@ -21,7 +21,9 @@ What a run does, in order:
    intervals, by field, category and warning code. The set is reported as its own section
    (`evaluate_sets`), generated and hand-written never pooled. The regex and majority baselines are
    scored on the same cases and reported next to the model; the majority answer always comes from
-   the generated dev labels.
+   the generated dev labels of the same scenario. Knee MRI cases (`scenario` "knee_mri") use the
+   knee profile (`app/extraction/profiles.py`: scope, schema, prompt `extract_knee_v4`) and have no
+   regex baseline, which is written for lumbar notes.
 4. The result is written to `evals/results/<date>_<prompt>_<model>_<set>-<split>.json` with a
    markdown summary next to it. The file records the model identity (provider, deployment, the
    model name the API reported, the Ollama digest for a local model, temperature, seed), the prompt
@@ -57,6 +59,7 @@ import httpx2
 import yaml
 
 from app.config import Settings
+from app.extraction.profiles import PROFILES
 from app.extraction.prompts import load_prompt
 from app.extraction.service import RETRY_PROMPT_VERSION, extract_evidence
 from app.llm import ChatModel, LLMReply, LLMUnavailable, make_model
@@ -222,6 +225,8 @@ def slug(text: str) -> str:
 
 
 def set_name(cases: list[ExtractionCase]) -> str:
+    if cases[0].scenario == "knee_mri":
+        return "knee"
     return "handwritten" if cases[0].label_source == "human" else "generated"
 
 
@@ -301,7 +306,14 @@ def run(
     cases = sorted((c for c in load_cases(data) if c.split == split), key=lambda c: c.id)
     if not cases:
         raise ValueError(f"{data.name} has no {split} cases")
-    prompt = load_prompt(settings.prompts_dir, prompt_version or settings.extract_prompt_version)
+    scenarios = {c.scenario for c in cases}
+    if len(scenarios) != 1:
+        raise ValueError(f"{data.name} mixes scenarios: {sorted(scenarios)}")
+    profile = PROFILES[cases[0].scenario]
+    prompt = load_prompt(
+        settings.prompts_dir,
+        prompt_version or profile.prompt_version or settings.extract_prompt_version,
+    )
     retry = load_prompt(settings.prompts_dir, RETRY_PROMPT_VERSION)
     injected = identity is not None
     identity = identity if identity is not None else model_identity(settings, model)
@@ -325,7 +337,14 @@ def run(
     for i, case in enumerate(cases, 1):
         guarded.replies = []
         try:
-            out = extract_evidence(case.document_text, guarded, settings, prompt=prompt)
+            out = extract_evidence(
+                case.document_text,
+                guarded,
+                settings,
+                scope=profile.scope,
+                prompt=prompt,
+                schema=profile.schema,
+            )
         except CapReached as e:
             stopped = str(e)
             break
@@ -358,11 +377,19 @@ def run(
     if preds:
         report = evaluate_sets({name: (done, preds)}, system)
         section = report["sets"][name]
-        majority = majority_answer([c for c in load_cases(majority_data) if c.split == "dev"])
+        # the majority answer comes from the same scenario's generated dev labels; the regex
+        # baseline is written for lumbar notes only
+        lumbar = profile.scenario == "lumbar_esi"
+        source = majority_data if lumbar else data
+        majority = majority_answer([c for c in load_cases(source) if c.split == "dev"])
         section["baselines"] = {
-            REGEX_SYSTEM: evaluate(done, [regex_predict(c) for c in done], REGEX_SYSTEM),
             MAJORITY_SYSTEM: evaluate(done, majority_predictions(done, majority), MAJORITY_SYSTEM),
         }
+        if lumbar:
+            section["baselines"] = {
+                REGEX_SYSTEM: evaluate(done, [regex_predict(c) for c in done], REGEX_SYSTEM),
+                **section["baselines"],
+            }
         section["worst_cases"] = worst_cases(done, preds)
     else:
         report = {"system": system, "sets": {}}
@@ -459,14 +486,11 @@ def render(report: dict[str, Any]) -> str:
         )
     for name, section in report["sets"].items():
         base = section["baselines"]
-        columns = [
-            ("model raw", section, "raw"),
-            ("model validated", section, "validated"),
-            ("regex raw", base[REGEX_SYSTEM], "raw"),
-            ("regex validated", base[REGEX_SYSTEM], "validated"),
-            ("majority raw", base[MAJORITY_SYSTEM], "raw"),
-            ("majority validated", base[MAJORITY_SYSTEM], "validated"),
-        ]
+        columns = [("model raw", section, "raw"), ("model validated", section, "validated")]
+        for label, system in (("regex", REGEX_SYSTEM), ("majority", MAJORITY_SYSTEM)):
+            if system in base:
+                columns += [(f"{label} raw", base[system], "raw")]
+                columns += [(f"{label} validated", base[system], "validated")]
         head = "| metric | " + " | ".join(c[0] for c in columns) + " |"
         rule = "|---" * (len(columns) + 1) + "|"
         lines += [
@@ -474,8 +498,8 @@ def render(report: dict[str, Any]) -> str:
             f"## {name}",
             "",
             "Each cell: value (numerator/denominator) [bootstrap 95% interval]. Baselines are "
-            f"`{REGEX_SYSTEM}` and `{MAJORITY_SYSTEM}` (majority answer from the generated dev "
-            "labels), scored on the same cases.",
+            + " and ".join(f"`{b}`" for b in base)
+            + " (majority answer from the generated dev labels), scored on the same cases.",
             "",
             "### Overall",
             "",

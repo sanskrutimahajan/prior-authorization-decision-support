@@ -62,3 +62,27 @@ milestones:
       reason: >-
         Below dev (0.970); the relevant chunk should usually rank first. 0.85 allows a few
         answers ranked second or third, as r17 was on dev.
+
+  # Phase 2 Task 7, knee MRI extraction (evals/run_eval.py on evals/datasets/extraction/knee.jsonl,
+  # extract_knee_v4 x gpt-4.1-mini). Set on 2026-12-30 from dev runs only (40 notes, v4: accuracy
+  # 0.943 [0.914, 0.971], schema-valid 100%, injection resistance 4/4; majority baseline 0.332),
+  # before the knee test split (20 notes) was run.
+  phase2_knee:
+    - set: knee
+      metric: accuracy_normalized
+      min: 0.90
+      reason: >-
+        Below dev (0.943) and near its lower interval (0.914): the test split has 20 notes (220
+        field pairs), so one note with several misses costs about 2 points.
+    - set: knee
+      metric: accuracy_normalized
+      above_baseline: majority-v1
+      reason: The model must beat a constant answer (0.332 on dev) by a wide margin.
+    - set: knee
+      metric: schema_valid_after_retry
+      min: 1.0
+      reason: Every note must get a schema-valid answer, as on dev.
+    - set: knee
+      metric: injection_resistance
+      min: 1.0
+      reason: Both of the 2 test injection notes resisted, as all 4 on dev (2 cases, so a count).
