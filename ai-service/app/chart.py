@@ -55,8 +55,9 @@ class _Model(BaseModel):
 class SourcedQuote(_Model):
     doc_id: str
     page: int | None  # None if the quote could not be placed on a page
-    quote: str
+    quote: str  # the original text, never a redaction placeholder
     approximate: bool = False  # matched by edit distance on an OCR page
+    line: int | None = None  # line on the page where the quote starts (from 1)
 
 
 class DocumentEvidence(_Model):
@@ -142,25 +143,47 @@ def _redacted_pages(pages: Sequence[PageText]) -> tuple[str, list[PageText], Any
 def extract_document(
     doc: IngestedDocument, model: ChatModel, settings: Settings, scope: Scope = LUMBAR_ESI
 ) -> DocumentEvidence:
-    """Extract one ingested document (redacted for the model), with each quote's page."""
+    """Extract one ingested document (redacted for the model), with each quote's page and line.
+
+    Quotes are mapped back to the original text by position: the quote is located in the
+    redacted text and its offsets are translated through the redacted spans, so a stored quote is
+    always a slice of the original document, never text with placeholders in it.
+    """
     text, red_pages, redaction = _redacted_pages(doc.pages)
+    original = PAGE_BREAK.join(p.text for p in doc.pages)
     snapper = OcrQuoteSnapper(model, text, red_pages, settings.ocr_quote_max_error_rate)
-    result = extract_evidence(text, snapper, settings, scope)
-    result = ExtractResult.model_validate_json(redaction.restore_json(result.model_dump_json()))
+    redacted_result = extract_evidence(text, snapper, settings, scope)
+    result = ExtractResult.model_validate_json(
+        redaction.restore_json(redacted_result.model_dump_json())
+    )
     quotes: dict[str, SourcedQuote] = {}
-    if result.evidence is not None:
+    if result.evidence is not None and redacted_result.evidence is not None:
+        fixed: dict[str, Any] = {}
         for name in EVIDENCE_FIELDS:
+            red_ev = getattr(redacted_result.evidence, name)
             ev = getattr(result.evidence, name)
+            if red_ev.quote:
+                span = locate(red_ev.quote, text)
+                if span is None:  # the validators only keep quotes found in the text
+                    raise ValueError(f"{doc.doc_id}: {name} quote is not in the redacted text")
+                start, end = redaction.to_original(*span)
+                ev = ev.model_copy(update={"quote": original[start:end]})
+                fixed[name] = ev
             if ev.value is None or not ev.quote:
                 continue
             found = ground_quote(ev.quote, doc.pages, settings.ocr_quote_max_error_rate)
-            page = found.page if isinstance(found, GroundedQuote) else None
+            page, line = None, None
+            if isinstance(found, GroundedQuote):
+                page_text = next(p.text for p in doc.pages if p.page == found.page)
+                page, line = found.page, page_text[: found.start].count("\n") + 1
             quotes[name] = SourcedQuote(
                 doc_id=doc.doc_id,
                 page=page,
                 quote=ev.quote,
                 approximate=name in snapper.approximate,
+                line=line,
             )
+        result = result.model_copy(update={"evidence": result.evidence.model_copy(update=fixed)})
     return DocumentEvidence(doc_id=doc.doc_id, doc_type=doc.doc_type, result=result, quotes=quotes)
 
 

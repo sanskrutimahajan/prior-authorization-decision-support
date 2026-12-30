@@ -243,3 +243,21 @@ def _ingest_into(tmp_path: Path) -> Any:
         return original(case, settings, tmp_path / "build")
 
     return ingest
+
+
+def test_quotes_map_back_to_the_original_text_by_position() -> None:
+    page = PageText(
+        page=1,
+        text="Patient: Riley Vance   DOB: 01/02/1981\nRiley Vance reports pain for 9 months.",
+        method="text_layer",
+    )
+    doc = IngestedDocument(doc_id="d", doc_type="note", source_sha256="0" * 64, pages=[page])
+    data: dict[str, Any] = {k: {"value": None, "quote": ""} for k in EVIDENCE_FIELDS}
+    data["symptomsDurationMonths"] = {"value": 9, "quote": "<PERSON_1> reports pain for 9 months."}
+    model = FakeModel([reply(json.dumps({**data, "warnings": []}))])
+    out = extract_document(doc, model, SETTINGS)
+    q = out.quotes["symptomsDurationMonths"]
+    assert q.quote == "Riley Vance reports pain for 9 months."
+    assert (q.page, q.line) == (1, 2)
+    assert isinstance(out.result.evidence, EvidenceExtraction)
+    assert out.result.evidence.symptomsDurationMonths.quote == q.quote
