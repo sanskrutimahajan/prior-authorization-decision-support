@@ -22,7 +22,7 @@ What a run does, in order:
    (`evaluate_sets`), generated and hand-written never pooled. The regex and majority baselines are
    scored on the same cases and reported next to the model; the majority answer always comes from
    the generated dev labels of the same scenario. Knee MRI cases (`scenario` "knee_mri") use the
-   knee profile (`app/extraction/profiles.py`: scope, schema, prompt `extract_knee_v1`) and have no
+   knee profile (`app/extraction/profiles.py`: scope, schema, prompt `extract_knee_v4`) and have no
    regex baseline, which is written for lumbar notes.
 4. The result is written to `evals/results/<date>_<prompt>_<model>_<set>-<split>.json` with a
    markdown summary next to it. The file records the model identity (provider, deployment, the

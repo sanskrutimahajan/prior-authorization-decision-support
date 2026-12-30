@@ -23,5 +23,5 @@ class Profile:
 
 PROFILES: dict[str, Profile] = {
     "lumbar_esi": Profile("lumbar_esi", LUMBAR_ESI, EvidenceExtraction, None),
-    "knee_mri": Profile("knee_mri", KNEE_MRI, KneeEvidenceExtraction, "extract_knee_v1"),
+    "knee_mri": Profile("knee_mri", KNEE_MRI, KneeEvidenceExtraction, "extract_knee_v4"),
 }

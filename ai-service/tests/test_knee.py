@@ -111,6 +111,7 @@ def test_label_balance_in_test() -> None:
     [
         ("Chronic right knee pain (M25.561)", "MRI of the right knee without contrast", True),
         ("Pain in left knee", "Left knee MRI", True),
+        ("Bilateral knee pain (M25.569)", "Left knee MRI with and without contrast", True),
         ("Right knee osteoarthritis", "MRI of the right knee", False),
         ("Right knee pain", "Right knee MR arthrogram", False),
         ("Right knee pain", "X-ray of the right knee", False),
@@ -261,7 +262,7 @@ def test_runner_uses_the_knee_profile_and_majority_baseline(tmp_path: Path) -> N
         cache_dir=tmp_path / "cache",
         now=datetime(2026, 12, 29, tzinfo=UTC),
     )
-    assert report["run"]["prompt"]["version"] == "extract_knee_v1"
+    assert report["run"]["prompt"]["version"] == "extract_knee_v4"
     section = report["sets"]["knee"]
     assert list(section["baselines"]) == ["majority-v1"]
     assert list(section["stages"]["validated"]["by_field"]) == list(KNEE_EVIDENCE_FIELDS)
