@@ -7,11 +7,14 @@ requires-python = ">=3.12,<3.13"
 dependencies = [
     "azure-ai-documentintelligence>=1.0.2",
     "azure-search-documents>=12.1.0",
+    "en-core-web-lg",
     "fastapi>=0.168.4",
     "httpx2>=2.18.2",
     "msal>=1.40.0",
     "openai>=3.76.1",
     "pillow>=13.0.0",
+    "presidio-analyzer>=2.2.366",
+    "presidio-anonymizer>=2.2.366",
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.4",
     "pypdfium2>=5.16.1",
@@ -31,6 +34,9 @@ dev = [
 
 [tool.uv]
 package = false
+
+[tool.uv.sources]
+en-core-web-lg = { url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_lg-3.8.0/en_core_web_lg-3.8.0-py3-none-any.whl" }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

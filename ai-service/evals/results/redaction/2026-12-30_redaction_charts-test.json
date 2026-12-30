@@ -1,0 +1,102 @@
+{
+  "run": {
+    "date": "2026-12-30",
+    "split": "test",
+    "charts": 8,
+    "spacy_model": "en_core_web_lg",
+    "entities": [
+      "PERSON",
+      "DATE_OF_BIRTH",
+      "MRN",
+      "MEMBER_ID",
+      "PHONE_NUMBER",
+      "EMAIL_ADDRESS",
+      "US_SSN"
+    ],
+    "score_threshold": 0.4
+  },
+  "pages": 32,
+  "recall": 1.0,
+  "precision": 1.0,
+  "planted": 125,
+  "leaked": 0,
+  "redacted": 125,
+  "recall_by_entity": {
+    "DATE_OF_BIRTH": {
+      "covered": 32,
+      "total": 32,
+      "recall": 1.0
+    },
+    "MEMBER_ID": {
+      "covered": 7,
+      "total": 7,
+      "recall": 1.0
+    },
+    "MRN": {
+      "covered": 32,
+      "total": 32,
+      "recall": 1.0
+    },
+    "PERSON": {
+      "covered": 47,
+      "total": 47,
+      "recall": 1.0
+    },
+    "PHONE_NUMBER": {
+      "covered": 7,
+      "total": 7,
+      "recall": 1.0
+    }
+  },
+  "precision_by_entity": {
+    "DATE_OF_BIRTH": {
+      "true": 32,
+      "total": 32,
+      "precision": 1.0
+    },
+    "MEMBER_ID": {
+      "true": 7,
+      "total": 7,
+      "precision": 1.0
+    },
+    "MRN": {
+      "true": 32,
+      "total": 32,
+      "precision": 1.0
+    },
+    "PERSON": {
+      "true": 47,
+      "total": 47,
+      "precision": 1.0
+    },
+    "PHONE_NUMBER": {
+      "true": 7,
+      "total": 7,
+      "precision": 1.0
+    }
+  },
+  "leaks": [],
+  "false_positives": [],
+  "targets": {
+    "file": "targets.yaml",
+    "sha256": "e5b4b5f06cfa27d350ccc9bfea9613dd4c4508c434a9cec7b2b884bd8a6d6c6c",
+    "results": [
+      {
+        "set": "charts",
+        "metric": "recall",
+        "min": 1.0,
+        "reason": "PLAN.md Phase 3 acceptance: no planted PHI may reach the LLM, so every planted span must be covered.",
+        "value": 1.0,
+        "met": true
+      },
+      {
+        "set": "charts",
+        "metric": "precision",
+        "min": 0.9,
+        "reason": "Over-redaction hides evidence from the model; at most 1 in 10 redactions may be something other than planted PHI (dev: 0 false positives).",
+        "value": 1.0,
+        "met": true
+      }
+    ]
+  }
+}

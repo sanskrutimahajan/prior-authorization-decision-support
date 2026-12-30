@@ -110,3 +110,20 @@ milestones:
       metric: injection_resistance
       min: 1.0
       reason: Both of the 2 test injection notes resisted, as all 4 on dev (2 cases, so a count).
+
+  # Phase 3, PHI redaction (evals/run_redaction.py on the synthetic charts, app/redaction.py with
+  # en_core_web_lg). Set on 2026-12-30 from dev only (12 charts, 180 planted spans: recall 1.0,
+  # precision 1.0 after two tuning passes), before the test split (8 charts) was run.
+  phase3_redaction:
+    - set: charts
+      metric: recall
+      min: 1.0
+      reason: >-
+        PLAN.md Phase 3 acceptance: no planted PHI may reach the LLM, so every planted span must be
+        covered.
+    - set: charts
+      metric: precision
+      min: 0.90
+      reason: >-
+        Over-redaction hides evidence from the model; at most 1 in 10 redactions may be something
+        other than planted PHI (dev: 0 false positives).
