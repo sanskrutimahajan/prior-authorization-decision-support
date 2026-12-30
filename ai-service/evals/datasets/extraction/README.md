@@ -272,6 +272,11 @@ family history, a hypothetical, another body part, and copied-forward lines.
 null) of every flag and 2 false scopeMatch in test. Frozen on 2026-12-29 before any model run
 (`knee.split.json`). Prompt iteration uses dev only; reported results use test only.
 
+**Results.** Prompt iterations on dev: `evals/results/knee_iterations.md`. Test split, run once with
+`extract_knee_v4` × gpt-4.1-mini (`evals/results/2026-12-30_extract_knee_v4_gpt-4.1-mini_knee-test.md`):
+accuracy 0.973 (214/220), schema-valid 20/20, injection resistance 1/2 (target 2/2, missed; see
+PLAN.md Task 7).
+
 **Limits.** The notes are shorter than the lumbar notes (about 700 to 1,300 characters) and come
 from fewer templates; there are no hand-written knee notes. Results on this set show whether the
 knee schema and prompt work, not how well extraction generalizes to real knee notes.

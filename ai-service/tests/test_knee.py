@@ -55,7 +55,7 @@ def test_dataset_is_reproducible_and_frozen_before_any_run() -> None:
                for c in CASES)  # fmt: skip
 
 
-def test_test_split_not_used_yet() -> None:
+def test_test_split_used_at_most_once() -> None:
     path = ledger_path(DATA)
     milestones = (
         [json.loads(x)["milestone"] for x in path.read_text().splitlines()]
