@@ -265,6 +265,12 @@ prior-authorization-decision-support/
 - Policy snapshot hashes and verbatim-citation contract test pass.
 - Retrieval and criteria eval results committed and in the README.
 
+*Acceptance status (2026-12-30): met, with the limits noted.*
+- Criteria come from the policy documents with verbatim citations (Task 3: validation drops any entry whose quote is not in its retrieved chunk). Human review: the owner reviewed the labels for every policy (dev 2026-12-29, test and CMS L39240 in Task 7), and the extracted criteria are scored against them (test: precision, recall, threshold and citation 1.0 on the synthetic policies). The 22 extracted dev criteria are in Dataverse as inactive Drafts; activating them is the owner's step and waits on the app changes noted under Task 5. Knee MRI has synthetic policies only (no CMS LCD exists for it).
+- `app/readiness/app_parity.py` matches the Power Fx formula on the README examples and every demo payer combination (`tests/test_readiness.py`).
+- Snapshot hashes and the verbatim-citation contract pass (`uv run python -m app.policy_rag.corpus check`, `tests/test_policy_corpus.py`).
+- Retrieval, criteria and knee extraction test results are committed and in the root README ("Phase 2" under Evaluation). The knee injection-resistance target was missed (1/2); see Task 7.
+
 ---
 
 ### Phase 3 — Document ingestion and provenance (1 week)
