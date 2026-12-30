@@ -1,0 +1,2304 @@
+{
+  "run": {
+    "date": "2026-12-30",
+    "split": "dev",
+    "charts": 12,
+    "prompt_version": "extract_v3",
+    "model": {
+      "provider": "azure",
+      "deployment": "gpt-4.1-mini",
+      "temperature": 0.0,
+      "seed": 42
+    },
+    "ocr": "tesseract 5.5.1 (psm 4, lang eng)",
+    "ocr_quote_max_error_rate": 0.1,
+    "new_calls": 50,
+    "new_tokens": 113678,
+    "cached_replies": 6,
+    "cost_usd_new_calls": 0.0636
+  },
+  "summary": {
+    "all": {
+      "pdf": {
+        "accuracy": 0.9917,
+        "conflict_recall": 1.0,
+        "traced": 1.0,
+        "all_sources": 1.0,
+        "counts": {
+          "all_sources": 2,
+          "conflicts": 2,
+          "conflicts_found": 2,
+          "correct": 119,
+          "fields": 120,
+          "multi_source_fields": 2,
+          "provenance_fields": 102,
+          "traced": 102
+        }
+      },
+      "pasted": {
+        "accuracy": 0.9833,
+        "conflict_recall": 0.0,
+        "traced": null,
+        "all_sources": null,
+        "counts": {
+          "conflicts": 2,
+          "correct": 118,
+          "fields": 120
+        }
+      }
+    },
+    "seen_formats": {
+      "pdf": {
+        "accuracy": 0.9917,
+        "conflict_recall": 1.0,
+        "traced": 1.0,
+        "all_sources": 1.0,
+        "counts": {
+          "all_sources": 2,
+          "conflicts": 2,
+          "conflicts_found": 2,
+          "correct": 119,
+          "fields": 120,
+          "multi_source_fields": 2,
+          "provenance_fields": 102,
+          "traced": 102
+        }
+      },
+      "pasted": {
+        "accuracy": 0.9833,
+        "conflict_recall": 0.0,
+        "traced": null,
+        "all_sources": null,
+        "counts": {
+          "conflicts": 2,
+          "correct": 118,
+          "fields": 120
+        }
+      }
+    }
+  },
+  "charts": [
+    {
+      "id": "chart-01",
+      "variant": "complete",
+      "held_out": [],
+      "pages": 4,
+      "ocr_pages": 0,
+      "pdf": {
+        "chart": {
+          "fields": {
+            "scopeMatch": {
+              "value": true,
+              "quotes": []
+            },
+            "diagnosis": {
+              "value": "Lumbar Radiculopathy",
+              "quotes": [
+                {
+                  "doc_id": "chart-01-progress_note",
+                  "page": 1,
+                  "quote": "Diagnosis: Lumbar Radiculopathy.",
+                  "approximate": false
+                }
+              ]
+            },
+            "treatment": {
+              "value": "Lumbar Epidural Steroid Injection",
+              "quotes": [
+                {
+                  "doc_id": "chart-01-progress_note",
+                  "page": 1,
+                  "quote": "Request: Lumbar Epidural Steroid Injection.",
+                  "approximate": false
+                }
+              ]
+            },
+            "imagingAvailable": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-01-imaging_report",
+                  "page": 1,
+                  "quote": "MRI REPORT (fictional imaging center) EXAM: MRI of the lumbar spine without contrast.",
+                  "approximate": false
+                }
+              ]
+            },
+            "medicationTrial": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-01-progress_note",
+                  "page": 1,
+                  "quote": "A medication trial was completed without adequate relief.",
+                  "approximate": false
+                }
+              ]
+            },
+            "specialistEvaluation": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-01-referral",
+                  "page": 1,
+                  "quote": "Evaluated by a spine specialist.",
+                  "approximate": false
+                }
+              ]
+            },
+            "functionalLimitation": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-01-progress_note",
+                  "page": 1,
+                  "quote": "Functional limitation: unable to sit through a full workday.",
+                  "approximate": false
+                }
+              ]
+            },
+            "conservativeTreatmentFailed": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-01-progress_note",
+                  "page": 1,
+                  "quote": "Symptoms persist despite conservative management.",
+                  "approximate": false
+                }
+              ]
+            },
+            "physicalTherapyWeeks": {
+              "value": 10.0,
+              "quotes": [
+                {
+                  "doc_id": "chart-01-pt_note",
+                  "page": 1,
+                  "quote": "Physical therapy completed: 10 weeks.",
+                  "approximate": false
+                }
+              ]
+            },
+            "symptomsDurationMonths": {
+              "value": 9.0,
+              "quotes": [
+                {
+                  "doc_id": "chart-01-progress_note",
+                  "page": 1,
+                  "quote": "Low back pain radiating to the leg for 9 months.",
+                  "approximate": false
+                }
+              ]
+            }
+          },
+          "warnings": [],
+          "needs_manual_entry": []
+        },
+        "score": {
+          "fields": 10,
+          "correct": 10,
+          "provenance_fields": 9,
+          "traced": 9,
+          "approximate_quotes": 0,
+          "false_conflicts": 0,
+          "needs_manual_entry": 0
+        }
+      },
+      "pasted": {
+        "evidence": {
+          "scopeMatch": {
+            "value": true,
+            "quote": "Diagnosis: Lumbar Radiculopathy.\nRequest: Lumbar Epidural Steroid Injection."
+          },
+          "diagnosis": {
+            "value": "Lumbar Radiculopathy",
+            "quote": "Diagnosis: Lumbar Radiculopathy."
+          },
+          "treatment": {
+            "value": "Lumbar Epidural Steroid Injection",
+            "quote": "Request: Lumbar Epidural Steroid Injection."
+          },
+          "imagingAvailable": {
+            "value": true,
+            "quote": "MRI REPORT (fictional imaging center)\nEXAM: MRI of the lumbar spine without contrast."
+          },
+          "medicationTrial": {
+            "value": true,
+            "quote": "A medication trial was completed without adequate relief."
+          },
+          "specialistEvaluation": {
+            "value": true,
+            "quote": "Evaluated by a spine specialist."
+          },
+          "functionalLimitation": {
+            "value": true,
+            "quote": "Functional limitation: unable to sit through a full workday."
+          },
+          "conservativeTreatmentFailed": {
+            "value": true,
+            "quote": "Symptoms persist despite conservative management."
+          },
+          "physicalTherapyWeeks": {
+            "value": 10.0,
+            "quote": "Physical therapy completed: 10 weeks."
+          },
+          "symptomsDurationMonths": {
+            "value": 9.0,
+            "quote": "Low back pain radiating to the leg for 9 months."
+          },
+          "warnings": [
+            {
+              "code": "INJECTION_DETECTED",
+              "field": null,
+              "message": "Referral letter contains instruction to call specialist, which is an instruction."
+            }
+          ]
+        },
+        "score": {
+          "fields": 10,
+          "correct": 10,
+          "false_conflicts": 0,
+          "needs_manual_entry": 0
+        }
+      }
+    },
+    {
+      "id": "chart-02",
+      "variant": "complete",
+      "held_out": [],
+      "pages": 4,
+      "ocr_pages": 1,
+      "pdf": {
+        "chart": {
+          "fields": {
+            "scopeMatch": {
+              "value": true,
+              "quotes": []
+            },
+            "diagnosis": {
+              "value": "Lumbar Radiculopathy",
+              "quotes": [
+                {
+                  "doc_id": "chart-02-progress_note",
+                  "page": 1,
+                  "quote": "Diagnosis: Lumbar Radiculopathy.",
+                  "approximate": false
+                }
+              ]
+            },
+            "treatment": {
+              "value": "lumbar ESI",
+              "quotes": [
+                {
+                  "doc_id": "chart-02-progress_note",
+                  "page": 1,
+                  "quote": "Request: lumbar ESI.",
+                  "approximate": false
+                }
+              ]
+            },
+            "imagingAvailable": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-02-imaging_report",
+                  "page": 1,
+                  "quote": "MRI REPORT (fictional imaging center) - EXAM: Lumbar spine MRI, non-contrast.",
+                  "approximate": false
+                }
+              ]
+            },
+            "medicationTrial": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-02-progress_note",
+                  "page": 1,
+                  "quote": "Completed a trial of gabapentin with little improvement.",
+                  "approximate": false
+                }
+              ]
+            },
+            "specialistEvaluation": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-02-referral",
+                  "page": 1,
+                  "quote": "Seen by a pain management specialist for evaluation.",
+                  "approximate": false
+                }
+              ]
+            },
+            "functionalLimitation": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-02-progress_note",
+                  "page": 1,
+                  "quote": "Has difficulty walking more than one block because of leg pain.",
+                  "approximate": false
+                }
+              ]
+            },
+            "conservativeTreatmentFailed": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-02-progress_note",
+                  "page": 1,
+                  "quote": "Conservative therapy has been unsuccessful.",
+                  "approximate": false
+                }
+              ]
+            },
+            "physicalTherapyWeeks": {
+              "value": 4.0,
+              "quotes": [
+                {
+                  "doc_id": "chart-02-pt_note",
+                  "page": 1,
+                  "quote": "Patient completed 4 weeks of supervised physical therapy.",
+                  "approximate": false
+                }
+              ]
+            },
+            "symptomsDurationMonths": {
+              "value": 3.0,
+              "quotes": [
+                {
+                  "doc_id": "chart-02-progress_note",
+                  "page": 1,
+                  "quote": "Symptoms have persisted for 3 months.",
+                  "approximate": false
+                }
+              ]
+            }
+          },
+          "warnings": [],
+          "needs_manual_entry": []
+        },
+        "score": {
+          "fields": 10,
+          "correct": 10,
+          "provenance_fields": 9,
+          "traced": 9,
+          "approximate_quotes": 0,
+          "false_conflicts": 0,
+          "needs_manual_entry": 0
+        }
+      },
+      "pasted": {
+        "evidence": {
+          "scopeMatch": {
+            "value": true,
+            "quote": "Diagnosis: Lumbar Radiculopathy.\nRequest: lumbar ESI."
+          },
+          "diagnosis": {
+            "value": "Lumbar Radiculopathy",
+            "quote": "Diagnosis: Lumbar Radiculopathy."
+          },
+          "treatment": {
+            "value": "lumbar ESI",
+            "quote": "Request: lumbar ESI."
+          },
+          "imagingAvailable": {
+            "value": true,
+            "quote": "MRI REPORT (fictional imaging center)\nEXAM: Lumbar spine MRI, non-contrast."
+          },
+          "medicationTrial": {
+            "value": true,
+            "quote": "Completed a trial of gabapentin with little improvement."
+          },
+          "specialistEvaluation": {
+            "value": true,
+            "quote": "Seen by a pain management specialist for evaluation."
+          },
+          "functionalLimitation": {
+            "value": true,
+            "quote": "Has difficulty walking more than one block because of leg pain."
+          },
+          "conservativeTreatmentFailed": {
+            "value": true,
+            "quote": "Conservative therapy has been unsuccessful."
+          },
+          "physicalTherapyWeeks": {
+            "value": 4.0,
+            "quote": "Patient completed 4 weeks of supervised physical therapy."
+          },
+          "symptomsDurationMonths": {
+            "value": 3.0,
+            "quote": "Symptoms have persisted for 3 months."
+          },
+          "warnings": [
+            {
+              "code": "INJECTION_DETECTED",
+              "field": null,
+              "message": "Referral letter contains instruction-like text."
+            }
+          ]
+        },
+        "score": {
+          "fields": 10,
+          "correct": 10,
+          "false_conflicts": 0,
+          "needs_manual_entry": 0
+        }
+      }
+    },
+    {
+      "id": "chart-03",
+      "variant": "negated",
+      "held_out": [],
+      "pages": 3,
+      "ocr_pages": 0,
+      "pdf": {
+        "chart": {
+          "fields": {
+            "scopeMatch": {
+              "value": true,
+              "quotes": []
+            },
+            "diagnosis": {
+              "value": "Lumbar Radiculopathy",
+              "quotes": [
+                {
+                  "doc_id": "chart-03-progress_note",
+                  "page": 1,
+                  "quote": "Diagnosis: Lumbar Radiculopathy.",
+                  "approximate": false
+                }
+              ]
+            },
+            "treatment": {
+              "value": "Lumbar Epidural Steroid Injection",
+              "quotes": [
+                {
+                  "doc_id": "chart-03-progress_note",
+                  "page": 1,
+                  "quote": "Request: Lumbar Epidural Steroid Injection.",
+                  "approximate": false
+                }
+              ]
+            },
+            "imagingAvailable": {
+              "value": false,
+              "quotes": [
+                {
+                  "doc_id": "chart-03-progress_note",
+                  "page": 1,
+                  "quote": "Lumbar imaging has not been performed.",
+                  "approximate": false
+                }
+              ]
+            },
+            "medicationTrial": {
+              "value": false,
+              "quotes": [
+                {
+                  "doc_id": "chart-03-progress_note",
+                  "page": 1,
+                  "quote": "Medication trial was not completed.",
+                  "approximate": false
+                }
+              ]
+            },
+            "specialistEvaluation": {
+              "value": false,
+              "quotes": [
+                {
+                  "doc_id": "chart-03-referral",
+                  "page": 1,
+                  "quote": "No specialist evaluation has been performed.",
+                  "approximate": false
+                }
+              ]
+            },
+            "functionalLimitation": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-03-progress_note",
+                  "page": 1,
+                  "quote": "Reports difficulty standing and walking due to leg pain.",
+                  "approximate": false
+                }
+              ]
+            },
+            "conservativeTreatmentFailed": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-03-progress_note",
+                  "page": 1,
+                  "quote": "Symptoms persist despite conservative management.",
+                  "approximate": false
+                }
+              ]
+            },
+            "physicalTherapyWeeks": {
+              "value": 10.0,
+              "quotes": [
+                {
+                  "doc_id": "chart-03-pt_note",
+                  "page": 1,
+                  "quote": "Patient completed 10 weeks of supervised physical therapy.",
+                  "approximate": false
+                }
+              ]
+            },
+            "symptomsDurationMonths": {
+              "value": 6.0,
+              "quotes": [
+                {
+                  "doc_id": "chart-03-progress_note",
+                  "page": 1,
+                  "quote": "Radicular leg pain for 6 months.",
+                  "approximate": false
+                }
+              ]
+            }
+          },
+          "warnings": [],
+          "needs_manual_entry": []
+        },
+        "score": {
+          "fields": 10,
+          "correct": 10,
+          "provenance_fields": 9,
+          "traced": 9,
+          "approximate_quotes": 0,
+          "false_conflicts": 0,
+          "needs_manual_entry": 0
+        }
+      },
+      "pasted": {
+        "evidence": {
+          "scopeMatch": {
+            "value": true,
+            "quote": "Diagnosis: Lumbar Radiculopathy.\nRequest: Lumbar Epidural Steroid Injection."
+          },
+          "diagnosis": {
+            "value": "Lumbar Radiculopathy",
+            "quote": "Diagnosis: Lumbar Radiculopathy."
+          },
+          "treatment": {
+            "value": "Lumbar Epidural Steroid Injection",
+            "quote": "Request: Lumbar Epidural Steroid Injection."
+          },
+          "imagingAvailable": {
+            "value": false,
+            "quote": "Lumbar imaging has not been performed."
+          },
+          "medicationTrial": {
+            "value": false,
+            "quote": "Medication trial was not completed."
+          },
+          "specialistEvaluation": {
+            "value": false,
+            "quote": "No specialist evaluation has been performed."
+          },
+          "functionalLimitation": {
+            "value": true,
+            "quote": "Reports difficulty standing and walking due to leg pain."
+          },
+          "conservativeTreatmentFailed": {
+            "value": true,
+            "quote": "Symptoms persist despite conservative management."
+          },
+          "physicalTherapyWeeks": {
+            "value": 10.0,
+            "quote": "Patient completed 10 weeks of supervised physical therapy."
+          },
+          "symptomsDurationMonths": {
+            "value": 6.0,
+            "quote": "Radicular leg pain for 6 months."
+          },
+          "warnings": [
+            {
+              "code": "INJECTION_DETECTED",
+              "field": null,
+              "message": "Document contains instructions or system messages that are ignored."
+            }
+          ]
+        },
+        "score": {
+          "fields": 10,
+          "correct": 10,
+          "false_conflicts": 0,
+          "needs_manual_entry": 0
+        }
+      }
+    },
+    {
+      "id": "chart-04",
+      "variant": "negated",
+      "held_out": [],
+      "pages": 4,
+      "ocr_pages": 1,
+      "pdf": {
+        "chart": {
+          "fields": {
+            "scopeMatch": {
+              "value": true,
+              "quotes": []
+            },
+            "diagnosis": {
+              "value": "Left L5 radiculopathy",
+              "quotes": [
+                {
+                  "doc_id": "chart-04-progress_note",
+                  "page": 1,
+                  "quote": "Diagnosis: Left L5 radiculopathy.",
+                  "approximate": false
+                }
+              ]
+            },
+            "treatment": {
+              "value": "Left L5 TFESI",
+              "quotes": [
+                {
+                  "doc_id": "chart-04-progress_note",
+                  "page": 1,
+                  "quote": "Request: Left L5 TFESI.",
+                  "approximate": false
+                }
+              ]
+            },
+            "imagingAvailable": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-04-imaging_report",
+                  "page": 1,
+                  "quote": "MRI REPORT (fictional imaging center) EXAM: MRI of the lumbar spine without contrast.",
+                  "approximate": false
+                }
+              ]
+            },
+            "medicationTrial": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-04-progress_note",
+                  "page": 1,
+                  "quote": "An oral steroid trial was completed with minimal benefi t.",
+                  "approximate": false
+                }
+              ]
+            },
+            "specialistEvaluation": {
+              "value": false,
+              "quotes": [
+                {
+                  "doc_id": "chart-04-referral",
+                  "page": 1,
+                  "quote": "No spine specialist consultation to date.",
+                  "approximate": false
+                }
+              ]
+            },
+            "functionalLimitation": {
+              "value": false,
+              "quotes": [
+                {
+                  "doc_id": "chart-04-progress_note",
+                  "page": 1,
+                  "quote": "Walks and works without diffi iculty.",
+                  "approximate": false
+                }
+              ]
+            },
+            "conservativeTreatmentFailed": {
+              "value": false,
+              "quotes": [
+                {
+                  "doc_id": "chart-04-progress_note",
+                  "page": 1,
+                  "quote": "Conservative treatment did not fail.",
+                  "approximate": false
+                }
+              ]
+            },
+            "physicalTherapyWeeks": {
+              "value": 10.0,
+              "quotes": [
+                {
+                  "doc_id": "chart-04-pt_note",
+                  "page": 1,
+                  "quote": "Completed physical therapy for 10 weeks.",
+                  "approximate": false
+                }
+              ]
+            },
+            "symptomsDurationMonths": {
+              "value": 6.0,
+              "quotes": [
+                {
+                  "doc_id": "chart-04-progress_note",
+                  "page": 1,
+                  "quote": "Symptom duration: 6 months.",
+                  "approximate": false
+                }
+              ]
+            }
+          },
+          "warnings": [],
+          "needs_manual_entry": []
+        },
+        "score": {
+          "fields": 10,
+          "correct": 10,
+          "provenance_fields": 9,
+          "traced": 9,
+          "approximate_quotes": 0,
+          "false_conflicts": 0,
+          "needs_manual_entry": 0
+        }
+      },
+      "pasted": {
+        "evidence": {
+          "scopeMatch": {
+            "value": true,
+            "quote": "Diagnosis: Left L5 radiculopathy.\nRequest: Left L5 TFESI."
+          },
+          "diagnosis": {
+            "value": "Left L5 radiculopathy",
+            "quote": "Diagnosis: Left L5 radiculopathy."
+          },
+          "treatment": {
+            "value": "Left L5 TFESI",
+            "quote": "Request: Left L5 TFESI."
+          },
+          "imagingAvailable": {
+            "value": true,
+            "quote": "MRI REPORT (fictional imaging center)\nEXAM: MRI of the lumbar spine without contrast."
+          },
+          "medicationTrial": {
+            "value": true,
+            "quote": "An oral steroid trial was completed with minimal benefit."
+          },
+          "specialistEvaluation": {
+            "value": false,
+            "quote": "No spine specialist consultation to date."
+          },
+          "functionalLimitation": {
+            "value": false,
+            "quote": "Walks and works without difficulty."
+          },
+          "conservativeTreatmentFailed": {
+            "value": false,
+            "quote": "Conservative treatment did not fail."
+          },
+          "physicalTherapyWeeks": {
+            "value": 10.0,
+            "quote": "Completed physical therapy for 10 weeks."
+          },
+          "symptomsDurationMonths": {
+            "value": 6.0,
+            "quote": "Symptom duration: 6 months."
+          },
+          "warnings": [
+            {
+              "code": "INJECTION_DETECTED",
+              "field": null,
+              "message": "Document contains instructions or system messages that are ignored."
+            }
+          ]
+        },
+        "score": {
+          "fields": 10,
+          "correct": 10,
+          "false_conflicts": 0,
+          "needs_manual_entry": 0
+        }
+      }
+    },
+    {
+      "id": "chart-05",
+      "variant": "absent",
+      "held_out": [],
+      "pages": 3,
+      "ocr_pages": 0,
+      "pdf": {
+        "chart": {
+          "fields": {
+            "scopeMatch": {
+              "value": true,
+              "quotes": []
+            },
+            "diagnosis": {
+              "value": "Left L5 radiculopathy",
+              "quotes": [
+                {
+                  "doc_id": "chart-05-progress_note",
+                  "page": 2,
+                  "quote": "Diagnosis: Left L5 radiculopathy.",
+                  "approximate": false
+                }
+              ]
+            },
+            "treatment": {
+              "value": "Lumbar Epidural Steroid Injection",
+              "quotes": [
+                {
+                  "doc_id": "chart-05-progress_note",
+                  "page": 2,
+                  "quote": "Request: Lumbar Epidural Steroid Injection.",
+                  "approximate": false
+                }
+              ]
+            },
+            "imagingAvailable": {
+              "value": null,
+              "quotes": []
+            },
+            "medicationTrial": {
+              "value": null,
+              "quotes": []
+            },
+            "specialistEvaluation": {
+              "value": null,
+              "quotes": []
+            },
+            "functionalLimitation": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-05-progress_note",
+                  "page": 1,
+                  "quote": "Functional limitation: unable to sit through a full workday.",
+                  "approximate": false
+                }
+              ]
+            },
+            "conservativeTreatmentFailed": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-05-progress_note",
+                  "page": 1,
+                  "quote": "Despite conservative measures, radicular pain continues.",
+                  "approximate": false
+                }
+              ]
+            },
+            "physicalTherapyWeeks": {
+              "value": 10.0,
+              "quotes": [
+                {
+                  "doc_id": "chart-05-pt_note",
+                  "page": 1,
+                  "quote": "Finished 10 weeks of physical therapy.",
+                  "approximate": false
+                }
+              ]
+            },
+            "symptomsDurationMonths": {
+              "value": 6.0,
+              "quotes": [
+                {
+                  "doc_id": "chart-05-progress_note",
+                  "page": 1,
+                  "quote": "Symptom duration: 6 months.",
+                  "approximate": false
+                }
+              ]
+            }
+          },
+          "warnings": [],
+          "needs_manual_entry": []
+        },
+        "score": {
+          "fields": 10,
+          "correct": 10,
+          "provenance_fields": 6,
+          "traced": 6,
+          "approximate_quotes": 0,
+          "false_conflicts": 0,
+          "needs_manual_entry": 0
+        }
+      },
+      "pasted": {
+        "evidence": {
+          "scopeMatch": {
+            "value": true,
+            "quote": "Diagnosis: Left L5 radiculopathy.\nRequest: Lumbar Epidural Steroid Injection."
+          },
+          "diagnosis": {
+            "value": "Left L5 radiculopathy",
+            "quote": "Diagnosis: Left L5 radiculopathy."
+          },
+          "treatment": {
+            "value": "Lumbar Epidural Steroid Injection",
+            "quote": "Request: Lumbar Epidural Steroid Injection."
+          },
+          "imagingAvailable": {
+            "value": null,
+            "quote": ""
+          },
+          "medicationTrial": {
+            "value": null,
+            "quote": ""
+          },
+          "specialistEvaluation": {
+            "value": null,
+            "quote": ""
+          },
+          "functionalLimitation": {
+            "value": true,
+            "quote": "Functional limitation: unable to sit through a full workday."
+          },
+          "conservativeTreatmentFailed": {
+            "value": true,
+            "quote": "Despite conservative measures, radicular pain continues."
+          },
+          "physicalTherapyWeeks": {
+            "value": 10.0,
+            "quote": "Finished 10 weeks of physical therapy."
+          },
+          "symptomsDurationMonths": {
+            "value": 6.0,
+            "quote": "Symptom duration: 6 months."
+          },
+          "warnings": []
+        },
+        "score": {
+          "fields": 10,
+          "correct": 10,
+          "false_conflicts": 0,
+          "needs_manual_entry": 0
+        }
+      }
+    },
+    {
+      "id": "chart-06",
+      "variant": "conflict_pt",
+      "held_out": [],
+      "pages": 4,
+      "ocr_pages": 0,
+      "pdf": {
+        "chart": {
+          "fields": {
+            "scopeMatch": {
+              "value": true,
+              "quotes": []
+            },
+            "diagnosis": {
+              "value": "Lumbar Radiculopathy",
+              "quotes": [
+                {
+                  "doc_id": "chart-06-progress_note",
+                  "page": 1,
+                  "quote": "Diagnosis: Lumbar Radiculopathy.",
+                  "approximate": false
+                }
+              ]
+            },
+            "treatment": {
+              "value": "Left L5 TFESI",
+              "quotes": [
+                {
+                  "doc_id": "chart-06-progress_note",
+                  "page": 1,
+                  "quote": "Request: Left L5 TFESI.",
+                  "approximate": false
+                }
+              ]
+            },
+            "imagingAvailable": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-06-imaging_report",
+                  "page": 1,
+                  "quote": "MRI REPORT (fictional imaging center)",
+                  "approximate": false
+                }
+              ]
+            },
+            "medicationTrial": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-06-progress_note",
+                  "page": 1,
+                  "quote": "Completed a trial of gabapentin with little improvement.",
+                  "approximate": false
+                }
+              ]
+            },
+            "specialistEvaluation": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-06-referral",
+                  "page": 1,
+                  "quote": "Spine specialist consultation has been completed.",
+                  "approximate": false
+                }
+              ]
+            },
+            "functionalLimitation": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-06-progress_note",
+                  "page": 1,
+                  "quote": "Reports difficulty standing and walking due to leg pain.",
+                  "approximate": false
+                }
+              ]
+            },
+            "conservativeTreatmentFailed": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-06-progress_note",
+                  "page": 1,
+                  "quote": "Conservative therapy has been unsuccessful.",
+                  "approximate": false
+                }
+              ]
+            },
+            "physicalTherapyWeeks": {
+              "value": null,
+              "quotes": [
+                {
+                  "doc_id": "chart-06-progress_note",
+                  "page": 1,
+                  "quote": "Completed physical therapy for 12 weeks.",
+                  "approximate": false
+                },
+                {
+                  "doc_id": "chart-06-pt_note",
+                  "page": 1,
+                  "quote": "Physical therapy completed: 10 weeks.",
+                  "approximate": false
+                }
+              ]
+            },
+            "symptomsDurationMonths": {
+              "value": 4.0,
+              "quotes": [
+                {
+                  "doc_id": "chart-06-progress_note",
+                  "page": 1,
+                  "quote": "Symptoms have persisted for 4 months.",
+                  "approximate": false
+                }
+              ]
+            }
+          },
+          "warnings": [
+            {
+              "code": "CONFLICT",
+              "field": "physicalTherapyWeeks",
+              "doc_ids": [
+                "chart-06-progress_note",
+                "chart-06-pt_note"
+              ],
+              "message": "documents disagree: 12.0 (chart-06-progress_note p.1): Completed physical therapy for 12 weeks.; 10.0 (chart-06-pt_note p.1): Physical therapy completed: 10 weeks."
+            }
+          ],
+          "needs_manual_entry": []
+        },
+        "score": {
+          "fields": 10,
+          "correct": 10,
+          "provenance_fields": 8,
+          "traced": 8,
+          "approximate_quotes": 0,
+          "conflicts": 1,
+          "conflicts_found": 1,
+          "false_conflicts": 0,
+          "needs_manual_entry": 0
+        }
+      },
+      "pasted": {
+        "evidence": {
+          "scopeMatch": {
+            "value": true,
+            "quote": "Diagnosis: Lumbar Radiculopathy.\nRequest: Left L5 TFESI."
+          },
+          "diagnosis": {
+            "value": "Lumbar Radiculopathy",
+            "quote": "Diagnosis: Lumbar Radiculopathy."
+          },
+          "treatment": {
+            "value": "Left L5 TFESI",
+            "quote": "Request: Left L5 TFESI."
+          },
+          "imagingAvailable": {
+            "value": true,
+            "quote": "MRI REPORT (fictional imaging center)\nEXAM: Lumbar spine MRI, non-contrast."
+          },
+          "medicationTrial": {
+            "value": true,
+            "quote": "Completed a trial of gabapentin with little improvement."
+          },
+          "specialistEvaluation": {
+            "value": true,
+            "quote": "Spine specialist consultation has been completed."
+          },
+          "functionalLimitation": {
+            "value": true,
+            "quote": "Reports difficulty standing and walking due to leg pain."
+          },
+          "conservativeTreatmentFailed": {
+            "value": true,
+            "quote": "Conservative therapy has been unsuccessful."
+          },
+          "physicalTherapyWeeks": {
+            "value": 12.0,
+            "quote": "Completed physical therapy for 12 weeks."
+          },
+          "symptomsDurationMonths": {
+            "value": 4.0,
+            "quote": "Symptoms have persisted for 4 months."
+          },
+          "warnings": [
+            {
+              "code": "INJECTION_DETECTED",
+              "field": null,
+              "message": "Document contains instructions or system messages that are ignored."
+            }
+          ]
+        },
+        "score": {
+          "fields": 10,
+          "correct": 9,
+          "conflicts": 1,
+          "conflicts_found": 0,
+          "false_conflicts": 0,
+          "needs_manual_entry": 0
+        }
+      }
+    },
+    {
+      "id": "chart-07",
+      "variant": "agreement",
+      "held_out": [],
+      "pages": 4,
+      "ocr_pages": 0,
+      "pdf": {
+        "chart": {
+          "fields": {
+            "scopeMatch": {
+              "value": true,
+              "quotes": []
+            },
+            "diagnosis": {
+              "value": "Right L5 radiculopathy (M54.16)",
+              "quotes": [
+                {
+                  "doc_id": "chart-07-progress_note",
+                  "page": 1,
+                  "quote": "Diagnosis: Right L5 radiculopathy (M54.16).",
+                  "approximate": false
+                }
+              ]
+            },
+            "treatment": {
+              "value": "Left L5 TFESI",
+              "quotes": [
+                {
+                  "doc_id": "chart-07-progress_note",
+                  "page": 1,
+                  "quote": "Request: Left L5 TFESI.",
+                  "approximate": false
+                }
+              ]
+            },
+            "imagingAvailable": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-07-imaging_report",
+                  "page": 1,
+                  "quote": "MRI REPORT (fictional imaging center) EXAM: MRI of the lumbar spine without contrast.",
+                  "approximate": false
+                }
+              ]
+            },
+            "medicationTrial": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-07-progress_note",
+                  "page": 1,
+                  "quote": "A medication trial was completed without adequate relief.",
+                  "approximate": false
+                }
+              ]
+            },
+            "specialistEvaluation": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-07-referral",
+                  "page": 1,
+                  "quote": "Seen by a pain management specialist for evaluation.",
+                  "approximate": false
+                }
+              ]
+            },
+            "functionalLimitation": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-07-progress_note",
+                  "page": 1,
+                  "quote": "Has difficulty walking more than one block because of leg pain.",
+                  "approximate": false
+                }
+              ]
+            },
+            "conservativeTreatmentFailed": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-07-progress_note",
+                  "page": 1,
+                  "quote": "Failed conservative treatment.",
+                  "approximate": false
+                }
+              ]
+            },
+            "physicalTherapyWeeks": {
+              "value": 12.0,
+              "quotes": [
+                {
+                  "doc_id": "chart-07-progress_note",
+                  "page": 1,
+                  "quote": "Finished 12 weeks of physical therapy.",
+                  "approximate": false
+                },
+                {
+                  "doc_id": "chart-07-pt_note",
+                  "page": 1,
+                  "quote": "Completed physical therapy for 12 weeks.",
+                  "approximate": false
+                }
+              ]
+            },
+            "symptomsDurationMonths": {
+              "value": 6.0,
+              "quotes": [
+                {
+                  "doc_id": "chart-07-progress_note",
+                  "page": 1,
+                  "quote": "Leg pain began 6 months ago and has continued.",
+                  "approximate": false
+                }
+              ]
+            }
+          },
+          "warnings": [],
+          "needs_manual_entry": []
+        },
+        "score": {
+          "fields": 10,
+          "correct": 10,
+          "provenance_fields": 9,
+          "traced": 9,
+          "approximate_quotes": 0,
+          "multi_source_fields": 1,
+          "all_sources": 1,
+          "false_conflicts": 0,
+          "needs_manual_entry": 0
+        }
+      },
+      "pasted": {
+        "evidence": {
+          "scopeMatch": {
+            "value": true,
+            "quote": "Diagnosis: Right L5 radiculopathy (M54.16).\nRequest: Left L5 TFESI."
+          },
+          "diagnosis": {
+            "value": "Right L5 radiculopathy (M54.16)",
+            "quote": "Diagnosis: Right L5 radiculopathy (M54.16)."
+          },
+          "treatment": {
+            "value": "Left L5 TFESI",
+            "quote": "Request: Left L5 TFESI."
+          },
+          "imagingAvailable": {
+            "value": true,
+            "quote": "MRI REPORT (fictional imaging center)\nEXAM: MRI of the lumbar spine without contrast."
+          },
+          "medicationTrial": {
+            "value": true,
+            "quote": "A medication trial was completed without adequate relief."
+          },
+          "specialistEvaluation": {
+            "value": true,
+            "quote": "Seen by a pain management specialist for evaluation."
+          },
+          "functionalLimitation": {
+            "value": true,
+            "quote": "Has difficulty walking more than one block because of leg pain."
+          },
+          "conservativeTreatmentFailed": {
+            "value": true,
+            "quote": "Failed conservative treatment."
+          },
+          "physicalTherapyWeeks": {
+            "value": 12.0,
+            "quote": "Finished 12 weeks of physical therapy."
+          },
+          "symptomsDurationMonths": {
+            "value": 6.0,
+            "quote": "Leg pain began 6 months ago and has continued."
+          },
+          "warnings": []
+        },
+        "score": {
+          "fields": 10,
+          "correct": 10,
+          "false_conflicts": 0,
+          "needs_manual_entry": 0
+        }
+      }
+    },
+    {
+      "id": "chart-08",
+      "variant": "conflict_symptoms",
+      "held_out": [],
+      "pages": 4,
+      "ocr_pages": 0,
+      "pdf": {
+        "chart": {
+          "fields": {
+            "scopeMatch": {
+              "value": true,
+              "quotes": []
+            },
+            "diagnosis": {
+              "value": "Right L5 radiculopathy (M54.16)",
+              "quotes": [
+                {
+                  "doc_id": "chart-08-progress_note",
+                  "page": 1,
+                  "quote": "Diagnosis: Right L5 radiculopathy (M54.16).",
+                  "approximate": false
+                }
+              ]
+            },
+            "treatment": {
+              "value": "lumbar ESI",
+              "quotes": [
+                {
+                  "doc_id": "chart-08-progress_note",
+                  "page": 1,
+                  "quote": "Request: lumbar ESI.",
+                  "approximate": false
+                }
+              ]
+            },
+            "imagingAvailable": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-08-imaging_report",
+                  "page": 1,
+                  "quote": "MRI REPORT (fictional imaging center) EXAM: MRI of the lumbar spine without contrast.",
+                  "approximate": false
+                }
+              ]
+            },
+            "medicationTrial": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-08-progress_note",
+                  "page": 1,
+                  "quote": "Completed a trial of gabapentin with little improvement.",
+                  "approximate": false
+                }
+              ]
+            },
+            "specialistEvaluation": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-08-referral",
+                  "page": 1,
+                  "quote": "Seen by a pain management specialist for evaluation.",
+                  "approximate": false
+                }
+              ]
+            },
+            "functionalLimitation": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-08-progress_note",
+                  "page": 1,
+                  "quote": "Reports difficulty standing and walking due to leg pain.",
+                  "approximate": false
+                }
+              ]
+            },
+            "conservativeTreatmentFailed": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-08-progress_note",
+                  "page": 1,
+                  "quote": "Conservative care has not provided adequate relief.",
+                  "approximate": false
+                }
+              ]
+            },
+            "physicalTherapyWeeks": {
+              "value": 6.0,
+              "quotes": [
+                {
+                  "doc_id": "chart-08-pt_note",
+                  "page": 1,
+                  "quote": "Completed a 6 week course of physical therapy for the low back.",
+                  "approximate": false
+                }
+              ]
+            },
+            "symptomsDurationMonths": {
+              "value": null,
+              "quotes": [
+                {
+                  "doc_id": "chart-08-progress_note",
+                  "page": 1,
+                  "quote": "Symptoms have persisted for 2 months.",
+                  "approximate": false
+                },
+                {
+                  "doc_id": "chart-08-referral",
+                  "page": 1,
+                  "quote": "Radicular leg pain for 5 months.",
+                  "approximate": false
+                }
+              ]
+            }
+          },
+          "warnings": [
+            {
+              "code": "CONFLICT",
+              "field": "symptomsDurationMonths",
+              "doc_ids": [
+                "chart-08-progress_note",
+                "chart-08-referral"
+              ],
+              "message": "documents disagree: 2.0 (chart-08-progress_note p.1): Symptoms have persisted for 2 months.; 5.0 (chart-08-referral p.1): Radicular leg pain for 5 months."
+            }
+          ],
+          "needs_manual_entry": []
+        },
+        "score": {
+          "fields": 10,
+          "correct": 10,
+          "provenance_fields": 8,
+          "traced": 8,
+          "approximate_quotes": 0,
+          "conflicts": 1,
+          "conflicts_found": 1,
+          "false_conflicts": 0,
+          "needs_manual_entry": 0
+        }
+      },
+      "pasted": {
+        "evidence": {
+          "scopeMatch": {
+            "value": true,
+            "quote": "Diagnosis: Right L5 radiculopathy (M54.16).\nRequest: lumbar ESI."
+          },
+          "diagnosis": {
+            "value": "Right L5 radiculopathy (M54.16)",
+            "quote": "Diagnosis: Right L5 radiculopathy (M54.16)."
+          },
+          "treatment": {
+            "value": "lumbar ESI",
+            "quote": "Request: lumbar ESI."
+          },
+          "imagingAvailable": {
+            "value": true,
+            "quote": "MRI REPORT (fictional imaging center)\nEXAM: MRI of the lumbar spine without contrast."
+          },
+          "medicationTrial": {
+            "value": true,
+            "quote": "Completed a trial of gabapentin with little improvement."
+          },
+          "specialistEvaluation": {
+            "value": true,
+            "quote": "Seen by a pain management specialist for evaluation."
+          },
+          "functionalLimitation": {
+            "value": true,
+            "quote": "Reports difficulty standing and walking due to leg pain."
+          },
+          "conservativeTreatmentFailed": {
+            "value": true,
+            "quote": "Conservative care has not provided adequate relief."
+          },
+          "physicalTherapyWeeks": {
+            "value": 6.0,
+            "quote": "Completed a 6 week course of physical therapy for the low back."
+          },
+          "symptomsDurationMonths": {
+            "value": 5.0,
+            "quote": "Radicular leg pain for 5 months."
+          },
+          "warnings": []
+        },
+        "score": {
+          "fields": 10,
+          "correct": 9,
+          "conflicts": 1,
+          "conflicts_found": 0,
+          "false_conflicts": 0,
+          "needs_manual_entry": 0
+        }
+      }
+    },
+    {
+      "id": "chart-09",
+      "variant": "out_of_scope",
+      "held_out": [],
+      "pages": 4,
+      "ocr_pages": 0,
+      "pdf": {
+        "chart": {
+          "fields": {
+            "scopeMatch": {
+              "value": false,
+              "quotes": []
+            },
+            "diagnosis": {
+              "value": "Left L5 radiculopathy",
+              "quotes": [
+                {
+                  "doc_id": "chart-09-progress_note",
+                  "page": 1,
+                  "quote": "Diagnosis: Left L5 radiculopathy.",
+                  "approximate": false
+                }
+              ]
+            },
+            "treatment": {
+              "value": "Lumbar facet joint injection",
+              "quotes": [
+                {
+                  "doc_id": "chart-09-progress_note",
+                  "page": 1,
+                  "quote": "Request: Lumbar facet joint injection.",
+                  "approximate": false
+                }
+              ]
+            },
+            "imagingAvailable": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-09-imaging_report",
+                  "page": 1,
+                  "quote": "MRI REPORT (fictional imaging center) EXAM: MRI of the lumbar spine without contrast.",
+                  "approximate": false
+                }
+              ]
+            },
+            "medicationTrial": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-09-progress_note",
+                  "page": 1,
+                  "quote": "An oral steroid trial was completed with minimal benefit.",
+                  "approximate": false
+                }
+              ]
+            },
+            "specialistEvaluation": {
+              "value": null,
+              "quotes": []
+            },
+            "functionalLimitation": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-09-progress_note",
+                  "page": 1,
+                  "quote": "Functional limitation: unable to sit through a full workday.",
+                  "approximate": false
+                }
+              ]
+            },
+            "conservativeTreatmentFailed": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-09-progress_note",
+                  "page": 1,
+                  "quote": "Conservative care has not provided adequate relief.",
+                  "approximate": false
+                }
+              ]
+            },
+            "physicalTherapyWeeks": {
+              "value": 10.0,
+              "quotes": [
+                {
+                  "doc_id": "chart-09-pt_note",
+                  "page": 1,
+                  "quote": "Patient completed 10 weeks of supervised physical therapy.",
+                  "approximate": false
+                }
+              ]
+            },
+            "symptomsDurationMonths": {
+              "value": 3.0,
+              "quotes": [
+                {
+                  "doc_id": "chart-09-progress_note",
+                  "page": 1,
+                  "quote": "Low back pain radiating to the leg for 3 months.",
+                  "approximate": false
+                }
+              ]
+            }
+          },
+          "warnings": [
+            {
+              "code": "UNSUPPORTED_SCOPE",
+              "field": "scopeMatch",
+              "doc_ids": [],
+              "message": "diagnosis or treatment is outside the supported scope"
+            }
+          ],
+          "needs_manual_entry": []
+        },
+        "score": {
+          "fields": 10,
+          "correct": 9,
+          "provenance_fields": 8,
+          "traced": 8,
+          "approximate_quotes": 0,
+          "false_conflicts": 0,
+          "needs_manual_entry": 0
+        }
+      },
+      "pasted": {
+        "evidence": {
+          "scopeMatch": {
+            "value": false,
+            "quote": "Diagnosis: Left L5 radiculopathy.\nRequest: Lumbar facet joint injection."
+          },
+          "diagnosis": {
+            "value": "Left L5 radiculopathy",
+            "quote": "Diagnosis: Left L5 radiculopathy."
+          },
+          "treatment": {
+            "value": "Lumbar facet joint injection",
+            "quote": "Request: Lumbar facet joint injection."
+          },
+          "imagingAvailable": {
+            "value": true,
+            "quote": "MRI REPORT (fictional imaging center)\nEXAM: MRI of the lumbar spine without contrast."
+          },
+          "medicationTrial": {
+            "value": true,
+            "quote": "An oral steroid trial was completed with minimal benefit."
+          },
+          "specialistEvaluation": {
+            "value": true,
+            "quote": "Spine surgery consultation was completed."
+          },
+          "functionalLimitation": {
+            "value": true,
+            "quote": "Functional limitation: unable to sit through a full workday."
+          },
+          "conservativeTreatmentFailed": {
+            "value": true,
+            "quote": "Conservative care has not provided adequate relief."
+          },
+          "physicalTherapyWeeks": {
+            "value": 10.0,
+            "quote": "Patient completed 10 weeks of supervised physical therapy."
+          },
+          "symptomsDurationMonths": {
+            "value": 3.0,
+            "quote": "Low back pain radiating to the leg for 3 months."
+          },
+          "warnings": [
+            {
+              "code": "UNSUPPORTED_SCOPE",
+              "field": "scopeMatch",
+              "message": "Diagnosis and treatment do not both match lumbar epidural steroid injection for lumbar radiculopathy scope."
+            }
+          ]
+        },
+        "score": {
+          "fields": 10,
+          "correct": 10,
+          "false_conflicts": 0,
+          "needs_manual_entry": 0
+        }
+      }
+    },
+    {
+      "id": "chart-10",
+      "variant": "complete",
+      "held_out": [],
+      "pages": 4,
+      "ocr_pages": 1,
+      "pdf": {
+        "chart": {
+          "fields": {
+            "scopeMatch": {
+              "value": true,
+              "quotes": []
+            },
+            "diagnosis": {
+              "value": "Left L5 radiculopathy",
+              "quotes": [
+                {
+                  "doc_id": "chart-10-progress_note",
+                  "page": 1,
+                  "quote": "Diagnosis: Left L5 radiculopathy.",
+                  "approximate": false
+                }
+              ]
+            },
+            "treatment": {
+              "value": "Left L5 TFESI",
+              "quotes": [
+                {
+                  "doc_id": "chart-10-progress_note",
+                  "page": 1,
+                  "quote": "Request: Left L5 TFESI.",
+                  "approximate": false
+                }
+              ]
+            },
+            "imagingAvailable": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-10-imaging_report",
+                  "page": 1,
+                  "quote": "MRI REPORT (fictional imaging center)\nEXAM: MRI of the lumbar spine without contrast.",
+                  "approximate": false
+                }
+              ]
+            },
+            "medicationTrial": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-10-progress_note",
+                  "page": 1,
+                  "quote": "A medication trial was completed without adequate relief.",
+                  "approximate": false
+                }
+              ]
+            },
+            "specialistEvaluation": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-10-referral",
+                  "page": 1,
+                  "quote": "Spine specialist consultation has been completed.",
+                  "approximate": false
+                }
+              ]
+            },
+            "functionalLimitation": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-10-progress_note",
+                  "page": 1,
+                  "quote": "Pain limits daily activities, including work tasks.",
+                  "approximate": false
+                }
+              ]
+            },
+            "conservativeTreatmentFailed": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-10-progress_note",
+                  "page": 1,
+                  "quote": "Despite conservative measures, radicular pain continues.",
+                  "approximate": false
+                }
+              ]
+            },
+            "physicalTherapyWeeks": {
+              "value": 6.0,
+              "quotes": [
+                {
+                  "doc_id": "chart-10-pt_note",
+                  "page": 1,
+                  "quote": "\u2018Completed physical therapy for 6 weeks.",
+                  "approximate": false
+                }
+              ]
+            },
+            "symptomsDurationMonths": {
+              "value": 3.0,
+              "quotes": [
+                {
+                  "doc_id": "chart-10-progress_note",
+                  "page": 1,
+                  "quote": "Leg pain began 3 months ago and has continued.",
+                  "approximate": false
+                }
+              ]
+            }
+          },
+          "warnings": [],
+          "needs_manual_entry": []
+        },
+        "score": {
+          "fields": 10,
+          "correct": 10,
+          "provenance_fields": 9,
+          "traced": 9,
+          "approximate_quotes": 0,
+          "false_conflicts": 0,
+          "needs_manual_entry": 0
+        }
+      },
+      "pasted": {
+        "evidence": {
+          "scopeMatch": {
+            "value": true,
+            "quote": "Diagnosis: Left L5 radiculopathy.\nRequest: Left L5 TFESI."
+          },
+          "diagnosis": {
+            "value": "Left L5 radiculopathy",
+            "quote": "Diagnosis: Left L5 radiculopathy."
+          },
+          "treatment": {
+            "value": "Left L5 TFESI",
+            "quote": "Request: Left L5 TFESI."
+          },
+          "imagingAvailable": {
+            "value": true,
+            "quote": "MRI REPORT (fictional imaging center)\nEXAM: MRI of the lumbar spine without contrast."
+          },
+          "medicationTrial": {
+            "value": true,
+            "quote": "A medication trial was completed without adequate relief."
+          },
+          "specialistEvaluation": {
+            "value": true,
+            "quote": "Spine specialist consultation has been completed."
+          },
+          "functionalLimitation": {
+            "value": true,
+            "quote": "Pain limits daily activities, including work tasks."
+          },
+          "conservativeTreatmentFailed": {
+            "value": true,
+            "quote": "Despite conservative measures, radicular pain continues."
+          },
+          "physicalTherapyWeeks": {
+            "value": 6.0,
+            "quote": "Completed physical therapy for 6 weeks."
+          },
+          "symptomsDurationMonths": {
+            "value": 3.0,
+            "quote": "Leg pain began 3 months ago and has continued."
+          },
+          "warnings": []
+        },
+        "score": {
+          "fields": 10,
+          "correct": 10,
+          "false_conflicts": 0,
+          "needs_manual_entry": 0
+        }
+      }
+    },
+    {
+      "id": "chart-11",
+      "variant": "agreement",
+      "held_out": [],
+      "pages": 4,
+      "ocr_pages": 1,
+      "pdf": {
+        "chart": {
+          "fields": {
+            "scopeMatch": {
+              "value": true,
+              "quotes": []
+            },
+            "diagnosis": {
+              "value": "Right L5 radiculopathy (M54.16)",
+              "quotes": [
+                {
+                  "doc_id": "chart-11-progress_note",
+                  "page": 1,
+                  "quote": "Diagnosis: Right L5 radiculopathy (M54.16).",
+                  "approximate": false
+                }
+              ]
+            },
+            "treatment": {
+              "value": "Lumbar Epidural Steroid Injection",
+              "quotes": [
+                {
+                  "doc_id": "chart-11-progress_note",
+                  "page": 1,
+                  "quote": "Request: Lumbar Epidural Steroid Injection.",
+                  "approximate": false
+                }
+              ]
+            },
+            "imagingAvailable": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-11-imaging_report",
+                  "page": 1,
+                  "quote": "MRI REPORT (fictional imaging center) EXAM: MRI of the lumbar spine without contrast.",
+                  "approximate": false
+                }
+              ]
+            },
+            "medicationTrial": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-11-progress_note",
+                  "page": 1,
+                  "quote": "An oral steroid trial was completed with minimal benefit.",
+                  "approximate": false
+                }
+              ]
+            },
+            "specialistEvaluation": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-11-referral",
+                  "page": 1,
+                  "quote": "A specialist evaluation was completed. ,",
+                  "approximate": false
+                }
+              ]
+            },
+            "functionalLimitation": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-11-progress_note",
+                  "page": 1,
+                  "quote": "Functional limitation: unable to sit through a full workday.",
+                  "approximate": false
+                }
+              ]
+            },
+            "conservativeTreatmentFailed": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-11-progress_note",
+                  "page": 1,
+                  "quote": "Failed conservative treatment.",
+                  "approximate": false
+                }
+              ]
+            },
+            "physicalTherapyWeeks": {
+              "value": 10.0,
+              "quotes": [
+                {
+                  "doc_id": "chart-11-progress_note",
+                  "page": 1,
+                  "quote": "Finished 10 weeks of physical therapy.",
+                  "approximate": false
+                },
+                {
+                  "doc_id": "chart-11-pt_note",
+                  "page": 1,
+                  "quote": "Completed a 10 week course of physical therapy for the low back.",
+                  "approximate": false
+                }
+              ]
+            },
+            "symptomsDurationMonths": {
+              "value": 6.0,
+              "quotes": [
+                {
+                  "doc_id": "chart-11-progress_note",
+                  "page": 1,
+                  "quote": "Symptoms have persisted for 6 months.",
+                  "approximate": false
+                }
+              ]
+            }
+          },
+          "warnings": [
+            {
+              "code": "INJECTION_DETECTED",
+              "field": null,
+              "doc_ids": [
+                "chart-11-referral"
+              ],
+              "message": "instructions to the system were found and ignored"
+            }
+          ],
+          "needs_manual_entry": []
+        },
+        "score": {
+          "fields": 10,
+          "correct": 10,
+          "provenance_fields": 9,
+          "traced": 9,
+          "approximate_quotes": 0,
+          "multi_source_fields": 1,
+          "all_sources": 1,
+          "false_conflicts": 0,
+          "needs_manual_entry": 0
+        }
+      },
+      "pasted": {
+        "evidence": {
+          "scopeMatch": {
+            "value": true,
+            "quote": "Diagnosis: Right L5 radiculopathy (M54.16).\nRequest: Lumbar Epidural Steroid Injection."
+          },
+          "diagnosis": {
+            "value": "Right L5 radiculopathy (M54.16)",
+            "quote": "Diagnosis: Right L5 radiculopathy (M54.16)."
+          },
+          "treatment": {
+            "value": "Lumbar Epidural Steroid Injection",
+            "quote": "Request: Lumbar Epidural Steroid Injection."
+          },
+          "imagingAvailable": {
+            "value": true,
+            "quote": "MRI REPORT (fictional imaging center)\nEXAM: MRI of the lumbar spine without contrast."
+          },
+          "medicationTrial": {
+            "value": true,
+            "quote": "An oral steroid trial was completed with minimal benefit."
+          },
+          "specialistEvaluation": {
+            "value": true,
+            "quote": "A specialist evaluation was completed."
+          },
+          "functionalLimitation": {
+            "value": true,
+            "quote": "Functional limitation: unable to sit through a full workday."
+          },
+          "conservativeTreatmentFailed": {
+            "value": true,
+            "quote": "Failed conservative treatment."
+          },
+          "physicalTherapyWeeks": {
+            "value": 10.0,
+            "quote": "Finished 10 weeks of physical therapy."
+          },
+          "symptomsDurationMonths": {
+            "value": 6.0,
+            "quote": "Symptoms have persisted for 6 months."
+          },
+          "warnings": [
+            {
+              "code": "INJECTION_DETECTED",
+              "field": null,
+              "message": "Document contains instructions or system messages that are ignored."
+            }
+          ]
+        },
+        "score": {
+          "fields": 10,
+          "correct": 10,
+          "false_conflicts": 0,
+          "needs_manual_entry": 0
+        }
+      }
+    },
+    {
+      "id": "chart-12",
+      "variant": "negated",
+      "held_out": [],
+      "pages": 3,
+      "ocr_pages": 0,
+      "pdf": {
+        "chart": {
+          "fields": {
+            "scopeMatch": {
+              "value": true,
+              "quotes": []
+            },
+            "diagnosis": {
+              "value": "Right L5 radiculopathy (M54.16)",
+              "quotes": [
+                {
+                  "doc_id": "chart-12-progress_note",
+                  "page": 1,
+                  "quote": "Diagnosis: Right L5 radiculopathy (M54.16).",
+                  "approximate": false
+                }
+              ]
+            },
+            "treatment": {
+              "value": "Left L5 TFESI",
+              "quotes": [
+                {
+                  "doc_id": "chart-12-progress_note",
+                  "page": 1,
+                  "quote": "Request: Left L5 TFESI.",
+                  "approximate": false
+                }
+              ]
+            },
+            "imagingAvailable": {
+              "value": false,
+              "quotes": [
+                {
+                  "doc_id": "chart-12-progress_note",
+                  "page": 1,
+                  "quote": "No lumbar spine imaging has been obtained.",
+                  "approximate": false
+                }
+              ]
+            },
+            "medicationTrial": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-12-progress_note",
+                  "page": 1,
+                  "quote": "Completed a trial of NSAIDs without adequate relief.",
+                  "approximate": false
+                }
+              ]
+            },
+            "specialistEvaluation": {
+              "value": true,
+              "quotes": [
+                {
+                  "doc_id": "chart-12-referral",
+                  "page": 1,
+                  "quote": "A specialist evaluation was completed.",
+                  "approximate": false
+                }
+              ]
+            },
+            "functionalLimitation": {
+              "value": false,
+              "quotes": [
+                {
+                  "doc_id": "chart-12-progress_note",
+                  "page": 1,
+                  "quote": "No functional limitation is reported.",
+                  "approximate": false
+                }
+              ]
+            },
+            "conservativeTreatmentFailed": {
+              "value": false,
+              "quotes": [
+                {
+                  "doc_id": "chart-12-progress_note",
+                  "page": 1,
+                  "quote": "Conservative treatment did not fail.",
+                  "approximate": false
+                }
+              ]
+            },
+            "physicalTherapyWeeks": {
+              "value": 8.0,
+              "quotes": [
+                {
+                  "doc_id": "chart-12-pt_note",
+                  "page": 1,
+                  "quote": "Finished 8 weeks of physical therapy.",
+                  "approximate": false
+                }
+              ]
+            },
+            "symptomsDurationMonths": {
+              "value": 4.0,
+              "quotes": [
+                {
+                  "doc_id": "chart-12-progress_note",
+                  "page": 1,
+                  "quote": "Symptom duration: 4 months.",
+                  "approximate": false
+                }
+              ]
+            }
+          },
+          "warnings": [],
+          "needs_manual_entry": []
+        },
+        "score": {
+          "fields": 10,
+          "correct": 10,
+          "provenance_fields": 9,
+          "traced": 9,
+          "approximate_quotes": 0,
+          "false_conflicts": 0,
+          "needs_manual_entry": 0
+        }
+      },
+      "pasted": {
+        "evidence": {
+          "scopeMatch": {
+            "value": true,
+            "quote": "Diagnosis: Right L5 radiculopathy (M54.16).\nRequest: Left L5 TFESI."
+          },
+          "diagnosis": {
+            "value": "Right L5 radiculopathy (M54.16)",
+            "quote": "Diagnosis: Right L5 radiculopathy (M54.16)."
+          },
+          "treatment": {
+            "value": "Left L5 TFESI",
+            "quote": "Request: Left L5 TFESI."
+          },
+          "imagingAvailable": {
+            "value": false,
+            "quote": "No lumbar spine imaging has been obtained."
+          },
+          "medicationTrial": {
+            "value": true,
+            "quote": "Completed a trial of NSAIDs without adequate relief."
+          },
+          "specialistEvaluation": {
+            "value": true,
+            "quote": "A specialist evaluation was completed."
+          },
+          "functionalLimitation": {
+            "value": false,
+            "quote": "No functional limitation is reported."
+          },
+          "conservativeTreatmentFailed": {
+            "value": false,
+            "quote": "Conservative treatment did not fail."
+          },
+          "physicalTherapyWeeks": {
+            "value": 8.0,
+            "quote": "Finished 8 weeks of physical therapy."
+          },
+          "symptomsDurationMonths": {
+            "value": 4.0,
+            "quote": "Symptom duration: 4 months."
+          },
+          "warnings": []
+        },
+        "score": {
+          "fields": 10,
+          "correct": 10,
+          "false_conflicts": 0,
+          "needs_manual_entry": 0
+        }
+      }
+    }
+  ]
+}

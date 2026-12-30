@@ -127,3 +127,37 @@ milestones:
       reason: >-
         Over-redaction hides evidence from the model; at most 1 in 10 redactions may be something
         other than planted PHI (dev: 0 false positives).
+
+  # Phase 3 Task 5, PDF extraction (evals/run_charts.py: per-document extraction and merging, vs the
+  # chart pasted as one note; extract_v3 x gpt-4.1-mini, Tesseract OCR). Set on 2026-12-30 from dev
+  # only (12 charts, 120 fields: pdf accuracy 0.992, pasted 0.983, conflicts found 2/2 vs 0/2,
+  # every correct value traced to its labelled page), before the test split (8 charts) was run.
+  phase3_pdf:
+    - set: charts
+      metric: accuracy
+      min: 0.95
+      reason: >-
+        Below dev (0.992): the test split has 80 fields, so one chart with two misses costs 2.5
+        points.
+    - set: charts
+      metric: accuracy
+      max_below: 0.03
+      reason: >-
+        Splitting a chart into documents must not cost more than 3 points against pasting the
+        whole chart as one note.
+    - set: charts
+      metric: traced
+      min: 0.95
+      reason: >-
+        PLAN.md Phase 3 acceptance: confirmed values trace back to a page and quote (dev: 1.0).
+    - set: charts
+      metric: conflict_recall
+      min: 1.0
+      reason: The one test conflict (chart-16) must be found, as both on dev were.
+    - set: charts
+      group: held_out_formats
+      metric: accuracy
+      min: 0.90
+      reason: >-
+        Formats not seen during development (PT log table, faxed referral; 4 charts, 40 fields)
+        may cost a little, but not more than 10 points.

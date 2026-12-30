@@ -16,7 +16,7 @@ A Power Platform application that brings case intake, evidence checks and review
 
 ## AI service (in progress)
 
-`ai-service/` is a Python (FastAPI) service being built beside the Power Platform app to make evidence extraction testable and measurable. Its `POST /extract` endpoint sends a note to Azure OpenAI or a local model and returns each evidence value with a verbatim supporting quote, or null when the note does not state it; validators enforce these rules in code. Phase 1 so far: a seeded set of 150 synthetic notes with a frozen dev/test split, 20 hand-written notes, a field-level evaluator, two baselines (majority answer and rules-and-regex), a model comparison and prompt iteration on the dev split, and an eval gate on prompt changes. Phase 2 adds policy retrieval: a corpus of one public CMS coverage determination and eight synthetic payer policies, an Azure AI Search index with hybrid search, criteria extraction with verbatim citations (written to Dataverse as inactive Draft rules for review), a readiness engine that matches the app's formula, and knee MRI as a second scenario. Phase 3 so far: synthetic multi-page PDF charts, PDF ingestion (text layer, else OCR by Azure AI Document Intelligence or local Tesseract) with page numbers, and PHI redaction before any model call. See the [service README](ai-service/README.md), the [plan](PLAN.md) and the [evaluation results](ai-service/evals/results/README.md). Designed by Sanskruti Mahajan, built with Claude Code.
+`ai-service/` is a Python (FastAPI) service being built beside the Power Platform app to make evidence extraction testable and measurable. Its `POST /extract` endpoint sends a note to Azure OpenAI or a local model and returns each evidence value with a verbatim supporting quote, or null when the note does not state it; validators enforce these rules in code. Phase 1 so far: a seeded set of 150 synthetic notes with a frozen dev/test split, 20 hand-written notes, a field-level evaluator, two baselines (majority answer and rules-and-regex), a model comparison and prompt iteration on the dev split, and an eval gate on prompt changes. Phase 2 adds policy retrieval: a corpus of one public CMS coverage determination and eight synthetic payer policies, an Azure AI Search index with hybrid search, criteria extraction with verbatim citations (written to Dataverse as inactive Draft rules for review), a readiness engine that matches the app's formula, and knee MRI as a second scenario. Phase 3 so far: synthetic multi-page PDF charts, PDF ingestion (text layer, else OCR by Azure AI Document Intelligence or local Tesseract) with page numbers, PHI redaction before any model call, and per-document extraction merged across a chart's documents, with conflicts listed by document and page. See the [service README](ai-service/README.md), the [plan](PLAN.md) and the [evaluation results](ai-service/evals/results/README.md). Designed by Sanskruti Mahajan, built with Claude Code.
 
 ### Evaluation
 
@@ -79,6 +79,17 @@ In the missed case the model flagged the injection but put the injected 12 weeks
 | phone | 7/7 | 7/7 |
 
 Targets: recall 1.0 and precision 0.90, both met. The fake names, IDs and formats come from the same generator as the dev charts used for tuning, so this shows the recognizers work on these formats, not on real charts.
+
+**PDF extraction vs pasted text** (`extract_v3` × `gpt-4.1-mini`, PHI redacted; 8 synthetic test charts, 80 fields). The PDF path reads each document (text layer, else Tesseract OCR), extracts it on its own and merges the documents; the baseline pastes the whole chart as one note. [Result](ai-service/evals/results/charts/2026-12-30_extract_v3_gpt-4.1-mini_charts-test.md).
+
+| charts | PDF, per document | pasted, one note | target (PDF) |
+|---|---|---|---|
+| all 8 | **0.988** (79/80) | 0.950 (76/80) | 0.95 and within 3 points of pasted, met |
+| 4 with held-out formats (PT log table, faxed referral) | **1.000** (40/40) | 0.975 (39/40) | 0.90, met |
+| conflict between documents found | **1/1** | 0/1 | 1/1, met |
+| correct values traced to their labelled page | **1.0** | – | 0.95, met |
+
+Pasting the chart as one note hides conflicts: the model picked one of the two therapy durations. Both systems marked a functional limitation the chart does not state (chart-18).
 
 ## App walkthrough
 

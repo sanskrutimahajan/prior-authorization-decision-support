@@ -62,7 +62,13 @@ file. Not yet wired into `/extract`.
 birth, MRNs, member IDs, phone numbers, emails and SSNs with numbered placeholders (Presidio with
 spaCy `en_core_web_lg`, plus custom patterns for the synthetic formats), then puts the values back
 in the answer. The mapping stays in memory for the request. `REDACT_PHI=false` turns it off.
-Recall and precision on the synthetic charts: `uv run python -m evals.run_redaction --split dev`. The synthetic PDF charts are in `evals/datasets/charts/README.md`.
+Recall and precision on the synthetic charts: `uv run python -m evals.run_redaction --split dev`.
+
+**Charts** (`app/chart.py`): a chart's documents are extracted one by one (redacted, with quotes
+placed on pages; near-verbatim quotes on OCR pages snap to the page text, flagged `approximate`)
+and merged: agreement keeps every quote, different values give null with a CONFLICT warning
+listing each document and page. `uv run python -m evals.run_charts --split dev --estimate`
+counts the calls of the PDF eval (per-document PDF path vs the chart pasted as one note). The synthetic PDF charts are in `evals/datasets/charts/README.md`.
 
 The model is configured through environment variables, or a git-ignored `ai-service/.env` copied
 from `.env.example`. `LLM_PROVIDER` picks one of two:
